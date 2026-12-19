@@ -179,5 +179,5 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}`;
     </aside>
   </div>
   {family.slug === 'crypto' && <PrivateContact lang={lang} />}
-  <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} />
+  <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} service={service.slug} />
 </Base>

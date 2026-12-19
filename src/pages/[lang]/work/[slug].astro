@@ -37,7 +37,7 @@ const brief = Boolean(briefFor[item.slug]);
 
   {
     brief ? (
-      <div class="wrap section-tight">
+      <div class="wrap section-tight" id="planner">
         <Brief slug={item.slug} family={family.slug} lang={lang} />
       </div>
     ) : (
@@ -88,5 +88,5 @@ const brief = Boolean(briefFor[item.slug]);
       {team.map((p) => <PersonCard person={p} lang={lang} />)}
     </ul>
   </section>
-  <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} />
+  <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} service={service.slug} onPlanner={brief} />
 </Base>

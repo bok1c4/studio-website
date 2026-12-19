@@ -4478,3 +4478,13 @@ html {
 :root[data-theme='dark'] .role-infra {
   color: #b48cff;
 }
+.call-describe {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-plate, 6px);
+}
+.call-describe p {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}

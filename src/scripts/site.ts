@@ -1,5 +1,6 @@
 /* Site-wide behaviour: theme, mobile menu, language preference, assistant preview. */
-import { createBrief } from './assistant-brief';
+import { createBrief, type AreaText } from './assistant-brief';
+import { intake } from '../data/intake';
 
 const root = document.documentElement;
 const store = {
@@ -289,8 +290,28 @@ const brief =
             .sort((a, b) => b.score - a.score)[0];
           return best && best.score >= 4 ? { name: best.entry.q, url: best.entry.url, price: best.entry.price } : null;
         },
+        area(slug): AreaText | null {
+          const spec = intake[slug];
+          if (!spec?.questions || !spec.headings) return null;
+          const l = lang === 'sr' ? 'sr' : 'en';
+          return {
+            questions: spec.questions.map((q) => q[l]) as AreaText['questions'],
+            headings: spec.headings.map((q) => q[l]) as AreaText['headings'],
+            audienceChips: !!spec.audienceChips,
+          };
+        },
       })
     : null;
+
+// "Describe it with the assistant" in a booking block: start a description
+// with that area's questions, and remember which service page it came from.
+document.querySelectorAll<HTMLButtonElement>('[data-brief-area]').forEach((b) =>
+  b.addEventListener('click', () => {
+    if (!brief) return;
+    openAssistant();
+    brief.start(undefined, { area: b.dataset.briefArea, areaName: b.dataset.briefName, service: b.dataset.briefService || undefined, url: b.dataset.briefUrl || undefined });
+  }),
+);
 
 // Words people use when they describe something they want made.
 const PROJECT = /(treba mi|trebalo bi|trebao bi|hocu|hocemo|zelim|zelimo|napravi|aplikacij|sajt|sistem|automatiz|platform|program|need|want|build|looking for|\bapp\b|website|tool)/;

@@ -4,7 +4,8 @@
  * add a note, confirm, and see what would happen once a calendar is connected.
  * Nothing is sent anywhere while `site.integrations.booking` is false.
  */
-import type { Lang } from '../i18n';
+import { href, type Lang } from '../i18n';
+import { intake, plannerForService } from '../data/intake';
 import { ui } from '../i18n/ui';
 import { families } from '../data/services';
 import { people, teamFor } from '../data/people';
@@ -15,12 +16,22 @@ interface Props {
   family: string;
   /** Optional service name shown in the heading instead of the family. */
   topic?: string;
+  /** The service's slug, when the block sits on a service or work page. */
+  service?: string;
+  /** The page already has the design or photo planner, so point to it. */
+  onPlanner?: boolean;
 }
-const { lang, family: familySlug, topic } = Astro.props;
+const { lang, family: familySlug, topic, service, onPlanner } = Astro.props;
 const t = ui[lang];
 const family = families.find((f) => f.slug === familySlug)!;
 const roles = [...new Set(teamFor(familySlug).map((p) => p.role[lang]))];
 const id = `call-${familySlug}`;
+// How details are gathered before the call: a planner for design and photo,
+// otherwise the assistant with this area's questions.
+const spec = intake[familySlug];
+const planner = spec?.planner ? (service && plannerForService[service]) || spec.planner : null;
+const plannerHref = planner ? (onPlanner ? '#planner' : href(lang, `work/${planner}`)) : null;
+const serviceUrl = service ? href(lang, `services/${familySlug}/${service}`) : undefined;
 const config = {
   family: familySlug,
   locale: lang === 'sr' ? 'sr-Latn-RS' : 'en-GB',
@@ -39,6 +50,16 @@ const config = {
         <div><dt>{t.call.with}</dt><dd>{roles.join(', ')}</dd></div>
         <div><dt>{t.call.length}</dt><dd>{t.call.lengthValue}</dd></div>
       </dl>
+      <div class="call-describe">
+        <p>{planner ? t.call.describePlanner[familySlug === 'photography' ? 'photo' : 'design'] : t.call.describeP}</p>
+        {plannerHref ? (
+          <a class="btn btn-ghost btn-small" href={plannerHref}>{t.call.plannerBtn[familySlug === 'photography' ? 'photo' : 'design']}</a>
+        ) : (
+          <button class="btn btn-ghost btn-small" type="button" data-brief-area={familySlug} data-brief-name={family.name[lang]} data-brief-service={topic ?? ''} data-brief-url={serviceUrl ?? ''}>
+            {t.call.describeBtn}
+          </button>
+        )}
+      </div>
     </div>
 
     <form class="call-form" data-call-form novalidate>

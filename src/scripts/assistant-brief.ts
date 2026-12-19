@@ -12,6 +12,23 @@ export interface BriefContext {
   say: (text: string, extra?: Node, user?: boolean) => void;
   /** The closest service for a text, if any. */
   match: (text: string) => Promise<{ name: string; url?: string; price?: string } | null>;
+  /** Area-specific wording, from src/data/intake.ts, in the page's language. */
+  area: (slug: string) => AreaText | null;
+}
+
+/** The questions and headings for one service area. */
+export interface AreaText {
+  questions: [string, string, string, string];
+  headings: [string, string, string, string];
+  audienceChips: boolean;
+}
+
+/** Where a description started: an area, and the service page if any. */
+export interface Topic {
+  area?: string;
+  areaName?: string;
+  service?: string;
+  url?: string;
 }
 
 interface FileInfo {
@@ -32,6 +49,7 @@ interface State {
   answers: Partial<Record<Key, string>>;
   nudged: Key[];
   files: FileInfo[];
+  topic?: Topic;
 }
 
 const KEYS: Key[] = ['what', 'who', 'today', 'goal'];
@@ -92,10 +110,18 @@ export function createBrief(ctx: BriefContext) {
     return row;
   }
 
+  /** The wording for the current description: its area's, or the general one. */
+  function area() {
+    return state?.topic?.area ? ctx.area(state.topic.area) : null;
+  }
+  function question(step: number) {
+    return area()?.questions[step] ?? t[`b${step + 1}`];
+  }
+
   function ask() {
     if (!state) return;
     retireActions();
-    if (state.step === 1) {
+    if (state.step === 1 && (area()?.audienceChips ?? true)) {
       // The chips start the answer; the visitor adds what they do.
       const prefill = (text: string) => () => {
         const field = document.querySelector<HTMLInputElement>('#assistant-input');
@@ -103,9 +129,9 @@ export function createBrief(ctx: BriefContext) {
         field.value = `${text}: `;
         field.focus();
       };
-      ctx.say(t.b2, actions([t.bForBusiness, prefill(t.bForBusiness)], [t.bForMe, prefill(t.bForMe)]));
+      ctx.say(question(1), actions([t.bForBusiness, prefill(t.bForBusiness)], [t.bForMe, prefill(t.bForMe)]));
     } else if (state.step < 4) {
-      ctx.say(t[`b${state.step + 1}`]);
+      ctx.say(question(state.step));
     } else if (state.step === 4) {
       askFiles();
     } else {
@@ -203,9 +229,15 @@ export function createBrief(ctx: BriefContext) {
 
   async function compose() {
     const a = state!.answers;
-    const parts = [t.hTitle, '', `${t.hWhat}:`, a.what ?? '', '', `${t.hWho}:`, a.who ?? '', '', `${t.hToday}:`, a.today ?? '', '', `${t.hGoal}:`, a.goal ?? ''];
-    const service = await ctx.match([a.what, a.today, a.goal].join(' '));
-    if (service) parts.push('', `${t.hService}:`, service.url ? `${service.name}, ${new URL(service.url, location.origin).href}` : service.name);
+    const topic = state!.topic;
+    const h = area()?.headings ?? [t.hWhat, t.hWho, t.hToday, t.hGoal];
+    const parts = [t.hTitle, ''];
+    const named = area() && topic?.areaName;
+    if (named) parts.push(`${t.hArea}:`, named, '');
+    parts.push(`${h[0]}:`, a.what ?? '', '', `${h[1]}:`, a.who ?? '', '', `${h[2]}:`, a.today ?? '', '', `${h[3]}:`, a.goal ?? '');
+    // The page they started from names the service; otherwise the closest match.
+    const service = topic?.service ? { name: topic.service, url: topic.url } : await ctx.match([a.what, a.today, a.goal].join(' '));
+    if (service) parts.push('', `${topic?.service ? t.hPage : t.hService}:`, service.url ? `${service.name}, ${new URL(service.url, location.origin).href}` : service.name);
     const files = state!.files.filter((f) => !['unsupported', 'macros', 'too_big'].includes(f.error ?? ''));
     if (files.length) {
       parts.push('', `${t.hFiles}:`);
@@ -282,9 +314,12 @@ export function createBrief(ctx: BriefContext) {
     next();
   }
 
-  function start(first?: string) {
-    state = { step: 0, answers: {}, nudged: [], files: [] };
+  function start(first?: string, topic?: Topic) {
+    retireActions();
+    state = { step: 0, answers: {}, nudged: [], files: [], topic };
     save();
+    const named = area() && topic?.areaName;
+    if (named) ctx.say(fill(t.bAreaIntro, { area: named }));
     if (first) {
       state.answers.what = first;
       next();
@@ -294,7 +329,7 @@ export function createBrief(ctx: BriefContext) {
   function restart() {
     retireActions();
     ctx.log.querySelectorAll('.brief-final-actions').forEach((n) => n.remove());
-    start();
+    start(undefined, state?.topic);
   }
 
   return {
