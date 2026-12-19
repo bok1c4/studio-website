@@ -2852,8 +2852,10 @@ input:checked + .slot {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.4);
 }
+/* The panel is dark in both themes, so its tag always uses the dark-theme colours. */
 .contact-private .tag-draft {
-  color: #2a2200;
+  background: #3a2f14;
+  color: #f6dfa0;
 }
 @media (max-width: 52rem) {
   .contact-grid {
