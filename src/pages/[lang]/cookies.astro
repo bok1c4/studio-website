@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langPaths, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+---
+
+<Base lang={lang} title={t.footer.cookies}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.footer.cookies}</h1>
+    <p class="notice" style="margin-top:1.5rem;max-width:40rem">{t.legal.pending}</p>
+  </div>
+</Base>

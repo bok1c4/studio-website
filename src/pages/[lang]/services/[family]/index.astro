@@ -1,0 +1,196 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Plate from '../../../../components/Plate.astro';
+import Logo from '../../../../components/Logo.astro';
+import { cardTools } from '../../../../data/tech';
+import WorkArt from '../../../../components/WorkArt.astro';
+import PriceLine from '../../../../components/PriceLine.astro';
+import ConsultantProfile from '../../../../components/ConsultantProfile.astro';
+import CallBlock from '../../../../components/CallBlock.astro';
+import PrivateContact from '../../../../components/PrivateContact.astro';
+import { href, langs, type Lang } from '../../../../i18n';
+import { ui } from '../../../../i18n/ui';
+import { families } from '../../../../data/services';
+import { people, teamFor } from '../../../../data/people';
+import { work } from '../../../../data/work';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => families.map((f) => ({ params: { lang, family: f.slug } })));
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const family = families.find((f) => f.slug === Astro.params.family)!;
+const team = teamFor(family.slug);
+const examples = work.filter((w) => w.family === family.slug);
+// Areas with tabs (software engineering): each tab lists its services and who works on them.
+const tabs = family.groups?.map((g) => ({
+  ...g,
+  items: g.services.map((slug) => family.services.find((s) => s.slug === slug)!).filter(Boolean),
+  people: team.filter((p) => p.family === family.slug && p.systems?.includes(g.id)),
+}));
+---
+
+<Base lang={lang} title={family.name[lang]} description={family.short[lang]}>
+  <div class="wrap page-head">
+    <ol class="crumbs">
+      <li><a href={href(lang, 'services')}>{t.services.title}</a></li>
+      <li aria-current="page">{family.name[lang]}</li>
+    </ol>
+    <div class="split">
+      <div>
+        <h1 class="h1-page">{family.name[lang]}</h1>
+        <p class="lede">{family.intro[lang]}</p>
+      </div>
+      <Plate kind={family.plate} wide />
+    </div>
+  </div>
+
+  <section class="wrap section-tight">
+    <div class="head"><div class="head-text"><h2>{t.services.inFamily}</h2></div></div>
+    {
+      tabs ? (
+        <div class="svc-tabs" data-tabs>
+          <div class="svc-tablist" role="tablist" aria-label={family.name[lang]}>
+            {tabs.map((g, i) => (
+              <button class="svc-tab" type="button" role="tab" id={`tab-${g.id}`} aria-controls={g.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                {g.name[lang]}
+                <span class="svc-tab-count">{g.items.length}</span>
+              </button>
+            ))}
+          </div>
+          {tabs.map((g) => (
+            <div class="svc-panel" role="tabpanel" id={g.id} aria-labelledby={`tab-${g.id}`}>
+              <div class="svc-panel-head">
+                <p class="lede">{g.short[lang]}</p>
+                {g.people.length > 0 && (
+                  <div class="svc-panel-team">
+                    <span class="muted small">{t.services.worksHere}</span>
+                    <ul class="role-badges">
+                      {g.people.map((p) => (
+                        <li class={`role-badge role-${g.id}`}>{p.role[lang]}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+              <ul class="svc-grid">
+                {g.items.map((s) => (
+                  <li>
+                    <a class="svc-card" href={href(lang, `services/${family.slug}/${s.slug}`)}>
+                      <h3>{s.name[lang]}</h3>
+                      <p>{s.summary[lang]}</p>
+                      <div class="svc-foot">
+                        <span class="svc-logos" aria-hidden="true">
+                          {cardTools(s.slug).map((id) => <Logo id={id} size={18} />)}
+                        </span>
+                        <span class="svc-price">
+                          <PriceLine price={s.price} lang={lang} />
+                        </span>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <ul class="svc-grid">
+      {
+        family.services.map((s) => (
+          <li>
+            <a class="svc-card" href={href(lang, `services/${family.slug}/${s.slug}`)}>
+              <h3>{s.name[lang]}</h3>
+              <p>{s.summary[lang]}</p>
+              <div class="svc-foot">
+                <span class="svc-logos" aria-hidden="true">
+                  {cardTools(s.slug).map((id) => <Logo id={id} size={18} />)}
+                </span>
+                <span class="svc-price">
+                  <PriceLine price={s.price} lang={lang} />
+                </span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+      )
+    }
+    <p class="muted small" style="margin-top:1rem">{t.price.net}</p>
+  </section>
+
+  <section class="wrap section-tight">
+    <div class="head"><div class="head-text"><h2>{t.services.who}</h2></div></div>
+    <div class="profiles">
+      {team.map((p) => <ConsultantProfile person={p} lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="wrap section-tight">
+    <div class="head">
+      <div class="head-text"><h2>{t.services.related}</h2></div>
+      <a class="link" href={href(lang, 'work')}>{t.home.workLink}</a>
+    </div>
+    <div class="work-grid work-grid-3">
+      {
+        examples.slice(0, 3).map((w) => (
+          <a class="work-item" href={href(lang, `work/${w.slug}`)}>
+            <WorkArt slug={w.slug} kind={w.discipline} />
+            <h3>{w.title[lang]}</h3>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section-tight">
+    <div class="split">
+      <h2>{t.services.faqH}</h2>
+      <div class="faq">
+        {
+          family.faqs.map((f) => (
+            <details>
+              <summary>{f.q[lang]}</summary>
+              <p>{f.a[lang]}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {family.slug === 'crypto' && <PrivateContact lang={lang} />}
+
+  <script>
+    // Tabs: arrow keys move between them, and the address (#ai, #infra) opens one directly.
+    document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((box) => {
+      const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')!)!);
+      const select = (i: number, focus = false) => {
+        tabs.forEach((tab, k) => {
+          tab.setAttribute('aria-selected', String(k === i));
+          tab.tabIndex = k === i ? 0 : -1;
+          panels[k].hidden = k !== i;
+        });
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => {
+          select(i);
+          history.replaceState(null, '', `#${panels[i].id}`);
+        });
+        tab.addEventListener('keydown', (e) => {
+          const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (e.key === 'Home') select(0, true);
+          else if (e.key === 'End') select(tabs.length - 1, true);
+          else if (step) select((i + step + tabs.length) % tabs.length, true);
+        });
+      });
+      const fromHash = panels.findIndex((p) => `#${p.id}` === location.hash);
+      select(Math.max(0, fromHash));
+      if (fromHash >= 0) box.scrollIntoView({ block: 'start' });
+    });
+  </script>
+  <CallBlock lang={lang} family={family.slug} />
+</Base>

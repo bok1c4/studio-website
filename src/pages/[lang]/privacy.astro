@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langPaths, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+---
+
+<Base lang={lang} title={t.footer.privacy}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.footer.privacy}</h1>
+    <p class="notice" style="margin-top:1.5rem;max-width:40rem">{t.legal.pending}</p>
+  </div>
+  <section class="wrap stack" id="briefs" style="max-width:40rem;padding-bottom:4rem" aria-labelledby="privacy-briefs-h">
+    <h2 id="privacy-briefs-h">{t.legal.briefsH}</h2>
+    {t.legal.briefs.map((p) => <p>{p}</p>)}
+  </section>
+</Base>

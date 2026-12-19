@@ -1,0 +1,213 @@
+---
+import Base from '../../layouts/Base.astro';
+import SideNav from '../../components/SideNav.astro';
+import ChannelList from '../../components/ChannelList.astro';
+import { href, langPaths, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import { site } from '../../data/site';
+import { families } from '../../data/services';
+import { visibleChannels } from '../../data/channels';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const tbc = t.draft.tbc;
+const topics = [{ value: 'general', label: t.contact.general }, ...families.map((f) => ({ value: f.slug, label: f.name[lang] }))];
+const has = (g: Parameters<typeof visibleChannels>[0]) => visibleChannels(g).length > 0;
+const nav = [
+  { id: 'c-book', label: t.contact.bookH },
+  { id: 'c-write', label: t.contact.writeH },
+  { id: 'c-private', label: t.links.privateH },
+  ...(has('community') ? [{ id: 'c-community', label: t.links.communityH }] : []),
+  ...(has('follow') ? [{ id: 'c-follow', label: t.links.followH }] : []),
+  { id: 'c-studio', label: t.contact.studioH },
+];
+---
+
+<Base lang={lang} title={t.contact.title} description={t.contact.lede2}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.contact.title}</h1>
+    <p class="lede">{t.contact.lede2}</p>
+  </div>
+
+  <div class="wrap with-nav contact-page">
+    <SideNav label={t.contact.navLabel} items={nav} />
+    <div class="with-nav-main">
+      <section class="c-block c-book" id="c-book" aria-labelledby="c-book-h">
+        <div>
+          <h2 id="c-book-h">{t.contact.bookH}</h2>
+          <p class="muted">{t.links.bookNote}</p>
+        </div>
+        <a class="btn btn-primary" href={href(lang, 'book')}>{t.nav.book}</a>
+      </section>
+
+      <section class="c-block" id="c-write" aria-labelledby="c-write-h">
+        <h2 id="c-write-h">{t.contact.writeH}</h2>
+        <p class="muted">{t.contact.writeP}</p>
+        <div class="c-topics" role="group" aria-label={t.contact.topic}>
+          {
+            topics.map((x) => (
+              <button class="c-topic" type="button" data-topic={x.value} aria-expanded="false" aria-controls="c-form-wrap">
+                {x.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="c-form-wrap" id="c-form-wrap" data-form-wrap>
+          <div class="c-form-inner" data-form-inner inert>
+            <form class="form c-form" data-contact-form novalidate>
+              <input type="hidden" name="kind" value="question" />
+              <input type="hidden" name="page" value={lang} />
+              <!-- Left empty by people; bots that fill every field are ignored. -->
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="c-website">Website</label>
+                <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="c-topic">{t.contact.topic}</label>
+                <select id="c-topic" name="topic" data-topic-select>
+                  {topics.map((x) => <option value={x.value}>{x.label}</option>)}
+                </select>
+              </div>
+              <div class="c-form-row">
+                <div class="field">
+                  <label for="c-name">{t.book.name}</label>
+                  <input id="c-name" name="name" type="text" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="c-email">{t.book.email}</label>
+                  <input id="c-email" name="email" type="email" autocomplete="email" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="c-message">{t.contact.message}</label>
+                <textarea id="c-message" name="message" rows="5" required></textarea>
+              </div>
+              <p class="muted small" data-send-note>{t.contact.sendNote} <a href={`${href(lang, 'privacy')}#briefs`}>{t.book.privacyLink}</a></p>
+              <p class="notice" data-sent hidden role="status" tabindex="-1">{t.contact.sent}</p>
+              <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-failed={t.contact.sendFailed} data-rate-limited={t.book.rateLimited}></p>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" data-submit data-sending={t.book.sending}>{t.contact.send}</button>
+                <button class="btn btn-ghost" type="button" data-form-close>{t.contact.close}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <h3 class="c-sub">{t.contact.other}</h3>
+        <ChannelList lang={lang} group="talk" />
+      </section>
+
+      <section class="c-block contact-private" id="c-private" aria-labelledby="c-private-h">
+        <h2 id="c-private-h">{t.links.privateH}</h2>
+        <p>{t.links.privateP}</p>
+        <ChannelList lang={lang} group="private" />
+      </section>
+
+      {
+        has('community') && (
+          <section class="c-block" id="c-community" aria-labelledby="c-community-h">
+            <h2 id="c-community-h">{t.links.communityH}</h2>
+            <ChannelList lang={lang} group="community" />
+          </section>
+        )
+      }
+
+      {
+        has('follow') && (
+          <section class="c-block" id="c-follow" aria-labelledby="c-follow-h">
+            <h2 id="c-follow-h">{t.links.followH}</h2>
+            <ChannelList lang={lang} group="follow" />
+          </section>
+        )
+      }
+
+      <section class="c-block" id="c-studio" aria-labelledby="c-studio-h">
+        <h2 id="c-studio-h">{t.contact.studioH}</h2>
+        <dl class="facts contact-facts">
+          <dt>{t.contact.email}</dt>
+          <dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="tag tag-draft">{tbc}</span>}</dd>
+          <dt>{t.contact.phone}</dt>
+          <dd>{site.phone ?? <span class="tag tag-draft">{tbc}</span>}</dd>
+          <dt>{t.contact.address}</dt>
+          <dd>{site.address ?? <span class="tag tag-draft">{tbc}</span>}</dd>
+          <dt>{t.contact.location}</dt>
+          <dd>{site.country[lang]}</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Topic buttons open the form in place, with that topic chosen.
+  const wrap = document.querySelector<HTMLElement>('[data-form-wrap]')!;
+  const select = document.querySelector<HTMLSelectElement>('[data-topic-select]')!;
+  const inner = document.querySelector<HTMLElement>('[data-form-inner]')!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+  const mark = (value: string | null) =>
+    buttons.forEach((b) => {
+      const on = b.dataset.topic === value;
+      b.setAttribute('aria-expanded', String(on));
+      b.classList.toggle('on', on);
+    });
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const opening = !wrap.classList.contains('open') || select.value !== b.dataset.topic;
+      select.value = b.dataset.topic!;
+      wrap.classList.toggle('open', opening);
+      inner.inert = !opening;
+      mark(opening ? b.dataset.topic! : null);
+      if (opening) setTimeout(() => document.querySelector<HTMLInputElement>('#c-name')?.focus({ preventScroll: true }), 250);
+    }),
+  );
+  select.addEventListener('change', () => mark(select.value));
+  document.querySelector('[data-form-close]')!.addEventListener('click', () => {
+    wrap.classList.remove('open');
+    inner.inert = true;
+    mark(null);
+  });
+
+  // The message goes to /api/brief/ as a question, and from there to the studio's Discord.
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const sent = form.querySelector<HTMLElement>('[data-sent]')!;
+    let sending = false;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      const bad = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')].find((f) => !f.checkValidity());
+      if (bad) {
+        error.textContent = bad.validationMessage || error.dataset.required!;
+        error.hidden = false;
+        bad.focus();
+        return;
+      }
+      sending = true;
+      error.hidden = true;
+      const label = submit.textContent;
+      submit.disabled = true;
+      submit.textContent = submit.dataset.sending ?? label;
+      let status = 0;
+      try {
+        status = (await fetch('/api/brief/', { method: 'POST', body: new FormData(form) })).status;
+      } catch {
+        /* offline */
+      }
+      sending = false;
+      submit.disabled = false;
+      submit.textContent = label;
+      if (status === 200) {
+        form.querySelector<HTMLTextAreaElement>('#c-message')!.value = '';
+        sent.hidden = false;
+        sent.focus();
+        return;
+      }
+      error.textContent = status === 429 ? error.dataset.rateLimited! : error.dataset.failed!;
+      error.hidden = false;
+    });
+    form.addEventListener('input', () => (sent.hidden = true));
+  });
+</script>

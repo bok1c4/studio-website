@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookBand from '../../components/BookBand.astro';
+import { href, langPaths, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import SideNav from '../../components/SideNav.astro';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+---
+
+<Base lang={lang} title={t.about.title} description={t.about.lede}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.about.h1}</h1>
+    <p class="lede">{t.about.lede}</p>
+  </div>
+
+  <div class="wrap with-nav">
+  <SideNav
+    label={t.about.title}
+    items={[
+      { id: 'a-what', label: t.about.whatH },
+      { id: 'a-not', label: t.about.notH },
+      { id: 'a-how', label: t.about.howH },
+      { id: 'a-where', label: t.about.whereH },
+    ]}
+  />
+  <div class="with-nav-main">
+  <section class="section-tight section-ruled" id="a-what">
+    <div class="split">
+      <h2>{t.about.whatH}</h2>
+      <div class="prose">
+        <p>{t.about.whatP}</p>
+        <p><a class="link" href={href(lang, 'services')}>{t.home.servicesLink}</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight section-ruled" id="a-not">
+    <div class="split">
+      <h2>{t.about.notH}</h2>
+      <ul class="checks checks-minus">{t.about.notList.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section-tight section-ruled" id="a-how">
+    <div class="split">
+      <h2>{t.about.howH}</h2>
+      <ul class="checks">{t.about.howList.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section-tight section-ruled" id="a-where">
+    <div class="split">
+      <h2>{t.about.whereH}</h2>
+      <div class="prose">
+        <p>{t.about.whereP}</p>
+        <p><a class="link" href={href(lang, 'team')}>{t.home.teamLink}</a></p>
+      </div>
+    </div>
+  </section>
+  </div>
+  </div>
+
+  <BookBand lang={lang} />
+</Base>

@@ -1,0 +1,183 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PersonCard from '../../../../components/PersonCard.astro';
+import Plate from '../../../../components/Plate.astro';
+import WorkArt from '../../../../components/WorkArt.astro';
+import CallBlock from '../../../../components/CallBlock.astro';
+import PrivateContact from '../../../../components/PrivateContact.astro';
+import Logo from '../../../../components/Logo.astro';
+import { toolsByService } from '../../../../data/tech';
+import { href, langs, type Lang } from '../../../../i18n';
+import { ui } from '../../../../i18n/ui';
+import { families } from '../../../../data/services';
+import { people, teamFor } from '../../../../data/people';
+import { work } from '../../../../data/work';
+import { site } from '../../../../data/site';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) =>
+    families.flatMap((f) => f.services.map((s) => ({ params: { lang, family: f.slug, service: s.slug } }))),
+  );
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const family = families.find((f) => f.slug === Astro.params.family)!;
+const service = family.services.find((s) => s.slug === Astro.params.service)!;
+const group = family.groups?.find((g) => g.services.includes(service.slug));
+const team = teamFor(family.slug);
+const examples = work.filter((w) => w.service === service.slug);
+const others = family.services.filter((s) => s.slug !== service.slug);
+const price = service.price;
+const showAmount = price.fromEur !== null && (price.approved || site.showDraftPrices);
+const tools = toolsByService[service.slug] ?? [];
+const bookUrl = `${href(lang, 'book')}?service=${family.slug}`;
+---
+
+<Base lang={lang} title={service.name[lang]} description={service.summary[lang]}>
+  <div class="wrap page-head">
+    <ol class="crumbs">
+      <li><a href={href(lang, 'services')}>{t.services.title}</a></li>
+      <li><a href={href(lang, `services/${family.slug}`) + (group ? `#${group.id}` : '')}>{group ? group.name[lang] : family.name[lang]}</a></li>
+      <li aria-current="page">{service.name[lang]}</li>
+    </ol>
+    <h1 class="h1-page">{service.name[lang]}</h1>
+    <p class="lede">{service.summary[lang]}</p>
+  </div>
+
+  <div class="wrap detail">
+    <div class="detail-main">
+      <section>
+        <h2>{t.services.whoFor}</h2>
+        <ul class="checks">{service.forWho[lang].map((x) => <li>{x}</li>)}</ul>
+      </section>
+      <section>
+        <h2>{t.services.deliver}</h2>
+        <ul class="checks">{service.deliverables[lang].map((x) => <li>{x}</li>)}</ul>
+      </section>
+      <section>
+        <h2>{t.services.notIncl}</h2>
+        <ul class="checks checks-minus">{service.notIncluded[lang].map((x) => <li>{x}</li>)}</ul>
+      </section>
+      {
+        tools.length > 0 && (
+          <section>
+            <h2>{t.tech.serviceH}</h2>
+            <ul class="tool-row">
+              {tools.map((id) => (
+                <li>
+                  <Logo id={id} size={22} label />
+                </li>
+              ))}
+            </ul>
+            <p class="hint">{t.tech.note}</p>
+          </section>
+        )
+      }
+      <section>
+        <h2>{t.services.who}</h2>
+        <ul class="people" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))">
+          {team.map((p) => <PersonCard person={p} lang={lang} />)}
+        </ul>
+      </section>
+      {
+        showAmount && price.tiers && (
+          <section>
+            <h2>
+              {t.price.tiersH} {!price.approved && <span class="tag tag-draft">{t.draft.draftPrice}</span>}
+            </h2>
+            <p class="muted">{t.price.tiersP}</p>
+            <table class="tiers">
+              <thead>
+                <tr>
+                  <th scope="col">{t.price.package}</th>
+                  <th scope="col">{t.price.includes}</th>
+                  <th scope="col" class="num">{t.price.from}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {price.tiers.map((tier) => (
+                  <tr>
+                    <th scope="row">{tier.name[lang]}</th>
+                    <td>{tier.includes[lang]}</td>
+                    <td class="num">€{tier.fromEur.toLocaleString('en-US')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="note">{t.price.net}</p>
+          </section>
+        )
+      }
+      {
+        examples.length > 0 && (
+          <section>
+            <h2>{t.services.related}</h2>
+            <div class="work-grid work-grid-3">
+              {examples.map((w) => (
+                <a class="work-item" href={href(lang, `work/${w.slug}`)}>
+                  <WorkArt slug={w.slug} kind={w.discipline} />
+                  <h3>{w.title[lang]}</h3>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+      <section>
+        <h2>{t.services.faqH}</h2>
+        <div class="faq">
+          {
+            family.faqs.map((f) => (
+              <details>
+                <summary>{f.q[lang]}</summary>
+                <p>{f.a[lang]}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+      <section>
+        <h2>{t.services.otherIn} {family.name[lang]}</h2>
+        <ul class="rows">
+          {
+            others.map((s) => (
+              <li>
+                <a class="row" href={href(lang, `services/${family.slug}/${s.slug}`)}>
+                  <h3>{s.name[lang]}</h3>
+                  <p>{s.summary[lang]}</p>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <aside class="pricebox" aria-label={t.services.priceH}>
+      <p class="muted small">
+        {t.services.priceH}
+        {showAmount && !price.approved && <span class="tag tag-draft">{t.draft.draftPrice}</span>}
+      </p>
+      {
+        showAmount ? (
+          <p class="amount">
+            <small>{t.price.from}</small> €{price.fromEur!.toLocaleString('en-US')}
+            {price.unit && <small>{price.unit[lang]}</small>}
+          </p>
+        ) : (
+          <p class="amount">{t.price.quote}</p>
+        )
+      }
+      <dl>
+        <dt>{showAmount ? t.services.basis : t.services.priceH}</dt>
+        <dd>{price.basis[lang]}</dd>
+        <dt>{t.services.deliveredBy}</dt>
+        <dd>{family.deliveredBy[lang]}</dd>
+      </dl>
+      <a class="btn btn-primary" href={bookUrl}>{t.services.bookThis}</a>
+      <p class="note">{t.price.net}</p>
+    </aside>
+  </div>
+  {family.slug === 'crypto' && <PrivateContact lang={lang} />}
+  <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} />
+</Base>

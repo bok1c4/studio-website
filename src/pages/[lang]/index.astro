@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import WorkArt from '../../components/WorkArt.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import Logo from '../../components/Logo.astro';
+import TechMarquee from '../../components/TechMarquee.astro';
+import TechGroups from '../../components/TechGroups.astro';
+import { toolsByFamily } from '../../data/tech';
+import { href, langPaths, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import { families } from '../../data/services';
+import { work } from '../../data/work';
+import { people } from '../../data/people';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+// One slot per discipline on the homepage.
+const firstPerArea = families.map((f) => work.find((w) => w.family === f.slug)).filter((w): w is (typeof work)[number] => Boolean(w));
+// Six demos fill two rows of three: one per area, plus the open "describe any problem" demo.
+const featured = [...firstPerArea, ...work.filter((w) => !firstPerArea.includes(w))].slice(0, 6);
+---
+
+<Base lang={lang} title={t.home.title}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">{t.home.kicker}</p>
+        <h1>{t.home.h1}</h1>
+        <p class="lede">{t.home.lede}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={href(lang, 'services')}>{t.home.ctaServices}</a>
+          <a class="btn btn-ghost" href={href(lang, 'book')} data-open-assistant>{t.home.ctaTell}</a>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <Plate kind="tech" />
+        <Plate kind="photo" />
+        <Plate kind="video" />
+        <Plate kind="design" />
+        <ul class="hero-badges">
+          {['anthropic', 'bitcoin', 'odoo', 'monero', 'figma', 'davinci'].map((id, i) => (
+            <li style={`--i:${i}`}>
+              <Logo id={id} size={26} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <TechMarquee label={t.tech.marqueeLabel} />
+
+  <section class="section section-ruled">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text">
+          <h2>{t.home.servicesH}</h2>
+          <p>{t.home.servicesP}</p>
+        </div>
+        <a class="link" href={href(lang, 'services')}>{t.home.servicesLink}</a>
+      </div>
+      <div class="tiles">
+        {
+          families.map((f) => (
+            <a class="tile" href={href(lang, `services/${f.slug}`)}>
+              <Plate kind={f.plate} />
+              <h3>{f.name[lang]}</h3>
+              <p>{f.short[lang]}</p>
+              <span class="tile-logos" aria-hidden="true">
+                {(toolsByFamily[f.slug] ?? []).map((id) => <Logo id={id} size={18} />)}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ruled">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text"><h2>{t.home.howH}</h2></div>
+      </div>
+      <ol class="steps">
+        {
+          t.home.steps.map((s) => (
+            <li>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-ruled">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text">
+          <h2>{t.home.workH}</h2>
+          <p>{t.home.workP}</p>
+        </div>
+        <a class="link" href={href(lang, 'work')}>{t.home.workLink}</a>
+      </div>
+      <div class="work-grid work-grid-3">
+        {
+          featured.map((w) => (
+            <a class="work-item" href={href(lang, `work/${w.slug}`)}>
+              <WorkArt slug={w.slug} kind={w.discipline} />
+              <h3>{w.title[lang]}</h3>
+              <p>{w.tagline[lang]}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ruled">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text">
+          <h2>{t.tech.h}</h2>
+          <p>{t.tech.p}</p>
+        </div>
+      </div>
+      <TechGroups lang={lang} />
+    </div>
+  </section>
+
+
+  <section class="section section-ruled">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text">
+          <h2>{t.home.teamH}</h2>
+          <p>{t.home.teamP}</p>
+        </div>
+        <a class="link" href={href(lang, 'team')}>{t.home.teamLink}</a>
+      </div>
+      <ul class="people">
+        {people.map((p) => <PersonCard person={p} lang={lang} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-ruled">
+    <div class="wrap split">
+      <h2>{t.home.aboutH}</h2>
+      <div class="prose">
+        <p>{t.home.aboutP1}</p>
+        <p>{t.home.aboutP2}</p>
+        <p><a class="link" href={href(lang, 'about')}>{t.home.aboutLink}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="band">
+      <div>
+        <h2>{t.home.ctaH}</h2>
+        <p>{t.home.ctaP}</p>
+      </div>
+      <a class="btn btn-primary" href={href(lang, 'book')}>{t.nav.book}</a>
+    </section>
+  </div>
+</Base>

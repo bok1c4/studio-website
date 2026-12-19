@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import ConsultantProfile from '../../components/ConsultantProfile.astro';
+import BookBand from '../../components/BookBand.astro';
+import { href, langPaths, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import { families } from '../../data/services';
+import { people } from '../../data/people';
+import SideNav from '../../components/SideNav.astro';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const areas = families.filter((f) => people.some((p) => p.family === f.slug));
+---
+
+<Base lang={lang} title={t.team.title} description={t.team.lede}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.home.teamH}</h1>
+    <p class="lede">{t.team.lede}</p>
+  </div>
+
+  <div class="wrap with-nav">
+    <SideNav
+      label={t.team.title}
+      items={areas.map((f) => ({
+        id: `t-${f.slug}`,
+        label: f.name[lang],
+        children: people.filter((p) => p.family === f.slug).map((p, i) => ({ id: `t-${f.slug}-${i}`, label: p.role[lang] })),
+      })).concat([{ id: 't-model', label: t.team.modelH, children: [] }])}
+    />
+    <div class="with-nav-main">
+    {
+      areas.map((f) => (
+        <section class="team-area" id={`t-${f.slug}`}>
+          <header class="team-area-head">
+            <h2>{f.name[lang]}</h2>
+            <p class="muted">{f.short[lang]}</p>
+            <a class="link" href={href(lang, `services/${f.slug}`)}>{t.team.service}</a>
+          </header>
+          <div class="profiles">
+            {people
+              .filter((p) => p.family === f.slug)
+              .map((p, i) => (
+                <ConsultantProfile person={p} lang={lang} id={`t-${f.slug}-${i}`} />
+              ))}
+          </div>
+        </section>
+      ))
+    }
+    <p class="muted small">{t.team.profileTba}</p>
+    <section class="section-tight team-model" id="t-model">
+      <h2>{t.team.modelH}</h2>
+      <div class="prose">
+        <p>{t.team.modelP1}</p>
+        <p>{t.team.modelP2}</p>
+      </div>
+    </section>
+    </div>
+  </div>
+
+
+  <BookBand lang={lang} />
+</Base>

@@ -1,0 +1,27 @@
+---
+// Root URL. English is the default; a saved explicit choice is respected.
+// This is not a location-based redirect: nothing here looks at where the visitor is.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Studio</title>
+    <meta name="robots" content="noindex" />
+    <script is:inline>
+      (function () {
+        var lang = 'en';
+        try {
+          var saved = localStorage.getItem('lang');
+          if (saved === 'sr' || saved === 'en') lang = saved;
+        } catch (e) {}
+        location.replace('/' + lang + '/');
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> · <a href="/sr/" lang="sr-Latn">Srpski</a></p>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Plate from '../../../components/Plate.astro';
+import PriceLine from '../../../components/PriceLine.astro';
+import BookBand from '../../../components/BookBand.astro';
+import { href, langPaths, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { families } from '../../../data/services';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+import Logo from '../../../components/Logo.astro';
+import SideNav from '../../../components/SideNav.astro';
+import { cardTools } from '../../../data/tech';
+---
+
+<Base lang={lang} title={t.services.title} description={t.services.lede}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.services.title}</h1>
+    <p class="lede">{t.services.lede}</p>
+  </div>
+
+  <div class="wrap with-nav">
+    <SideNav
+      label={t.services.title}
+      items={families.map((f) => ({ id: f.slug, label: f.name[lang], children: f.services.map((s) => ({ id: `s-${s.slug}`, label: s.name[lang] })) }))}
+    />
+    <div class="with-nav-main">
+    <div class="filters" role="group" aria-label={t.services.title}>
+      <button class="filter" type="button" data-audience="all" aria-pressed="true">{t.services.all}</button>
+      <button class="filter" type="button" data-audience="business" aria-pressed="false">{t.services.business}</button>
+      <button class="filter" type="button" data-audience="individual" aria-pressed="false">{t.services.individual}</button>
+    </div>
+
+    {
+      families.map((f) => (
+        <section class="family" data-family id={f.slug}>
+          <header class="family-head">
+            <div>
+              <h2>
+                <a href={href(lang, `services/${f.slug}`)}>{f.name[lang]}</a>
+              </h2>
+              <p class="family-short">{f.short[lang]}</p>
+              <p class="family-meta">
+                {t.services.deliveredBy}: {f.deliveredBy[lang]}
+              </p>
+            </div>
+            <Plate kind={f.plate} wide />
+          </header>
+          <ul class="svc-grid">
+            {f.services.map((s) => (
+              <li data-for={s.audience.join(' ')} id={`s-${s.slug}`}>
+                <a class="svc-card" href={href(lang, `services/${f.slug}/${s.slug}`)}>
+                  <h3>{s.name[lang]}</h3>
+                  <p>{s.summary[lang]}</p>
+                  <div class="svc-foot">
+                    <span class="svc-logos" aria-hidden="true">
+                      {cardTools(s.slug).map((id) => <Logo id={id} size={18} />)}
+                    </span>
+                    <span class="svc-price">
+                      <PriceLine price={s.price} lang={lang} />
+                    </span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <p class="muted small">{t.price.net}</p>
+    </div>
+  </div>
+
+  <BookBand lang={lang} />
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-audience]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const audience = button.dataset.audience;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      document.querySelectorAll<HTMLElement>('[data-for]').forEach((row) => {
+        row.hidden = audience !== 'all' && !row.dataset.for!.split(' ').includes(audience!);
+      });
+      document.querySelectorAll<HTMLElement>('[data-family]').forEach((family) => {
+        family.hidden = !family.querySelector('[data-for]:not([hidden])');
+      });
+    }),
+  );
+</script>
