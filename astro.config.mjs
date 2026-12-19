@@ -1,0 +1,55 @@
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import node from '@astrojs/node';
+
+const OLD_AREAS = {
+  'technology-software': { tab: 'web', services: ['it-consulting', 'websites', 'business-applications', 'apps', 'online-services'] },
+  'ai-systems': { tab: 'ai', services: ['ai-automation', 'chatbots', 'document-ai', 'knowledge-assistant', 'personal-ai', 'ai-infrastructure'] },
+  'infrastructure-security': { tab: 'infra', services: ['devops-cloud', 'security', 'privacy-homelab', 'digital-safety'] },
+};
+function oldAreaRedirects() {
+  const out = {};
+  for (const lang of ['en', 'sr']) {
+    const to = `/${lang}/services/software-engineering/`;
+    for (const [area, { tab, services }] of Object.entries(OLD_AREAS)) {
+      out[`/${lang}/services/${area}/`] = `${to}#${tab}`;
+      for (const slug of services) {
+        // Online payments became part of websites and apps.
+        out[`/${lang}/services/${area}/${slug}/`] = slug === 'online-services' ? `${to}websites/` : `${to}${slug}/`;
+      }
+    }
+  }
+  return out;
+}
+
+// TODO before launch: replace with the real domain (see src/data/site.ts).
+const SITE = 'https://example.com';
+
+export default defineConfig({
+  site: SITE,
+  // The server trusts the Host header only for these names. Without it Astro
+  // sees every request as coming to "localhost" and refuses same-site form
+  // posts (/api/files/, /api/brief/) with 403. Behind nginx, pass the real
+  // host: `proxy_set_header Host $host;`.
+  security: {
+    allowedDomains: [
+      { hostname: new URL(SITE).hostname, protocol: 'https' },
+      { hostname: `www.${new URL(SITE).hostname}`, protocol: 'https' },
+      { hostname: 'localhost' },
+      { hostname: '127.0.0.1' },
+    ],
+  },
+  trailingSlash: 'always',
+  // Pages are static; only /api/demo runs on the server (it calls the AI model).
+  output: 'static',
+  adapter: node({ mode: 'standalone' }),
+  // Software, AI and infrastructure became one area (with tabs); old links keep working.
+  redirects: oldAreaRedirects(),
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', sr: 'sr-Latn-RS' } },
+      // The private lab is only reachable through links the studio sends.
+      filter: (page) => !page.includes('/lab/'),
+    }),
+  ],
+});
