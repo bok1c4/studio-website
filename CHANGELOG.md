@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Content: no more "a concept in a minute". The site says a description is needed for anything to be proposed on the first call, and that a developer drafts the concept with AI and presents it on the call.
 - Name: the studio is Krugbit. Site name, page titles, assistant label, a new brand mark (a ring with one pixel) and favicon.
 - CI: `ci` (types, build, Discord tests, key scan) on every pull request and push to main; weekly `scan` of every branch and tag; `deploy` for version tags, off until a server exists.
 - Docs: README in English with `README.sr.md`, `STATUS.md` with status, owner tasks, timeline, releases and deploy steps (replaces `docs/ROADMAP.md`), `CLAUDE.md`.

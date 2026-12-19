@@ -303,8 +303,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'demos',
     q: { en: 'What are the demos on this site?', sr: 'Šta su demoi na ovom sajtu?' },
     a: {
-      en: 'Under “Our work” you can describe an idea and get a first concept: an app, an automation, a phone assistant, a brand direction, a homepage, a video plan or a photo shoot plan. Each one also says what AI can do there and what the specialist does.',
-      sr: 'U „Radovima“ opišete ideju i dobijete prvi koncept: aplikaciju, automatizaciju, telefonskog asistenta, pravac brenda, početnu stranu, plan videa ili fotografisanja. Uz svaki piše šta tu može AI, a šta radi specijalista.',
+      en: 'Under “Our work” you describe an idea, and a developer drafts a concept with the help of AI and presents it on the first call. It can be an app, an automation, a phone assistant, a brand direction, a homepage, a video plan or a photo shoot plan. Each one also says what AI can do there and what the specialist does.',
+      sr: 'U „Radovima“ opišete ideju, a developer uz pomoć AI-ja pravi nacrt i predstavlja ga na prvom razgovoru. To može biti aplikacija, automatizacija, telefonski asistent, pravac brenda, početna strana, plan videa ili fotografisanja. Uz svaki piše šta tu može AI, a šta radi specijalista.',
     },
     words: 'demo demoi example primer try probati portfolio radovi work projects projekti',
     link: 'work',
