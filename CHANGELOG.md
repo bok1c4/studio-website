@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Payments: a payment link per invoice (`/pay/<id>/`) with IPS QR in dinars, transfer from abroad, crypto through BTCPay, and PayPal in euros. No cash. Discord commands `/status`, `/naplata`, `/placeno` keep each job's status on its thread; the BTCPay webhook marks crypto payments paid. See docs/PAYMENTS.md.
 - Booking: the first time offered is a week from the day the visitor opens the site (was 1 to 3 working days).
 - Assistant: visitors can resize the panel (drag the top-left corner, arrow keys, or the bigger/smaller button); the size is remembered.
 - Booking blocks: before the call, the visitor describes what they need. Software, crypto and video open the assistant with questions for that area, and the description says which page it started from; design and photo open their planners. Questions are in `src/data/intake.ts`.
