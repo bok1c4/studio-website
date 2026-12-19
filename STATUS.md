@@ -1,0 +1,144 @@
+# Status
+
+Where the site stands, what is waiting on whom, and the steps to production. Update this file in the same pull request as the change it describes.
+
+Last updated: 2026-12-19. Version: v0.1.0 (first full draft, not deployed).
+
+## At a glance
+
+| Area | State |
+| --- | --- |
+| Site (EN + SR, light and dark theme, all pages) | Done, draft mode on (yellow "to be confirmed" tags) |
+| Studio assistant (knowledge base, guided project description, file reading) | Done, no AI model needed |
+| AI demos and private lab | Done; tested only with fixed examples, never with a real model |
+| Booking and contact to Discord | Works with the real bot; posts go to `#general` for now |
+| Large files (signed links, deleted after 30 days) | Done; needs `FILES_SECRET` |
+| CI (check, build, tests, key scan) | `ci.yml` on every pull request and push to main |
+| Deploy | `deploy.yml` written, off: no server yet |
+| Legal (privacy, terms, company details) | Drafts on the site, waiting for a lawyer |
+| Domain, hosting | Not chosen |
+
+## Waiting on the owner
+
+1. Final studio name. The domain, logo, LinkedIn page and GitHub organization depend on it.
+2. Domain and a server that runs Node 20 (a VPS, for example Hetzner or a Serbian provider).
+3. Company details for the site: full name, PIB, registration number, address, email and phone (`src/data/site.ts`, `legalEntity`).
+4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`.
+5. `FILES_SECRET` in `.env`, at least 32 random characters.
+6. An AI key (Anthropic or OpenAI) with a monthly spending limit set at the provider.
+7. Lawyer: privacy policy, terms of use, the crypto service texts and the SIM wording.
+8. Prices confirmed (with or without VAT), then `approved: true` per service.
+9. Consultants on the site from day one, each with written consent (see "Adding a consultant").
+10. SimpleX and XMPP addresses (`src/data/channels.ts`), the Discord community invite.
+
+## Timeline to launch
+
+Dates are a proposal and skip 1, 2 and 7 January.
+
+| Week | What |
+| --- | --- |
+| 21 to 27 Dec | GitHub organization, name, domain and server, company details, Discord `#upiti`, `FILES_SECRET`, AI key, drafts to the lawyer, first real AI test |
+| 28 Dec to 3 Jan | prices, consultants with consent, channel addresses, photos, LinkedIn, Serbian copy review, Cloudflare Turnstile on forms and demos |
+| 4 to 10 Jan | real domain in the code, final legal texts, server set up (below), staging on `staging.` with indexing blocked, full check on phone and desktop |
+| 11 to 17 Jan | `draft: false`, indexing on, privacy and terms links in the Discord Developer Portal, Discord community opened, tag `v1.0.0`, announcement on LinkedIn |
+
+After launch: client outreach and consultations, a calendar for booking (only `getAvailability()` in `src/scripts/slots.ts` changes), a community bot on Discord, real work with clients' written permission.
+
+## Releases and tags
+
+- Every change goes through a branch and a pull request: `feat/…`, `fix/…`, `docs/…`, `content/…`, `chore/…`. `ci` must pass before merging.
+- Commits: `<type>(<scope>): <summary>`, for example `feat(booking): send files over the limit as signed links`. Types: `feat`, `fix`, `docs`, `content` (copy only), `chore`, `ci`, `refactor`, `test`.
+- Versions are tags `vX.Y.Z` on main, with an entry in `CHANGELOG.md`. Minor (`v0.2.0`) for new features or pages, patch (`v0.1.1`) for fixes and copy, `v1.0.0` at launch.
+- Pushing a version tag deploys it, once deploy is turned on:
+
+```bash
+git switch main && git pull
+git tag -a v0.2.0 -m "v0.2.0: <one line>"
+git push origin v0.2.0
+```
+
+## Deploy
+
+`deploy.yml` builds the tagged commit, tests it, copies `dist/` to the server, installs runtime packages, switches `current` to the new release, restarts the service and checks that the site answers. It keeps the last five releases, so a rollback is pointing `current` back and restarting.
+
+### Server, once
+
+```bash
+# as root on the server (Ubuntu or Debian)
+apt install -y nginx rsync curl
+# Node 20 from your distribution or nodesource
+useradd --system --create-home --shell /bin/bash studio
+mkdir -p /srv/studio-website/{releases,shared/data}
+chown -R studio:studio /srv/studio-website
+# shared/.env: copy .env.example, fill it in, chmod 600, owned by studio
+```
+
+`/etc/systemd/system/studio-website.service`:
+
+```ini
+[Unit]
+Description=Studio website
+After=network.target
+
+[Service]
+User=studio
+WorkingDirectory=/srv/studio-website/current
+EnvironmentFile=/srv/studio-website/shared/.env
+Environment=HOST=127.0.0.1 PORT=4321 NODE_ENV=production
+Environment=FILES_DIR=/srv/studio-website/shared/data/uploads
+Environment=LAB_USAGE_FILE=/srv/studio-website/shared/data/lab-usage.json
+ExecStart=/usr/bin/node dist/server/entry.mjs
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/studio-website/shared/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Let the deploy user restart only this service, in `/etc/sudoers.d/studio-website`:
+
+```
+studio ALL=(root) NOPASSWD: /usr/bin/systemctl restart studio-website
+```
+
+nginx, in front of the service. The two `proxy_set_header` lines are required: without them the per-visitor limits see one address for everyone, and uploads are refused as coming from another site.
+
+```nginx
+server {
+    server_name example.com www.example.com;
+    client_max_body_size 26m;
+    location / {
+        proxy_pass http://127.0.0.1:4321;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+HTTPS with `certbot --nginx`. Files older than 30 days are deleted by the service itself, at start and every 6 hours, so no cron is needed. Back up `shared/data/` and `shared/.env`.
+
+### GitHub, once
+
+1. Settings > Environments > `production`: deployment tags `v*` only; secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`; variables `DEPLOY_HOST`, `DEPLOY_USER` (`studio`), `DEPLOY_PATH` (`/srv/studio-website`).
+2. Settings > Secrets and variables > Actions > Variables: `DEPLOY_ENABLED` = `true`.
+3. Settings > Branches: protect `main`, require the `ci` check and a pull request.
+
+## Adding a consultant
+
+1. Written consent for a public profile: name, photo, years of experience, which work may be named.
+2. Profile in `src/data/people.ts`: area, the systems they work on (`systems`: `web`, `ai`, `infra`), how they bill.
+3. Their work in `src/data/experience.ts` and its `id` in their `work` list.
+4. Discord: the `@Tim` role, so they see `#upiti`.
+5. GitHub: member of the organization, access only to the repositories they work on.
+6. LinkedIn: linked to the company page.
+
+## Known gaps
+
+- Request limits are kept in memory: they reset on restart and are not shared between servers.
+- Booking times are examples until a calendar is connected.
+- Discord's upload limit is set to 10 MB; Discord's documentation says 20 MiB per file, not yet tried with the real bot.
+- The Serbian copy is a first full draft and needs a native editor.

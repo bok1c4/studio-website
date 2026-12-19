@@ -1,0 +1,17 @@
+# Changelog
+
+Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and tags").
+
+## Unreleased
+
+- CI: `ci` (types, build, Discord tests, key scan) on every pull request and push to main; weekly `scan` of every branch and tag; `deploy` for version tags, off until a server exists.
+- Docs: README in English with `README.sr.md`, `STATUS.md` with status, owner tasks, timeline, releases and deploy steps (replaces `docs/ROADMAP.md`), `CLAUDE.md`.
+- Content: private AI lists rented GPUs paid per use, with a monthly spending limit the client sets; the assistant's GPU answer says the same.
+
+## v0.1.0 (2026-12-19): first full draft
+
+- Site in English and Serbian, light and dark synthwave themes, five service areas (software engineering with web, AI and infrastructure tabs, crypto, design, video, photography), team with role badges, about, contact.
+- Studio assistant: answers from the site's knowledge base and guides a visitor to a project description for a developer, with document upload.
+- Our work: AI demos, problem discovery, design brief and photo shoot planners, private lab with signed links and a per-link quota.
+- Booking with preparation time before the first slot; booking and contact posted to a private Discord channel; images compressed without EXIF and GPS; files over Discord's limit behind signed links for 30 days.
+- Request limits per visitor and for the whole site, origin check, safe document reading.

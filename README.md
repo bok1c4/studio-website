@@ -1,72 +1,90 @@
-# Studio, sajt
+# studio-website
 
-Prezentacioni sajt studija za IT konsalting i rešenja: softversko inženjerstvo (web, AI i automatizacija, infrastruktura i bezbednost), kripto, dizajn, video i fotografija. Sajt je na srpskom i engleskom, ima svetlu i tamnu temu, asistenta koji pomaže posetiocu da opiše ideju, AI demoe i zakazivanje razgovora. Upiti stižu timu na Discord.
+Website of an IT consulting and solutions studio: software engineering, crypto, design, video and photography, in English and Serbian. Private.
 
-„Studio“ je radni naziv. Plan do objave je u [docs/ROADMAP.md](docs/ROADMAP.md).
+`web` · `Astro` `TypeScript` `Node` `Discord API` · status: draft, not deployed
 
-## Pokretanje
+> **Language** · [English](./README.md) · [Srpski](./README.sr.md)
+>
+> **Working on this?** Start with [STATUS.md](./STATUS.md): what is done, what waits on whom, the timeline, releases and deploy.
 
-Treba Node 20 ili noviji.
+## What it is
+
+A presentation site for a studio that works with consultants under contract and does AI and software work itself. "Studio" is a working name. Visitors read about five service areas, see who does the work, try AI demos, describe their project with a guided assistant, attach documents and book a free call. Everything they send reaches the team as a post in a private Discord channel. Until launch, everything unconfirmed (prices, people, company details) carries a yellow "to be confirmed" tag on the page.
+
+## How it works
+
+```mermaid
+flowchart LR
+  V(["Visitor"])
+  subgraph S["Node server (Astro)"]
+    P["Static pages<br/>EN and SR"]
+    D["/api/demo<br/>AI demos, private lab"]
+    F["/api/files<br/>reads documents in memory"]
+    B["/api/brief<br/>booking and contact"]
+    L["/files/id<br/>signed links to large files"]
+  end
+  AI[("AI provider<br/>Claude or OpenAI-compatible")]
+  DC[("Discord<br/>private channel")]
+  V --> P & D & F & B
+  D --> AI
+  B --> DC
+  B -. "file over the limit" .-> L
+  DC -. "team opens" .-> L
+```
+
+- **Pages** are built ahead of time. The assistant answers from a knowledge base the build writes to `/<lang>/knowledge.json`, so it needs no AI model and costs nothing to run.
+- **Demos and the private lab** call an AI model on the server. Without a key they show fixed examples and say so.
+- **Files** are checked by their content, not their extension. Macros, HTML, archives and programs are refused, and text from a file is never treated as an instruction. Images lose EXIF and GPS data and are shrunk before they go to Discord. A file still too large for Discord is kept on the server for 30 days behind a signed link.
+- **Limits** per visitor and for the whole site, per hour:
+
+| Endpoint | Per visitor | Whole site |
+| --- | --- | --- |
+| `/api/demo/` | 20 | 300 |
+| `/api/files/` | 10 | 200 |
+| `/api/brief/` | 5 | 60 |
+
+## Run it
+
+Node 20 or later.
 
 ```bash
 npm install
-cp .env.example .env     # pa popunite šta vam treba
+cp .env.example .env     # fill in what you need; nothing is required to browse
 npm run dev              # http://localhost:4321
-npm run check            # provera tipova
-npm test                 # build + testovi slanja na Discord (lažni Discord API)
-npm run build            # statične stranice u dist/client, server u dist/server
-node --env-file=.env dist/server/entry.mjs   # pokreće gotov sajt sa API-jem
+npm run check            # types
+npm test                 # build, then the Discord tests against a fake Discord API
+npm run build && node --env-file=.env dist/server/entry.mjs   # the built site with its API
+npm run lab-link -- --label "Client, call date"              # a private lab link
 ```
 
-Bez ključeva sve radi u prikaznom režimu: demoi pokazuju pripremljene primere, a formulari javljaju da slanje nije podešeno.
+## Where things are
 
-## Šta sajt ima
-
-| Deo | Gde je |
+| What | File |
 | --- | --- |
-| Usluge, cene i paketi (EN + SR) | `src/data/services.ts` |
-| Tim i konsultanti | `src/data/people.ts` |
-| Iskustvo po konsultantu | `src/data/experience.ts` |
-| Radovi i AI demoi | `src/data/work.ts`, `src/demos/`, `src/pages/api/demo.ts` |
-| Baza znanja asistenta | `src/data/knowledge.ts`, `src/data/searchWords.ts` |
-| Asistent i vođeni opis ideje | `src/scripts/site.ts`, `src/scripts/assistant-brief.ts` |
-| Kanali za kontakt (SimpleX, XMPP, Discord…) | `src/data/channels.ts` |
-| Alati i logoi | `src/data/tech.ts` |
-| Tekstovi interfejsa (EN + SR) | `src/i18n/ui.ts` |
-| Boje, tipografija, raspored, teme | `src/styles/global.css` |
-| Naziv firme, kontakt, prekidači za radnu verziju | `src/data/site.ts` |
+| Services, prices and packages (EN + SR) | `src/data/services.ts` |
+| Team and consultants | `src/data/people.ts`, `src/data/experience.ts` |
+| Work items and AI demos | `src/data/work.ts`, `src/demos/`, `src/pages/api/demo.ts` |
+| Assistant knowledge and search words | `src/data/knowledge.ts`, `src/data/searchWords.ts` |
+| Assistant and guided project description | `src/scripts/site.ts`, `src/scripts/assistant-brief.ts` |
+| Contact channels | `src/data/channels.ts` |
+| Tools and logos | `src/data/tech.ts` |
+| Interface copy (EN + SR) | `src/i18n/ui.ts` |
+| Colours, type, layout, themes | `src/styles/global.css` |
+| Company name, contact, draft switches | `src/data/site.ts` |
+| Discord posts, compression, stored files | `src/lib/discord.ts`, `src/lib/compress.ts`, `src/lib/stored-files.mjs` |
+| Server settings | `.env.example` |
 
-## Serverski deo
+## Docs
 
-Stranice su statične. Na serveru rade samo ovi API-ji:
+- [STATUS.md](./STATUS.md): status, owner tasks, timeline, releases, deploy, adding a consultant
+- [CHANGELOG.md](./CHANGELOG.md): what changed in each version
+- [docs/DISCORD.md](./docs/DISCORD.md): the bot, channels, roles and settings (Serbian)
+- [docs/AI-DEMOS.md](./docs/AI-DEMOS.md): AI demos, the private lab and model choice (Serbian)
+- [CLAUDE.md](./CLAUDE.md): rules for working on this repository
 
-| Putanja | Šta radi | Ograničenje |
-| --- | --- | --- |
-| `/api/demo/` | AI demoi i privatna laboratorija | 20 na sat po posetiocu, 300 na sat ukupno, telo do 16 KB |
-| `/api/files/` | čita priložene dokumente u memoriji, ništa ne čuva | 10 na sat po posetiocu, 200 ukupno, do 5 fajlova i 25 MB |
-| `/api/brief/` | zakazivanje i kontakt formular, šalje na Discord | 5 na sat po posetiocu, 60 ukupno |
-| `/api/lab/` | provera privatnog linka za laboratoriju | potpisan link sa rokom i kvotom |
-| `/files/<id>/` | pregled fajla prevelikog za Discord | potpisan link, fajl se briše posle 30 dana |
+## CI and deploy
 
-Zaštita fajlova: tip se proverava po sadržaju, ne po nastavku. Makroi, HTML, arhive i programi se odbijaju, formule u Excelu se ne izvršavaju, a tekst iz fajla se nikad ne tretira kao uputstvo. Sa slika se pre slanja brišu EXIF i GPS podaci.
-
-Ograničenja broja zahteva čuvaju se u memoriji. Ako sajt radi iza proxy-ja, proxy mora da upisuje pravu adresu posetioca (`proxy_set_header X-Forwarded-For $remote_addr;`) i host (`proxy_set_header Host $host;`).
-
-## Dokumentacija
-
-- [docs/ROADMAP.md](docs/ROADMAP.md): plan do objave i posle nje
-- [docs/DISCORD.md](docs/DISCORD.md): bot, kanali, uloge i podešavanja
-- [docs/AI-DEMOS.md](docs/AI-DEMOS.md): AI demoi, laboratorija i izbor modela
-- [.env.example](.env.example): sva podešavanja servera
-
-## Šta je još privremeno
-
-Dok je `site.draft` uključen, sve nepotvrđeno ima žutu oznaku na sajtu:
-
-- naziv i znak studija
-- imena, fotografije i godine iskustva konsultanata
-- radne cene (`approved: false`)
-- adrese za SimpleX i XMPP
-- podaci o firmi (PIB, matični broj, adresa)
-- politika privatnosti i uslovi korišćenja, koji čekaju pravni pregled
-- termini u zakazivanju su primeri dok se ne poveže kalendar
+- `ci` runs on every pull request and every push to main: types, build, the Discord tests and a key scan of the history. It is the check to require on main.
+- `scan` scans every branch and tag for keys once a week.
+- `deploy` sends a version tag `vX.Y.Z` on main to the server. It is off until the server exists; setup is in [STATUS.md](./STATUS.md#deploy).
