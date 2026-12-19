@@ -1,6 +1,6 @@
 # studio-website
 
-Website of an IT consulting and solutions studio: software engineering, crypto, design, video and photography, in English and Serbian.
+Website of Krugbit, an IT consulting and solutions studio: software engineering, crypto, design, video and photography, in English and Serbian.
 
 `web` · `Astro` `TypeScript` `Node` `Discord API` · status: draft, not deployed
 
@@ -10,7 +10,7 @@ Website of an IT consulting and solutions studio: software engineering, crypto, 
 
 ## What it is
 
-A presentation site for a studio that works with consultants under contract and does AI and software work itself. "Studio" is a working name. Visitors read about five service areas, see who does the work, try AI demos, describe their project with a guided assistant, attach documents and book a free call. Everything they send reaches the team as a post in a private Discord channel. Until launch, everything unconfirmed (prices, people, company details) carries a yellow "to be confirmed" tag on the page.
+A presentation site for a studio that works with consultants under contract and does AI and software work itself. Visitors read about five service areas, see who does the work, try AI demos, describe their project with a guided assistant, attach documents and book a free call. Everything they send reaches the team as a post in a private Discord channel. Until launch, everything unconfirmed (prices, people, company details) carries a yellow "to be confirmed" tag on the page.
 
 ## How it works
 

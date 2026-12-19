@@ -2,7 +2,7 @@
 
 Prezentacioni sajt studija za IT konsalting i rešenja: softversko inženjerstvo (web, AI i automatizacija, infrastruktura i bezbednost), kripto, dizajn, video i fotografija. Sajt je na srpskom i engleskom, ima svetlu i tamnu temu, asistenta koji pomaže posetiocu da opiše ideju, AI demoe i zakazivanje razgovora. Upiti stižu timu na Discord.
 
-„Studio“ je radni naziv.
+Ime studija je Krugbit (izabrano 19. decembra 2026). Naziv registrovane firme može biti drugačiji.
 
 > **Jezik** · [English](./README.md) · [Srpski](./README.sr.md)
 >
