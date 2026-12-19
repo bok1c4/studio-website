@@ -535,7 +535,7 @@ const en = {
     no: 'Stay in Serbian',
   },
   assistant: {
-    name: 'Studio assistant',
+    name: 'Krugbit assistant',
     open: 'Open the assistant',
     close: 'Close the assistant',
     ai: 'I am an automated guide, not a person.',
@@ -1145,7 +1145,7 @@ const sr: typeof en = {
     no: 'Ostani na engleskom',
   },
   assistant: {
-    name: 'Asistent studija',
+    name: 'Krugbit asistent',
     open: 'Otvori asistenta',
     close: 'Zatvori asistenta',
     ai: 'Ja sam automatski vodič, a ne osoba.',

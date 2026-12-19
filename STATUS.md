@@ -9,7 +9,7 @@ Last updated: 2026-12-19. Version: v0.1.0 (first full draft, not deployed).
 | Area | State |
 | --- | --- |
 | Site (EN + SR, light and dark theme, all pages) | Done, draft mode on (yellow "to be confirmed" tags) |
-| Studio assistant (knowledge base, guided project description, file reading) | Done, no AI model needed |
+| Krugbit assistant (knowledge base, guided project description, file reading) | Done, no AI model needed |
 | AI demos and private lab | Done; tested only with fixed examples, never with a real model |
 | Booking and contact to Discord | Works with the real bot; posts go to `#general` for now |
 | Large files (signed links, deleted after 30 days) | Done; needs `FILES_SECRET` |
@@ -20,7 +20,7 @@ Last updated: 2026-12-19. Version: v0.1.0 (first full draft, not deployed).
 
 ## Waiting on the owner
 
-1. Final studio name. The domain, logo, LinkedIn page and GitHub organization depend on it.
+1. Name: **Krugbit** (chosen 2026-12-19). Free on 2026-12-19: `krugbit.rs`, `krugbit.com`, `krugbit.io`, GitHub `krugbit`; no trademark found in WIPO's Global Brand Database. Still to do: check the Serbian register (zis.gov.rs, needs an account), buy the domains, file the trademark, create the GitHub organization `krugbit`, LinkedIn and Instagram.
 2. Domain and a server that runs Node 20 (a VPS, for example Hetzner or a Serbian provider).
 3. Company details for the site: full name, PIB, registration number, address, email and phone (`src/data/site.ts`, `legalEntity`).
 4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`.

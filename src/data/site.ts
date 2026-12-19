@@ -5,8 +5,8 @@ import type { Loc } from '../i18n';
  * Everything marked TODO must be confirmed by the founders before launch.
  */
 export const site = {
-  // TODO: final brand / company name. "Studio" is a working placeholder.
-  name: 'Studio',
+  // Brand name, chosen 2026-12-19. The registered company name may differ (legalEntity).
+  name: 'Krugbit',
   descriptor: { en: 'IT consulting & solutions', sr: 'IT konsalting i rešenja' } as Loc,
   // TODO: real domain (also in astro.config.mjs).
   url: 'https://example.com',
