@@ -13,7 +13,7 @@ Last updated: 2026-12-19. Version: v0.1.0 (first full draft, not deployed).
 | AI demos and private lab | Done; tested only with fixed examples, never with a real model |
 | Booking and contact to Discord | Works with the real bot; posts go to `#general` for now |
 | Large files (signed links, deleted after 30 days) | Done; needs `FILES_SECRET` |
-| CI (check, build, tests, key scan) | `ci.yml` on every pull request and push to main |
+| CI (check, build, tests, key scan) | `ci.yml` on every pull request and push to main; required on `main` |
 | Deploy | `deploy.yml` written, off: no server yet |
 | Legal (privacy, terms, company details) | Drafts on the site, waiting for a lawyer |
 | Domain, hosting | Not chosen |
@@ -125,7 +125,7 @@ HTTPS with `certbot --nginx`. Files older than 30 days are deleted by the servic
 
 1. Settings > Environments > `production`: deployment tags `v*` only; secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`; variables `DEPLOY_HOST`, `DEPLOY_USER` (`studio`), `DEPLOY_PATH` (`/srv/studio-website`).
 2. Settings > Secrets and variables > Actions > Variables: `DEPLOY_ENABLED` = `true`.
-3. Settings > Branches: protect `main`, require the `ci` check and a pull request.
+3. Done on 2026-12-19: `main` is protected (pull request and a passing `ci` required, no force push, no deletion). The repository is public, which branch protection needs on a free account.
 
 ## Adding a consultant
 
