@@ -5,8 +5,8 @@ import type { Loc } from '../i18n';
  * Everything marked TODO must be confirmed by the founders before launch.
  */
 export const site = {
-  // Brand name, chosen 2026-12-19. The registered company name may differ (legalEntity).
-  name: 'Krugbit',
+  // Brand name of the studio and its assistant, chosen 2026-12-19 (replaces Krugbit). The registered company name may differ (legalEntity).
+  name: 'Kibnet',
   descriptor: { en: 'IT consulting & solutions', sr: 'IT konsalting i rešenja' } as Loc,
   // TODO: real domain (also in astro.config.mjs).
   url: 'https://example.com',

@@ -130,7 +130,7 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
         <div class="stack" style="--gap:1.25rem">
           <p class="muted">{t.book.tz}: <strong data-tz></strong></p>
           {!site.integrations.booking && <p class="notice">{t.call.example}</p>}
-          <p class="prep-note" data-prep-note data-texts={JSON.stringify(t.call.prep)}></p>
+          <p class="prep-note">{t.call.prep}</p>
           <div class="slots" data-book-slots role="group" aria-label={t.call.pick}></div>
           <p class="call-selected" data-book-selected hidden aria-live="polite"></p>
           <div data-summary-wrap hidden>
@@ -176,7 +176,7 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
 </Base>
 
 <script>
-  import { renderSlots, formatSlot, prepDaysFor, type Slot } from '../../scripts/slots';
+  import { renderSlots, formatSlot, type Slot } from '../../scripts/slots';
   import { attachLengthCheck } from '../../scripts/brief-length';
   import { takeFiles } from '../../scripts/handoff';
   // Booking flow. Without JavaScript all four steps are shown at once.
@@ -195,34 +195,14 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
     const locale = document.documentElement.lang.startsWith('sr') ? 'sr-Latn-RS' : 'en-GB';
     const selectedOut = form.querySelector<HTMLElement>('[data-book-selected]')!;
     const slotsRoot = form.querySelector<HTMLElement>('[data-book-slots]');
-    // Times depend on how much the specialist has to prepare: more material,
-    // or a requested proposal, pushes the first time further out.
-    const prepNote = form.querySelector<HTMLElement>('[data-prep-note]');
-    const prepTexts = JSON.parse(prepNote?.dataset.texts ?? '{}') as Record<string, string>;
-    let renderedPrep = 0;
-    function currentPrep() {
-      const links = form!.querySelector<HTMLTextAreaElement>('#b-links')?.value.trim() ?? '';
-      const files = form!.querySelector<HTMLInputElement>('#b-files')?.files?.length ?? 0;
-      const proposal = form!.querySelector<HTMLInputElement>('#b-proposal')?.checked ?? false;
-      return prepDaysFor({ hasMaterial: links.length > 0 || files > 0, proposal });
-    }
-    function refreshSlots() {
-      const prep = currentPrep();
-      if (!slotsRoot || prep === renderedPrep) return;
-      renderedPrep = prep;
-      if (prepNote) prepNote.textContent = prepTexts[prep] ?? '';
-      // A time picked for a shorter preparation may now be too early.
-      chosen = null;
-      selectedOut.hidden = true;
-      renderSlots(slotsRoot, { family: 'any', locale, name: 'slot', prepDays: prep }, (slot) => {
+    if (slotsRoot)
+      renderSlots(slotsRoot, { family: 'any', locale, name: 'slot' }, (slot) => {
         chosen = slot;
         error.hidden = true;
         selectedOut.hidden = false;
         selectedOut.textContent = formatSlot(slot, locale);
         fillSummary();
       });
-    }
-    refreshSlots();
 
     if (tz) tz.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' ');
 
@@ -338,10 +318,7 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
       next.hidden = index === steps.length - 1;
       submit.hidden = index !== steps.length - 1;
       error.hidden = true;
-      if (index === steps.length - 1) {
-        refreshSlots();
-        fillSummary();
-      }
+      if (index === steps.length - 1) fillSummary();
       if (focus) {
         const legend = steps[index].querySelector<HTMLElement>('legend');
         legend?.setAttribute('tabindex', '-1');

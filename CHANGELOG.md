@@ -4,9 +4,11 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Booking: the first time offered is a week from the day the visitor opens the site (was 1 to 3 working days).
+- Assistant: visitors can resize the panel (drag the top-left corner, arrow keys, or the bigger/smaller button); the size is remembered.
 - Booking blocks: before the call, the visitor describes what they need. Software, crypto and video open the assistant with questions for that area, and the description says which page it started from; design and photo open their planners. Questions are in `src/data/intake.ts`.
 - Content: no more "a concept in a minute". The site says a description is needed for anything to be proposed on the first call, and that a developer drafts the concept with AI and presents it on the call.
-- Name: the studio is Krugbit. Site name, page titles, assistant label, a new brand mark (a ring with one pixel) and favicon.
+- Name: the studio and its assistant are Kibnet. Site name, page titles, assistant label, brand mark (a small network of pixels) and favicon.
 - CI: `ci` (types, build, Discord tests, key scan) on every pull request and push to main; weekly `scan` of every branch and tag; `deploy` for version tags, off until a server exists.
 - Docs: README in English with `README.sr.md`, `STATUS.md` with status, owner tasks, timeline, releases and deploy steps (replaces `docs/ROADMAP.md`), `CLAUDE.md`.
 - Content: private AI lists rented GPUs paid per use, with a monthly spending limit the client sets; the assistant's GPU answer says the same.
