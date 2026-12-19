@@ -1,0 +1,78 @@
+# CI: one workflow for every pull request and every push to main. Its last
+# job, `ci`, is the one check branch protection should require: it passes
+# only when every job before it passed.
+#
+# Rules every workflow in this repository keeps:
+#   1. Triggers are `pull_request`, `push` and `workflow_dispatch` only.
+#      Never `pull_request_target` or `workflow_run`.
+#   2. The token is read-only (`permissions: contents: read`). No job here
+#      reads a secret or names an environment.
+#   3. Every third-party action is pinned to a full commit SHA, with its
+#      version in a comment.
+#   4. Nothing from the event (branch names, titles) goes into a shell
+#      command except through `env:`.
+
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build
+      # Booking and contact to Discord, against a fake Discord API (no token).
+      - run: node scripts/test-brief.mjs
+
+  keys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the whole history, which is small
+          persist-credentials: false
+      - name: Install gitleaks (pinned, checksum verified)
+        run: |
+          sh .github/scripts/install-gitleaks.sh "$RUNNER_TEMP/gitleaks"
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - name: Scan the history for keys
+        run: gitleaks detect --source . --config .gitleaks.toml --redact --verbose --no-banner
+
+  ci:
+    if: always()
+    needs: [test, keys]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTS; do
+            if [ "$r" != success ]; then
+              echo "ci: a job ended with '$r'" >&2
+              exit 1
+            fi
+          done

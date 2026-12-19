@@ -1,0 +1,104 @@
+# Deploy: a version tag (v1.2.3) on a commit of main goes to the production
+# server. Off until the owner sets up the server and turns it on; the steps
+# are in STATUS.md, "Deploy".
+#
+# Unverified until it runs on GitHub: no server exists yet.
+#
+# Rules this file keeps, besides those in ci.yml:
+#   1. Runs only for a tag `vX.Y.Z` on a commit that is on main, or by hand
+#      for such a tag, and only when the repository variable DEPLOY_ENABLED
+#      is the text `true`.
+#   2. Only this workflow reads secrets, all from the `production`
+#      environment, which should admit tags `v*` only. They reach the shell
+#      through `env:` on the step that needs them.
+#   3. It checks, builds and tests the tagged commit itself before anything
+#      leaves the runner.
+#
+# Needs, set by the owner once (Settings > Environments > production):
+#   secrets  DEPLOY_SSH_KEY       private key of a deploy-only user
+#            DEPLOY_KNOWN_HOSTS   the server's line from `ssh-keyscan <host>`
+#   vars     DEPLOY_HOST, DEPLOY_USER, DEPLOY_PATH (e.g. /srv/studio-website)
+# and the repository variable DEPLOY_ENABLED=true.
+
+name: deploy
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The version tag to deploy, e.g. v1.0.0
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0 # to check that the tag is on main
+          persist-credentials: false
+      - name: Is this a version tag on main?
+        id: tag
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          case "$TAG" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "deploy: '$TAG' is not a version tag" >&2; exit 1 ;;
+          esac
+          git merge-base --is-ancestor HEAD origin/main || {
+            echo "deploy: $TAG is not on main" >&2; exit 1; }
+          echo "name=$TAG" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build
+      - run: node scripts/test-brief.mjs
+      - name: Upload the release and switch to it
+        env:
+          TAG: ${{ steps.tag.outputs.name }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          set -eu
+          dir="$RUNNER_TEMP/ssh"
+          mkdir -m 700 "$dir"
+          printf '%s\n' "$SSH_KEY" > "$dir/key"
+          chmod 600 "$dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$dir/known_hosts"
+          ssh_cmd="ssh -i $dir/key -o UserKnownHostsFile=$dir/known_hosts -o StrictHostKeyChecking=yes"
+          release="$DEPLOY_PATH/releases/$TAG"
+
+          $ssh_cmd "$DEPLOY_USER@$HOST" "mkdir -p '$release'"
+          rsync -az --delete -e "$ssh_cmd" dist package.json package-lock.json "$DEPLOY_USER@$HOST:$release/"
+          # Install runtime packages, switch `current` to the new release,
+          # restart, check that the site answers, keep the last five releases.
+          $ssh_cmd "$DEPLOY_USER@$HOST" "set -eu
+            cd '$release'
+            npm ci --omit=dev --no-audit --no-fund
+            ln -sfn '$release' '$DEPLOY_PATH/current'
+            sudo systemctl restart studio-website
+            sleep 3
+            curl -fsS -o /dev/null http://127.0.0.1:4321/en/
+            cd '$DEPLOY_PATH/releases' && ls -1t | tail -n +6 | xargs -r rm -rf"
+          rm -rf "$dir"
