@@ -1,5 +1,6 @@
 /* Site-wide behaviour: theme, mobile menu, language preference, assistant preview. */
 import { createBrief, type AreaText } from './assistant-brief';
+import { setupAssistantSize } from './assistant-size';
 import { intake } from '../data/intake';
 
 const root = document.documentElement;
@@ -108,6 +109,8 @@ const form = document.querySelector<HTMLFormElement>('[data-assistant-form]');
 const input = form?.querySelector<HTMLInputElement>('input');
 const dataEl = document.getElementById('assistant-data');
 const data: AData | null = dataEl ? JSON.parse(dataEl.textContent ?? 'null') : null;
+
+if (panel) setupAssistantSize(panel);
 
 function openAssistant() {
   if (!panel || !toggle) return;

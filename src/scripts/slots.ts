@@ -6,9 +6,9 @@
  * visitor's own time zone. When a booking provider is connected, replace
  * `getAvailability()` with a call to it and keep the rest.
  *
- * Preparation time: the first slot is never sooner than `prepDays` full
- * working days away, so the specialist can read what the visitor sent and
- * come to the call prepared. See `prepDaysFor()`.
+ * Preparation time: the first slot is a week after the day the visitor
+ * opens the site (`LEAD_DAYS`), so the specialist can read what was sent and
+ * come to the call with a draft.
  */
 
 export interface Slot {
@@ -34,14 +34,11 @@ const HOLIDAYS = new Set([
 ]);
 
 /**
- * Working days the specialist needs before the call:
- * 1 — description only; 2 — links or files to review; 3 — a first proposal requested.
+ * Calendar days between the day the visitor opens the site and the first
+ * bookable day: a week for the specialist to read what was sent, review files
+ * and prepare a draft for the call.
  */
-export function prepDaysFor(material: { hasMaterial: boolean; proposal: boolean }) {
-  if (material.proposal) return 3;
-  if (material.hasMaterial) return 2;
-  return 1;
-}
+export const LEAD_DAYS = 7;
 
 /** Date in Belgrade as YYYY-MM-DD. */
 function belgradeDay(date: Date) {
@@ -73,19 +70,13 @@ function zonedTime(y: number, m: number, d: number, h: number, tz: string) {
   return new Date(guess - (asUtc - guess));
 }
 
-export async function getAvailability(_family: string, prepDays = 1): Promise<{ example: boolean; days: Slot[][] }> {
+export async function getAvailability(_family: string): Promise<{ example: boolean; days: Slot[][] }> {
   const days: Slot[][] = [];
-  // Skip today and `prepDays` full working days used for preparation.
-  // Today as it is in Belgrade, wherever the visitor is.
+  // The first day is a week from today, as it is in Belgrade wherever the
+  // visitor is; weekends and holidays are skipped from there.
   const [y, m, d] = belgradeDay(new Date()).split('-').map(Number);
-  const cursor: Day = new Date(Date.UTC(y, m - 1, d));
+  const cursor: Day = new Date(Date.UTC(y, m - 1, d + LEAD_DAYS));
   const step = () => cursor.setUTCDate(cursor.getUTCDate() + 1);
-  let skipped = 0;
-  while (skipped < prepDays) {
-    step();
-    if (isWorkingDay(cursor)) skipped++;
-  }
-  step();
   while (days.length < DAYS) {
     if (isWorkingDay(cursor)) {
       days.push(HOURS.map((h) => ({ start: zonedTime(cursor.getUTCFullYear(), cursor.getUTCMonth(), cursor.getUTCDate(), h, STUDIO_TZ) })));
@@ -109,10 +100,10 @@ export function formatSlot(slot: Slot, locale: string) {
  */
 export async function renderSlots(
   root: HTMLElement,
-  opts: { family: string; locale: string; name: string; prepDays?: number },
+  opts: { family: string; locale: string; name: string },
   onPick: (slot: Slot) => void,
 ) {
-  const { days } = await getAvailability(opts.family, opts.prepDays ?? 1);
+  const { days } = await getAvailability(opts.family);
   const dayFmt = new Intl.DateTimeFormat(opts.locale, { weekday: 'short', day: 'numeric', month: 'short' });
   const timeFmt = new Intl.DateTimeFormat(opts.locale, { hour: '2-digit', minute: '2-digit' });
   root.replaceChildren();

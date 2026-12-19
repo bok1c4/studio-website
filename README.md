@@ -1,6 +1,6 @@
 # studio-website
 
-Website of Krugbit, an IT consulting and solutions studio: software engineering, crypto, design, video and photography, in English and Serbian.
+Website of Kibnet, an IT consulting and solutions studio: software engineering, crypto, design, video and photography, in English and Serbian.
 
 `web` · `Astro` `TypeScript` `Node` `Discord API` · status: draft, not deployed
 

@@ -299,7 +299,7 @@ try {
     );
     assert.doesNotMatch(got.body, /[0-9a-f]{100}/, bad);
     // The static server turns "/files/%2E%2E/" into "/" (the home page) and never leaves dist/client.
-    if (bad.includes('%2E%2E')) assert.match(got.body, /<title>Krugbit<\/title>/, bad);
+    if (bad.includes('%2E%2E')) assert.match(got.body, /<title>Kibnet<\/title>/, bad);
     else assert.equal(got.status, 404, bad);
   }
   passed('expired, tampered and fake links and ".." paths refused');

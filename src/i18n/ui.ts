@@ -427,11 +427,7 @@ const en = {
       photo: 'Before the call, plan the shoot: what we photograph, how many shots, where and for what. The photographer prepares from it.',
     },
     plannerBtn: { design: 'Fill in the design brief', photo: 'Plan the shoot' },
-    prep: {
-      1: 'Times start after one full working day, so the specialist can read your description and come prepared.',
-      2: 'Times start after 2 working days, so the specialist can go through your links and files before the call.',
-      3: 'Times start after 3 working days, so we can review what you sent and prepare a first proposal for the call.',
-    },
+    prep: 'The first times are a week from today, so the specialist can read what you sent, review your files and come to the call with a draft.',
     previewH: 'Preview: nothing was booked',
     previewP: 'No meeting was created and no one was notified. Once a calendar is connected, this is what happens instead:',
     steps: [
@@ -542,9 +538,12 @@ const en = {
     no: 'Stay in Serbian',
   },
   assistant: {
-    name: 'Krugbit assistant',
+    name: 'Kibnet assistant',
     open: 'Open the assistant',
     close: 'Close the assistant',
+    resize: 'Drag to resize the assistant. Arrow keys work too; double-click resets the size.',
+    bigger: 'Make the assistant bigger',
+    smaller: 'Make the assistant smaller',
     ai: 'I am an automated guide, not a person.',
     preview: 'I answer only from the studio’s knowledge base on this site. No paid AI model is used.',
     hello: 'Tell me what you need, or pick a question below.',
@@ -1047,11 +1046,7 @@ const sr: typeof en = {
       photo: 'Pre razgovora isplanirajte snimanje: šta fotografišemo, koliko kadrova, gde i za šta. Fotograf se priprema na osnovu toga.',
     },
     plannerBtn: { design: 'Popunite brief za dizajn', photo: 'Isplanirajte snimanje' },
-    prep: {
-      1: 'Termini počinju posle jednog punog radnog dana, da bi specijalista pročitao vaš opis i došao spreman.',
-      2: 'Termini počinju posle 2 radna dana, da bi specijalista pregledao vaše linkove i fajlove pre razgovora.',
-      3: 'Termini počinju posle 3 radna dana, da pregledamo šta ste poslali i pripremimo prvi predlog za razgovor.',
-    },
+    prep: 'Prvi termini su nedelju dana od danas, da bi specijalista pročitao šta ste poslali, pregledao fajlove i došao na razgovor sa nacrtom.',
     previewH: 'Prikaz: ništa nije zakazano',
     previewP: 'Sastanak nije napravljen i niko nije obavešten. Kada se kalendar poveže, umesto ovoga se dešava sledeće:',
     steps: [
@@ -1162,9 +1157,12 @@ const sr: typeof en = {
     no: 'Ostani na engleskom',
   },
   assistant: {
-    name: 'Krugbit asistent',
+    name: 'Kibnet asistent',
     open: 'Otvori asistenta',
     close: 'Zatvori asistenta',
+    resize: 'Prevucite da promenite veličinu asistenta. Rade i strelice; dvoklik vraća početnu veličinu.',
+    bigger: 'Povećaj asistenta',
+    smaller: 'Smanji asistenta',
     ai: 'Ja sam automatski vodič, a ne osoba.',
     preview: 'Odgovaram samo iz baze znanja studija na ovom sajtu. Ne koristim plaćeni AI model.',
     hello: 'Recite mi šta vam treba ili izaberite pitanje ispod.',
