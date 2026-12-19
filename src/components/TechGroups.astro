@@ -1,0 +1,37 @@
+---
+/** Technologies grouped by area, each group with its icon. */
+import Logo from './Logo.astro';
+import GroupIcon from './GroupIcon.astro';
+import { tech, groupOrder } from '../data/tech';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const t = ui[Astro.props.lang].tech;
+---
+
+<div class="tech-groups">
+  {
+    groupOrder.map((g) => (
+      <div class={`tech-group tech-${g}`}>
+        <h3>
+          <span class="tech-group-icon">
+            <GroupIcon group={g} />
+          </span>
+          {t.groups[g]}
+        </h3>
+        <ul>
+          {Object.entries(tech)
+            .filter(([, x]) => x.group === g)
+            .map(([id]) => (
+              <li>
+                <Logo id={id} size={20} label />
+              </li>
+            ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+<p class="hint tech-note">{t.note}</p>

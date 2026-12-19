@@ -1,0 +1,230 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/press-start-2p/latin.css';
+import '@fontsource/press-start-2p/latin-ext.css';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+import { href, htmlLang, hreflang, langs, swapLang, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { site } from '../data/site';
+import { families } from '../data/services';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Keep this page out of search engines (private pages). */
+  noindex?: boolean;
+}
+const { lang, title, description, noindex } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'sr' : 'en';
+const pathname = Astro.url.pathname;
+const fullTitle = `${title} | ${site.name}`;
+const canonical = new URL(pathname, site.url).href;
+
+const nav = [
+  { label: t.nav.services, path: 'services' },
+  { label: t.nav.work, path: 'work' },
+  { label: t.nav.team, path: 'team' },
+  { label: t.nav.about, path: 'about' },
+  { label: t.nav.contact, path: 'contact' },
+];
+const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
+
+const assistantData = {
+  t: t.assistant,
+  book: { url: href(lang, 'book'), label: t.nav.book },
+  knowledge: `/${lang}/knowledge.json`,
+  families: families.map((f) => ({ name: f.name[lang], url: href(lang, `services/${f.slug}`) })),
+};
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {langs.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={new URL(swapLang(pathname, l), site.url).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(swapLang(pathname, 'en'), site.url).href} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description ?? t.meta.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'sr_RS'} />
+    {(site.draft || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#fbf6ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#140a24" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Set the theme before first paint: saved choice wins, then the system setting.
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.dataset.theme = 'dark';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body data-lang={lang} data-other={other}>
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    {site.draft && <p class="draftbar">{t.draft.bar}</p>}
+
+    <header class="header" data-header>
+      <div class="wrap header-row">
+        <a class="brand" href={href(lang)}>
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>
+            <span class="brand-name">{site.name}</span>
+            <span class="brand-desc">{site.descriptor[lang]}</span>
+          </span>
+        </a>
+        <nav class="nav" id="site-nav" aria-label={t.nav.menu}>
+          {
+            nav.map((item) => (
+              <a href={href(lang, item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+          <a class="btn btn-primary nav-book" href={href(lang, 'book')}>{t.nav.book}</a>
+        </nav>
+        <div class="header-tools">
+          <div class="langs" role="group" aria-label={t.nav.language}>
+            {
+              langs.map((l) => (
+                <a
+                  href={swapLang(pathname, l)}
+                  hreflang={hreflang[l]}
+                  lang={htmlLang[l]}
+                  aria-current={l === lang ? 'true' : undefined}
+                  data-lang-choice={l}
+                >
+                  {l.toUpperCase()}
+                </a>
+              ))
+            }
+          </div>
+          <button class="icon-btn" type="button" data-theme-toggle data-to-dark={t.nav.toDark} data-to-light={t.nav.toLight} aria-label={t.nav.toDark}>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path>
+            </svg>
+          </button>
+          <a class="btn btn-primary btn-small header-book" href={href(lang, 'book')}>{t.nav.book}</a>
+          <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label={t.nav.menu}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 8h16M4 16h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href={href(lang)}>
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span>
+                <span class="brand-name">{site.name}</span>
+                <span class="brand-desc">{site.descriptor[lang]}</span>
+              </span>
+            </a>
+            <p class="footer-tagline">{t.footer.tagline}</p>
+          </div>
+          <div>
+            <h2>{t.footer.explore}</h2>
+            <ul>
+              {nav.map((item) => <li><a href={href(lang, item.path)}>{item.label}</a></li>)}
+              <li><a href={href(lang, 'book')}>{t.nav.book}</a></li>
+              <li><a href={href(lang, 'contact')}>{t.links.allChannels}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>{t.footer.legal}</h2>
+            <ul>
+              <li><a href={href(lang, 'privacy')}>{t.footer.privacy}</a></li>
+              <li><a href={href(lang, 'terms')}>{t.footer.terms}</a></li>
+              <li><a href={href(lang, 'cookies')}>{t.footer.cookies}</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-base">
+          <p>© {new Date().getFullYear()} {site.legalEntity ?? site.name}. {t.footer.rights}</p>
+          <div class="langs" role="group" aria-label={t.nav.language}>
+            {
+              langs.map((l) => (
+                <a href={swapLang(pathname, l)} hreflang={hreflang[l]} lang={htmlLang[l]} aria-current={l === lang ? 'true' : undefined} data-lang-choice={l}>
+                  {l.toUpperCase()}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Language suggestion: written in the language being offered. Never redirects. -->
+    <aside class="suggest" data-suggest hidden lang={htmlLang[other]} aria-label={ui[other].nav.language}>
+      <p>{ui[other].suggest.text}</p>
+      <div class="suggest-actions">
+        <a class="btn btn-primary btn-small" href={swapLang(pathname, other)} data-lang-choice={other}>{ui[other].suggest.yes}</a>
+        <button class="btn btn-ghost btn-small" type="button" data-suggest-stay>{ui[other].suggest.no}</button>
+      </div>
+    </aside>
+
+    <!-- Assistant preview. Answers only from the structured service data below. -->
+    <button class="assistant-toggle" type="button" data-assistant-toggle aria-expanded="false" aria-controls="assistant">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 5h14v10H10l-5 4z"></path>
+      </svg>
+      <span>{t.assistant.name}</span>
+    </button>
+    <section class="assistant" id="assistant" data-assistant hidden aria-label={t.assistant.name}>
+      <div class="assistant-head">
+        <div>
+          <strong>{t.assistant.name}</strong>
+          <span>{t.assistant.ai}</span>
+        </div>
+        <button class="icon-btn" type="button" data-assistant-close aria-label={t.assistant.close}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="assistant-log" data-assistant-log aria-live="polite">
+        {!site.integrations.assistant && <p class="msg msg-note">{t.assistant.preview}</p>}
+        <p class="msg">{t.assistant.hello}</p>
+      </div>
+      <div class="assistant-chips">
+        <button class="chip chip-strong" type="button" data-ask="idea">{t.assistant.qIdea}</button>
+        <button class="chip" type="button" data-ask="offer">{t.assistant.qOffer}</button>
+        <button class="chip" type="button" data-ask="price">{t.assistant.qPrice}</button>
+        <button class="chip" type="button" data-ask="where">{t.assistant.qWhere}</button>
+        <button class="chip" type="button" data-ask="human">{t.assistant.qHuman}</button>
+      </div>
+      <form class="assistant-form" data-assistant-form>
+        <label class="visually-hidden" for="assistant-input">{t.assistant.input}</label>
+        <input id="assistant-input" type="text" autocomplete="off" placeholder={t.assistant.input} />
+        <button class="btn btn-primary btn-small" type="submit">{t.assistant.send}</button>
+      </form>
+    </section>
+    <script type="application/json" id="assistant-data" set:html={JSON.stringify(assistantData)} />
+
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

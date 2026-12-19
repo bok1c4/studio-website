@@ -1,0 +1,378 @@
+---
+/**
+ * One illustration per demo in "Our work", each showing what that demo produces.
+ * Stand-ins until real project imagery exists. Decorative: the card's title says what it is.
+ * Falls back to the discipline plate for any slug without its own drawing.
+ */
+import Plate from './Plate.astro';
+import type { PlateKind } from '../data/services';
+interface Props {
+  slug: string;
+  kind: PlateKind;
+}
+const { slug, kind } = Astro.props;
+const B = 'var(--p-bg)';
+const P = 'var(--p-panel)';
+const L = 'var(--p-line)';
+const A = 'var(--p-accent)';
+const I = 'var(--p-ink)';
+const G = '#f7931a'; // warm highlight (crypto orange), used sparingly
+const known = new Set([
+  'any-problem', 'business-application', 'online-payments', 'workflow-automation', 'phone-assistant', 'chat-assistant',
+  'knowledge-assistant', 'document-processing', 'private-ai', 'brand-identity', 'website-design', 'short-form-series',
+  'long-form-series', 'ai-video', 'product-photography', 'brand-photography', 'portrait-session',
+]);
+---
+
+{
+  !known.has(slug) ? (
+    <Plate kind={kind} />
+  ) : (
+    <div class="plate work-art">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill={B} />
+
+        {slug === 'any-problem' && (
+          <g>
+            <g transform="rotate(-8 90 110)"><rect x="40" y="70" width="90" height="70" rx="6" fill={P} /><rect x="52" y="86" width="60" height="6" rx="3" fill={L} /><rect x="52" y="100" width="44" height="6" rx="3" fill={L} /></g>
+            <g transform="rotate(7 100 200)"><rect x="56" y="160" width="90" height="70" rx="6" fill={P} /><rect x="68" y="176" width="62" height="6" rx="3" fill={L} /><rect x="68" y="190" width="38" height="6" rx="3" fill={L} /></g>
+            <text x="78" y="128" font-size="38" font-weight="700" fill={G} opacity="0.9">?</text>
+            <path d="M168 150 C 200 150, 210 150, 236 150" stroke={A} stroke-width="3" fill="none" stroke-dasharray="6 6" />
+            <path d="M230 142 L242 150 L230 158" stroke={A} stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            {[56, 128, 200].map((y, i) => (
+              <g>
+                <rect x="256" y={y} width="112" height="52" rx="8" fill={P} stroke={i === 0 ? A : L} stroke-width="2" />
+                <circle cx="276" cy={y + 26} r="10" fill={i === 0 ? A : L} />
+                <path d={`M271 ${y + 26} l4 4 l7 -8`} stroke={B} stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <rect x="294" y={y + 18} width="58" height="6" rx="3" fill={I} opacity="0.8" />
+                <rect x="294" y={y + 30} width="40" height="6" rx="3" fill={L} />
+              </g>
+            ))}
+          </g>
+        )}
+
+        {slug === 'business-application' && (
+          <g>
+            <rect x="24" y="26" width="352" height="248" rx="10" fill={P} />
+            <rect x="24" y="26" width="78" height="248" rx="10" fill={L} opacity="0.35" />
+            {[60, 84, 108, 132].map((y, i) => <rect x="38" y={y} width={i === 0 ? 50 : 40} height="7" rx="3.5" fill={i === 0 ? A : L} />)}
+            {[0, 1, 2].map((i) => (
+              <g>
+                <rect x={118 + i * 86} y="44" width="76" height="48" rx="8" fill={B} />
+                <rect x={128 + i * 86} y="56" width="30" height="6" rx="3" fill={L} />
+                <rect x={128 + i * 86} y="70" width="44" height="10" rx="3" fill={i === 1 ? A : I} opacity="0.9" />
+              </g>
+            ))}
+            {[112, 140, 168, 196, 224].map((y, i) => (
+              <g>
+                <rect x="118" y={y} width="242" height="22" rx="5" fill={B} opacity={i % 2 ? 0.55 : 0.85} />
+                <rect x="128" y={y + 8} width="70" height="6" rx="3" fill={L} />
+                <rect x="212" y={y + 8} width="50" height="6" rx="3" fill={L} />
+                <rect x="300" y={y + 5} width="48" height="12" rx="6" fill={i === 1 ? G : i === 3 ? L : A} opacity="0.85" />
+              </g>
+            ))}
+          </g>
+        )}
+
+        {slug === 'online-payments' && (
+          <g>
+            <g transform="rotate(-10 130 150)">
+              <rect x="44" y="92" width="176" height="112" rx="12" fill={A} />
+              <rect x="64" y="116" width="30" height="22" rx="4" fill={I} opacity="0.85" />
+              <rect x="64" y="160" width="120" height="8" rx="4" fill={B} opacity="0.5" />
+              <rect x="64" y="176" width="60" height="8" rx="4" fill={B} opacity="0.5" />
+            </g>
+            <circle cx="250" cy="92" r="28" fill={G} />
+            <text x="250" y="103" font-size="30" font-weight="700" text-anchor="middle" fill={B}>₿</text>
+            <circle cx="296" cy="136" r="24" fill="#ff6600" opacity="0.9" />
+            <text x="296" y="145" font-size="24" font-weight="700" text-anchor="middle" fill={B}>ɱ</text>
+            <path d="M232 214 C 270 230, 300 230, 326 210" stroke={L} stroke-width="3" fill="none" stroke-dasharray="6 6" />
+            <rect x="300" y="186" width="76" height="64" rx="8" fill={P} stroke={L} stroke-width="2" />
+            <path d="M310 204 L338 192 L366 204 Z" fill={L} />
+            {[316, 332, 348].map((x) => <rect x={x} y="208" width="8" height="26" rx="2" fill={I} opacity="0.75" />)}
+          </g>
+        )}
+
+        {slug === 'workflow-automation' && (
+          <g>
+            <g stroke={L} stroke-width="3" fill="none">
+              <path d="M96 150 C 130 150, 130 90, 164 90" />
+              <path d="M96 150 C 130 150, 130 210, 164 210" />
+              <path d="M236 90 C 270 90, 270 150, 304 150" />
+              <path d="M236 210 C 270 210, 270 150, 304 150" />
+            </g>
+            <circle cx="70" cy="150" r="26" fill={A} />
+            <path d="M62 138 L62 162 L82 150 Z" fill={B} />
+            {[90, 210].map((y, i) => (
+              <g>
+                <rect x="164" y={y - 24} width="72" height="48" rx="10" fill={P} stroke={L} stroke-width="2" />
+                <rect x="176" y={y - 10} width="48" height="6" rx="3" fill={I} opacity="0.8" />
+                <rect x="176" y={y + 2} width="32" height="6" rx="3" fill={i ? G : A} />
+              </g>
+            ))}
+            <rect x="304" y="122" width="72" height="56" rx="10" fill={P} stroke={A} stroke-width="2" />
+            <path d="M326 150 l9 9 l17 -19" stroke={A} stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="130" cy="120" r="5" fill={A} />
+            <circle cx="270" cy="180" r="5" fill={G} />
+          </g>
+        )}
+
+        {slug === 'phone-assistant' && (
+          <g>
+            <rect x="40" y="36" width="116" height="228" rx="18" fill={P} stroke={L} stroke-width="2" />
+            <circle cx="98" cy="96" r="26" fill={A} opacity="0.25" />
+            <circle cx="98" cy="96" r="16" fill={A} />
+            <path d="M91 89 c2 8 6 12 14 14 l3 -4 l-5 -3 l-2 2 c-3 -1 -5 -3 -6 -6 l2 -2 l-3 -5 z" fill={B} />
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
+              const h = [10, 24, 36, 18, 42, 28, 14, 30, 12][i];
+              return <rect x={60 + i * 9} y={170 - h / 2} width="5" height={h} rx="2.5" fill={i % 3 === 1 ? G : A} />;
+            })}
+            <rect x="70" y="222" width="56" height="18" rx="9" fill="#e5484d" />
+            <rect x="180" y="40" width="190" height="130" rx="10" fill={P} />
+            {[58, 82, 106, 130].map((y, i) => (
+              <g>
+                <circle cx="198" cy={y + 3} r="6" fill={i % 2 ? L : A} />
+                <rect x="212" y={y} width={[120, 90, 136, 70][i]} height="7" rx="3.5" fill={i % 2 ? L : I} opacity="0.8" />
+              </g>
+            ))}
+            <rect x="180" y="186" width="190" height="78" rx="10" fill={B} stroke={A} stroke-width="2" />
+            <rect x="196" y="202" width="60" height="8" rx="4" fill={A} />
+            <rect x="196" y="220" width="150" height="6" rx="3" fill={L} />
+            <rect x="196" y="234" width="110" height="6" rx="3" fill={L} />
+            <rect x="314" y="198" width="44" height="16" rx="8" fill={G} opacity="0.9" />
+          </g>
+        )}
+
+        {slug === 'chat-assistant' && (
+          <g>
+            <rect x="60" y="24" width="280" height="252" rx="14" fill={P} />
+            <rect x="60" y="24" width="280" height="40" rx="14" fill={L} opacity="0.35" />
+            <circle cx="84" cy="44" r="10" fill={A} />
+            <rect x="102" y="40" width="70" height="7" rx="3.5" fill={I} opacity="0.8" />
+            <rect x="80" y="80" width="170" height="40" rx="14" fill={B} />
+            <rect x="94" y="92" width="130" height="6" rx="3" fill={L} />
+            <rect x="94" y="104" width="90" height="6" rx="3" fill={L} />
+            <rect x="170" y="134" width="150" height="30" rx="14" fill={A} />
+            <rect x="184" y="146" width="110" height="6" rx="3" fill={B} opacity="0.6" />
+            <rect x="80" y="178" width="200" height="40" rx="14" fill={B} />
+            <rect x="94" y="190" width="160" height="6" rx="3" fill={L} />
+            <rect x="94" y="202" width="70" height="6" rx="3" fill={G} />
+            <rect x="80" y="234" width="240" height="28" rx="14" fill={B} stroke={L} />
+            {[0, 1, 2].map((i) => <circle cx={100 + i * 12} cy="248" r="3.5" fill={A} opacity={0.4 + i * 0.25} />)}
+          </g>
+        )}
+
+        {slug === 'knowledge-assistant' && (
+          <g>
+            {[0, 1, 2].map((i) => (
+              <g transform={`translate(${36 + i * 14} ${56 + i * 14})`}>
+                <rect width="100" height="128" rx="8" fill={P} stroke={L} stroke-width="2" />
+                <rect x="14" y="18" width="60" height="6" rx="3" fill={i === 2 ? A : L} />
+                <rect x="14" y="32" width="72" height="6" rx="3" fill={L} />
+                <rect x="14" y="46" width="50" height="6" rx="3" fill={L} />
+              </g>
+            ))}
+            <rect x="196" y="52" width="176" height="36" rx="18" fill={P} stroke={A} stroke-width="2" />
+            <circle cx="218" cy="70" r="8" fill="none" stroke={A} stroke-width="3" />
+            <path d="M224 76 l7 7" stroke={A} stroke-width="3" stroke-linecap="round" />
+            <rect x="240" y="66" width="100" height="7" rx="3.5" fill={I} opacity="0.7" />
+            <rect x="196" y="110" width="176" height="140" rx="10" fill={P} />
+            <rect x="212" y="128" width="140" height="7" rx="3.5" fill={I} opacity="0.85" />
+            <rect x="212" y="144" width="120" height="7" rx="3.5" fill={L} />
+            <rect x="212" y="160" width="132" height="7" rx="3.5" fill={L} />
+            <rect x="212" y="176" width="90" height="7" rx="3.5" fill={L} />
+            <rect x="212" y="206" width="92" height="22" rx="11" fill={A} opacity="0.25" stroke={A} />
+            <rect x="222" y="214" width="72" height="6" rx="3" fill={A} />
+          </g>
+        )}
+
+        {slug === 'document-processing' && (
+          <g>
+            <rect x="40" y="30" width="140" height="240" rx="8" fill={I} opacity="0.92" />
+            <rect x="56" y="50" width="70" height="10" rx="3" fill={B} opacity="0.7" />
+            {[80, 96, 112].map((y) => <rect x="56" y={y} width="100" height="6" rx="3" fill={B} opacity="0.25" />)}
+            <rect x="52" y="138" width="116" height="18" rx="4" fill={A} opacity="0.35" stroke={A} stroke-width="2" />
+            <rect x="52" y="168" width="116" height="18" rx="4" fill={G} opacity="0.3" stroke={G} stroke-width="2" />
+            <rect x="52" y="226" width="116" height="22" rx="4" fill={A} opacity="0.35" stroke={A} stroke-width="2" />
+            <path d="M190 150 L228 150" stroke={A} stroke-width="3" />
+            <path d="M222 142 L232 150 L222 158" stroke={A} stroke-width="3" fill="none" stroke-linecap="round" />
+            <rect x="240" y="64" width="136" height="172" rx="10" fill={P} />
+            {[0, 1, 2, 3, 4].map((r) => (
+              <g>
+                <rect x="252" y={80 + r * 30} width="46" height="16" rx="3" fill={L} opacity="0.6" />
+                <rect x="306" y={80 + r * 30} width="58" height="16" rx="3" fill={r === 1 ? G : r === 4 ? A : B} opacity={r === 1 || r === 4 ? 0.8 : 1} />
+              </g>
+            ))}
+          </g>
+        )}
+
+        {slug === 'private-ai' && (
+          <g>
+            <rect x="70" y="30" width="170" height="240" rx="10" fill={P} stroke={L} stroke-width="2" />
+            {[0, 1, 2, 3].map((i) => (
+              <g>
+                <rect x="84" y={48 + i * 54} width="142" height="42" rx="6" fill={B} />
+                <circle cx="106" cy={69 + i * 54} r="13" fill="none" stroke={L} stroke-width="2" />
+                <circle cx="142" cy={69 + i * 54} r="13" fill="none" stroke={L} stroke-width="2" />
+                <path d={`M106 ${56 + i * 54} v26 M93 ${69 + i * 54} h26 M142 ${56 + i * 54} v26 M129 ${69 + i * 54} h26`} stroke={L} stroke-width="2" />
+                <circle cx="200" cy={69 + i * 54} r="4" fill={i === 2 ? G : '#3ecf8e'} />
+                <rect x="170" y={66 + i * 54} width="20" height="6" rx="3" fill={L} />
+              </g>
+            ))}
+            <path d="M300 70 L346 88 V140 C346 176 326 202 300 214 C274 202 254 176 254 140 V88 Z" fill={A} opacity="0.2" stroke={A} stroke-width="3" />
+            <rect x="284" y="130" width="32" height="28" rx="5" fill={A} />
+            <path d="M290 130 v-8 a10 10 0 0 1 20 0 v8" stroke={A} stroke-width="4" fill="none" />
+            <rect x="262" y="236" width="88" height="10" rx="5" fill={L} />
+          </g>
+        )}
+
+        {slug === 'brand-identity' && (
+          <g>
+            <rect x="30" y="30" width="170" height="170" rx="12" fill={P} />
+            <circle cx="115" cy="115" r="46" fill={A} />
+            <path d="M115 69 A46 46 0 0 1 115 161 Z" fill={I} />
+            <circle cx="115" cy="115" r="16" fill={B} />
+            {[A, G, I, L].map((c, i) => <rect x={30 + i * 44} y="216" width="38" height="54" rx="8" fill={c} />)}
+            <text x="290" y="128" font-size="86" font-family="Georgia, serif" text-anchor="middle" fill={I}>Aa</text>
+            <rect x="222" y="160" width="148" height="8" rx="4" fill={L} />
+            <rect x="222" y="176" width="110" height="8" rx="4" fill={L} />
+            <rect x="222" y="216" width="148" height="54" rx="10" fill={P} stroke={L} />
+            <circle cx="246" cy="243" r="12" fill={A} />
+            <rect x="266" y="238" width="84" height="10" rx="5" fill={I} opacity="0.8" />
+          </g>
+        )}
+
+        {slug === 'website-design' && (
+          <g>
+            <rect x="24" y="34" width="290" height="216" rx="10" fill={P} />
+            <rect x="24" y="34" width="290" height="24" rx="10" fill={L} opacity="0.4" />
+            {[38, 50, 62].map((x) => <circle cx={x} cy="46" r="4" fill={B} />)}
+            <rect x="42" y="78" width="140" height="14" rx="4" fill={I} opacity="0.9" />
+            <rect x="42" y="100" width="110" height="14" rx="4" fill={I} opacity="0.9" />
+            <rect x="42" y="126" width="120" height="6" rx="3" fill={L} />
+            <rect x="42" y="148" width="64" height="20" rx="10" fill={A} />
+            <rect x="196" y="76" width="100" height="92" rx="8" fill={A} opacity="0.3" />
+            {[0, 1, 2].map((i) => <rect x={42 + i * 86} y="186" width="76" height="48" rx="6" fill={B} />)}
+            <rect x="282" y="96" width="94" height="180" rx="14" fill={B} stroke={A} stroke-width="3" />
+            <rect x="294" y="118" width="70" height="10" rx="3" fill={I} opacity="0.9" />
+            <rect x="294" y="134" width="50" height="10" rx="3" fill={I} opacity="0.9" />
+            <rect x="294" y="154" width="70" height="44" rx="6" fill={A} opacity="0.3" />
+            <rect x="294" y="208" width="44" height="14" rx="7" fill={A} />
+            <rect x="294" y="232" width="70" height="26" rx="5" fill={P} />
+          </g>
+        )}
+
+        {slug === 'short-form-series' && (
+          <g>
+            {[0, 1, 2].map((i) => (
+              <g transform={`translate(${52 + i * 104} ${i === 1 ? 26 : 50})`}>
+                <rect width="88" height="160" rx="12" fill={P} stroke={i === 1 ? A : L} stroke-width="2" />
+                <rect x="8" y="8" width="72" height="110" rx="6" fill={i === 1 ? A : L} opacity={i === 1 ? 0.35 : 0.3} />
+                <circle cx="44" cy="62" r="16" fill={B} opacity="0.85" />
+                <path d="M39 53 L39 71 L53 62 Z" fill={i === 1 ? A : I} />
+                <rect x="10" y="128" width="58" height="7" rx="3.5" fill={I} opacity="0.8" />
+                <rect x="10" y="142" width="40" height="7" rx="3.5" fill={i === 1 ? G : L} />
+              </g>
+            ))}
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <rect x={52 + i * 30} y="236" width="22" height="22" rx="4" fill={i === 4 ? A : P} />)}
+          </g>
+        )}
+
+        {slug === 'long-form-series' && (
+          <g>
+            <rect x="24" y="28" width="352" height="150" rx="10" fill={P} />
+            <rect x="40" y="44" width="200" height="118" rx="6" fill={A} opacity="0.3" />
+            <circle cx="140" cy="103" r="20" fill={B} opacity="0.85" />
+            <path d="M134 92 L134 114 L152 103 Z" fill={A} />
+            {[52, 76, 100, 124].map((y, i) => (
+              <g>
+                <rect x="256" y={y} width="10" height="10" rx="2" fill={i === 1 ? G : A} />
+                <rect x="274" y={y + 1} width={[80, 64, 88, 56][i]} height="8" rx="4" fill={L} />
+              </g>
+            ))}
+            {[0, 1, 2].map((t) => (
+              <g>
+                <rect x="24" y={196 + t * 26} width="352" height="20" rx="4" fill={P} opacity="0.6" />
+                {[[0, 90], [100, 60], [170, 120], [300, 52]].map(([x, w], k) => (
+                  <rect x={30 + x} y={199 + t * 26} width={w - 6} height="14" rx="3" fill={t === 2 ? G : t === 0 ? A : L} opacity={t === 2 && k % 2 ? 0 : 0.75} />
+                ))}
+              </g>
+            ))}
+            <rect x="196" y="190" width="3" height="84" fill={I} />
+          </g>
+        )}
+
+        {slug === 'ai-video' && (
+          <g>
+            {[0, 1, 2].map((i) => (
+              <g transform={`translate(${30 + i * 118} 60)`}>
+                <rect width="104" height="78" rx="8" fill={P} stroke={L} stroke-width="2" />
+                <circle cx={[30, 70, 52][i]} cy="30" r="12" fill={i === 1 ? G : A} opacity="0.8" />
+                <path d={['M0 70 L36 40 L60 58 L104 26 L104 78 L0 78 Z', 'M0 78 L30 50 L52 66 L80 44 L104 60 L104 78 Z', 'M0 78 L0 54 L40 34 L104 64 L104 78 Z'][i]} fill={L} opacity="0.7" />
+                <rect x="0" y="92" width="80" height="7" rx="3.5" fill={L} />
+                <rect x="0" y="106" width="56" height="7" rx="3.5" fill={L} opacity="0.6" />
+                <text x="-2" y="-12" font-size="13" font-weight="700" fill={A}>{`0${i + 1}`}</text>
+              </g>
+            ))}
+            {[[96, 210, 12], [214, 228, 8], [330, 214, 14], [150, 250, 6]].map(([x, y, r]) => (
+              <path d={`M${x} ${y - r} L${x + r * 0.28} ${y - r * 0.28} L${x + r} ${y} L${x + r * 0.28} ${y + r * 0.28} L${x} ${y + r} L${x - r * 0.28} ${y + r * 0.28} L${x - r} ${y} L${x - r * 0.28} ${y - r * 0.28} Z`} fill={I} opacity="0.85" />
+            ))}
+          </g>
+        )}
+
+        {slug === 'product-photography' && (
+          <g>
+            <path d="M0 0 H400 V190 C300 190, 260 300, 200 300 H0 Z" fill={P} opacity="0.5" />
+            <ellipse cx="200" cy="252" rx="92" ry="14" fill="#000" opacity="0.25" />
+            <rect x="150" y="122" width="100" height="128" rx="10" fill={I} />
+            <rect x="166" y="104" width="68" height="22" rx="6" fill={L} />
+            <rect x="166" y="160" width="68" height="44" rx="4" fill={A} />
+            <rect x="176" y="214" width="48" height="6" rx="3" fill={B} opacity="0.4" />
+            <g transform="rotate(-20 64 70)">
+              <rect x="20" y="44" width="88" height="56" rx="6" fill={I} opacity="0.85" />
+              <rect x="56" y="100" width="16" height="40" fill={L} />
+            </g>
+            <path d="M104 96 L170 150" stroke={I} stroke-width="1.5" opacity="0.25" />
+            <circle cx="336" cy="70" r="22" fill="none" stroke={L} stroke-width="3" />
+            <rect x="310" y="96" width="52" height="8" rx="4" fill={L} />
+          </g>
+        )}
+
+        {slug === 'brand-photography' && (
+          <g>
+            <rect x="0" y="0" width="400" height="300" fill={P} opacity="0.4" />
+            <circle cx="290" cy="96" r="34" fill={G} opacity="0.85" />
+            <path d="M0 230 L90 160 L150 200 L240 130 L330 190 L400 150 V300 H0 Z" fill={L} />
+            <path d="M0 260 L120 210 L220 250 L400 200 V300 H0 Z" fill={B} opacity="0.75" />
+            <circle cx="150" cy="168" r="14" fill={I} />
+            <path d="M136 230 C136 196, 164 196, 164 230 Z" fill={I} />
+            <g stroke={I} stroke-width="3" fill="none" opacity="0.9">
+              <path d="M40 40 h36 M40 40 v36" />
+              <path d="M360 40 h-36 M360 40 v36" />
+              <path d="M40 260 h36 M40 260 v-36" />
+              <path d="M360 260 h-36 M360 260 v-36" />
+            </g>
+            <circle cx="200" cy="150" r="5" fill="none" stroke={I} stroke-width="2" />
+            <rect x="300" y="258" width="44" height="14" rx="7" fill="#e5484d" />
+          </g>
+        )}
+
+        {slug === 'portrait-session' && (
+          <g>
+            <circle cx="250" cy="120" r="110" fill={A} opacity="0.14" />
+            <rect x="110" y="34" width="180" height="232" rx="8" fill={P} stroke={I} stroke-width="3" />
+            <circle cx="200" cy="124" r="40" fill={I} />
+            <path d="M126 266 C126 196, 274 196, 274 266 Z" fill={I} />
+            <path d="M200 84 A40 40 0 0 1 200 164" fill={A} opacity="0.35" />
+            <g transform="translate(320 56)">
+              <rect x="-6" y="0" width="56" height="40" rx="4" fill={I} opacity="0.85" />
+              <path d="M22 40 L22 120" stroke={L} stroke-width="4" />
+            </g>
+            <rect x="40" y="226" width="54" height="40" rx="6" fill={P} stroke={L} stroke-width="2" />
+            <circle cx="67" cy="246" r="11" fill="none" stroke={A} stroke-width="3" />
+          </g>
+        )}
+      </svg>
+    </div>
+  )
+}

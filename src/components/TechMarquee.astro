@@ -1,0 +1,26 @@
+---
+/** A slow, endless row of technology logos. Still when reduced motion is preferred. */
+import Logo from './Logo.astro';
+import { tech } from '../data/tech';
+interface Props {
+  label: string;
+}
+// Brands only: the photography gear entries are descriptions, not logos.
+const ids = Object.keys(tech).filter((id) => tech[id].group !== 'photo');
+---
+
+<section class="marquee" aria-label={Astro.props.label}>
+  <div class="marquee-track" style={`--marquee-time:${ids.length * 2.2}s`}>
+    {
+      [0, 1].map((copy) => (
+        <ul class="marquee-row" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {ids.map((id) => (
+            <li>
+              <Logo id={id} size={22} label />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</section>

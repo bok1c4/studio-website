@@ -1,0 +1,233 @@
+---
+/**
+ * A "work surface" illustration for each discipline. These stand in for real
+ * photography and screenshots until approved project imagery exists.
+ * Decorative: always paired with a text label next to it.
+ */
+import type { AreaPlate } from '../data/services';
+interface Props {
+  kind: AreaPlate;
+  wide?: boolean;
+  /** Marks a portfolio slot that has no real project yet. */
+  slot?: boolean;
+  label?: string;
+}
+const { kind, wide = false, slot = false, label } = Astro.props;
+---
+
+<div class:list={['plate', wide && 'plate-wide', slot && 'plate-slot']}>
+  {
+    kind === 'tech' && (
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="var(--p-bg)" />
+        <rect x="28" y="30" width="344" height="240" rx="10" fill="var(--p-panel)" />
+        <circle cx="46" cy="47" r="4" fill="var(--p-line)" />
+        <circle cx="60" cy="47" r="4" fill="var(--p-line)" />
+        <circle cx="74" cy="47" r="4" fill="var(--p-line)" />
+        <line x1="28" y1="64" x2="372" y2="64" stroke="var(--p-line)" />
+        <line x1="112" y1="64" x2="112" y2="270" stroke="var(--p-line)" />
+        <g fill="var(--p-line)">
+          <rect x="44" y="84" width="52" height="7" rx="3.5" />
+          <rect x="44" y="104" width="40" height="7" rx="3.5" />
+          <rect x="44" y="124" width="48" height="7" rx="3.5" />
+          <rect x="44" y="144" width="34" height="7" rx="3.5" />
+        </g>
+        <rect x="44" y="84" width="52" height="7" rx="3.5" fill="var(--p-accent)" />
+        <polyline
+          points="130,170 162,150 190,160 222,118 252,134 284,96 318,110 352,84"
+          fill="none"
+          stroke="var(--p-accent)"
+          stroke-width="3"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <polygon
+          points="130,170 162,150 190,160 222,118 252,134 284,96 318,110 352,84 352,186 130,186"
+          fill="var(--p-accent)"
+          opacity="0.14"
+        />
+        <g fill="var(--p-ink)" opacity="0.85">
+          <rect x="130" y="206" width="14" height="44" rx="2" />
+          <rect x="152" y="222" width="14" height="28" rx="2" />
+          <rect x="174" y="214" width="14" height="36" rx="2" />
+          <rect x="196" y="230" width="14" height="20" rx="2" />
+        </g>
+        <g fill="var(--p-line)">
+          <rect x="236" y="208" width="116" height="7" rx="3.5" />
+          <rect x="236" y="226" width="84" height="7" rx="3.5" />
+          <rect x="236" y="244" width="100" height="7" rx="3.5" />
+        </g>
+      </svg>
+    )
+  }
+  {
+    kind === 'infra' && (
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="var(--p-bg)" />
+        {[0, 1, 2].map((i) => (
+          <g transform={`translate(40 ${44 + i * 62})`}>
+            <rect width="170" height="48" rx="6" fill="var(--p-panel)" stroke="var(--p-line)" />
+            <circle cx="20" cy="24" r="5" fill={i === 1 ? 'var(--p-accent)' : 'var(--p-line)'} />
+            <circle cx="36" cy="24" r="5" fill="var(--p-line)" />
+            <rect x="60" y="15" width="90" height="6" rx="3" fill="var(--p-line)" />
+            <rect x="60" y="28" width="60" height="6" rx="3" fill="var(--p-line)" opacity="0.6" />
+          </g>
+        ))}
+        <path d="M210 68h40M210 130h40M210 192h40" stroke="var(--p-line)" stroke-dasharray="4 5" />
+        <path d="M300 54l58 24v46c0 40-26 70-58 84-32-14-58-44-58-84V78z" fill="var(--p-panel)" stroke="var(--p-accent)" stroke-width="3" stroke-linejoin="round" />
+        <rect x="282" y="118" width="36" height="30" rx="4" fill="var(--p-accent)" />
+        <path d="M289 118v-10a11 11 0 0122 0v10" fill="none" stroke="var(--p-accent)" stroke-width="4" />
+        <polyline points="40,262 90,262 104,240 120,276 136,250 152,262 360,262" fill="none" stroke="var(--p-accent)" stroke-width="2.5" stroke-linejoin="round" opacity="0.8" />
+      </svg>
+    )
+  }
+  {
+    kind === 'crypto' && (
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="var(--p-bg)" />
+        <rect x="48" y="40" width="120" height="220" rx="18" fill="var(--p-panel)" stroke="var(--p-line)" />
+        <rect x="88" y="52" width="40" height="5" rx="2.5" fill="var(--p-line)" />
+        <rect x="64" y="78" width="88" height="88" rx="6" fill="var(--p-bg)" />
+        <g fill="var(--p-ink)" opacity="0.85">
+          <rect x="72" y="86" width="22" height="22" rx="2" /><rect x="122" y="86" width="22" height="22" rx="2" /><rect x="72" y="136" width="22" height="22" rx="2" />
+          <rect x="102" y="92" width="8" height="8" /><rect x="102" y="114" width="12" height="8" /><rect x="122" y="122" width="8" height="12" />
+          <rect x="102" y="140" width="8" height="12" /><rect x="132" y="142" width="12" height="8" /><rect x="114" y="132" width="8" height="8" />
+        </g>
+        <rect x="64" y="182" width="88" height="8" rx="4" fill="var(--p-line)" />
+        <rect x="64" y="198" width="60" height="8" rx="4" fill="var(--p-line)" opacity="0.6" />
+        <rect x="64" y="224" width="88" height="20" rx="10" fill="var(--p-accent)" />
+        <circle cx="262" cy="104" r="50" fill="var(--p-panel)" stroke="#f7931a" stroke-width="3" />
+        <text x="262" y="122" text-anchor="middle" font-size="52" font-weight="700" fill="#f7931a" font-family="system-ui, sans-serif">₿</text>
+        <circle cx="306" cy="200" r="44" fill="var(--p-panel)" stroke="var(--p-accent)" stroke-width="3" />
+        <path d="M284 214v-30l22 22 22-22v30" fill="none" stroke="var(--p-accent)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M190 150c24 0 30-30 46-36" fill="none" stroke="var(--p-line)" stroke-dasharray="4 5" />
+        <path d="M190 190c40 0 60 6 72 10" fill="none" stroke="var(--p-line)" stroke-dasharray="4 5" />
+      </svg>
+    )
+  }
+  {
+    kind === 'ai' && (
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="var(--p-bg)" />
+        <g stroke="var(--p-line)" stroke-width="2" fill="none">
+          <path d="M200 150 L84 78 M200 150 L84 222 M200 150 L316 78 M200 150 L316 222 M200 150 L200 52" />
+          <path d="M84 78 L84 222 M316 78 L316 222" stroke-dasharray="4 6" />
+        </g>
+        <g fill="var(--p-panel)" stroke="var(--p-line)" stroke-width="2">
+          <rect x="52" y="58" width="64" height="40" rx="8" />
+          <rect x="52" y="202" width="64" height="40" rx="8" />
+          <rect x="284" y="58" width="64" height="40" rx="8" />
+          <rect x="284" y="202" width="64" height="40" rx="8" />
+          <rect x="176" y="30" width="48" height="40" rx="8" />
+        </g>
+        <g fill="var(--p-line)">
+          <rect x="62" y="72" width="34" height="5" rx="2.5" />
+          <rect x="62" y="82" width="22" height="5" rx="2.5" />
+          <rect x="294" y="72" width="34" height="5" rx="2.5" />
+          <rect x="294" y="82" width="26" height="5" rx="2.5" />
+          <rect x="62" y="216" width="28" height="5" rx="2.5" />
+          <rect x="62" y="226" width="38" height="5" rx="2.5" />
+        </g>
+        <path d="M296 224 h6 l4 -8 l6 16 l6 -14 l5 10 l5 -6 h6" fill="none" stroke="var(--p-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M190 50 h20 M190 58 h12" stroke="var(--p-accent)" stroke-width="3" stroke-linecap="round" />
+        <circle cx="200" cy="150" r="46" fill="var(--p-accent)" opacity="0.16" />
+        <circle cx="200" cy="150" r="30" fill="var(--p-accent)" />
+        <g fill="var(--p-bg)">
+          <circle cx="190" cy="150" r="4" />
+          <circle cx="200" cy="150" r="4" />
+          <circle cx="210" cy="150" r="4" />
+        </g>
+      </svg>
+    )
+  }
+  {
+    kind === 'design' && (
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="var(--p-bg)" />
+        <rect x="30" y="34" width="196" height="232" rx="8" fill="var(--p-ink)" />
+        <text
+          x="50"
+          y="176"
+          font-family="'Newsreader Variable', Georgia, serif"
+          font-size="128"
+          fill="var(--p-bg)"
+          letter-spacing="-6"
+        >
+          Aa
+        </text>
+        <line x1="50" y1="206" x2="206" y2="206" stroke="var(--p-bg)" stroke-width="1" />
+        <rect x="50" y="222" width="96" height="6" rx="3" fill="var(--p-bg)" opacity="0.55" />
+        <rect x="50" y="238" width="64" height="6" rx="3" fill="var(--p-bg)" opacity="0.3" />
+        <rect x="244" y="34" width="126" height="108" rx="8" fill="var(--p-panel)" />
+        <circle cx="291" cy="88" r="30" fill="none" stroke="var(--p-ink)" stroke-width="3" />
+        <circle cx="323" cy="88" r="30" fill="var(--p-accent)" opacity="0.9" />
+        <g>
+          <rect x="244" y="158" width="36" height="108" rx="6" fill="var(--p-accent)" />
+          <rect x="289" y="158" width="36" height="108" rx="6" fill="var(--p-ink)" />
+          <rect x="334" y="158" width="36" height="108" rx="6" fill="var(--p-panel)" stroke="var(--p-line)" />
+        </g>
+      </svg>
+    )
+  }
+  {
+    kind === 'video' && (
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="var(--p-bg)" />
+        <rect x="30" y="28" width="340" height="150" rx="8" fill="var(--p-panel)" />
+        <circle cx="262" cy="96" r="30" fill="var(--p-ink)" opacity="0.92" />
+        <path d="M30 138 Q110 96 190 132 T370 120 V170 Q370 178 362 178 H38 Q30 178 30 170 Z" fill="var(--p-bg)" opacity="0.75" />
+        <path d="M30 156 Q130 128 220 152 T370 146 V170 Q370 178 362 178 H38 Q30 178 30 170 Z" fill="var(--p-bg)" />
+        <g fill="var(--p-ink)">
+          <circle cx="200" cy="103" r="19" opacity="0.16" />
+          <path d="M194 93 L210 103 L194 113 Z" />
+        </g>
+        <g>
+          <rect x="30" y="198" width="118" height="18" rx="4" fill="var(--p-accent)" />
+          <rect x="154" y="198" width="76" height="18" rx="4" fill="var(--p-line)" />
+          <rect x="236" y="198" width="134" height="18" rx="4" fill="var(--p-accent)" opacity="0.6" />
+          <rect x="30" y="224" width="64" height="18" rx="4" fill="var(--p-line)" />
+          <rect x="100" y="224" width="170" height="18" rx="4" fill="var(--p-ink)" opacity="0.8" />
+          <rect x="276" y="224" width="94" height="18" rx="4" fill="var(--p-line)" />
+          <path
+            d="M30 262 l8 -6 l8 9 l8 -12 l8 14 l8 -8 l8 5 l8 -10 l8 12 l8 -7 l8 4 l8 -9 l8 11 l8 -6 l8 8 l8 -12 l8 9 l8 -5 l8 7 l8 -10 l8 12 l8 -8 l8 5 l8 -9 l8 10 l8 -6 l8 8 l8 -11 l8 9 l8 -5 l8 6 l8 -9 l8 10 l8 -7 l8 5 l8 -8 l8 9 l8 -6 l8 7 l8 -10 l8 8 l8 -4 l8 5"
+            fill="none"
+            stroke="var(--p-line)"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </g>
+        <line x1="212" y1="190" x2="212" y2="276" stroke="var(--p-ink)" stroke-width="2" />
+        <path d="M205 186 h14 l-7 9 z" fill="var(--p-ink)" />
+      </svg>
+    )
+  }
+  {
+    kind === 'photo' && (
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="var(--p-bg)" />
+        <circle cx="200" cy="142" r="92" fill="var(--p-panel)" />
+        <circle cx="200" cy="142" r="64" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2" />
+        <g fill="none" stroke="var(--p-line)" stroke-width="2">
+          <path d="M200 78 L246 124" />
+          <path d="M264 142 L246 204" />
+          <path d="M200 206 L138 188" />
+          <path d="M136 142 L154 80" />
+        </g>
+        <circle cx="200" cy="142" r="30" fill="var(--p-accent)" opacity="0.9" />
+        <circle cx="189" cy="131" r="8" fill="var(--p-ink)" opacity="0.85" />
+        <g fill="none" stroke="var(--p-ink)" stroke-width="3" stroke-linecap="round">
+          <path d="M36 62 V36 H62" />
+          <path d="M338 36 H364 V62" />
+          <path d="M364 222 V248 H338" />
+          <path d="M62 248 H36 V222" />
+        </g>
+        <g font-family="'Hanken Grotesk Variable', Arial, sans-serif" font-size="15" font-weight="600" fill="var(--p-ink)">
+          <text x="36" y="278">1/125</text>
+          <text x="176" y="278">f/2.8</text>
+          <text x="308" y="278">ISO 100</text>
+        </g>
+      </svg>
+    )
+  }
+  {label && <span class="plate-label">{label}</span>}
+</div>

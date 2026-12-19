@@ -1,0 +1,152 @@
+---
+/**
+ * Side navigation that follows the page as you scroll. The section in view is
+ * highlighted and opens to show its subsections; the others stay collapsed.
+ * On narrow screens it becomes a sticky row of the top-level sections.
+ *
+ * Use inside `.with-nav`: <div class="wrap with-nav"><SideNav items={...} /><div>…sections…</div></div>
+ * Every `id` must match an element on the page.
+ */
+export interface NavItem {
+  id: string;
+  label: string;
+  children?: { id: string; label: string }[];
+}
+interface Props {
+  items: NavItem[];
+  label: string;
+}
+const { items, label } = Astro.props;
+---
+
+<aside class="sidenav" data-sidenav>
+  <nav aria-label={label}>
+    <div class="sidenav-rail" aria-hidden="true"><span data-sidenav-progress></span></div>
+    <ol class="sidenav-list">
+      {
+        items.map((item) => (
+          <li class="sidenav-item" data-nav-item={item.id}>
+            <a href={`#${item.id}`} data-nav-link={item.id}>
+              {item.label}
+            </a>
+            {item.children && item.children.length > 0 && (
+              <div class="sidenav-sub-wrap">
+                <ol class="sidenav-sub">
+                  {item.children.map((c) => (
+                    <li data-nav-item={c.id}>
+                      <a href={`#${c.id}`} data-nav-link={c.id} tabindex="-1">
+                        {c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+</aside>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sidenav]').forEach((nav) => {
+    const top = [...nav.querySelectorAll<HTMLLIElement>('.sidenav-item')];
+    const progress = nav.querySelector<HTMLElement>('[data-sidenav-progress]')!;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+    const target = (id: string) => document.getElementById(id);
+    const tops = top.map((li) => ({ li, id: li.dataset.navItem!, el: target(li.dataset.navItem!) })).filter((x) => x.el);
+    const subs = [...nav.querySelectorAll<HTMLLIElement>('.sidenav-sub [data-nav-item]')]
+      .map((li) => ({ li, id: li.dataset.navItem!, el: target(li.dataset.navItem!) }))
+      .filter((x) => x.el);
+
+    // The line below the sticky header, where a section counts as "current".
+    const line = () => {
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      return (header?.getBoundingClientRect().bottom ?? 0) + window.innerHeight * 0.25;
+    };
+    const visible = (el: HTMLElement) => !el.closest('[hidden]');
+
+    // The narrow version sits right under the sticky header, whatever its height.
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    const setHeaderH = () => header && document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+    setHeaderH();
+    window.addEventListener('resize', setHeaderH);
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const y = line();
+      const shown = tops.filter((x) => visible(x.el!));
+      // Hide entries whose section is filtered out.
+      // Only touch `hidden` when it changes, so the observer below does not loop.
+      const setHidden = (li: HTMLElement, h: boolean) => {
+        if (li.hidden !== h) li.hidden = h;
+      };
+      tops.forEach((x) => setHidden(x.li, !visible(x.el!)));
+      subs.forEach((x) => setHidden(x.li, !visible(x.el!)));
+
+      let current = shown[0];
+      for (const x of shown) if (x.el!.getBoundingClientRect().top <= y) current = x;
+      // At the very bottom of the page, the last section is current.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = shown[shown.length - 1];
+
+      let currentSub: (typeof subs)[number] | undefined;
+      if (current) {
+        // Cards side by side share a top: the first in the row wins.
+        let best = -Infinity;
+        for (const x of subs) {
+          if (!current.li.contains(x.li) || !visible(x.el!)) continue;
+          const top = x.el!.getBoundingClientRect().top;
+          if (top <= y && top > best + 1) {
+            best = top;
+            currentSub = x;
+          }
+        }
+      }
+
+      tops.forEach((x) => {
+        const on = x === current;
+        x.li.classList.toggle('is-active', on);
+        x.li.querySelectorAll<HTMLAnchorElement>('.sidenav-sub a').forEach((a) => (a.tabIndex = on ? 0 : -1));
+      });
+      links.forEach((a) => {
+        const id = a.dataset.navLink;
+        const on = id === current?.id || id === currentSub?.id;
+        if (on) a.setAttribute('aria-current', id === currentSub?.id ? 'location' : 'true');
+        else a.removeAttribute('aria-current');
+      });
+      subs.forEach((x) => x.li.classList.toggle('is-active', x === currentSub));
+
+      // Progress through the whole navigated area.
+      const first = shown[0]?.el!.getBoundingClientRect().top ?? 0;
+      const last = shown[shown.length - 1]?.el!.getBoundingClientRect();
+      const span = last ? last.bottom - first : 1;
+      const done = Math.min(1, Math.max(0, (y - first) / span));
+      progress.style.transform = `scaleY(${done})`;
+
+      // Keep the active pill in view on the narrow, horizontal version.
+      const activeLink = current?.li.querySelector<HTMLElement>(':scope > a');
+      const list = nav.querySelector<HTMLElement>('.sidenav-list')!;
+      if (activeLink && list.scrollWidth > list.clientWidth) {
+        const l = activeLink.offsetLeft - list.clientWidth / 2 + activeLink.clientWidth / 2;
+        if (Math.abs(list.scrollLeft - l) > 4) list.scrollTo({ left: l, behavior: 'smooth' });
+      }
+    }
+    const schedule = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    // Filters and other changes that show or hide sections.
+    new MutationObserver(schedule).observe(document.querySelector('main') ?? document.body, {
+      attributes: true,
+      attributeFilter: ['hidden'],
+      subtree: true,
+    });
+    update();
+  });
+</script>
