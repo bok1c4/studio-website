@@ -1,0 +1,114 @@
+---
+/**
+ * Inline "Book a call" for one service family: pick an (example) time,
+ * add a note, confirm, and see what would happen once a calendar is connected.
+ * Nothing is sent anywhere while `site.integrations.booking` is false.
+ */
+import type { Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { families } from '../data/services';
+import { people, teamFor } from '../data/people';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  family: string;
+  /** Optional service name shown in the heading instead of the family. */
+  topic?: string;
+}
+const { lang, family: familySlug, topic } = Astro.props;
+const t = ui[lang];
+const family = families.find((f) => f.slug === familySlug)!;
+const roles = [...new Set(teamFor(familySlug).map((p) => p.role[lang]))];
+const id = `call-${familySlug}`;
+const config = {
+  family: familySlug,
+  locale: lang === 'sr' ? 'sr-Latn-RS' : 'en-GB',
+  live: site.integrations.booking,
+  selected: t.call.selected,
+};
+---
+
+<div class="wrap section-tight">
+  <section class="call" data-call aria-labelledby={`${id}-h`}>
+    <script type="application/json" data-call-config set:html={JSON.stringify(config)} />
+    <div class="call-intro">
+      <h2 id={`${id}-h`}>{t.call.h} {t.call.about} {(topic ?? family.name[lang]).replace(/\S+/g, (w) => (/^[A-Z0-9/]{2,}$/.test(w.replace(/[^A-Za-z0-9/]/g, '')) ? w : w.toLowerCase()))}</h2>
+      <p>{t.call.lede}</p>
+      <dl class="call-facts">
+        <div><dt>{t.call.with}</dt><dd>{roles.join(', ')}</dd></div>
+        <div><dt>{t.call.length}</dt><dd>{t.call.lengthValue}</dd></div>
+      </dl>
+    </div>
+
+    <form class="call-form" data-call-form novalidate>
+      <fieldset>
+        <legend>{t.call.pick}</legend>
+        <p class="call-tz">{t.call.tz}: <strong data-call-tz></strong></p>
+        {!site.integrations.booking && <p class="notice">{t.call.example}</p>}
+        <p class="prep-note">{t.call.prep[1]}</p>
+        <div class="slots" data-call-slots></div>
+      </fieldset>
+      <p class="call-selected" data-call-selected hidden aria-live="polite"></p>
+      <label class="call-note">
+        <span>{t.call.note}</span>
+        <textarea name="note" rows="2" maxlength="600"></textarea>
+      </label>
+      <p class="notice" data-call-error hidden role="alert">{t.call.pickFirst}</p>
+      <button class="btn btn-primary" type="submit">{t.call.confirm}</button>
+    </form>
+
+    <div class="call-done" data-call-done hidden tabindex="-1">
+      <h3>{t.call.previewH}</h3>
+      <p data-call-when class="call-when"></p>
+      <p>{t.call.previewP}</p>
+      <ol class="call-steps">
+        {t.call.steps.map((s) => <li>{s}</li>)}
+      </ol>
+      <button class="btn btn-ghost" type="button" data-call-again>{t.call.change}</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { renderSlots, formatSlot, visitorTimeZone, type Slot } from '../scripts/slots';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-call]')) {
+    const config = JSON.parse(root.querySelector('[data-call-config]')!.textContent!) as {
+      family: string;
+      locale: string;
+      selected: string;
+    };
+    const form = root.querySelector<HTMLFormElement>('[data-call-form]')!;
+    const done = root.querySelector<HTMLElement>('[data-call-done]')!;
+    const selected = root.querySelector<HTMLElement>('[data-call-selected]')!;
+    const error = root.querySelector<HTMLElement>('[data-call-error]')!;
+    let chosen: Slot | null = null;
+
+    root.querySelector('[data-call-tz]')!.textContent = visitorTimeZone();
+    renderSlots(root.querySelector('[data-call-slots]')!, { family: config.family, locale: config.locale, name: `slot-${config.family}` }, (slot) => {
+      chosen = slot;
+      error.hidden = true;
+      selected.hidden = false;
+      selected.textContent = `${config.selected}: ` + formatSlot(slot, config.locale);
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!chosen) {
+        error.hidden = false;
+        return;
+      }
+      // Calendar not connected: show what would happen, send nothing.
+      root.querySelector('[data-call-when]')!.textContent = formatSlot(chosen, config.locale);
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
+
+    root.querySelector('[data-call-again]')!.addEventListener('click', () => {
+      done.hidden = true;
+      form.hidden = false;
+    });
+  }
+</script>

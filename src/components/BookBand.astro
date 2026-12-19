@@ -1,0 +1,21 @@
+---
+import { href, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+  service?: string;
+}
+const { lang, service } = Astro.props;
+const t = ui[lang];
+const url = href(lang, 'book') + (service ? `?service=${service}` : '');
+---
+
+<div class="wrap section-tight">
+  <section class="band">
+    <div>
+      <h2>{t.home.ctaH}</h2>
+      <p>{t.home.ctaP}</p>
+    </div>
+    <a class="btn btn-primary" href={url}>{t.nav.book}</a>
+  </section>
+</div>

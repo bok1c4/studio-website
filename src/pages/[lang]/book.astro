@@ -1,0 +1,413 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langPaths, langName, langs, href, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import { families } from '../../data/services';
+import { site } from '../../data/site';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
+---
+
+<Base lang={lang} title={t.book.title} description={t.book.lede}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.book.title}</h1>
+    <p class="lede">{t.book.lede}</p>
+  </div>
+
+  <div class="wrap book-layout">
+    <form class="form" data-book novalidate data-required={t.book.required}>
+      <!-- Step 1: service -->
+      <fieldset class="field" data-step>
+        <legend>
+          <span class="progress">{t.book.step} 1 {t.book.of} 4</span>
+          <span class="step-title">{titles[0]}</span>
+        </legend>
+        <div class="choices">
+          {
+            families.map((f) => (
+              <label class="choice">
+                <input type="radio" name="service" value={f.slug} data-label={f.name[lang]} required />
+                <span>
+                  <strong>{f.name[lang]}</strong>
+                  <span>{f.short[lang]}</span>
+                </span>
+              </label>
+            ))
+          }
+          <label class="choice">
+            <input type="radio" name="service" value="unsure" data-label={t.book.unsure} />
+            <span><strong>{t.book.unsure}</strong></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Step 2: project -->
+      <fieldset class="field" data-step>
+        <legend>
+          <span class="progress">{t.book.step} 2 {t.book.of} 4</span>
+          <span class="step-title">{titles[1]}</span>
+        </legend>
+        <div class="stack" style="--gap:1.25rem">
+          <div class="choices choices-2">
+            <label class="choice">
+              <input type="radio" name="audience" value="business" data-label={t.book.forBusiness} checked />
+              <span><strong>{t.book.forBusiness}</strong></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="audience" value="individual" data-label={t.book.forMe} />
+              <span><strong>{t.book.forMe}</strong></span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="b-desc">{t.book.describe}</label>
+            <p class="hint" id="b-desc-hint">{t.book.describeHint}</p>
+            <textarea id="b-desc" name="description" aria-describedby="b-desc-hint" required rows="5" placeholder={t.book.describeExamples.default} data-examples={JSON.stringify(t.book.describeExamples)} data-count={t.book.minCount} data-short={t.book.tooShort} data-ok={t.book.minOk}></textarea>
+            <p class="char-count" data-desc-count aria-live="polite"></p>
+          </div>
+          <section class="prep" aria-labelledby="b-prep-h">
+            <h3 id="b-prep-h">{t.book.prepH}</h3>
+            <p class="hint">{t.book.prepP}</p>
+            <div class="field">
+              <label for="b-links">{t.book.links}</label>
+              <p class="hint" id="b-links-hint">{t.book.linksHint}</p>
+              <textarea id="b-links" name="links" rows="3" aria-describedby="b-links-hint" placeholder="https://"></textarea>
+            </div>
+            <div class="field">
+              <label for="b-files">{t.book.files}</label>
+              <p class="hint" id="b-files-hint">{t.book.filesHint}</p>
+              <input id="b-files" name="files" type="file" multiple accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.webp" aria-describedby="b-files-hint" />
+              <ul class="file-list" data-file-list></ul>
+              <p class="notice" data-file-error hidden role="alert">{t.book.filesTooBig}</p>
+            </div>
+            <label class="check-line">
+              <input type="checkbox" name="proposal" id="b-proposal" data-label={t.book.proposalYes} />
+              <span>
+                <strong>{t.book.proposal}</strong>
+                <span class="hint">{t.book.proposalHint}</span>
+              </span>
+            </label>
+          </section>
+        </div>
+      </fieldset>
+
+      <!-- Step 3: details -->
+      <fieldset class="field" data-step>
+        <legend>
+          <span class="progress">{t.book.step} 3 {t.book.of} 4</span>
+          <span class="step-title">{titles[2]}</span>
+        </legend>
+        <div class="stack" style="--gap:1.25rem">
+          <div class="field">
+            <label for="b-name">{t.book.name}</label>
+            <input id="b-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="b-email">{t.book.email}</label>
+            <input id="b-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="b-company">{t.book.company}</label>
+            <input id="b-company" name="company" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="b-lang">{t.book.lang}</label>
+            <select id="b-lang" name="language">
+              {langs.map((l) => <option value={l} selected={l === lang}>{langName[l]}</option>)}
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Step 4: time -->
+      <fieldset class="field" data-step>
+        <legend>
+          <span class="progress">{t.book.step} 4 {t.book.of} 4</span>
+          <span class="step-title">{titles[3]}</span>
+        </legend>
+        <div class="stack" style="--gap:1.25rem">
+          <p class="muted">{t.book.tz}: <strong data-tz></strong></p>
+          {!site.integrations.booking && <p class="notice">{t.call.example}</p>}
+          <p class="prep-note" data-prep-note data-texts={JSON.stringify(t.call.prep)}></p>
+          <div class="slots" data-book-slots role="group" aria-label={t.call.pick}></div>
+          <p class="call-selected" data-book-selected hidden aria-live="polite"></p>
+          <div data-summary-wrap hidden>
+            <h2 style="font-size:1.375rem;margin-bottom:0.75rem">{t.book.summary}</h2>
+            <dl class="summary" data-summary></dl>
+          </div>
+          <p class="muted small" data-send-note>{t.book.sendNote} <a href={`${href(lang, 'privacy')}#briefs`}>{t.book.privacyLink}</a></p>
+          <p class="notice" data-sent hidden role="status" tabindex="-1">{t.book.sent}</p>
+        </div>
+      </fieldset>
+
+      <!-- Left empty by people; bots that fill every field are ignored. -->
+      <div class="visually-hidden" aria-hidden="true">
+        <label for="b-website">Website</label>
+        <input id="b-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="page" value={lang} />
+      <input type="hidden" name="kind" value="booking" />
+      <!-- Where the description was written: the assistant, a planner or a demo. -->
+      <input type="hidden" name="source" value="form" data-source />
+      <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-pick-first={t.call.pickFirst} data-failed={t.book.sendFailed} data-rate-limited={t.book.rateLimited}>{t.book.required}</p>
+      <div class="form-actions">
+        <button class="btn btn-ghost" type="button" data-back hidden>{t.book.back}</button>
+        <button class="btn btn-primary" type="button" data-next hidden>{t.book.next}</button>
+        <button class="btn btn-primary" type="submit" data-submit data-sending={t.book.sending}>{t.book.submit}</button>
+      </div>
+    </form>
+    <aside class="book-aside" aria-labelledby="book-aside-h">
+      <h2 id="book-aside-h">{t.book.asideH}</h2>
+      <ol>
+        {
+          t.book.aside.map(([h, p]) => (
+            <li>
+              <strong>{h}</strong>
+              <p>{p}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="book-aside-note">{t.book.asideNote}</p>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import { renderSlots, formatSlot, prepDaysFor, type Slot } from '../../scripts/slots';
+  import { attachLengthCheck } from '../../scripts/brief-length';
+  import { takeFiles } from '../../scripts/handoff';
+  // Booking flow. Without JavaScript all four steps are shown at once.
+  // The request goes to /api/brief/, which posts it to the studio's private
+  // Discord channel. The calendar is not connected yet: the chosen time is a wish.
+  const form = document.querySelector<HTMLFormElement>('[data-book]');
+  if (form) {
+    const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const tz = form.querySelector<HTMLElement>('[data-tz]');
+    let current = 0;
+    let chosen: Slot | null = null;
+    const locale = document.documentElement.lang.startsWith('sr') ? 'sr-Latn-RS' : 'en-GB';
+    const selectedOut = form.querySelector<HTMLElement>('[data-book-selected]')!;
+    const slotsRoot = form.querySelector<HTMLElement>('[data-book-slots]');
+    // Times depend on how much the specialist has to prepare: more material,
+    // or a requested proposal, pushes the first time further out.
+    const prepNote = form.querySelector<HTMLElement>('[data-prep-note]');
+    const prepTexts = JSON.parse(prepNote?.dataset.texts ?? '{}') as Record<string, string>;
+    let renderedPrep = 0;
+    function currentPrep() {
+      const links = form!.querySelector<HTMLTextAreaElement>('#b-links')?.value.trim() ?? '';
+      const files = form!.querySelector<HTMLInputElement>('#b-files')?.files?.length ?? 0;
+      const proposal = form!.querySelector<HTMLInputElement>('#b-proposal')?.checked ?? false;
+      return prepDaysFor({ hasMaterial: links.length > 0 || files > 0, proposal });
+    }
+    function refreshSlots() {
+      const prep = currentPrep();
+      if (!slotsRoot || prep === renderedPrep) return;
+      renderedPrep = prep;
+      if (prepNote) prepNote.textContent = prepTexts[prep] ?? '';
+      // A time picked for a shorter preparation may now be too early.
+      chosen = null;
+      selectedOut.hidden = true;
+      renderSlots(slotsRoot, { family: 'any', locale, name: 'slot', prepDays: prep }, (slot) => {
+        chosen = slot;
+        error.hidden = true;
+        selectedOut.hidden = false;
+        selectedOut.textContent = formatSlot(slot, locale);
+        fillSummary();
+      });
+    }
+    refreshSlots();
+
+    if (tz) tz.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' ');
+
+    // Set when the visitor comes from a design or photo brief, which needs no minimum length.
+    let structured = false;
+    try {
+      structured = sessionStorage.getItem('brief-structured') === '1';
+      sessionStorage.removeItem('brief-structured');
+      const demoBrief = sessionStorage.getItem('demo-brief');
+      const desc = form.querySelector<HTMLTextAreaElement>('#b-desc');
+      if (demoBrief && desc && !desc.value) desc.value = demoBrief;
+      desc?.dispatchEvent(new Event('input'));
+      sessionStorage.removeItem('demo-brief');
+      const source = sessionStorage.getItem('brief-source');
+      const sourceField = form.querySelector<HTMLInputElement>('[data-source]');
+      if (sourceField && demoBrief && source && ['assistant', 'planner', 'demo'].includes(source)) sourceField.value = source;
+      sessionStorage.removeItem('brief-source');
+    } catch {
+      /* storage unavailable */
+    }
+
+    // The example in the description field follows the chosen service.
+    const descField = form.querySelector<HTMLTextAreaElement>('#b-desc');
+    const examples = JSON.parse(descField?.dataset.examples ?? '{}') as Record<string, string>;
+    const syncExample = () => {
+      const service = form.querySelector<HTMLInputElement>('input[name="service"]:checked')?.value ?? 'default';
+      if (descField) descField.placeholder = examples[service] ?? examples.default;
+    };
+    form.querySelectorAll('input[name="service"]').forEach((r) => r.addEventListener('change', syncExample));
+
+    const descEl = form.querySelector<HTMLTextAreaElement>('#b-desc');
+    if (descEl) attachLengthCheck(descEl, form.querySelector('[data-desc-count]')!, descEl.dataset.count!, descEl.dataset.short!, descEl.dataset.ok, structured ? 1 : undefined);
+
+    // Optional material: list chosen files; at most 10 MB a file and 25 MB together.
+    const fileInput = form.querySelector<HTMLInputElement>('#b-files');
+    fileInput?.addEventListener('change', () => {
+      const list = form.querySelector<HTMLElement>('[data-file-list]')!;
+      const tooBig = form.querySelector<HTMLElement>('[data-file-error]')!;
+      const files = [...(fileInput.files ?? [])];
+      const total = files.reduce((sum, f) => sum + f.size, 0);
+      tooBig.hidden = total <= 25 * 1024 * 1024 && files.every((f) => f.size <= 10 * 1024 * 1024);
+      if (!tooBig.hidden) fileInput.value = '';
+      list.replaceChildren(
+        ...(tooBig.hidden ? files : []).map((f) => {
+          const li = document.createElement('li');
+          const size = f.size < 1024 * 1024 ? `${Math.max(1, Math.round(f.size / 1024))} KB` : `${(f.size / 1024 / 1024).toFixed(1)} MB`;
+          li.textContent = `${f.name} (${size})`;
+          return li;
+        }),
+      );
+    });
+
+    // Files attached in the assistant come along, already checked there.
+    if (fileInput) {
+      void takeFiles().then((files) => {
+        if (!files.length) return;
+        const dt = new DataTransfer();
+        files.forEach((f) => dt.items.add(f));
+        fileInput.files = dt.files;
+        fileInput.dispatchEvent(new Event('change'));
+      });
+    }
+
+    const wanted = new URLSearchParams(location.search).get('service');
+    if (wanted) {
+      const radio = form.querySelector<HTMLInputElement>(`input[name="service"][value="${CSS.escape(wanted)}"]`);
+      if (radio) radio.checked = true;
+    }
+    syncExample();
+
+    function stepValid(step: HTMLElement) {
+      const fields = [...step.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+      const bad = fields.find((field) => !field.checkValidity());
+      if (bad) {
+        error.textContent = bad.validationMessage && bad.id === 'b-desc' ? bad.validationMessage : error.dataset.required!;
+        bad.focus();
+      }
+      return !bad;
+    }
+
+    function fillSummary() {
+      const dl = form!.querySelector<HTMLElement>('[data-summary]')!;
+      dl.replaceChildren();
+      const add = (label: string, value: string) => {
+        if (!value) return;
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = label;
+        dd.textContent = value;
+        dl.append(dt, dd);
+      };
+      const picked = (name: string) => form!.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.dataset.label ?? '';
+      const value = (id: string) => (form!.querySelector<HTMLInputElement>('#' + id)?.value ?? '').trim();
+      const label = (id: string) => form!.querySelector(`label[for="${id}"]`)?.textContent ?? '';
+      add(steps[0].querySelector('.step-title')!.textContent ?? '', picked('service'));
+      add(label('b-desc'), value('b-desc'));
+      add(label('b-links'), value('b-links'));
+      const files = [...(form!.querySelector<HTMLInputElement>('#b-files')?.files ?? [])].map((f) => f.name).join(', ');
+      add(label('b-files'), files);
+      const proposal = form!.querySelector<HTMLInputElement>('#b-proposal');
+      if (proposal?.checked) add(form!.querySelector('.check-line strong')?.textContent ?? '', proposal.dataset.label ?? '');
+      add(label('b-name'), value('b-name'));
+      add(label('b-email'), value('b-email'));
+      add(label('b-company'), value('b-company'));
+      if (chosen) add(steps[3].querySelector('.step-title')!.textContent ?? '', formatSlot(chosen, locale));
+      form!.querySelector<HTMLElement>('[data-summary-wrap]')!.hidden = false;
+    }
+
+    function show(index: number, focus = true) {
+      current = index;
+      steps.forEach((step, i) => (step.hidden = i !== index));
+      back.hidden = index === 0;
+      next.hidden = index === steps.length - 1;
+      submit.hidden = index !== steps.length - 1;
+      error.hidden = true;
+      if (index === steps.length - 1) {
+        refreshSlots();
+        fillSummary();
+      }
+      if (focus) {
+        const legend = steps[index].querySelector<HTMLElement>('legend');
+        legend?.setAttribute('tabindex', '-1');
+        legend?.focus();
+      }
+    }
+
+    next.addEventListener('click', () => {
+      if (!stepValid(steps[current])) {
+        error.hidden = false;
+        return;
+      }
+      show(current + 1);
+    });
+    back.addEventListener('click', () => show(current - 1));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      // Enter in a field before the last step means "next", with that step's checks.
+      if (current !== steps.length - 1) {
+        next.click();
+        return;
+      }
+      if (!chosen) {
+        error.textContent = error.dataset.pickFirst!;
+        error.hidden = false;
+        slotsRoot?.querySelector<HTMLInputElement>('input')?.focus();
+        return;
+      }
+      void sendRequest();
+    });
+
+    let sending = false;
+    async function sendRequest() {
+      if (sending) return;
+      sending = true;
+      const label = submit.textContent;
+      submit.disabled = true;
+      back.disabled = true;
+      submit.textContent = submit.dataset.sending ?? label;
+      error.hidden = true;
+      const body = new FormData(form!);
+      body.set('slot', chosen!.start.toISOString());
+      body.set('tz', Intl.DateTimeFormat().resolvedOptions().timeZone);
+      let status = 0;
+      try {
+        const res = await fetch('/api/brief/', { method: 'POST', body });
+        status = res.status;
+      } catch {
+        /* offline */
+      }
+      sending = false;
+      submit.textContent = label;
+      if (status === 200) {
+        // Sent: the form is done, only the summary and the confirmation stay.
+        form!.querySelectorAll<HTMLElement>('.form-actions, [data-book-slots], [data-send-note], [data-prep-note]').forEach((n) => (n.hidden = true));
+        const sent = form!.querySelector<HTMLElement>('[data-sent]')!;
+        sent.hidden = false;
+        sent.focus();
+        return;
+      }
+      submit.disabled = false;
+      back.disabled = false;
+      error.textContent = status === 429 ? error.dataset.rateLimited! : error.dataset.failed!;
+      error.hidden = false;
+    }
+
+    show(0, false);
+  }
+</script>
