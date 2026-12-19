@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Demo from '../../components/Demo.astro';
+import { href, langPaths, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import type { WorkItem } from '../../data/work';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+
+// Not part of "Our work": the lab is only reachable through a private link.
+const item: WorkItem = {
+  slug: 'lab',
+  discipline: 'tech',
+  family: 'software-engineering',
+  service: 'apps',
+  demo: 'blueprint',
+  title: { en: t.lab.title, sr: t.lab.title },
+  tagline: { en: '', sr: '' },
+  intro: { en: '', sr: '' },
+  ideas: [
+    {
+      en: 'I am a personal trainer. I want an app where clients see their plan and progress, book sessions with me and pay, and I can answer them.',
+      sr: 'Lični sam trener. Želim aplikaciju gde klijenti vide plan i napredak, zakazuju termine kod mene i plaćaju, a ja mogu da im odgovorim.',
+    },
+    {
+      en: 'We run three car washes and want customers to book online, buy monthly memberships and get a reminder when it is time to come back.',
+      sr: 'Imamo tri autoperionice i želimo da kupci zakazuju onlajn, kupuju mesečne članarine i dobiju podsetnik kad je vreme da dođu ponovo.',
+    },
+  ],
+};
+---
+
+<Base lang={lang} title={t.lab.title} description={t.lab.lede} noindex>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.lab.title}</h1>
+    <p class="lede">{t.lab.lede}</p>
+    <p class="lab-status" data-lab-status aria-live="polite">{t.lab.checking}</p>
+  </div>
+
+  <div class="wrap">
+    <section class="lab-how" aria-labelledby="lab-how-h">
+      <h2 id="lab-how-h">{t.lab.howH}</h2>
+      <ol class="steps-list">
+        {t.lab.how.map((step) => <li>{step}</li>)}
+      </ol>
+    </section>
+  </div>
+
+  <div class="wrap" data-lab-invalid hidden>
+    <div class="notice lab-invalid">
+      <h2>{t.lab.invalidH}</h2>
+      <p>{t.lab.invalidP}</p>
+      <p><a class="btn btn-primary" href={href(lang, 'book')}>{t.nav.book}</a></p>
+    </div>
+  </div>
+
+  <div class="wrap" data-lab-body hidden>
+    <Demo item={item} lang={lang} />
+    <p class="notice lab-review">{t.lab.reviewNote}</p>
+    <p class="hint lab-privacy">{t.lab.privacy}</p>
+  </div>
+</Base>
+
+<script is:inline define:vars={{ texts: t.lab, locale: lang === 'sr' ? 'sr-Latn-RS' : 'en-GB' }}>
+  // A different link pasted into the same tab: check it again from the start.
+  addEventListener('hashchange', () => location.reload());
+  (async () => {
+    const status = document.querySelector('[data-lab-status]');
+    const body = document.querySelector('[data-lab-body]');
+    const invalid = document.querySelector('[data-lab-invalid]');
+    const token = new URLSearchParams(location.hash.slice(1)).get('k');
+    let info = { valid: false };
+    if (token) {
+      try {
+        const res = await fetch('/api/lab/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) });
+        info = await res.json();
+      } catch {
+        info = { valid: false };
+      }
+    }
+    if (!info.valid) {
+      status.hidden = true;
+      invalid.hidden = false;
+      return;
+    }
+    if (info.remaining <= 0) {
+      status.textContent = texts.usedUp;
+      return;
+    }
+    const until = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(info.expires));
+    status.textContent = `${texts.left}: ${info.remaining} ${texts.of} ${info.quota} · ${texts.until} ${until}`;
+    body.hidden = false;
+  })();
+</script>
