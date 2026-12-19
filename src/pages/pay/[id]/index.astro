@@ -1,0 +1,113 @@
+---
+/**
+ * The payment page for one invoice, reached only through its link
+ * (/pay/<id>/). Shows the methods that are set up and allowed for this
+ * client: IPS QR in dinars, transfer from abroad, crypto via BTCPay,
+ * PayPal in euros, and cash for private persons once it is switched on.
+ */
+import QRCode from 'qrcode';
+import Base from '../../../layouts/Base.astro';
+import { ui } from '../../../i18n/ui';
+import { readInvoice } from '../../../lib/invoices.mjs';
+import { formatAccount, ipsText, methodsFor, payMethods } from '../../../lib/payments';
+
+export const prerender = false;
+
+const inv = readInvoice(Astro.params.id);
+if (!inv) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+
+Astro.response.headers.set('cache-control', 'no-store');
+Astro.response.headers.set('referrer-policy', 'no-referrer');
+Astro.response.headers.set('x-robots-tag', 'noindex, nofollow');
+
+const lang = inv.lang === 'en' ? 'en' : 'sr';
+const t = ui[lang].pay;
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+const locale = lang === 'sr' ? 'sr-Latn-RS' : 'en-GB';
+const money = new Intl.NumberFormat(locale, { style: 'currency', currency: inv.currency, minimumFractionDigits: 2 }).format(inv.amount);
+
+const m = payMethods();
+const show = methodsFor(inv, m);
+const open = inv.status === 'open';
+const ips = open && show.ips ? ipsText({ account: m.accountRsd!, recipient: m.recipient!, amount: inv.amount, code: m.ipsCode, purpose: inv.purpose, number: inv.number }) : null;
+const qr = ips ? await QRCode.toString(ips, { type: 'svg', margin: 2, errorCorrectionLevel: 'M', color: { dark: '#000000', light: '#ffffff' } }) : '';
+const ref = ips?.match(/\|RO:(\d{2})(.*)$/);
+const cryptoBusy = Astro.url.searchParams.get('crypto') === 'busy';
+const any = Object.values(show).some(Boolean);
+const paidOn = inv.paid?.at ? new Date(inv.paid.at).toLocaleDateString(locale, { timeZone: 'Europe/Belgrade' }) : '';
+---
+
+<Base lang={lang} title={`${t.title} ${inv.number}`} noindex single>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.title}</h1>
+    <p class="lede">{fill(t.lede, { number: inv.number })}</p>
+  </div>
+
+  <div class="wrap section-tight pay">
+    <dl class="pay-sum">
+      <div><dt>{t.amount}</dt><dd class="pay-amount">{money}</dd></div>
+      <div><dt>{t.purpose}</dt><dd>{inv.purpose}</dd></div>
+      {m.recipient && <div><dt>{t.recipient}</dt><dd>{m.recipient}</dd></div>}
+    </dl>
+
+    {inv.status === 'paid' && <p class="notice pay-done">{t.paid} {paidOn && fill(t.paidOn, { date: paidOn })}</p>}
+    {inv.status === 'cancelled' && <p class="notice">{t.closed}</p>}
+
+    {
+      open && (
+        <div class="pay-methods">
+          {ips && (
+            <section class="pay-card">
+              <h2>{t.ipsH}</h2>
+              <p>{t.ipsP}</p>
+              <div class="pay-qr" set:html={qr} role="img" aria-label={t.ipsH} />
+              <dl>
+                <div><dt>{t.account}</dt><dd>{formatAccount(m.accountRsd!)}</dd></div>
+                <div><dt>{t.code}</dt><dd>{m.ipsCode}</dd></div>
+                {ref && <div><dt>{t.reference}</dt><dd>({ref[1]}) {ref[2]}</dd></div>}
+              </dl>
+            </section>
+          )}
+          {show.foreign && (
+            <section class="pay-card">
+              <h2>{t.foreignH}</h2>
+              <p>{t.foreignP}</p>
+              <dl>
+                <div><dt>{t.recipient}</dt><dd>{m.recipient}</dd></div>
+                <div><dt>{t.iban}</dt><dd>{m.iban!.replace(/(.{4})/g, '$1 ').trim()}</dd></div>
+                <div><dt>{t.swift}</dt><dd>{m.swift}</dd></div>
+                {m.bank && <div><dt>{t.bank}</dt><dd>{m.bank}</dd></div>}
+                <div><dt>{t.purpose}</dt><dd>{inv.purpose}</dd></div>
+              </dl>
+            </section>
+          )}
+          {show.crypto && (
+            <section class="pay-card">
+              <h2>{t.cryptoH}</h2>
+              <p>{t.cryptoP}</p>
+              {cryptoBusy && <p class="notice" role="alert">{t.cryptoBusy}</p>}
+              <form method="post" action={`/pay/${inv.id}/crypto/`}>
+                <button class="btn btn-primary" type="submit">{t.cryptoBtn}</button>
+              </form>
+            </section>
+          )}
+          {show.paypal && (
+            <section class="pay-card">
+              <h2>{t.paypalH}</h2>
+              <p>{t.paypalP}</p>
+              <a class="btn btn-primary" href={`https://paypal.me/${m.paypalMe}/${inv.amount.toFixed(2)}EUR`} rel="noopener noreferrer">{t.paypalBtn}</a>
+            </section>
+          )}
+          {show.cash && (
+            <section class="pay-card">
+              <h2>{t.cashH}</h2>
+              <p>{t.cashP}</p>
+            </section>
+          )}
+          {!any && <p class="notice">{t.none}</p>}
+        </div>
+      )
+    }
+    <p class="muted small">{fill(t.help, { number: inv.number })}</p>
+  </div>
+</Base>

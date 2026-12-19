@@ -112,7 +112,7 @@ const NO_MENTIONS = { parse: [] as string[] };
 // SUPPRESS_EMBEDS: Discord does not open links from a brief to show previews.
 const QUIET = 1 << 2;
 
-async function call(cfg: DiscordConfig, step: string, method: string, path: string, body?: FormData | object): Promise<any> {
+export async function call(cfg: DiscordConfig, step: string, method: string, path: string, body?: FormData | object): Promise<any> {
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(`${API}${path}`, {
       method,
@@ -156,6 +156,9 @@ function message(content: string, files: Upload[] = [], extra: Record<string, un
   files.forEach((f, i) => form.append(`files[${i}]`, new Blob([f.bytes as BlobPart], { type: f.type }), f.filename));
   return form;
 }
+
+/** A plain message with no mentions and no link previews. */
+export const textMessage = (content: string) => message(content);
 
 const forumByChannel = new Map<string, boolean>();
 async function isForum(cfg: DiscordConfig, channelId: string) {

@@ -15,8 +15,10 @@ interface Props {
   description?: string;
   /** Keep this page out of search engines (private pages). */
   noindex?: boolean;
+  /** A page with no twin in the other language (payment links): no language switch or suggestion. */
+  single?: boolean;
 }
-const { lang, title, description, noindex } = Astro.props;
+const { lang, title, description, noindex, single } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'en' ? 'sr' : 'en';
 const pathname = Astro.url.pathname;
@@ -48,8 +50,8 @@ const assistantData = {
     <title>{fullTitle}</title>
     <meta name="description" content={description ?? t.meta.description} />
     <link rel="canonical" href={canonical} />
-    {langs.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={new URL(swapLang(pathname, l), site.url).href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(swapLang(pathname, 'en'), site.url).href} />
+    {!single && langs.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={new URL(swapLang(pathname, l), site.url).href} />)}
+    {!single && <link rel="alternate" hreflang="x-default" href={new URL(swapLang(pathname, 'en'), site.url).href} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description ?? t.meta.description} />
     <meta property="og:type" content="website" />
@@ -93,7 +95,7 @@ const assistantData = {
           <a class="btn btn-primary nav-book" href={href(lang, 'book')}>{t.nav.book}</a>
         </nav>
         <div class="header-tools">
-          <div class="langs" role="group" aria-label={t.nav.language}>
+          <div class="langs" role="group" aria-label={t.nav.language} hidden={single}>
             {
               langs.map((l) => (
                 <a
@@ -163,7 +165,7 @@ const assistantData = {
         </div>
         <div class="footer-base">
           <p>© {new Date().getFullYear()} {site.legalEntity ?? site.name}. {t.footer.rights}</p>
-          <div class="langs" role="group" aria-label={t.nav.language}>
+          <div class="langs" role="group" aria-label={t.nav.language} hidden={single}>
             {
               langs.map((l) => (
                 <a href={swapLang(pathname, l)} hreflang={hreflang[l]} lang={htmlLang[l]} aria-current={l === lang ? 'true' : undefined} data-lang-choice={l}>
@@ -177,13 +179,13 @@ const assistantData = {
     </footer>
 
     <!-- Language suggestion: written in the language being offered. Never redirects. -->
-    <aside class="suggest" data-suggest hidden lang={htmlLang[other]} aria-label={ui[other].nav.language}>
+    {!single && <aside class="suggest" data-suggest hidden lang={htmlLang[other]} aria-label={ui[other].nav.language}>
       <p>{ui[other].suggest.text}</p>
       <div class="suggest-actions">
         <a class="btn btn-primary btn-small" href={swapLang(pathname, other)} data-lang-choice={other}>{ui[other].suggest.yes}</a>
         <button class="btn btn-ghost btn-small" type="button" data-suggest-stay>{ui[other].suggest.no}</button>
       </div>
-    </aside>
+    </aside>}
 
     <!-- Assistant preview. Answers only from the structured service data below. -->
     <button class="assistant-toggle" type="button" data-assistant-toggle aria-expanded="false" aria-controls="assistant">
