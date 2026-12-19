@@ -146,10 +146,10 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'gpu',
     q: { en: 'Do you rent GPUs for AI?', sr: 'Da li iznajmljujete grafičke kartice za AI?' },
     a: {
-      en: 'Yes. If your AI system needs more computing power than your own hardware has, we can run it on GPU capacity we rent and manage, connected to your system. You pay for what is used, at cost, plus our setup and support as quoted.',
-      sr: 'Da. Ako vašem AI sistemu treba više snage nego što vaš hardver ima, možemo da ga pokrećemo na GPU kapacitetima koje iznajmljujemo i održavamo, povezanim sa vašim sistemom. Plaćate ono što se koristi, po stvarnom trošku, uz naše postavljanje i podršku prema ponudi.',
+      en: 'Yes. If your AI system needs more computing power than your own hardware has, we can run it on GPU capacity we rent and manage, connected to your system. You pay for what you use, with a monthly spending limit you set, plus our setup and support as quoted. The engineer works out the details with you on a short call.',
+      sr: 'Da. Ako vašem AI sistemu treba više snage nego što vaš hardver ima, možemo da ga pokrećemo na GPU kapacitetima koje iznajmljujemo i održavamo, povezanim sa vašim sistemom. Plaćate koliko koristite, uz mesečni limit potrošnje koji vi postavite, plus naše postavljanje i podršku prema ponudi. Detalje inženjer dogovara sa vama na kratkom razgovoru.',
     },
-    words: 'gpu gpus grafick graficke kartice karte graphics card rent iznajmljivanje iznajmljujete najam compute snaga power nvidia',
+    words: 'gpu gpus grafick graficke kartice karte graphics card rent iznajmljivanje iznajmljujete najam compute snaga power nvidia limit potrosnja spending usage koristite',
     link: 'services/software-engineering/ai-infrastructure',
   },
   {

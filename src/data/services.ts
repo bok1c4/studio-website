@@ -533,6 +533,7 @@ export const families: Family[] = [
             'Integrations through the APIs your tools already offer',
             'A recommendation on where AI should run (cloud API, your own hardware or rented GPUs), with the cost and privacy trade-offs explained',
             'Setup of an open AI model on your server or on rented GPUs, if you choose that',
+            'Rented GPUs on a pay-per-use basis, with a monthly spending limit you set. Details on the call',
             'Documentation and hand-over to your team',
           ],
           sr: [
@@ -540,6 +541,7 @@ export const families: Family[] = [
             'Povezivanje preko API-ja koje vaši alati već nude',
             'Preporuka gde AI treba da radi (cloud API, vaš hardver ili iznajmljeni GPU), uz objašnjenje razlike u ceni i privatnosti',
             'Postavljanje otvorenog AI modela na vašem serveru ili na iznajmljenim GPU-ovima, ako se za to odlučite',
+            'Iznajmljeni GPU-ovi: plaćate koliko koristite, uz mesečni limit potrošnje koji vi postavite. Detalje dogovaramo na razgovoru',
             'Dokumentacija i predaja vašem timu',
           ],
         },
