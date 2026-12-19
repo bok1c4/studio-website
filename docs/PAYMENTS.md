@@ -66,6 +66,7 @@ vama, sajt nikad ne drži ni novac ni ključeve.
 
 ## Za knjigovođu
 
-Kibnet je paušalac. Pre prve naplate potvrdite: fiskalni račun za uplate
-fizičkih lica uplatom na račun, SEF za klijente iz javnog sektora, kako se
-knjiže kripto uplate u KPO knjigu, i šifru plaćanja za IPS QR.
+Kibnet je paušalac. Svaka naplata ide uz fakturu i uplatom na račun firme
+(ili kriptom, ili PayPal-om), pa fiskalni račun nije potreban; gotovinu ne
+primamo. Pre prve naplate potvrdite još: SEF za klijente iz javnog sektora,
+kako se kripto uplate upisuju u KPO knjigu, i šifru plaćanja za IPS QR.
