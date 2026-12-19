@@ -1,8 +1,12 @@
-# Studio, sajt
+# studio-website
 
 Prezentacioni sajt studija za IT konsalting i rešenja: softversko inženjerstvo (web, AI i automatizacija, infrastruktura i bezbednost), kripto, dizajn, video i fotografija. Sajt je na srpskom i engleskom, ima svetlu i tamnu temu, asistenta koji pomaže posetiocu da opiše ideju, AI demoe i zakazivanje razgovora. Upiti stižu timu na Discord.
 
-„Studio“ je radni naziv. Plan do objave je u [docs/ROADMAP.md](docs/ROADMAP.md).
+„Studio“ je radni naziv.
+
+> **Jezik** · [English](./README.md) · [Srpski](./README.sr.md)
+>
+> **Radite na ovome?** Počnite od [STATUS.md](./STATUS.md): šta je gotovo, ko na šta čeka, plan, verzije i deploy.
 
 ## Pokretanje
 
@@ -54,7 +58,8 @@ Ograničenja broja zahteva čuvaju se u memoriji. Ako sajt radi iza proxy-ja, pr
 
 ## Dokumentacija
 
-- [docs/ROADMAP.md](docs/ROADMAP.md): plan do objave i posle nje
+- [STATUS.md](STATUS.md): stanje, zadaci, plan do objave, verzije i deploy
+- [CHANGELOG.md](CHANGELOG.md): promene po verzijama
 - [docs/DISCORD.md](docs/DISCORD.md): bot, kanali, uloge i podešavanja
 - [docs/AI-DEMOS.md](docs/AI-DEMOS.md): AI demoi, laboratorija i izbor modela
 - [.env.example](.env.example): sva podešavanja servera
