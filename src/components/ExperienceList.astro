@@ -1,0 +1,55 @@
+---
+/**
+ * Past work on a consultant's profile. Named clients show their logo; unnamed
+ * ones show a generic picture and nothing that identifies them.
+ */
+import Logo from './Logo.astro';
+import { experience } from '../data/experience';
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  ids: string[];
+}
+const { lang, ids } = Astro.props;
+const t = ui[lang].experience;
+const items = ids.map((id) => experience.find((e) => e.id === id)).filter((e) => e && (e.confirmed || site.draft)) as typeof experience;
+---
+
+{
+  items.length > 0 && (
+    <ul class="experience">
+      {items.map((e) => (
+        <li class="exp">
+          <div class:list={['exp-mark', e.logoCrop && 'is-wide']} aria-hidden="true">
+            {e.named && e.logo ? (
+              <Logo icon={e.logo} name={e.client[lang]} size={e.logoCrop ? 11 : 28} crop={e.logoCrop} />
+            ) : (
+              <span class="exp-initial">?</span>
+            )}
+          </div>
+          <div class="exp-body">
+            <h4>
+              {e.client[lang]}
+              <span class:list={['exp-status', e.status === 'ongoing' && 'is-ongoing']}>{e.status === 'ongoing' ? t.ongoing : t.done}</span>
+            </h4>
+            {!e.named && <p class="exp-anon">{t.anonymous}</p>}
+            <p>{e.what[lang]}</p>
+            {e.highlights && e.highlights.length > 0 && (
+              <details class="exp-more">
+                <summary>{t.more}</summary>
+                <ul class="checks exp-points">
+                  {e.highlights.map((h) => (
+                    <li>{h[lang]}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {!e.confirmed && <span class="tag tag-draft">{t.draft}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -1,0 +1,37 @@
+import type { Loc } from '../i18n';
+
+/**
+ * Single place for facts that are still unconfirmed.
+ * Everything marked TODO must be confirmed by the founders before launch.
+ */
+export const site = {
+  // TODO: final brand / company name. "Studio" is a working placeholder.
+  name: 'Studio',
+  descriptor: { en: 'IT consulting & solutions', sr: 'IT konsalting i rešenja' } as Loc,
+  // TODO: real domain (also in astro.config.mjs).
+  url: 'https://example.com',
+  // Confirmed: the company is physically based in Serbia. City / address not confirmed.
+  country: { en: 'Serbia', sr: 'Srbija' } as Loc,
+  // TODO: contact details. null = shown as "to be confirmed".
+  email: null as string | null,
+  phone: null as string | null,
+  address: null as string | null,
+  legalEntity: null as string | null,
+
+  /** Shows the "draft preview" bar and placeholder tags. Set to false only at launch. */
+  draft: true,
+  /**
+   * Prices come from the working rate card and are NOT approved public offers.
+   * true  = show them with a "draft" tag (internal review).
+   * false = show "Quote on request" everywhere.
+   */
+  showDraftPrices: true,
+
+  /** Integrations. None are connected yet — the UI says so instead of pretending. */
+  integrations: {
+    booking: false, // TODO: calendar / booking provider
+    forms: false, // TODO: form backend or CRM
+    assistant: false, // TODO: AI model + knowledge base (RAG)
+    geo: false, // TODO: country-level IP lookup for language suggestion
+  },
+};

@@ -1,0 +1,33 @@
+---
+import type { Person } from '../data/people';
+import type { Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+import PersonAvatar from './PersonAvatar.astro';
+interface Props {
+  person: Person;
+  lang: Lang;
+}
+const { person, lang } = Astro.props;
+const t = ui[lang];
+const billed = person.billing.map((b) => t.team.billing[b]).join(', ');
+---
+
+<li class="person">
+  <PersonAvatar discipline={person.discipline} />
+  <div>
+    <h3>{person.role[lang]}</h3>
+    <p class="name">{person.name ?? t.team.nameTba}</p>
+    <p class="focus">{person.focus[lang]}</p>
+    <dl class="person-facts">
+      <dt>{t.team.consultant}</dt>
+      <dd>{t.team.contract[person.contract]}</dd>
+      <dt>{t.team.billedLabel}</dt>
+      <dd>{billed}</dd>
+      <dt>{t.team.experience}</dt>
+      <dd>
+        {person.experienceYears !== null ? `${person.experienceYears}${person.experiencePlus ? '+' : ''} ${t.team.years}` : <span class="tag tag-draft">{t.draft.tbc}</span>}
+      </dd>
+    </dl>
+    {!person.name && <p class="tags"><span class="tag tag-draft">{t.draft.placeholder}</span></p>}
+  </div>
+</li>

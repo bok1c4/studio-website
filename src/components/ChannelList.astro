@@ -1,0 +1,71 @@
+---
+import QRCode from 'qrcode';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../i18n';
+import { channelLabel, channelUrl, visibleChannels, type ChannelGroup } from '../data/channels';
+
+interface Props {
+  lang: Lang;
+  group: ChannelGroup;
+}
+const { lang, group } = Astro.props;
+const t = ui[lang];
+const items = await Promise.all(
+  visibleChannels(group).map(async (c) => {
+    const url = channelUrl(c);
+    // QR codes are drawn at build time, dark on white so every phone camera reads them.
+    const qr = c.qr && url ? await QRCode.toString(url, { type: 'svg', margin: 1, color: { dark: '#0f1d3a', light: '#ffffff' } }) : null;
+    return { c, url, label: channelLabel(c), qr };
+  }),
+);
+---
+
+<ul class="channels">
+  {
+    items.map(({ c, url, label, qr }) => (
+      <li class="channel" data-channel={c.id}>
+        {url ? (
+          <a class="channel-main" href={url} rel={url.startsWith('http') ? 'noopener' : undefined}>
+            <span class="channel-name">{c.name}</span>
+            <span class="channel-note">{c.note[lang]}</span>
+            {label && <span class="channel-address">{label}</span>}
+          </a>
+        ) : (
+          <div class="channel-main is-pending">
+            <span class="channel-name">
+              {c.name} <span class="tag tag-draft">{t.draft.tbc}</span>
+            </span>
+            <span class="channel-note">{c.note[lang]}</span>
+          </div>
+        )}
+        {url && (c.id === 'xmpp' || c.id === 'email' || c.id === 'simplex') && (
+          <button class="btn btn-ghost btn-sm channel-copy" type="button" data-copy={c.id === 'simplex' ? url : c.address} data-done={t.links.copied}>
+            {c.id === 'simplex' ? t.links.copyLink : t.links.copy}
+          </button>
+        )}
+        {qr && (
+          <details class="channel-qr">
+            <summary>{t.links.qr}</summary>
+            <div class="qr-tile" set:html={qr} />
+            <p class="hint">{t.links.qrHint}</p>
+          </details>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        const label = btn.textContent;
+        btn.textContent = btn.dataset.done ?? '';
+        setTimeout(() => (btn.textContent = label), 1800);
+      } catch {
+        /* clipboard blocked: the address stays visible to copy by hand */
+      }
+    }),
+  );
+</script>
