@@ -1,0 +1,322 @@
+import type { Loc } from '../i18n';
+import type { PlateKind } from './services';
+import type { DemoKind } from '../demos/schemas';
+
+/**
+ * "Our work" items. Each one is an interactive demo: the visitor describes an
+ * idea and the AI drafts a concept a specialist can pick up.
+ *
+ * Photography items also have a gallery. `src: null` shows a labelled
+ * placeholder; put real files in public/images/work/<slug>/ and set `src`
+ * once the photographer approves them.
+ */
+export interface Photo {
+  src: string | null;
+  alt: Loc;
+}
+
+export interface WorkItem {
+  slug: string;
+  discipline: PlateKind;
+  family: string;
+  service: string;
+  demo: DemoKind;
+  title: Loc;
+  /** One line on the work grid. */
+  tagline: Loc;
+  /** What the visitor gets from the demo. */
+  intro: Loc;
+  /** Starting ideas the visitor can click (shown when there is no guide). */
+  ideas: Loc[];
+  /** Extra instruction for the model when several items share a demo kind. Server-side only. */
+  demoNote?: string;
+  gallery?: Photo[];
+}
+
+const photos = (subject: Loc): Photo[] =>
+  [1, 2, 3, 4, 5, 6].map((n) => ({
+    src: null,
+    alt: { en: `${subject.en}, photo ${n}`, sr: `${subject.sr}, fotografija ${n}` },
+  }));
+
+export const work: WorkItem[] = [
+  {
+    slug: 'any-problem',
+    discipline: 'ai',
+    family: 'software-engineering',
+    service: 'ai-automation',
+    demo: 'solution',
+    title: { en: 'Describe any problem', sr: 'Opišite bilo koji problem' },
+    tagline: { en: 'Tell us what is not working, see ways to solve it', sr: 'Recite šta ne radi, vidite kako može da se reši' },
+    intro: {
+      en: 'Not sure what you need? Describe what is costing you time, money or customers. The assistant suggests two or three ways to fix it, with or without AI. It shows which systems would be connected and the smallest first step.',
+      sr: 'Niste sigurni šta vam treba? Opišite šta vas košta vremena, novca ili klijenata. Asistent predlaže dva ili tri načina da se to reši, sa AI-jem ili bez njega. Pokazuje i koji bi se sistemi povezali i koji je najmanji prvi korak.',
+    },
+    ideas: [],
+  },
+  {
+    slug: 'business-application',
+    discipline: 'tech',
+    family: 'software-engineering',
+    service: 'business-applications',
+    demo: 'business-app',
+    title: { en: 'Business application', sr: 'Poslovna aplikacija' },
+    tagline: { en: 'Describe your process, see a first app concept', sr: 'Opišite proces, vidite prvi koncept aplikacije' },
+    intro: {
+      en: 'Describe the process that is not working well. The assistant asks a few questions, then sketches who uses the app, its main screens and a first version worth building.',
+      sr: 'Opišite proces koji vam ne ide kako treba. Asistent postavlja nekoliko pitanja, a zatim skicira ko koristi aplikaciju, njene glavne ekrane i prvu verziju koju vredi napraviti.',
+    },
+    ideas: [
+      { en: 'We take catering orders by phone and track them in a spreadsheet.', sr: 'Porudžbine za ketering primamo telefonom i vodimo ih u tabeli.' },
+      { en: 'Our field technicians need to log jobs and photos from their phones.', sr: 'Naši serviseri treba da sa telefona beleže intervencije i fotografije.' },
+    ],
+  },
+  {
+    slug: 'online-payments',
+    discipline: 'tech',
+    family: 'software-engineering',
+    service: 'websites',
+    demo: 'payments',
+    title: { en: 'Online payments', sr: 'Online plaćanje' },
+    tagline: { en: 'Where you sell and how you get paid, by card or crypto', sr: 'Gde prodajete i kako vam kupci plaćaju, karticom ili kriptom' },
+    intro: {
+      en: 'Tell us what you sell and where your customers are. The assistant shows how they can pay in each market (cards, instant payments, crypto), what kind of provider you need and how the money gets to your account.',
+      sr: 'Recite šta prodajete i gde su vam kupci. Asistent pokazuje kako mogu da plate na svakom tržištu (kartice, instant plaćanje, kriptovalute), kakav vam provajder treba i kako novac stiže na vaš račun.',
+    },
+    ideas: [],
+  },
+  {
+    slug: 'workflow-automation',
+    discipline: 'ai',
+    family: 'software-engineering',
+    service: 'ai-automation',
+    demo: 'workflow',
+    title: { en: 'Workflow automation', sr: 'Automatizacija procesa' },
+    tagline: { en: 'Describe a repetitive task, see it automated', sr: 'Opišite ponavljajući posao, vidite ga automatizovanog' },
+    intro: {
+      en: 'Describe a task your team repeats every day. The assistant breaks it into steps. You see which steps run on their own, where AI helps and where a person signs off.',
+      sr: 'Opišite posao koji vaš tim ponavlja svakog dana. Asistent ga rastavi na korake. Vidite koji koraci idu sami, gde pomaže AI, a gde čovek odobrava.',
+    },
+    ideas: [
+      { en: 'We copy supplier invoices from email into our accounting software by hand.', sr: 'Fakture dobavljača ručno prepisujemo iz mejla u knjigovodstveni program.' },
+      { en: 'New website enquiries should go to the right person with a summary.', sr: 'Novi upiti sa sajta treba da stignu pravoj osobi, uz kratak rezime.' },
+    ],
+  },
+  {
+    slug: 'phone-assistant',
+    discipline: 'ai',
+    family: 'software-engineering',
+    service: 'chatbots',
+    demo: 'phone-assistant',
+    title: { en: 'AI phone assistant', sr: 'AI telefonski asistent' },
+    tagline: { en: 'Describe your business, hear how it answers calls', sr: 'Opišite posao, vidite kako se javlja na pozive' },
+    intro: {
+      en: 'Describe your business and the calls you get. The assistant drafts an example call with a customer, the summary your team would receive afterwards, and what it should hand over to a person.',
+      sr: 'Opišite svoj posao i pozive koje dobijate. Asistent pravi primer razgovora sa klijentom, rezime koji bi vaš tim dobio posle poziva i šta treba da prepusti čoveku.',
+    },
+    ideas: [
+      { en: 'A dental practice that misses calls while the dentists are with patients.', sr: 'Stomatološka ordinacija koja propušta pozive dok su doktori sa pacijentima.' },
+      { en: 'A restaurant that takes table reservations by phone in the evening rush.', sr: 'Restoran koji u večernjoj gužvi prima rezervacije stolova telefonom.' },
+      { en: 'A plumbing service that gets urgent calls at night.', sr: 'Vodoinstalaterski servis koji noću dobija hitne pozive.' },
+    ],
+  },
+  {
+    slug: 'chat-assistant',
+    discipline: 'ai',
+    family: 'software-engineering',
+    service: 'chatbots',
+    demo: 'phone-assistant',
+    demoNote: 'Use channel "chat": a customer-facing chat assistant on the website or in messaging apps (WhatsApp, Viber, Instagram). Set durationSeconds to 0.',
+    title: { en: 'Website and messaging chat assistant', sr: 'Čet asistent za sajt i poruke' },
+    tagline: { en: 'See how it would answer your customers in chat', sr: 'Vidite kako bi odgovarao vašim klijentima u četu' },
+    intro: {
+      en: 'Describe your business and what customers write to you about. The assistant drafts an example chat, the summary your team would get, and what it should hand over to a person.',
+      sr: 'Opišite posao i o čemu vam klijenti pišu. Asistent pravi primer četa, rezime koji bi tim dobio i šta treba da prepusti čoveku.',
+    },
+    ideas: [],
+  },
+  {
+    slug: 'knowledge-assistant',
+    discipline: 'ai',
+    family: 'software-engineering',
+    service: 'knowledge-assistant',
+    demo: 'phone-assistant',
+    demoNote: 'Use channel "chat": an internal assistant that the business\'s own staff ask, answering only from company documents and naming the source document in each answer. The "caller" is an employee. Set durationSeconds to 0.',
+    title: { en: 'Internal knowledge assistant', sr: 'Interni asistent za znanje firme' },
+    tagline: { en: 'Your team asks, it answers from your documents', sr: 'Tim pita, odgovara iz vaših dokumenata' },
+    intro: {
+      en: 'Describe what your team keeps asking and where the answers live today. The assistant drafts an example conversation with a colleague, with sources, and what should stay with a person.',
+      sr: 'Opišite šta vaš tim stalno pita i gde su danas odgovori. Asistent pravi primer razgovora sa kolegom, sa izvorima, i šta treba da ostane čoveku.',
+    },
+    ideas: [],
+  },
+  {
+    slug: 'document-processing',
+    discipline: 'ai',
+    family: 'software-engineering',
+    service: 'document-ai',
+    demo: 'workflow',
+    demoNote: 'Focus on documents: which fields AI extracts from which document type, how results are checked, and where they are written.',
+    title: { en: 'Document processing', sr: 'Obrada dokumenata' },
+    tagline: { en: 'AI reads and files your invoices, orders and contracts', sr: 'AI čita i razvrstava fakture, porudžbenice i ugovore' },
+    intro: {
+      en: 'Describe the documents you handle by hand. The assistant shows how AI would read them, what gets checked by a person, and where the data ends up.',
+      sr: 'Opišite dokumenta koja obrađujete ručno. Asistent pokazuje kako bi ih AI čitao, šta proverava čovek i gde podaci završavaju.',
+    },
+    ideas: [],
+  },
+  {
+    slug: 'private-ai',
+    discipline: 'ai',
+    family: 'software-engineering',
+    service: 'ai-infrastructure',
+    demo: 'solution',
+    demoNote: 'Focus on infrastructure: where the AI should run (cloud API, the business\'s own server, or GPUs the studio rents and manages), which existing systems it connects to through their APIs, and the privacy and cost trade-off of each option.',
+    title: { en: 'Private AI and connected systems', sr: 'Privatni AI i povezani sistemi' },
+    tagline: { en: 'Your AI, on your servers or on GPUs we rent', sr: 'Vaš AI, na vašim serverima ili na GPU-ovima koje iznajmljujemo' },
+    intro: {
+      en: 'Tell us what you want AI to do and what systems you already use. The assistant compares running it in the cloud, on your own server or on rented GPUs, and maps how it connects to your systems.',
+      sr: 'Recite šta želite da AI radi i koje sisteme već koristite. Asistent poredi rad u cloudu, na vašem serveru ili na iznajmljenim GPU-ovima i pokazuje kako se povezuje sa vašim sistemima.',
+    },
+    ideas: [],
+  },
+  {
+    slug: 'brand-identity',
+    discipline: 'design',
+    family: 'design-branding',
+    service: 'brand-identity',
+    demo: 'brand-identity',
+    title: { en: 'Brand identity', sr: 'Vizuelni identitet' },
+    tagline: { en: 'Build your brief, see a live moodboard', sr: 'Sastavite brief, vidite moodboard uživo' },
+    intro: {
+      en: 'Name, character, colours and what you need made. A moodboard follows your answers, and the designer reads the brief before your call.',
+      sr: 'Naziv, karakter, boje i šta vam treba. Moodboard prati vaše odgovore, a dizajner čita brief pre razgovora.',
+    },
+    ideas: [
+      { en: 'A small coffee roaster called Ember & Bean, warm and local.', sr: 'Mala pržionica kafe „Žar i zrno“, topla i lokalna.' },
+      { en: 'Nova Ledger, an accounting practice for young companies.', sr: 'Nova Knjiga, knjigovodstvena agencija za mlade firme.' },
+    ],
+  },
+  {
+    slug: 'website-design',
+    discipline: 'design',
+    family: 'design-branding',
+    service: 'ui-ux-design',
+    demo: 'website-design',
+    title: { en: 'Website design', sr: 'Dizajn sajta' },
+    tagline: { en: 'Build your brief, see a live moodboard', sr: 'Sastavite brief, vidite moodboard uživo' },
+    intro: {
+      en: 'Who the site is for, how it should feel, and what you already have. A moodboard follows your answers, and the designer reads the brief before your call.',
+      sr: 'Za koga je sajt, kakav utisak treba da ostavi i šta već imate. Moodboard prati vaše odgovore, a dizajner čita brief pre razgovora.',
+    },
+    ideas: [
+      { en: 'A physiotherapy practice that wants patients to book online.', sr: 'Ordinacija za fizikalnu terapiju koja želi online zakazivanje.' },
+      { en: 'A family winery that offers tastings and sells wine.', sr: 'Porodična vinarija koja nudi degustacije i prodaje vino.' },
+    ],
+  },
+  {
+    slug: 'short-form-series',
+    discipline: 'video',
+    family: 'video-editing',
+    service: 'short-form',
+    demo: 'short-form-video',
+    title: { en: 'Short-form video series', sr: 'Serija kratkih videa' },
+    tagline: { en: 'Describe a reel, get a shot-by-shot plan', sr: 'Opišite video, dobijte plan kadar po kadar' },
+    intro: {
+      en: 'Describe the video you want, or a reel you liked and why. The assistant drafts the hook, a shot-by-shot plan with timings and the captions. Then a video editor does the real edit.',
+      sr: 'Opišite video koji želite, ili reel koji vam se dopao i zašto. Asistent predlaže početak koji zadržava pažnju, plan kadrova sa trajanjem i titlove. Pravu montažu posle radi video montažer.',
+    },
+    ideas: [
+      { en: 'A 20-second reel for a new menu item at our restaurant.', sr: 'Reel od 20 sekundi za novo jelo u našem restoranu.' },
+      { en: 'Weekly tips from our gym trainer, filmed on a phone.', sr: 'Nedeljni saveti našeg trenera, snimljeni telefonom.' },
+    ],
+  },
+  {
+    slug: 'long-form-series',
+    discipline: 'video',
+    family: 'video-editing',
+    service: 'long-form',
+    demo: 'short-form-video',
+    title: { en: 'Long-form video and podcasts', sr: 'Duži video i podkasti' },
+    tagline: { en: 'Describe an episode, get its structure', sr: 'Opišite epizodu, dobijte njenu strukturu' },
+    intro: {
+      en: 'Describe the YouTube video, podcast or interview you have in mind. The assistant drafts the structure with timings: intro, segments and where graphics go. A long-form editor takes it from there.',
+      sr: 'Opišite YouTube video, podkast ili intervju koji imate na umu. Asistent predlaže strukturu sa vremenima: uvod, segmente i gde idu grafike. Dalje preuzima montažer za duže formate.',
+    },
+    ideas: [
+      { en: 'A weekly 30-minute podcast with two hosts, filmed with two cameras.', sr: 'Nedeljni podkast od 30 minuta sa dva voditelja, sniman sa dve kamere.' },
+      { en: 'A 12-minute YouTube review of the products we sell.', sr: 'YouTube recenzija od 12 minuta za proizvode koje prodajemo.' },
+    ],
+    demoNote:
+      'This is LONG-FORM video (YouTube, podcast, interview, 5–60 minutes), not a reel. Treat each "shot" as a segment of the episode: start and end in seconds across the whole length, the visual as what is on screen (cameras, b-roll, graphics), on-screen text as lower thirds or chapter titles, audio as who speaks or music. Use 6–10 segments. Platform is where it is published; the hook is the first line that keeps people watching.',
+  },
+  {
+    slug: 'ai-video',
+    discipline: 'video',
+    family: 'video-editing',
+    service: 'ai-video',
+    demo: 'short-form-video',
+    title: { en: 'AI video generation', sr: 'AI generisanje videa' },
+    tagline: { en: 'Describe a video, see the AI storyboard', sr: 'Opišite video, vidite AI plan kadrova' },
+    intro: {
+      en: 'No footage? Describe the video and the assistant drafts an AI storyboard: what each generated scene shows, the voice-over and captions. Our AI video creator then generates it and an editor finishes it.',
+      sr: 'Nemate snimke? Opišite video i asistent pravi plan za AI: šta prikazuje svaka generisana scena, naracija i titlovi. Posle toga ga naš kreator AI videa generiše, a montažer dovršava.',
+    },
+    ideas: [
+      { en: 'A 30-second ad for our app, without filming anything.', sr: 'Reklama od 30 sekundi za našu aplikaciju, bez ikakvog snimanja.' },
+      { en: 'Our existing product video, dubbed into English and German.', sr: 'Naš postojeći video o proizvodu, sinhronizovan na engleski i nemački.' },
+    ],
+    demoNote:
+      'This video will be GENERATED WITH AI, not filmed. For each shot, the visual is a clear description of the scene to generate (subject, setting, camera movement, style); audio is the AI voice-over line or music. footageNeeded lists what the client should send instead of filming: logo, product photos, brand colours, reference videos. Never suggest generating a real, identifiable person without their written consent, and never imitate a specific film, brand or artist.',
+  },
+  {
+    slug: 'product-photography',
+    discipline: 'photo',
+    family: 'photography',
+    service: 'product',
+    demo: 'photo-shoot',
+    title: { en: 'Product photography', sr: 'Fotografija proizvoda' },
+    tagline: { en: 'Plan your shoot in a minute', sr: 'Isplanirajte snimanje za minut' },
+    intro: {
+      en: 'Tell us how many products, which shots and where the photos will be used. You see the shoot plan as you answer, and the photographer reads it before your call.',
+      sr: 'Recite nam koliko proizvoda, kakve kadrove i gde će se fotografije koristiti. Plan snimanja vidite dok odgovarate, a fotograf ga čita pre razgovora.',
+    },
+    ideas: [
+      { en: '30 handmade candles for our online shop.', sr: '30 ručno rađenih sveća za našu onlajn prodavnicu.' },
+      { en: 'A new cosmetics line, catalogue and a few styled shots.', sr: 'Nova linija kozmetike, katalog i nekoliko stilizovanih fotografija.' },
+    ],
+    gallery: photos({ en: 'Product photography', sr: 'Fotografija proizvoda' }),
+  },
+  {
+    slug: 'brand-photography',
+    discipline: 'photo',
+    family: 'photography',
+    service: 'brand-business',
+    demo: 'photo-shoot',
+    title: { en: 'Brand photography', sr: 'Brend fotografija' },
+    tagline: { en: 'Plan your team and space shoot', sr: 'Isplanirajte snimanje tima i prostora' },
+    intro: {
+      en: 'Tell us about your team and space: the people, where you work and the work itself. You see the shoot plan as you answer, and the photographer reads it before your call.',
+      sr: 'Recite nam nešto o timu i prostoru: ko radi kod vas, gde radite i šta radite. Plan snimanja vidite dok odgovarate, a fotograf ga čita pre razgovora.',
+    },
+    ideas: [
+      { en: 'Team photos and office shots for our new website, 8 people.', sr: 'Fotografije tima i kancelarije za novi sajt, 8 osoba.' },
+    ],
+  },
+  {
+    slug: 'portrait-session',
+    discipline: 'photo',
+    family: 'photography',
+    service: 'portraits',
+    demo: 'photo-shoot',
+    title: { en: 'Portrait session', sr: 'Portretno snimanje' },
+    tagline: { en: 'Plan your portrait session', sr: 'Isplanirajte portretno snimanje' },
+    intro: {
+      en: 'Tell us what the portraits are for and where you would like them taken. You see the plan as you answer, and the photographer refines it with you on the call.',
+      sr: 'Recite nam za šta su vam portreti i gde biste želeli da se snima. Plan vidite dok odgovarate, a fotograf ga doteruje sa vama na razgovoru.',
+    },
+    ideas: [
+      { en: 'New portraits for my LinkedIn and personal website.', sr: 'Novi portreti za LinkedIn i lični sajt.' },
+    ],
+  },
+];

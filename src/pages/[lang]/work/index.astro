@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/Base.astro';
+import WorkArt from '../../../components/WorkArt.astro';
+import BookBand from '../../../components/BookBand.astro';
+import { href, langPaths, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { families } from '../../../data/services';
+import { work } from '../../../data/work';
+import SideNav from '../../../components/SideNav.astro';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const groups = families.map((f) => ({ f, items: work.filter((w) => w.family === f.slug) })).filter((g) => g.items.length);
+---
+
+<Base lang={lang} title={t.work.title} description={t.work.lede}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.work.title}</h1>
+    <p class="lede">{t.work.lede}</p>
+  </div>
+  <div class="wrap with-nav">
+    <SideNav
+      label={t.work.title}
+      items={groups.map(({ f, items }) => ({ id: `w-${f.slug}`, label: f.name[lang], children: items.map((w) => ({ id: w.slug, label: w.title[lang] })) }))}
+    />
+    <div class="with-nav-main">
+      {
+        groups.map(({ f, items }) => (
+          <section class="work-area" id={`w-${f.slug}`}>
+            <h2>{f.name[lang]}</h2>
+            <p class="muted">{f.short[lang]}</p>
+            <div class="work-grid work-grid-3">
+              {items.map((w) => (
+                <a class="work-item" id={w.slug} href={href(lang, `work/${w.slug}`)}>
+                  <WorkArt slug={w.slug} kind={w.discipline} />
+                  <h3>{w.title[lang]}</h3>
+                  <p>{w.tagline[lang]}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+      <p class="muted small" style="margin-top:2rem">{t.work.realProjects}</p>
+    </div>
+  </div>
+  <BookBand lang={lang} />
+</Base>
+

@@ -1,0 +1,168 @@
+---
+/**
+ * Problem discovery: five short questions that help visitors notice what they repeat
+ * in their day, then write the description into the demo's idea field for them.
+ * The logic is in src/scripts/discovery.ts; the questions in src/data/discovery.ts.
+ */
+import { places, tasks, frequencies, durations, sources, outcomes } from '../data/discovery';
+import { work } from '../data/work';
+import { href, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const d = ui[lang].demo.disc;
+const demoName = Object.fromEntries(work.map((w) => [w.slug, { name: w.title[lang], url: href(lang, `work/${w.slug}`) }]));
+const data = {
+  slug,
+  demos: demoName,
+  t: d,
+  places: places.map((p) => ({ id: p.id, says: p.says[lang] })),
+  tasks: Object.fromEntries(Object.entries(tasks).map(([k, list]) => [k, list.map((x) => ({ id: x.id, label: x.label[lang], demo: x.demo }))])),
+  frequencies: frequencies.map((f) => ({ id: f.id, label: f.label[lang], perMonth: f.perMonth })),
+  durations: durations.map((f) => ({ id: f.id, label: f.label[lang], minutes: f.minutes })),
+  sources: sources.map((s) => ({ id: s.id, label: s.label[lang] })),
+  outcomes: outcomes.map((o) => ({ id: o.id, says: o.says[lang] })),
+};
+const id = `disc-${slug}`;
+---
+
+<div class="disc" data-disc>
+  <div class="disc-intro" data-disc-intro>
+    <div>
+      <p class="disc-h">{d.h}</p>
+      <p class="muted small">{d.p}</p>
+    </div>
+    <div class="disc-intro-actions">
+      <button class="btn btn-primary" type="button" data-disc-start>{d.start}</button>
+      <button class="btn btn-ghost" type="button" data-disc-skip>{d.skip}</button>
+    </div>
+  </div>
+
+  <div class="disc-panel" data-disc-panel hidden>
+    <div class="disc-progress" aria-hidden="true"><span data-disc-bar></span></div>
+    <p class="disc-count muted small" data-disc-count></p>
+
+    <!-- 1: where -->
+    <fieldset class="disc-step" data-disc-step="1">
+      <legend class="disc-q">{d.q1}</legend>
+      <div class="disc-options">
+        {
+          places.map((p) => (
+            <label class="disc-opt">
+              <input type="radio" name={`${id}-place`} value={p.id} data-hint={p.detailHint[lang]} />
+              <span>{p.label[lang]}</span>
+            </label>
+          ))
+        }
+      </div>
+      <label class="disc-field">
+        <span>{d.detail}</span>
+        <input type="text" maxlength="120" data-disc-detail />
+      </label>
+    </fieldset>
+
+    <!-- 2: what is repeated -->
+    <fieldset class="disc-step" data-disc-step="2" hidden>
+      <legend class="disc-q">{d.q2}</legend>
+      <p class="muted small">{d.q2hint}</p>
+      {
+        Object.entries(tasks).map(([place, list]) => (
+          <div class="disc-options disc-options-wide" data-disc-tasks={place} hidden>
+            {list.map((x) => (
+              <label class="disc-opt">
+                <input type="checkbox" value={x.id} />
+                <span>{x.label[lang].charAt(0).toUpperCase() + x.label[lang].slice(1)}</span>
+              </label>
+            ))}
+          </div>
+        ))
+      }
+      <label class="disc-field">
+        <span>{d.other}</span>
+        <input type="text" maxlength="120" placeholder={d.otherHint} data-disc-other />
+      </label>
+    </fieldset>
+
+    <!-- 3: the biggest one, how often, how long -->
+    <fieldset class="disc-step" data-disc-step="3" hidden>
+      <legend class="disc-q">{d.q3}</legend>
+      <div class="disc-options disc-options-wide" data-disc-main></div>
+      <div class="disc-split">
+        <div>
+          <p class="disc-sub">{d.often}</p>
+          <div class="disc-options">
+            {
+              frequencies.map((f) => (
+                <label class="disc-opt disc-opt-sm">
+                  <input type="radio" name={`${id}-often`} value={f.id} />
+                  <span>{f.label[lang]}</span>
+                </label>
+              ))
+            }
+          </div>
+        </div>
+        <div>
+          <p class="disc-sub">{d.long}</p>
+          <div class="disc-options">
+            {
+              durations.map((f) => (
+                <label class="disc-opt disc-opt-sm">
+                  <input type="radio" name={`${id}-long`} value={f.id} />
+                  <span>{f.label[lang]}</span>
+                </label>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+      <p class="disc-estimate" data-disc-estimate aria-live="polite" hidden></p>
+    </fieldset>
+
+    <!-- 4: where the information lives -->
+    <fieldset class="disc-step" data-disc-step="4" hidden>
+      <legend class="disc-q">{d.q4}</legend>
+      <div class="disc-options">
+        {
+          sources.map((s) => (
+            <label class="disc-opt">
+              <input type="checkbox" value={s.id} data-label={s.label[lang]} />
+              <span>{s.label[lang].charAt(0).toUpperCase() + s.label[lang].slice(1)}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <!-- 5: what good looks like -->
+    <fieldset class="disc-step" data-disc-step="5" hidden>
+      <legend class="disc-q">{d.q5}</legend>
+      <div class="disc-options">
+        {
+          outcomes.map((o) => (
+            <label class="disc-opt">
+              <input type="radio" name={`${id}-outcome`} value={o.id} />
+              <span>{o.label[lang]}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <p class="disc-error" data-disc-error role="alert" hidden></p>
+    <div class="disc-nav">
+      <button class="btn btn-ghost" type="button" data-disc-back hidden>{d.back}</button>
+      <button class="btn btn-primary" type="button" data-disc-next>{d.next}</button>
+    </div>
+  </div>
+
+  <div class="disc-ready notice" data-disc-ready hidden>
+    <p>{d.ready}</p>
+    <p data-disc-fits hidden>{d.fits} <a href="#" data-disc-fits-link></a></p>
+    <button class="link-btn" type="button" data-disc-again>{d.again}</button>
+  </div>
+
+  <script type="application/json" data-disc-config set:html={JSON.stringify(data)} />
+</div>

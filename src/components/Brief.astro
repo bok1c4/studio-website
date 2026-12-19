@@ -1,0 +1,297 @@
+---
+/**
+ * Creative brief for design and photography work pages: questions on the left,
+ * a live moodboard or shoot plan on the right. No AI call; the brief is handed
+ * to the booking form. Questions: src/data/briefs.ts. Logic: src/scripts/brief.ts.
+ */
+import {
+  briefFor,
+  deliverables,
+  sliders,
+  palettes,
+  haves,
+  shootTypes,
+  shootStyle,
+  locations,
+  usages,
+  prepare,
+  deadlines,
+} from '../data/briefs';
+import { families } from '../data/services';
+import PriceLine from './PriceLine.astro';
+import { href, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  slug: string;
+  family: string;
+  lang: Lang;
+}
+const { slug, family, lang } = Astro.props;
+const t = ui[lang].demo.brief;
+const { kind, preset } = briefFor[slug];
+const id = (x: string) => `br-${slug}-${x}`;
+const photoServices = families.find((f) => f.slug === 'photography')?.services ?? [];
+const L = (o: { en: string; sr: string }) => o[lang];
+const config = {
+  kind,
+  family,
+  bookUrl: href(lang, 'book'),
+  t,
+  deliverables: Object.fromEntries(deliverables.map((d) => [d.id, L(d.label)])),
+  sliders: sliders.map((s) => ({ id: s.id, left: L(s.left), right: L(s.right) })),
+  palettes: Object.fromEntries(palettes.map((p) => [p.id, { label: L(p.label), colors: p.colors }])),
+  haves: Object.fromEntries(haves.map((h) => [h.id, L(h.label)])),
+  deadlines: Object.fromEntries(deadlines.map((d) => [d.id, L(d.label)])),
+  types: Object.fromEntries(shootTypes.map((s) => [s.id, { label: L(s.label), unit: L(s.countUnit), countLabel: L(s.countLabel), count: s.count }])),
+  styles: Object.fromEntries(Object.entries(shootStyle).flatMap(([, list]) => list.map((c) => [c.id, L(c.label)]))),
+  locations: Object.fromEntries(locations.map((l) => [l.id, L(l.label)])),
+  usages: Object.fromEntries(usages.map((u) => [u.id, { label: L(u.label), format: L(u.format) }])),
+  prepare: Object.fromEntries(Object.entries(prepare).map(([k, list]) => [k, list.map(L)])),
+};
+const startType = kind === 'photo' ? shootTypes.find((s) => s.id === preset[0]) ?? shootTypes[0] : null;
+---
+
+<section class="brief" data-brief aria-labelledby={id('h')}>
+  <div class="brief-head">
+    <h2 id={id('h')}>{kind === 'design' ? t.dH : t.pH}</h2>
+    <p class="muted">{kind === 'design' ? t.dP : t.pP}</p>
+  </div>
+
+  <div class="brief-grid">
+    <form class="brief-form" data-brief-form novalidate>
+      {
+        kind === 'design' ? (
+          <>
+            <fieldset class="bq">
+              <legend>{t.qMake}</legend>
+              <div class="bq-opts">
+                {deliverables.map((d) => (
+                  <label class="bopt">
+                    <input type="checkbox" name="make" value={d.id} checked={preset.includes(d.id)} />
+                    <span>{L(d.label)}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="bq bq-fields">
+              <label class="bfield">
+                <span>{t.qName}</span>
+                <input type="text" name="name" maxlength="60" autocomplete="organization" />
+              </label>
+              <label class="bfield">
+                <span>{t.qWhat}</span>
+                <input type="text" name="what" maxlength="160" />
+              </label>
+              <label class="bfield">
+                <span>{t.qWho}</span>
+                <input type="text" name="who" maxlength="160" />
+              </label>
+            </div>
+
+            <fieldset class="bq">
+              <legend>{t.qCharacter}</legend>
+              <div class="bq-sliders">
+                {sliders.map((s) => (
+                  <label class="bslider">
+                    <span class="bslider-ends">
+                      <span>{L(s.left)}</span>
+                      <span>{L(s.right)}</span>
+                    </span>
+                    <input type="range" name={s.id} min="0" max="4" step="1" value="2" aria-label={`${L(s.left)} – ${L(s.right)}`} />
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="bq">
+              <legend>{t.qColors}</legend>
+              <p class="muted small">{t.qColorsHint}</p>
+              <div class="bq-palettes">
+                {palettes.map((p) => (
+                  <label class="bpal">
+                    <input type="checkbox" name="palette" value={p.id} />
+                    <span class="bpal-sw" aria-hidden="true">
+                      {p.colors.map((c) => (
+                        <i style={`background:${c}`} />
+                      ))}
+                    </span>
+                    <span>{L(p.label)}</span>
+                  </label>
+                ))}
+              </div>
+              <label class="bfield">
+                <span>{t.qAvoid}</span>
+                <input type="text" name="avoid" maxlength="120" />
+              </label>
+            </fieldset>
+
+            <fieldset class="bq">
+              <legend>{t.qHave}</legend>
+              <div class="bq-opts">
+                {haves.map((h) => (
+                  <label class="bopt">
+                    <input type="checkbox" name="have" value={h.id} />
+                    <span>{L(h.label)}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <label class="bq bfield">
+              <span>{t.qRefs}</span>
+              <textarea name="refs" rows="3" maxlength="1000" />
+            </label>
+          </>
+        ) : (
+          <>
+            <fieldset class="bq">
+              <legend>{t.qType}</legend>
+              <div class="bq-opts">
+                {shootTypes.map((s) => (
+                  <label class="bopt">
+                    <input type="radio" name="type" value={s.id} checked={s.id === startType!.id} />
+                    <span>{L(s.label)}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="bq bq-fields">
+              <label class="bfield bfield-num">
+                <span data-count-label>{L(startType!.countLabel)}</span>
+                <input type="number" name="count" min="1" max="500" value={startType!.count} inputmode="numeric" />
+              </label>
+            </div>
+
+            <fieldset class="bq">
+              <legend>{t.qStyle}</legend>
+              {Object.entries(shootStyle).map(([type, list]) => (
+                <div class="bq-opts" data-style-for={type} hidden={type !== startType!.id}>
+                  {list.map((c, i) => (
+                    <label class="bopt">
+                      <input type="checkbox" name="style" value={c.id} checked={i === 0} />
+                      <span>{L(c.label)}</span>
+                    </label>
+                  ))}
+                </div>
+              ))}
+            </fieldset>
+
+            <fieldset class="bq">
+              <legend>{t.qWhere}</legend>
+              <div class="bq-opts">
+                {locations.map((l, i) => (
+                  <label class="bopt">
+                    <input type="radio" name="where" value={l.id} checked={i === 0} />
+                    <span>{L(l.label)}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="bq">
+              <legend>{t.qUse}</legend>
+              <div class="bq-opts">
+                {usages.map((u) => (
+                  <label class="bopt">
+                    <input type="checkbox" name="use" value={u.id} />
+                    <span>{L(u.label)}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <label class="bq bfield">
+              <span>{t.qRefsPhoto}</span>
+              <textarea name="refs" rows="3" maxlength="1000" />
+            </label>
+          </>
+        )
+      }
+
+      <fieldset class="bq">
+        <legend>{t.qWhen}</legend>
+        <div class="bq-opts">
+          {deadlines.map((d, i) => (
+            <label class="bopt">
+              <input type="radio" name="when" value={d.id} checked={i === 0} />
+              <span>{L(d.label)}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="brief-preview" aria-label={t.preview}>
+      <p class="brief-preview-label">{t.preview}</p>
+      {
+        kind === 'design' ? (
+          <div class="mood" data-mood>
+            <div class="mood-mark">
+              <span class="mood-symbol" data-mood-symbol aria-hidden="true">
+                S
+              </span>
+              <span class="mood-name" data-mood-name>
+                {t.namePh}
+              </span>
+            </div>
+            <p class="mood-what" data-mood-what />
+            <div class="mood-swatches" data-mood-swatches />
+            <div class="mood-type" data-mood-type>
+              <span class="mood-aa">Aa</span>
+              <span class="mood-sample">Bb Cc Dd Ee 123</span>
+            </div>
+            <div class="mood-bars" data-mood-bars />
+            <div class="mood-list">
+              <p class="mood-list-h">{t.making}</p>
+              <ul data-mood-make />
+            </div>
+            <p class="muted small">{t.draftNote}</p>
+          </div>
+        ) : (
+          <div class="plan" data-plan>
+            <p class="plan-type" data-plan-type />
+            <p class="plan-where" data-plan-where />
+            <div class="plan-block">
+              <p class="plan-h">{t.shots}</p>
+              <ul data-plan-shots />
+            </div>
+            <div class="plan-block" data-plan-formats-wrap>
+              <p class="plan-h">{t.formats}</p>
+              <ul data-plan-formats />
+            </div>
+            <div class="plan-block">
+              <p class="plan-h">{t.prepare}</p>
+              <ul data-plan-prepare />
+            </div>
+            <div class="plan-block plan-service">
+              <p class="plan-h">{t.service}</p>
+              {photoServices.map((s) => (
+                <p class="plan-price" data-price-for={shootTypes.find((x) => x.service === s.slug)?.id ?? ''} hidden>
+                  <span>{L(s.name)}</span>
+                  <PriceLine price={s.price} lang={lang} />
+                </p>
+              ))}
+            </div>
+            <p class="plan-consent" data-plan-consent hidden>
+              {t.consent}
+            </p>
+          </div>
+        )
+      }
+      <a class="btn btn-primary brief-send" href={`${href(lang, 'book')}?service=${family}`} data-brief-send>
+        {t.send}
+      </a>
+      <p class="muted small">{t.sendNote}</p>
+    </aside>
+  </div>
+
+  <script type="application/json" data-brief-config set:html={JSON.stringify(config)} />
+</section>
+
+<script>
+  import { mountBrief } from '../scripts/brief';
+  document.querySelectorAll<HTMLElement>('[data-brief]').forEach(mountBrief);
+</script>

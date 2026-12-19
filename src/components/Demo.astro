@@ -1,0 +1,115 @@
+---
+import type { WorkItem } from '../data/work';
+import { href, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { samples, samplesBySlug, sampleQuestions } from '../demos/samples';
+import { guides } from '../data/guides';
+import { discoverySlugs } from '../data/discovery';
+import Discovery from './Discovery.astro';
+import { work } from '../data/work';
+import { families } from '../data/services';
+import { tech } from '../data/tech';
+import * as icons from 'simple-icons';
+
+interface Props {
+  item: WorkItem;
+  lang: Lang;
+}
+const { item, lang } = Astro.props;
+const t = ui[lang];
+const guide = guides[item.slug] ?? [];
+const discovery = discoverySlugs.has(item.slug);
+const betterOf = (slug?: string) => {
+  const w = slug ? work.find((x) => x.slug === slug) : undefined;
+  return w ? { url: href(lang, `work/${w.slug}`), name: w.title[lang] } : null;
+};
+// Logos for the technical stack in a lab concept (only that page needs them).
+const techLogos =
+  item.demo === 'blueprint'
+    ? Object.fromEntries(
+        Object.entries(tech).map(([id, x]) => {
+          const key = x.icon ? `si${x.icon.charAt(0).toUpperCase()}${x.icon.slice(1)}` : '';
+          const icon = key ? (icons as Record<string, { path: string; hex: string } | undefined>)[key] : undefined;
+          return [id, { n: typeof x.name === 'string' ? x.name : x.name[lang], p: icon?.path, c: icon?.hex }];
+        }),
+      )
+    : undefined;
+const config = {
+  kind: item.demo,
+  lang,
+  family: item.family,
+  bookUrl: href(lang, 'book'),
+  techLogos,
+  t: { ...t.demo, serviceName: Object.fromEntries(families.flatMap((f) => f.services.map((s) => [s.slug, s.name[lang]]))) },
+  slug: item.slug,
+  sample: samplesBySlug[item.slug] ?? samples[item.demo],
+  sampleQuestions,
+};
+---
+
+<section class="demo" data-demo aria-labelledby={`demo-h-${item.slug}`}>
+  <form class="demo-form" data-demo-brief novalidate>
+    <h2 id={`demo-h-${item.slug}`}>{t.demo.h}</h2>
+    {discovery && <Discovery lang={lang} slug={item.slug} />}
+    {
+      guide.length > 0 && (
+        <details class="guide" data-guide open={!discovery}>
+          <summary class="guide-q" id={`guide-q-${item.slug}`}>{discovery ? t.demo.disc.examples : t.demo.guideQ}</summary>
+          <div class="guide-cats" role="group" aria-labelledby={`guide-q-${item.slug}`}>
+            {guide.map((cat, i) => (
+              <button class="chip" type="button" data-cat={i} aria-pressed="false">
+                {cat.label[lang]}
+              </button>
+            ))}
+          </div>
+          {guide.map((cat, i) => (
+            <div class="guide-sits" data-sits={i} hidden>
+              {cat.situations.map((sit) => {
+                const better = betterOf(sit.better);
+                return (
+                  <button
+                    class="guide-sit"
+                    type="button"
+                    data-fill={sit.fill[lang]}
+                    data-better-url={better?.url}
+                    data-better-name={better?.name}
+                  >
+                    {sit.label[lang]}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+          <p class="guide-better notice" data-better hidden>
+            {t.demo.betterFit} <a data-better-link href="#"></a>
+          </p>
+        </details>
+      )
+    }
+    <label class={guide.length ? 'guide-label' : 'visually-hidden'} for={`demo-in-${item.slug}`}>{discovery ? t.demo.disc.yours : guide.length ? t.demo.guideEdit : t.demo.h}</label>
+    <textarea id={`demo-in-${item.slug}`} name="brief" rows="5" maxlength={item.demo === 'blueprint' ? 3000 : 1500} placeholder={t.demo.placeholder} required></textarea>
+    <p class="char-count" data-brief-count aria-live="polite"></p>
+    {
+      guide.length === 0 && (
+        <div class="demo-ideas">
+          <span class="muted small">{t.demo.ideasLabel}</span>
+          {item.ideas.map((idea) => <button class="chip" type="button" data-idea={idea[lang]}>{idea[lang]}</button>)}
+        </div>
+      )
+    }
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{t.demo.start}</button>
+    </div>
+  </form>
+
+  <div class="demo-status" data-demo-status role="status" aria-live="polite" hidden></div>
+  <div class="demo-questions" data-demo-questions hidden></div>
+  <div class="demo-result" data-demo-result hidden></div>
+
+  <script type="application/json" data-demo-config set:html={JSON.stringify(config)} />
+</section>
+
+<script>
+  import { mountDemo } from '../demos/client';
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach(mountDemo);
+</script>

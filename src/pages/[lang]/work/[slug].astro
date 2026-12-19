@@ -1,0 +1,92 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Plate from '../../../components/Plate.astro';
+import Demo from '../../../components/Demo.astro';
+import Brief from '../../../components/Brief.astro';
+import { briefFor } from '../../../data/briefs';
+import PersonCard from '../../../components/PersonCard.astro';
+import PriceLine from '../../../components/PriceLine.astro';
+import CallBlock from '../../../components/CallBlock.astro';
+import { href, langs, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { families } from '../../../data/services';
+import { work } from '../../../data/work';
+import { people, teamFor } from '../../../data/people';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => work.map((w) => ({ params: { lang, slug: w.slug } })));
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const item = work.find((w) => w.slug === Astro.params.slug)!;
+const family = families.find((f) => f.slug === item.family)!;
+const service = family.services.find((s) => s.slug === item.service)!;
+const team = teamFor(family.slug);
+const brief = Boolean(briefFor[item.slug]);
+---
+
+<Base lang={lang} title={item.title[lang]} description={item.intro[lang]}>
+  <div class="wrap page-head">
+    <ol class="crumbs">
+      <li><a href={href(lang, 'work')}>{t.work.title}</a></li>
+      <li aria-current="page">{item.title[lang]}</li>
+    </ol>
+    <h1 class="h1-page">{item.title[lang]}</h1>
+    <p class="lede">{item.intro[lang]}</p>
+  </div>
+
+  {
+    brief ? (
+      <div class="wrap section-tight">
+        <Brief slug={item.slug} family={family.slug} lang={lang} />
+      </div>
+    ) : (
+      <div class="wrap section-tight detail">
+        <div class="detail-main">
+          <Demo item={item} lang={lang} />
+        </div>
+        <aside class="pricebox">
+          <p class="muted small">{t.work.service}</p>
+          <p class="amount" style="font-size:1.75rem">{service.name[lang]}</p>
+          <p style="margin-top:0.5rem"><PriceLine price={service.price} lang={lang} /></p>
+          <dl>
+            <dt>{t.services.deliveredBy}</dt>
+            <dd>{family.deliveredBy[lang]}</dd>
+          </dl>
+          <a class="btn btn-ghost" href={href(lang, `services/${family.slug}/${service.slug}`)}>{t.services.view}</a>
+        </aside>
+      </div>
+    )
+  }
+
+  {
+    item.gallery && (
+      <section class="wrap section-tight" aria-label={t.work.gallery}>
+        <div class="gallery">
+          {item.gallery.map((photo) =>
+            photo.src ? (
+              <img src={photo.src} alt={photo.alt[lang]} loading="lazy" />
+            ) : (
+              <Plate kind="photo" slot label={t.work.placeholderPhoto} />
+            ),
+          )}
+        </div>
+        <p class="muted small" style="margin-top:0.75rem">{t.work.galleryNote}</p>
+      </section>
+    )
+  }
+
+
+  <section class="wrap section-tight">
+    <div class="head">
+      <div class="head-text">
+        <h2>{item.gallery ? t.work.photographer : t.services.who}</h2>
+        <p>{t.team.lede}</p>
+      </div>
+    </div>
+    <ul class="people" style="grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))">
+      {team.map((p) => <PersonCard person={p} lang={lang} />)}
+    </ul>
+  </section>
+  <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} />
+</Base>
