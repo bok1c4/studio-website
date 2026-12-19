@@ -34,7 +34,6 @@ Object.assign(process.env, {
   PAY_IBAN: 'RS35 1600 0000 0001 2345 67',
   PAY_SWIFT: 'TESTRSBG',
   PAY_PAYPAL_ME: 'testkibnet',
-  PAY_CASH_ENABLED: 'false',
   BTCPAY_URL: 'https://btcpay.test',
   BTCPAY_STORE_ID: 'store1',
   BTCPAY_API_KEY: 'test-key-not-real',
@@ -94,7 +93,7 @@ const interact = (body, { sign = true, age = 0 } = {}) => {
 const command = (name, options) => ({ type: 2, guild_id: GUILD, channel: { id: THREAD, type: 11 }, channel_id: THREAD, data: { name, options } });
 
 try {
-  // 1. Private person, dinars: IPS QR, no cash while it is off, no PayPal for RSD.
+  // 1. Private person, dinars: IPS QR and crypto; no cash, no PayPal for RSD.
   const person = createInvoice({ number: '2026-014', amount: 24000, currency: 'RSD', client: 'person', purpose: 'Izrada sajta', lang: 'sr' });
   let r = await page(person.id);
   assert.equal(r.status, 200);
@@ -105,19 +104,16 @@ try {
   assert.doesNotMatch(r.html, /Gotovina/);
   assert.doesNotMatch(r.html, /paypal\.me/);
   assert.match(r.html, /Kripto/);
-  passed('person in RSD: IPS QR, account, crypto; no cash while off, no PayPal');
+  passed('person in RSD: IPS QR, account, crypto; no cash, no PayPal');
 
-  // 2. Cash switched on: shown for a private person in dinars, never for a business.
-  process.env.PAY_CASH_ENABLED = 'true';
-  assert.match((await page(person.id)).html, /Gotovina/);
+  // 2. Business in euros: IBAN and PayPal, no IPS QR, no cash.
   const firm = createInvoice({ number: 'INV-7', amount: 950, currency: 'EUR', client: 'business', lang: 'en' });
   r = await page(firm.id);
   assert.doesNotMatch(r.html, /Cash/);
   assert.match(r.html, /RS35 1600/);
   assert.match(r.html, /paypal\.me\/testkibnet\/950\.00EUR/);
   assert.doesNotMatch(r.html, /Scan the code/);
-  process.env.PAY_CASH_ENABLED = 'false';
-  passed('cash only for private persons in dinars; business in EUR gets IBAN and PayPal, no IPS');
+  passed('business in EUR gets IBAN and PayPal, no IPS, no cash');
 
   // 3. Unknown or malformed ids.
   assert.equal((await page('x'.repeat(22))).status, 404);

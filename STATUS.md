@@ -30,7 +30,7 @@ Last updated: 2026-12-19. Version: v0.1.0 (first full draft, not deployed).
 8. Prices confirmed (with or without VAT), then `approved: true` per service.
 9. Consultants on the site from day one, each with written consent (see "Adding a consultant").
 10. SimpleX and XMPP addresses (`src/data/channels.ts`), the Discord community invite.
-11. Payments (docs/PAYMENTS.md): ask the accountant about fiscal receipts for private persons, crypto in the KPO book and the IPS payment code; then fill in `PAY_*` in `.env`. Set `PAY_CASH_ENABLED=true` only after fiscalization is registered. Once the site is on the domain: Discord interactions URL and `npm run discord-commands`; BTCPay store, API key and webhook.
+11. Payments (docs/PAYMENTS.md): ask the accountant about fiscal receipts for private persons, crypto in the KPO book and the IPS payment code; then fill in `PAY_*` in `.env`. Once the site is on the domain: Discord interactions URL and `npm run discord-commands`; BTCPay store, API key and webhook.
 
 ## Timeline to launch
 

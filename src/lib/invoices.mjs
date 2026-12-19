@@ -22,7 +22,7 @@ if (fs.existsSync('.env')) {
 const ID = /^[A-Za-z0-9_-]{22}$/;
 export const CURRENCIES = ['RSD', 'EUR'];
 export const CLIENTS = ['person', 'business'];
-export const METHODS = ['bank', 'cash', 'crypto', 'paypal'];
+export const METHODS = ['bank', 'crypto', 'paypal'];
 
 export const payDir = () => path.resolve(process.env.PAY_DIR || 'data/invoices');
 const file = (id) => path.join(payDir(), `${id}.json`);

@@ -56,7 +56,7 @@ const commands = [
     description: 'Označi otvorene fakture u ovoj temi kao plaćene',
     default_member_permissions: MANAGE_THREADS,
     options: [
-      { type: STRING, name: 'nacin', description: 'Kako je plaćeno', required: true, choices: choices({ bank: 'Uplata na račun', cash: 'Gotovina', crypto: 'Kripto', paypal: 'PayPal' }) },
+      { type: STRING, name: 'nacin', description: 'Kako je plaćeno', required: true, choices: choices({ bank: 'Uplata na račun', crypto: 'Kripto', paypal: 'PayPal' }) },
       { type: STRING, name: 'broj', description: 'Samo ova faktura (inače sve otvorene u temi)', required: false, max_length: 30 },
     ],
   },

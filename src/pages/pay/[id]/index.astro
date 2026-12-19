@@ -3,7 +3,7 @@
  * The payment page for one invoice, reached only through its link
  * (/pay/<id>/). Shows the methods that are set up and allowed for this
  * client: IPS QR in dinars, transfer from abroad, crypto via BTCPay,
- * PayPal in euros, and cash for private persons once it is switched on.
+ * and PayPal in euros.
  */
 import QRCode from 'qrcode';
 import Base from '../../../layouts/Base.astro';
@@ -96,12 +96,6 @@ const paidOn = inv.paid?.at ? new Date(inv.paid.at).toLocaleDateString(locale, {
               <h2>{t.paypalH}</h2>
               <p>{t.paypalP}</p>
               <a class="btn btn-primary" href={`https://paypal.me/${m.paypalMe}/${inv.amount.toFixed(2)}EUR`} rel="noopener noreferrer">{t.paypalBtn}</a>
-            </section>
-          )}
-          {show.cash && (
-            <section class="pay-card">
-              <h2>{t.cashH}</h2>
-              <p>{t.cashP}</p>
             </section>
           )}
           {!any && <p class="notice">{t.none}</p>}

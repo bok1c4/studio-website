@@ -21,7 +21,6 @@ export interface PayMethods {
   swift?: string;
   bank?: string;
   paypalMe?: string;
-  cash: boolean;
   btcpay?: { url: string; storeId: string; apiKey: string };
 }
 
@@ -49,7 +48,6 @@ export function payMethods(): PayMethods {
     swift: env('PAY_SWIFT')?.toUpperCase(),
     bank: env('PAY_BANK'),
     paypalMe: env('PAY_PAYPAL_ME')?.replace(/^https?:\/\/(www\.)?paypal\.me\//, '').replace(/[^A-Za-z0-9]/g, ''),
-    cash: env('PAY_CASH_ENABLED') === 'true',
     btcpay: bp.url && bp.storeId && bp.apiKey ? { url: bp.url.replace(/\/+$/, ''), storeId: bp.storeId, apiKey: bp.apiKey } : undefined,
   };
 }
@@ -82,8 +80,6 @@ export function methodsFor(inv: { currency: string; client: string }, m: PayMeth
   return {
     ips: inv.currency === 'RSD' && !!m.accountRsd && !!m.recipient,
     foreign: !!m.iban && !!m.swift && !!m.recipient,
-    // Cash only from private persons and only in dinars, once fiscal receipts are set up.
-    cash: m.cash && inv.client === 'person' && inv.currency === 'RSD',
     crypto: !!m.btcpay,
     paypal: !!m.paypalMe && inv.currency === 'EUR',
   };

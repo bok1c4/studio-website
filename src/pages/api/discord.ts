@@ -106,7 +106,7 @@ export const POST: APIRoute = async ({ request }) => {
     const paid = open.map((v: any) => markPaid(v.id, method)).filter(Boolean);
     if (!paid.length) return reply('Način plaćanja nije prepoznat.');
     const list = paid.map((v: any) => `${v.number} (${v.amount.toFixed(2)} ${v.currency})`).join(', ');
-    const how: Record<string, string> = { bank: 'uplata na račun', cash: 'gotovina', crypto: 'kripto', paypal: 'PayPal' };
+    const how: Record<string, string> = { bank: 'uplata na račun', crypto: 'kripto', paypal: 'PayPal' };
     later(setStatus(cfg, threadId, 'paid', `Plaćeno: ${list}. Način: ${how[method]}.`));
     return reply(`Označeno kao plaćeno: ${list}.`);
   }

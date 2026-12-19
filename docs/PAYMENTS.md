@@ -14,8 +14,8 @@ Discordu pokazuje **gde je svaki posao**.
    Bot pravi link (`https://<domen>/pay/<id>/`), postavlja status
    „Za naplatu“ i upisuje link u temu. Link pošaljete klijentu.
 4. Klijent na stranici bira način plaćanja.
-5. Uplata kriptom se sama potvrdi (BTCPay javlja sajtu). Za uplatu na račun,
-   gotovinu ili PayPal u temi: `/placeno nacin:Uplata na račun`.
+5. Uplata kriptom se sama potvrdi (BTCPay javlja sajtu). Za uplatu na račun
+   ili PayPal u temi: `/placeno nacin:Uplata na račun`.
    Status postaje „Plaćeno“, a stranica za plaćanje to pokazuje.
 
 Bez Discorda isto radi skripta: `npm run pay-link -- --number 2026-014 --amount 24000 --currency RSD --client person`
@@ -29,9 +29,8 @@ Bez Discorda isto radi skripta: `npm run pay-link -- --number 2026-014 --amount 
 | Uplata iz inostranstva | uvek kada je podešeno | `PAY_IBAN`, `PAY_SWIFT`, `PAY_BANK` |
 | Kripto (BTCPay) | uvek kada je podešeno | `BTCPAY_*` |
 | PayPal | iznos u EUR | `PAY_PAYPAL_ME` |
-| Gotovina | samo fizičko lice i RSD | `PAY_CASH_ENABLED=true`, **tek kada je fiskalizacija prijavljena** |
 
-Gotovina se nikad ne nudi firmama. Iznos, svrha i poziv na broj (model 00 +
+Gotovinu ne primamo; i fizička lica plaćaju na račun. Iznos, svrha i poziv na broj (model 00 +
 broj fakture) su već u QR kodu. Šifru plaćanja (podrazumevano 221) potvrdite
 sa knjigovođom ili bankom.
 
@@ -68,5 +67,5 @@ vama, sajt nikad ne drži ni novac ni ključeve.
 ## Za knjigovođu
 
 Kibnet je paušalac. Pre prve naplate potvrdite: fiskalni račun za uplate
-fizičkih lica (i za gotovinu), SEF za klijente iz javnog sektora, kako se
+fizičkih lica uplatom na račun, SEF za klijente iz javnog sektora, kako se
 knjiže kripto uplate u KPO knjigu, i šifru plaćanja za IPS QR.
