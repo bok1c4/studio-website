@@ -6,6 +6,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 - Demo video: now covers all four areas (software and AI, design, video, photography), about 2 minutes 20 seconds in each language.
 - Design and photo briefs: question labels no longer end in "?:" in the text sent to booking.
+- Cloudflare Turnstile on booking, contact, file reading and AI demos: each request carries a one-time token checked with Cloudflare on the server. Off until `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set; tests in `scripts/test-turnstile.mjs`.
 
 - Online payments demo: a guide of seven short questions (what you sell, where, to whom, how customers want to pay, what you already use such as a fiscal register, what gets in the way, how many payments) that writes the description for the engineer. The demo now links to the Online payments service.
 - Demos: a description written by a guide from the visitor's answers needs 60 characters instead of 200, on the page and on the server. Hand-written descriptions still need 200.

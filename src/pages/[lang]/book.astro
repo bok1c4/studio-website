@@ -151,7 +151,7 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
       <input type="hidden" name="kind" value="booking" />
       <!-- Where the description was written: the assistant, a planner or a demo. -->
       <input type="hidden" name="source" value="form" data-source />
-      <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-pick-first={t.call.pickFirst} data-failed={t.book.sendFailed} data-rate-limited={t.book.rateLimited}>{t.book.required}</p>
+      <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-pick-first={t.call.pickFirst} data-failed={t.book.sendFailed} data-rate-limited={t.book.rateLimited} data-challenge={t.book.challenge}>{t.book.required}</p>
       <div class="form-actions">
         <button class="btn btn-ghost" type="button" data-back hidden>{t.book.back}</button>
         <button class="btn btn-primary" type="button" data-next hidden>{t.book.next}</button>
@@ -179,6 +179,7 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
   import { renderSlots, formatSlot, type Slot } from '../../scripts/slots';
   import { attachLengthCheck } from '../../scripts/brief-length';
   import { takeFiles } from '../../scripts/handoff';
+  import { humanToken } from '../../scripts/turnstile';
   // Booking flow. Without JavaScript all four steps are shown at once.
   // The request goes to /api/brief/, which posts it to the studio's private
   // Discord channel. The calendar is not connected yet: the chosen time is a wish.
@@ -364,10 +365,12 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
       body.set('tz', Intl.DateTimeFormat().resolvedOptions().timeZone);
       let status = 0;
       try {
+        const token = await humanToken('brief');
+        if (token) body.set('cf-turnstile-response', token);
         const res = await fetch('/api/brief/', { method: 'POST', body });
         status = res.status;
-      } catch {
-        /* offline */
+      } catch (e) {
+        if ((e as Error).message === 'challenge') status = 403;
       }
       sending = false;
       submit.textContent = label;
@@ -381,7 +384,7 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
       }
       submit.disabled = false;
       back.disabled = false;
-      error.textContent = status === 429 ? error.dataset.rateLimited! : error.dataset.failed!;
+      error.textContent = status === 429 ? error.dataset.rateLimited! : status === 403 ? error.dataset.challenge! : error.dataset.failed!;
       error.hidden = false;
     }
 

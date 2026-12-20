@@ -4736,3 +4736,20 @@ html {
   font-family: var(--sans, inherit);
   letter-spacing: normal;
 }
+
+/* Cloudflare Turnstile: shown only when Cloudflare asks the visitor to confirm. */
+.ts-box {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 1100;
+  transform: translateX(-50%);
+  padding: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-plate);
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.35);
+}
+.ts-box[hidden] {
+  display: none;
+}

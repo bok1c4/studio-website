@@ -1,5 +1,6 @@
 import { mountDiscovery } from '../scripts/discovery';
 import { mountPayGuide } from '../scripts/pay-guide';
+import { humanToken } from '../scripts/turnstile';
 /**
  * Browser side of the AI demos: collects the idea, asks the server for
  * follow-up questions, then for the concept, and renders the structured
@@ -493,10 +494,11 @@ export function mountDemo(root: HTMLElement) {
       await new Promise((r) => setTimeout(r, 600));
       return { sample: true, data: stage === 'questions' ? cfg.sampleQuestions : cfg.sample };
     }
+    const turnstile = await humanToken('demo');
     const res = await fetch('/api/demo/', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ kind: cfg.kind, lang: cfg.lang, stage, brief, answers, slug: cfg.slug, token: labToken(), guided }),
+      body: JSON.stringify({ kind: cfg.kind, lang: cfg.lang, stage, brief, answers, slug: cfg.slug, token: labToken(), guided, turnstile }),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body.error ?? 'default');
