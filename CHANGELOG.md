@@ -4,20 +4,18 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
-- Requests go to the right specialist: the assistant, booking block and Discord post name the developer, designer, video editor or photographer for the area ("specialist" when no area is chosen). Optional `DISCORD_AREA_ROLE_IDS` pings each area's own Discord role.
+## v0.2.0 (2026-12-20): Kibnet, payments, guided requests
 
+- Requests go to the right specialist: the assistant, booking block and Discord post name the developer, designer, video editor or photographer for the area ("specialist" when no area is chosen). Optional `DISCORD_AREA_ROLE_IDS` pings each area's own Discord role.
 - Demo video: now covers all four areas (software and AI, design, video, photography), about 2 minutes 20 seconds in each language.
 - Design and photo briefs: question labels no longer end in "?:" in the text sent to booking.
 - Cloudflare Turnstile on booking, contact, file reading and AI demos: each request carries a one-time token checked with Cloudflare on the server. Off until `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set; tests in `scripts/test-turnstile.mjs`.
-
 - Online payments demo: a guide of seven short questions (what you sell, where, to whom, how customers want to pay, what you already use such as a fiscal register, what gets in the way, how many payments) that writes the description for the engineer. The demo now links to the Online payments service.
 - Demos: a description written by a guide from the visitor's answers needs 60 characters instead of 200, on the page and on the server. Hand-written descriptions still need 200.
-
 - Home: a two-minute demo video of the assistant in "How it works", one in Serbian and one in English, matching the page language.
 - Home: the team as equal cards, one per consultant; the four area cards are the same size.
 - Alignment: tool chips, draft tags next to headings and logo rows line up.
 - Booking: a description sent from the assistant arrives with its area chosen and opens on the description step.
-
 - Crypto: no separate area any more. A new "Online payments" service under Software and web covers cards, IPS QR, PayPal and crypto (BTCPay or a processor), with payment and cost reports for the accountant. Wallet setup, own node and crypto lessons are gone, and so are the crypto questions and the crypto private-contact block. The site now has four areas.
 - Team: the home page shows the team at a glance (one column per area, equal heights) instead of nine full cards. Team page cards show role, systems, focus and, at the bottom, billing and experience; cards in a row share one height. What is the same for everyone (contract, names to come) is one note at the top instead of on every card. Area, service and work pages no longer repeat the team.
 - Pre-launch check: logos are drawn once in `/logos.svg` and referenced from pages (home page HTML 941 KB to 230 KB; phone Lighthouse 60 to 75). Share images per language (`og-sr.png`, `og-en.png`) with `og:url`, `og:image` and `twitter:card`; meta descriptions cut to about 160 characters at a sentence; darker cyan and readable pending channels for contrast; the draft bar is a labelled landmark. Accessibility check: no violations on 16 pages, both themes, phone and desktop. nginx serves gzip (STATUS.md).
