@@ -37,27 +37,6 @@ export const intake: Record<string, Intake> = {
       { en: 'Good result, deadline and budget', sr: 'Dobar rezultat, rok i budžet' },
     ],
   },
-  crypto: {
-    audienceChips: true,
-    questions: [
-      {
-        en: 'What do you need: a wallet set up, your own node, accepting crypto in your business, records for taxes, or training?',
-        sr: 'Šta vam treba: podešavanje novčanika, sopstveni čvor, prijem kripta u firmi, evidencija za porez ili obuka?',
-      },
-      { en: 'Is it for you personally or for a business?', sr: 'Da li je za vas lično ili za firmu?' },
-      {
-        en: 'What do you use today (phone, computer, which wallet)? Never write your recovery phrase, keys or amounts here.',
-        sr: 'Šta danas koristite (telefon, računar, koji novčanik)? Nikada ovde ne pišite frazu za oporavak, ključeve ni iznose.',
-      },
-      { en: 'What should be working at the end, and by when?', sr: 'Šta treba da radi na kraju i do kada?' },
-    ],
-    headings: [
-      { en: 'What is needed', sr: 'Šta je potrebno' },
-      { en: 'For whom', sr: 'Za koga' },
-      { en: 'What is used today', sr: 'Šta se danas koristi' },
-      { en: 'Goal and deadline', sr: 'Cilj i rok' },
-    ],
-  },
   'video-editing': {
     questions: [
       {

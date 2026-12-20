@@ -48,7 +48,6 @@ export const people: Person[] = [
     discipline: 'tech',
     family: 'software-engineering',
     systems: ['web'],
-    also: ['crypto'],
     focus: { en: 'Websites, custom business applications and online payments', sr: 'Veb-sajtovi, poslovne aplikacije po meri i online plaćanje' },
     contract: 'hourly-or-project',
     billing: ['project', 'hour'],
@@ -60,7 +59,6 @@ export const people: Person[] = [
     discipline: 'ai',
     family: 'software-engineering',
     systems: ['ai'],
-    also: ['crypto'],
     focus: {
       en: 'Custom Odoo modules, AI that prepares data and imports, automation, AI assistants and system integration',
       sr: 'Posebni Odoo moduli, AI koji priprema podatke i uvoze, automatizacija, AI asistenti i povezivanje sistema',

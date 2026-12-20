@@ -1,16 +1,14 @@
 ---
 import Base from '../../../../layouts/Base.astro';
-import PersonCard from '../../../../components/PersonCard.astro';
 import Plate from '../../../../components/Plate.astro';
 import WorkArt from '../../../../components/WorkArt.astro';
 import CallBlock from '../../../../components/CallBlock.astro';
-import PrivateContact from '../../../../components/PrivateContact.astro';
 import Logo from '../../../../components/Logo.astro';
 import { toolsByService } from '../../../../data/tech';
 import { href, langs, type Lang } from '../../../../i18n';
 import { ui } from '../../../../i18n/ui';
 import { families } from '../../../../data/services';
-import { people, teamFor } from '../../../../data/people';
+import { people } from '../../../../data/people';
 import { work } from '../../../../data/work';
 import { site } from '../../../../data/site';
 
@@ -24,7 +22,6 @@ const t = ui[lang];
 const family = families.find((f) => f.slug === Astro.params.family)!;
 const service = family.services.find((s) => s.slug === Astro.params.service)!;
 const group = family.groups?.find((g) => g.services.includes(service.slug));
-const team = teamFor(family.slug);
 const examples = work.filter((w) => w.service === service.slug);
 const others = family.services.filter((s) => s.slug !== service.slug);
 const price = service.price;
@@ -73,12 +70,6 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}`;
           </section>
         )
       }
-      <section>
-        <h2>{t.services.who}</h2>
-        <ul class="people" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))">
-          {team.map((p) => <PersonCard person={p} lang={lang} />)}
-        </ul>
-      </section>
       {
         showAmount && price.tiers && (
           <section>
@@ -180,6 +171,5 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}`;
       <p class="note">{t.price.net}</p>
     </aside>
   </div>
-  {family.slug === 'crypto' && <PrivateContact lang={lang} />}
   <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} service={service.slug} />
 </Base>

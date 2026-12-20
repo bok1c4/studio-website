@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Plate from '../../components/Plate.astro';
 import WorkArt from '../../components/WorkArt.astro';
-import PersonCard from '../../components/PersonCard.astro';
+import PeopleRoster from '../../components/PeopleRoster.astro';
 import Logo from '../../components/Logo.astro';
 import TechMarquee from '../../components/TechMarquee.astro';
 import TechGroups from '../../components/TechGroups.astro';
@@ -11,7 +11,6 @@ import { href, langPaths, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
 import { families } from '../../data/services';
 import { work } from '../../data/work';
-import { people } from '../../data/people';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -141,9 +140,7 @@ const featured = [...firstPerArea, ...work.filter((w) => !firstPerArea.includes(
         </div>
         <a class="link" href={href(lang, 'team')}>{t.home.teamLink}</a>
       </div>
-      <ul class="people">
-        {people.map((p) => <PersonCard person={p} lang={lang} />)}
-      </ul>
+      <PeopleRoster lang={lang} />
     </div>
   </section>
 

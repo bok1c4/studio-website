@@ -4,14 +4,13 @@ import Plate from '../../../components/Plate.astro';
 import Demo from '../../../components/Demo.astro';
 import Brief from '../../../components/Brief.astro';
 import { briefFor } from '../../../data/briefs';
-import PersonCard from '../../../components/PersonCard.astro';
 import PriceLine from '../../../components/PriceLine.astro';
 import CallBlock from '../../../components/CallBlock.astro';
 import { href, langs, type Lang } from '../../../i18n';
 import { ui } from '../../../i18n/ui';
 import { families } from '../../../data/services';
 import { work } from '../../../data/work';
-import { people, teamFor } from '../../../data/people';
+import { people } from '../../../data/people';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => work.map((w) => ({ params: { lang, slug: w.slug } })));
@@ -21,7 +20,6 @@ const t = ui[lang];
 const item = work.find((w) => w.slug === Astro.params.slug)!;
 const family = families.find((f) => f.slug === item.family)!;
 const service = family.services.find((s) => s.slug === item.service)!;
-const team = teamFor(family.slug);
 const brief = Boolean(briefFor[item.slug]);
 ---
 
@@ -77,16 +75,5 @@ const brief = Boolean(briefFor[item.slug]);
   }
 
 
-  <section class="wrap section-tight">
-    <div class="head">
-      <div class="head-text">
-        <h2>{item.gallery ? t.work.photographer : t.services.who}</h2>
-        <p>{t.team.lede}</p>
-      </div>
-    </div>
-    <ul class="people" style="grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))">
-      {team.map((p) => <PersonCard person={p} lang={lang} />)}
-    </ul>
-  </section>
   <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} service={service.slug} onPlanner={brief} />
 </Base>

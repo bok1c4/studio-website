@@ -267,11 +267,7 @@ export const toolsByService: Record<string, string[]> = {
   'business-applications': ['python', 'fastapi', 'react', 'postgres', 'laravel', 'django', 'go', 'nextjs', 'redis', 'odoo', 'docker'],
   apps: ['flutter', 'react', 'android', 'ios', 'expo', 'kotlin', 'swift', 'supabase', 'stripe'],
   'digital-safety': ['protonmail', 'protonvpn', 'mullvad', 'protondrive', 'tor', 'nextcloud'],
-  'crypto-wallets': ['monero', 'bitcoin', 'lightning', 'tor'],
-  'crypto-node': ['bitcoin', 'monero', 'tor', 'linux', 'docker'],
-  'crypto-payments': ['bitcoin', 'lightning', 'monero', 'tether', 'woocommerce', 'shopify'],
-  'crypto-records': ['bitcoin', 'monero', 'ethereum', 'sheets'],
-  'crypto-lessons': ['monero', 'bitcoin', 'tor', 'graphene'],
+  'online-payments': ['paypal', 'bitcoin', 'lightning', 'monero', 'woocommerce', 'shopify'],
   'ai-automation': ['anthropic', 'openai', 'n8n', 'mcp', 'make', 'zapier', 'sheets', 'odoo'],
   chatbots: ['anthropic', 'openai', 'whatsapp', 'telegram', 'gemini', 'mcp', 'twilio'],
   'document-ai': ['anthropic', 'openai', 'mistral', 'sheets', 'odoo'],
@@ -298,7 +294,6 @@ export const toolsByService: Record<string, string[]> = {
 /** Logos on each area's tile on the home page. */
 export const toolsByFamily: Record<string, string[]> = {
   'software-engineering': ['python', 'nextjs', 'anthropic', 'mcp', 'docker', 'kubernetes'],
-  crypto: ['bitcoin', 'monero', 'lightning', 'tor'],
   'design-branding': ['figma', 'blender', 'webflow'],
   'video-editing': ['davinci', 'blender', 'elevenlabs', 'ffmpeg'],
   photography: [],

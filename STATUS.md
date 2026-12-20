@@ -26,7 +26,7 @@ Last updated: 2026-12-19. Version: v0.1.0 (first full draft, not deployed).
 4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`.
 5. `FILES_SECRET` in `.env`, at least 32 random characters.
 6. An AI key (Anthropic or OpenAI) with a monthly spending limit set at the provider.
-7. Lawyer: privacy policy, terms of use, the crypto service texts and the SIM wording.
+7. Lawyer: privacy policy, terms of use, the online payments text (crypto) and the SIM wording.
 8. Prices confirmed (with or without VAT), then `approved: true` per service.
 9. Consultants on the site from day one, each with written consent (see "Adding a consultant").
 10. SimpleX and XMPP addresses (`src/data/channels.ts`), the Discord community invite.
