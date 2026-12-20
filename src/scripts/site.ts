@@ -206,6 +206,8 @@ function score(entry: KEntry, tokens: string[]) {
   for (const tok of tokens) {
     let best = 0;
     for (const [words, weight] of fields) if (weight > best && words.some((w) => same(tok, w))) best = weight;
+    // An exact word beats a shared prefix ("grapheneos" over "graph...").
+    if (best && fields.some(([words]) => words.includes(tok))) best += 0.5;
     total += best;
   }
   return total;
@@ -253,15 +255,19 @@ async function answer(kind: string, question = '') {
   // "How much is X?" — answer with service X and its price, not the general pricing note.
   const priceWords = /^(price|prices|pricing|cost|costs|much|cen[aeiu]?|cenu|kosta|kostaju|koliko|kosti)$/;
   const subject = tokens.filter((tok) => !priceWords.test(tok));
-  if (subject.length < tokens.length && subject.length) {
+  // "How long" is not a price question.
+  const howLong = /\b(traje|traju|trajanje|dugo|long|duration)\b/.test(norm(question));
+  if (!howLong && subject.length < tokens.length && subject.length) {
     const best = kb
       .filter((e) => e.kind === 'service')
       .map((entry) => ({ entry, score: score(entry, subject) }))
       .sort((a, b) => b.score - a.score)[0];
     if (best && best.score >= 3) return reply(best.entry, []);
   }
+  // "What is X?" prefers the explanation on the learning page over a service.
+  const whatIs = /^(sta|what|sto) (je|is|su|are)\b/.test(norm(question).trim());
   const ranked = kb
-    .map((entry) => ({ entry, score: score(entry, tokens) }))
+    .map((entry) => ({ entry, score: score(entry, tokens) + (whatIs && entry.id.startsWith('learn:') ? 1 : 0) }))
     .filter((r) => r.score >= 3)
     .sort((a, b) => b.score - a.score);
   if (!ranked.length) {

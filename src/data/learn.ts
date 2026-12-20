@@ -10,6 +10,8 @@ export interface Topic {
   what: Loc;
   why: Loc;
   mind: Loc;
+  /** Longer explanation, behind "Read more". */
+  more?: Loc[];
 }
 
 export const topics: Topic[] = [
@@ -25,9 +27,19 @@ export const topics: Topic[] = [
       sr: 'Strože dozvole za aplikacije, odvojeni profili za različite delove života i brza bezbednosna ažuriranja.',
     },
     mind: {
-      en: 'Some banking and payment apps work differently or not at all. Installing it erases the phone.',
-      sr: 'Neke bankarske i aplikacije za plaćanje rade drugačije ili ne rade. Instalacija briše telefon.',
+      en: 'Some banking and payment apps work differently or not at all. Installing it erases everything on the phone (unlocking the bootloader resets it to factory settings), so back up your data first.',
+      sr: 'Neke bankarske i aplikacije za plaćanje rade drugačije ili ne rade. Instalacija briše sve podatke sa telefona (otključavanje bootloader-a ga vraća na fabrička podešavanja), pa ih prvo sačuvajte.',
     },
+    more: [
+      {
+        en: 'Installation runs from a web page in Chrome or Chromium on a computer, connected to the phone with a USB cable. It unlocks the bootloader, flashes GrapheneOS and locks the bootloader again, so the phone keeps verified boot.',
+        sr: 'Instalacija se radi sa veb stranice u Chrome-u ili Chromium-u na računaru, uz telefon povezan USB kablom. Otključava se bootloader, instalira GrapheneOS i bootloader se ponovo zaključava, pa telefon zadržava proveru sistema pri pokretanju.',
+      },
+      {
+        en: 'Google Play can still be installed as an ordinary app in a separate profile, without special access to the system.',
+        sr: 'Google Play može da se instalira kao obična aplikacija u posebnom profilu, bez posebnog pristupa sistemu.',
+      },
+    ],
   },
   {
     id: 'tor',
@@ -44,6 +56,12 @@ export const topics: Topic[] = [
       en: 'It is slower than a normal connection, and logging in to your own accounts tells the site who you are.',
       sr: 'Sporiji je od obične veze, a prijavom na sopstvene naloge sajtu kažete ko ste.',
     },
+    more: [
+      {
+        en: 'Tor hides where you connect from, not who you are. If you log in, use the same username as elsewhere, or open a downloaded document outside Tor Browser, you can still be identified.',
+        sr: 'Tor krije odakle se povezujete, a ne ko ste. Ako se prijavite, koristite isto korisničko ime kao drugde ili otvorite preuzeti dokument van Tor Browser-a, i dalje možete biti prepoznati.',
+      },
+    ],
   },
   {
     id: 'monero',
@@ -108,6 +126,16 @@ export const topics: Topic[] = [
       en: 'A VPN does not make you anonymous: the VPN company sees your traffic instead of your provider.',
       sr: 'VPN vas ne čini anonimnim: umesto provajdera, vaš saobraćaj vidi firma koja pruža VPN.',
     },
+    more: [
+      {
+        en: 'Mullvad keeps no logs of what you do or which address you connected from. That was tested in April 2023: Swedish police came to Mullvad’s office in Gothenburg with a search warrant, as part of a German investigation that had traced an IP address to Mullvad. After Mullvad showed how the service works, the police left without taking anything, because there was no customer data to take.',
+        sr: 'Mullvad ne čuva zapise o tome šta radite ni sa koje adrese ste se povezali. To je provereno u aprilu 2023: švedska policija je došla u Mullvad-ovu kancelariju u Geteborgu sa nalogom za pretres, u okviru nemačke istrage u kojoj je jedna IP adresa dovela do Mullvad-a. Pošto im je Mullvad pokazao kako servis radi, policija je otišla bez ičega, jer podataka o korisnicima nije bilo.',
+      },
+      {
+        en: 'A no-logs policy is a promise you cannot check yourself. Events like this one, and independent audits, are the closest thing to proof.',
+        sr: 'Politika bez zapisa je obećanje koje sami ne možete da proverite. Ovakvi događaji i nezavisne revizije su najbliže dokazu što postoji.',
+      },
+    ],
   },
   {
     id: 'killswitch',
@@ -172,6 +200,12 @@ export const topics: Topic[] = [
       en: 'Spending takes a few manual steps, and the seed still needs a paper or metal backup outside the computer.',
       sr: 'Slanje traje nekoliko ručnih koraka, a seed i dalje treba sačuvati na papiru ili metalu, van računara.',
     },
+    more: [
+      {
+        en: 'In our lab the vault machine has no network card configured at all. Unsigned transactions come in as files from the view machine, are signed, and go back as files to be sent over Tor.',
+        sr: 'U našoj laboratoriji mašina-trezor uopšte nema podešenu mrežnu karticu. Nepotpisane transakcije stižu kao fajlovi sa mašine za pregled, potpišu se i vraćaju kao fajlovi koji se šalju preko Tor-a.',
+      },
+    ],
   },
   {
     id: 'qubes',
@@ -228,4 +262,70 @@ export const lab = {
     en: 'A detailed step-by-step guide will be published here after review.',
     sr: 'Detaljan vodič korak po korak objavićemo ovde posle pregleda.',
   },
+};
+
+/** OPSEC: the habits that keep the tools above from being undone by everyday use. */
+export const opsec = {
+  title: { en: 'OPSEC', sr: 'OPSEC' },
+  intro: {
+    en: 'Operational security is about habits, not tools. You can have the cleanest phone in the world, but every login, contact, place and routine adds to a picture of who you are. Most failures are human mistakes, not broken software.',
+    sr: 'Operativna bezbednost se tiče navika, a ne alata. Možete imati najčistiji telefon na svetu, ali svaka prijava, kontakt, mesto i navika dodaje deo slike o tome ko ste. Najčešće ne zakaže softver, nego čovek.',
+  },
+  items: [
+    {
+      title: { en: 'Keep personal and private apart', sr: 'Odvojite lično od privatnog' },
+      short: {
+        en: 'Separate machines, accounts and phones for your everyday identity and for anything private. Never mix them.',
+        sr: 'Odvojene mašine, nalozi i telefoni za svakodnevni identitet i za sve privatno. Nikada ih ne mešajte.',
+      },
+      more: {
+        en: 'One login from the wrong machine, one shared contact or one reused password is enough to connect the two. This is the most common mistake, which is why separation has to be built into the setup (different devices or virtual machines) instead of relying on memory.',
+        sr: 'Dovoljna je jedna prijava sa pogrešne mašine, jedan zajednički kontakt ili jedna ponovljena lozinka da se dva identiteta povežu. To je najčešća greška, zato razdvajanje treba da bude ugrađeno u postavku (različiti uređaji ili virtuelne mašine), a ne da zavisi od pamćenja.',
+      },
+    },
+    {
+      title: { en: 'Your footprint builds a profile', sr: 'Digitalni trag gradi profil' },
+      short: {
+        en: 'The more you use a device, the more it says about you: when it is on, where it moves, who it talks to and how you write.',
+        sr: 'Što više koristite uređaj, to on više govori o vama: kada je uključen, gde se kreće, sa kim komunicira i kako pišete.',
+      },
+      more: {
+        en: 'None of these is identifying alone. Together, a schedule, a few places and a writing style are often enough to point to one person. Use a private device only for what it is for, and as little as possible.',
+        sr: 'Ništa od ovoga samo po sebi ne otkriva ko ste. Zajedno, raspored, nekoliko mesta i stil pisanja često su dovoljni da upute na jednu osobu. Privatni uređaj koristite samo za ono čemu služi, i što manje.',
+      },
+    },
+    {
+      title: { en: 'A separate phone: when it is on', sr: 'Poseban telefon: kada je uključen' },
+      short: {
+        en: 'A phone connects to the network as soon as it is on, so when and where it is switched on matters as much as what you do with it.',
+        sr: 'Telefon se javlja mreži čim se uključi, pa je važno kada i gde je uključen, koliko i šta radite na njemu.',
+      },
+      more: {
+        en: 'Do not carry it switched on next to your personal phone, and do not turn it on at home or at work: two phones that keep showing up together are easy to link. Turn it off, not just to silent, when you are not using it.',
+        sr: 'Ne nosite ga uključenog pored ličnog telefona i ne uključujte ga kod kuće ni na poslu: dva telefona koja se stalno pojavljuju zajedno lako je povezati. Kada ga ne koristite, isključite ga, a ne samo utišajte.',
+      },
+    },
+    {
+      title: { en: 'The first activation', sr: 'Prvo aktiviranje' },
+      short: {
+        en: 'Where and over which network a new phone first connects ties it to that place.',
+        sr: 'Mesto i mreža preko koje se novi telefon prvi put javi vezuju ga za to mesto.',
+      },
+      more: {
+        en: 'That is why people who need this level of privacy activate a new phone away from their usual places and networks, sometimes with someone else setting it up. The phone is only as clean as its first day.',
+        sr: 'Zato oni kojima je potreban ovaj nivo privatnosti aktiviraju novi telefon daleko od mesta i mreža koje inače koriste, ponekad tako što ga neko drugi podesi za njih. Telefon je čist onoliko koliko je bio čist prvog dana.',
+      },
+    },
+    {
+      title: { en: 'SIM cards and payment', sr: 'SIM kartice i plaćanje' },
+      short: {
+        en: 'How you pay for a number can link it to you. Some eSIM providers accept Monero.',
+        sr: 'Način plaćanja broja može da ga poveže sa vama. Neki pružaoci eSIM-a primaju Monero.',
+      },
+      more: {
+        en: 'Rules differ by country: in many places a SIM card, prepaid included, has to be registered to a name. Check the rules where you live; nothing here is a reason to break them.',
+        sr: 'Pravila se razlikuju od zemlje do zemlje: u mnogim zemljama SIM kartica, pa i prepaid, mora biti registrovana na ime. Proverite propise tamo gde živite; ništa ovde nije razlog da ih prekršite.',
+      },
+    },
+  ],
 };

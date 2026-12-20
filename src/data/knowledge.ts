@@ -80,7 +80,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'A video call of up to an hour on Google Meet with the specialist for your project, to understand what you need and whether we are the right fit. It is free, you are not committing to anything, and you are welcome even if you just want to get to know us. The Meet link comes by email.',
       sr: 'Video razgovor do sat vremena preko Google Meet-a sa specijalistom za vaš projekat, da razumemo šta vam treba i da li smo pravi izbor. Besplatan je, ničim vas ne obavezuje, i dobrodošli ste i ako samo želite da nas upoznate. Link za Meet stiže imejlom.',
     },
-    words: 'call razgovor poziv free besplatno meeting sastanak consultation konsultacija book zakazati termin video zoom google meet',
+    words: 'call razgovor poziv free besplatno besplatan meeting sastanak consultation konsultacija book zakazati termin video zoom google meet traje trajanje dugo long duration sat hour upoznamo know',
     link: 'book',
   },
   {
@@ -229,7 +229,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'On the Privacy and anonymity page we explain GrapheneOS, Tor, Monero, your own node, hardware wallets and VPNs: what they are, why people use them and what to keep in mind. It is for educational purposes only.',
       sr: 'Na stranici Privatnost i anonimnost objašnjavamo GrapheneOS, Tor, Monero, sopstveni čvor, hardverske novčanike i VPN: šta su, zašto ih ljudi koriste i na šta da pazite. Samo je u obrazovne svrhe.',
     },
-    words: 'mullvad kill switch killswitch qubes whonix virtuelne masine mašine virtual machines vm cold offline naucim naučim learn ucenje učenje edukacija education vodic vodič guide blog privatnost privacy anonimnost anonymity anoniman objasnjenje objašnjenje sta je šta je what is',
+    words: 'naucim naučim learn ucenje učenje edukacija education vodic vodič guide blog privatnost privacy anonimnost anonymity anoniman objasnjenje objašnjenje sta je šta je what is',
     link: 'learn',
   },
   {
@@ -239,7 +239,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'Yes. We set up your own Monero or Bitcoin node on Linux, reachable over Tor, plus a hardware wallet if you want one, and explain how it works. You keep the keys; we never hold crypto or keys and do not buy or sell crypto.',
       sr: 'Da. Podešavamo vaš sopstveni Monero ili Bitcoin čvor na Linux-u, dostupan preko Tor-a, i hardverski novčanik ako ga želite, pa objasnimo kako sve radi. Ključeve čuvate vi; mi nikada ne držimo kriptovalute ni ključeve i ne kupujemo i ne prodajemo kripto.',
     },
-    words: 'monero xmr bitcoin btc cvor čvor node full node monerod tor onion linux unix novcanik novčanik wallet hardverski hardware ledger trezor sopstveni own',
+    words: 'podesite podesiti podešavanje setup set up monero xmr bitcoin btc cvor čvor node full node monerod tor onion linux unix sopstveni own',
     link: 'services/software-engineering/it-consulting',
   },
   {
