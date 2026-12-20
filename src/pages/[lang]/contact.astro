@@ -17,7 +17,6 @@ const has = (g: Parameters<typeof visibleChannels>[0]) => visibleChannels(g).len
 const nav = [
   { id: 'c-book', label: t.contact.bookH },
   { id: 'c-write', label: t.contact.writeH },
-  { id: 'c-private', label: t.links.privateH },
   ...(has('community') ? [{ id: 'c-community', label: t.links.communityH }] : []),
   ...(has('follow') ? [{ id: 'c-follow', label: t.links.followH }] : []),
   { id: 'c-studio', label: t.contact.studioH },
@@ -97,12 +96,6 @@ const nav = [
 
         <h3 class="c-sub">{t.contact.other}</h3>
         <ChannelList lang={lang} group="talk" />
-      </section>
-
-      <section class="c-block contact-private" id="c-private" aria-labelledby="c-private-h">
-        <h2 id="c-private-h">{t.links.privateH}</h2>
-        <p>{t.links.privateP}</p>
-        <ChannelList lang={lang} group="private" />
       </section>
 
       {

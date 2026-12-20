@@ -77,10 +77,10 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'call',
     q: { en: 'What is the free call?', sr: 'Šta je besplatan razgovor?' },
     a: {
-      en: 'A 20–30 minute video call with the specialist for your project, to understand what you need and whether we are the right fit. It is free and you are not committing to anything.',
-      sr: 'Video razgovor od 20–30 minuta sa specijalistom za vaš projekat, da razumemo šta vam treba i da li smo pravi izbor. Besplatan je i ničim vas ne obavezuje.',
+      en: 'A 20–30 minute video call on Google Meet with the specialist for your project, to understand what you need and whether we are the right fit. It is free and you are not committing to anything. The Meet link comes by email.',
+      sr: 'Video razgovor od 20–30 minuta preko Google Meet-a sa specijalistom za vaš projekat, da razumemo šta vam treba i da li smo pravi izbor. Besplatan je i ničim vas ne obavezuje. Link za Meet stiže imejlom.',
     },
-    words: 'call razgovor poziv free besplatno meeting sastanak consultation konsultacija book zakazati termin video zoom',
+    words: 'call razgovor poziv free besplatno meeting sastanak consultation konsultacija book zakazati termin video zoom google meet',
     link: 'book',
   },
   {

@@ -30,6 +30,11 @@ const items = await Promise.all(
             <span class="channel-note">{c.note[lang]}</span>
             {label && <span class="channel-address">{label}</span>}
           </a>
+        ) : c.info ? (
+          <div class="channel-main">
+            <span class="channel-name">{c.name}</span>
+            <span class="channel-note">{c.note[lang]}</span>
+          </div>
         ) : (
           <div class="channel-main is-pending">
             <span class="channel-name">
@@ -38,9 +43,9 @@ const items = await Promise.all(
             <span class="channel-note">{c.note[lang]}</span>
           </div>
         )}
-        {url && (c.id === 'xmpp' || c.id === 'email' || c.id === 'simplex') && (
-          <button class="btn btn-ghost btn-sm channel-copy" type="button" data-copy={c.id === 'simplex' ? url : c.address} data-done={t.links.copied}>
-            {c.id === 'simplex' ? t.links.copyLink : t.links.copy}
+        {url && c.id === 'email' && (
+          <button class="btn btn-ghost btn-sm channel-copy" type="button" data-copy={c.address} data-done={t.links.copied}>
+            {t.links.copy}
           </button>
         )}
         {qr && (
