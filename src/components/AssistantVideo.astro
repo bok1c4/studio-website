@@ -1,0 +1,32 @@
+---
+/**
+ * The screen recording of a visitor building a request with the assistant,
+ * in the page's language. Nothing loads until the visitor presses play.
+ */
+import type { Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].home;
+---
+
+<figure class="how-video">
+  <video
+    controls
+    controlslist="nodownload noplaybackrate noremoteplayback"
+    disablepictureinpicture
+    muted
+    playsinline
+    preload="none"
+    poster={`/video/assistant-${lang}.jpg`}
+    width="1280"
+    height="720"
+    aria-label={t.videoLabel}
+  >
+    <source src={`/video/assistant-${lang}.mp4`} type="video/mp4" />
+  </video>
+  <figcaption class="muted small">{t.videoNote}</figcaption>
+</figure>

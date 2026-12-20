@@ -1,10 +1,6 @@
 /** Extra words visitors use for each service (both languages, no diacritics). Used by the site assistant's search. */
 export const searchWords: Record<string, string> = {
-  'crypto-wallets': 'kripto crypto novcanik novčanik wallet cake cake wallet hardverski ledger trezor fraza seed recovery monero xmr bitcoin btc kupiti kupovina buy prvi pocetnik početnik',
-  'crypto-node': 'cvor čvor node full node bitcoin core monero monerod tor privatnost privacy sopstveni',
-  'crypto-payments': 'primanje prijem kripto crypto placanje plaćanje payments btcpay lightning monero bitcoin stablecoin usdt naplata shop prodavnica woocommerce shopify',
-  'crypto-records': 'porez tax knjigovodja knjigovođa racunovodja računovođa evidencija transakcije izvestaj izveštaj report prijava',
-  'crypto-lessons': 'obuka lekcija lekcije ucenje učenje naucim naučim kurs prevara scam pocetnik početnik privatnost',
+  'online-payments': 'primanje prijem kripto crypto placanje plaćanje payments btcpay lightning monero bitcoin stablecoin usdt naplata shop prodavnica woocommerce shopify kartica kartice card cards paypal ips qr evidencija izvestaj izveštaj troskovi troškovi knjigovodja knjigovođa',
   websites: 'placanje plaćanje payments kartica kartice card naplata stripe paypal ips website site sajt wordpress webflow wix shopify no-code nocode landing booking web shop e-commerce ecommerce prodavnica',
   'business-applications': 'app application aplikacija software softver dashboard portal mvp crm erp tool alat saas',
   'ai-automation': 'automation automatizacija automate ai workflow invoice faktura integration integracija api zapier make n8n',

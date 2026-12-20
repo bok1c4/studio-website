@@ -12,7 +12,7 @@ import type { Loc, LocList } from '../i18n';
 
 export type PlateKind = 'tech' | 'ai' | 'design' | 'video' | 'photo';
 /** Area illustrations: every discipline, plus the two engineering areas with their own picture. */
-export type AreaPlate = PlateKind | 'infra' | 'crypto';
+export type AreaPlate = PlateKind | 'infra';
 export type Audience = 'business' | 'individual';
 
 export interface Price {
@@ -70,10 +70,10 @@ export const families: Family[] = [
         id: 'web',
         name: { en: 'Software & web', sr: 'Softver i web' },
         short: {
-          en: 'IT consulting, websites, business applications, and web and mobile apps. Online payments built in if you need them.',
-          sr: 'IT konsalting, sajtovi, poslovne aplikacije, web i mobilne aplikacije. Ako vam treba, ugradimo i online naplatu.',
+          en: 'IT consulting, websites, business applications, web and mobile apps, and online payments.',
+          sr: 'IT konsalting, sajtovi, poslovne aplikacije, web i mobilne aplikacije i online plaćanja.',
         },
-        services: ['it-consulting', 'websites', 'business-applications', 'apps'],
+        services: ['it-consulting', 'websites', 'business-applications', 'apps', 'online-payments'],
       },
       {
         id: 'ai',
@@ -107,13 +107,13 @@ export const families: Family[] = [
             'Businesses that pay for many tools and are not sure which ones they need',
             'Teams planning new software, an ERP such as Odoo, or AI, who want a second opinion first',
             'Owners who want someone technical on their side when talking to other suppliers',
-            'Individuals who need advice on a computer, a home server, privacy or crypto safety',
+            'Individuals who need advice on a computer, a home server or privacy',
           ],
           sr: [
             'Firme koje plaćaju mnogo alata, a nisu sigurne koji im zaista trebaju',
             'Timovi koji planiraju novi softver, ERP poput Odoo-a ili AI, pa žele prvo drugo mišljenje',
             'Vlasnici kojima treba neko tehnički na njihovoj strani u razgovoru sa drugim dobavljačima',
-            'Pojedinci kojima treba savet za računar, kućni server, privatnost ili bezbednost kripta',
+            'Pojedinci kojima treba savet za računar, kućni server ili privatnost',
           ],
         },
         deliverables: {
@@ -300,6 +300,62 @@ export const families: Family[] = [
           approved: false,
         },
         audience: ['business',  'individual'],
+      },
+      {
+        slug: 'online-payments',
+        name: { en: 'Online payments', sr: 'Online plaćanja' },
+        summary: {
+          en: 'Payments built into your site, shop, app or invoices: cards, IPS QR in Serbia, PayPal and crypto. The money goes straight to your own account or wallet, and every payment ends up in records your accountant can use.',
+          sr: 'Plaćanje ugrađeno u vaš sajt, prodavnicu, aplikaciju ili fakture: kartice, IPS QR u Srbiji, PayPal i kriptovalute. Novac ide direktno na vaš račun ili novčanik, a svaka uplata završava u evidenciji koju vaš knjigovođa može da koristi.',
+        },
+        forWho: {
+          en: [
+            'Web shops and service businesses that want customers to pay online',
+            'Businesses sending invoices that want them paid faster',
+            'Freelancers and creators paid from abroad',
+          ],
+          sr: [
+            'Onlajn prodavnice i uslužne delatnosti koje žele da kupci plaćaju onlajn',
+            'Firme koje šalju fakture i žele da budu brže plaćene',
+            'Frilenseri i kreatori koji primaju uplate iz inostranstva',
+          ],
+        },
+        deliverables: {
+          en: [
+            'Cards through your bank or a licensed payment institution, and IPS QR for payments in Serbia',
+            'PayPal and transfers from abroad',
+            'Crypto (Bitcoin, Lightning, Monero, stablecoins) through your own BTCPay Server or a processor',
+            'Connected to your site, shop or app (WooCommerce, Shopify and others), with refunds',
+            'Reports of payments and costs for your accountant, kept up to date',
+            'Tested with small payments before going live',
+          ],
+          sr: [
+            'Kartice preko vaše banke ili licencirane platne institucije, i IPS QR za plaćanja u Srbiji',
+            'PayPal i uplate iz inostranstva',
+            'Kriptovalute (Bitcoin, Lightning, Monero, stablecoini) preko vašeg BTCPay servera ili procesora',
+            'Povezano sa vašim sajtom, prodavnicom ili aplikacijom (WooCommerce, Shopify i drugi), sa povraćajima',
+            'Izveštaji o uplatama i troškovima za knjigovođu, koji se sami ažuriraju',
+            'Provereno malim uplatama pre puštanja u rad',
+          ],
+        },
+        notIncluded: {
+          en: [
+            'Bank and provider fees, paid to them directly',
+            'We never hold your money or your keys',
+            'Legal and tax advice. Check with your accountant what applies to you',
+          ],
+          sr: [
+            'Provizije banke i provajdera, plaćaju se direktno njima',
+            'Nikada ne držimo vaš novac ni vaše ključeve',
+            'Pravni i poreski savet. Sa knjigovođom proverite šta važi za vas',
+          ],
+        },
+        price: {
+          fromEur: null,
+          basis: { en: 'A fixed price once we know your site and which payment methods you need.', sr: 'Fiksna cena kada znamo vaš sajt i koje načine plaćanja želite.' },
+          approved: false,
+        },
+        audience: ['business', 'individual'],
       },
       {
         slug: 'ai-automation',
@@ -658,12 +714,10 @@ export const families: Family[] = [
           en: [
             'People who want to know which phone and apps actually protect their privacy',
             'Anyone tired of paying several subscriptions for storage, photos and streaming their own files',
-            'Crypto holders who want their own node instead of trusting someone else’s',
           ],
           sr: [
             'Oni koji žele da znaju koji telefon i aplikacije zaista čuvaju privatnost',
             'Svi kojima je dosta plaćanja više pretplata za skladište, fotografije i puštanje sopstvenih fajlova',
-            'Vlasnici kriptovaluta koji žele svoj čvor umesto da veruju tuđem',
           ],
         },
         deliverables: {
@@ -672,14 +726,12 @@ export const families: Family[] = [
             'Help choosing and setting up a privacy-focused phone (for example GrapheneOS)',
             'Encrypted, anonymous messaging set up for you and your contacts (SimpleX, XMPP, Signal), Proton Mail and Proton VPN, plus Tor',
             'A home lab: Proxmox or TrueNAS with Nextcloud, Immich for photos, Jellyfin for your own media, Pi-hole and Home Assistant',
-            'Optional: your own Bitcoin or Monero node, reachable over Tor. We run ours the same way',
           ],
           sr: [
             'Pregled privatnosti i plan jednostavnim rečima: šta da promenite i kojim redom',
             'Pomoć u izboru i podešavanju telefona usmerenog na privatnost (na primer GrapheneOS)',
             'Šifrovane, anonimne poruke za vas i vaše kontakte (SimpleX, XMPP, Signal), Proton Mail i Proton VPN, uz Tor',
             'Kućni server: Proxmox ili TrueNAS sa Nextcloud-om, Immich za fotografije, Jellyfin za vaše medije, Pi-hole i Home Assistant',
-            'Po želji: sopstveni Bitcoin ili Monero čvor, dostupan preko Tor-a. Mi svoj vodimo isto tako',
           ],
         },
         notIncluded: {
@@ -804,263 +856,6 @@ export const families: Family[] = [
         a: {
           en: 'Yes, if we agree on it: updates, monitoring and backups. We write down what is covered before we start.',
           sr: 'Da, po dogovoru: ažuriranja, praćenje i rezervne kopije. Pre početka napišemo šta je obuhvaćeno.',
-        },
-      },
-    ],
-  },
-  {
-    slug: 'crypto',
-    plate: 'crypto',
-    name: { en: 'Crypto', sr: 'Kripto' },
-    short: {
-      en: 'Wallets you control, your own node, accepting crypto payments, records for your accountant and one-to-one lessons.',
-      sr: 'Novčanici koje kontrolišete vi, sopstveni čvor, prijem kripto plaćanja, evidencija za knjigovođu i obuka 1 na 1.',
-    },
-    intro: {
-      en: 'Practical help with Bitcoin, Monero and other crypto, from engineers who run their own node over Tor. We set things up on your devices and show you how they work. You always hold the keys and the money. We do not buy, sell or exchange crypto for anyone.',
-      sr: 'Praktična pomoć sa Bitcoin-om, Monero-om i drugim kriptovalutama, od inženjera koji vode sopstveni čvor preko Tor-a. Podešavamo stvari na vašim uređajima i pokazujemo kako rade. Ključeve i novac uvek držite vi. Ne kupujemo, ne prodajemo i ne menjamo kriptovalute ni za koga.',
-    },
-    deliveredBy: { en: 'Software engineers', sr: 'Softverski inženjeri' },
-    services: [
-      {
-        slug: 'crypto-wallets',
-        name: { en: 'Crypto wallet setup', sr: 'Podešavanje kripto novčanika' },
-        summary: {
-          en: 'A wallet only you control, on your phone (for example Cake Wallet for Monero and Bitcoin) or on a hardware wallet. We set it up with you and show you how to back up the recovery phrase safely. Only you keep it. You leave knowing how to receive, send and recover funds.',
-          sr: 'Novčanik koji kontrolišete samo vi, na telefonu (na primer Cake Wallet za Monero i Bitcoin) ili hardverski. Podešavamo ga zajedno sa vama i pokažemo vam kako da bezbedno sačuvate frazu za oporavak. Čuvate je samo vi. Na kraju znate kako da primite, pošaljete i vratite sredstva.',
-        },
-        forWho: {
-          en: [
-            'People getting their first crypto who do not know where to start',
-            'Holders who keep everything on an exchange and want their own wallet',
-            'Families planning how crypto can be recovered if something happens',
-          ],
-          sr: [
-            'Oni koji kreću sa kriptom i ne znaju odakle da počnu',
-            'Vlasnici koji sve drže na menjačnici i žele sopstveni novčanik',
-            'Porodice koje planiraju kako se kripto vraća ako se nešto desi',
-          ],
-        },
-        deliverables: {
-          en: [
-            'The right wallet for what you hold: phone, desktop or hardware',
-            'Set up together with you, step by step, on your own device',
-            'A safe backup of the recovery phrase on paper or metal. Never in a photo or the cloud',
-            'A test: receive a small amount, then recover the wallet from the backup',
-            'Optional: a multisig wallet or an inheritance plan, so someone you trust can recover it',
-          ],
-          sr: [
-            'Pravi novčanik za ono što imate: telefon, računar ili hardverski',
-            'Podešen zajedno sa vama, korak po korak, na vašem uređaju',
-            'Bezbedna kopija fraze za oporavak na papiru ili metalu. Nikad na fotografiji ili u oblaku',
-            'Proba: primite mali iznos, pa vratite novčanik iz rezervne kopije',
-            'Po želji: multisig novčanik ili plan nasleđivanja, da osoba od poverenja može da ga vrati',
-          ],
-        },
-        notIncluded: {
-          en: [
-            'Buying, selling or exchanging crypto. You buy from a licensed provider of your choice',
-            'We never see your recovery phrase or hold your crypto',
-            'Investment advice',
-          ],
-          sr: [
-            'Kupovina, prodaja ili zamena kriptovaluta. Kupujete kod licenciranog pružaoca koga sami izaberete',
-            'Nikada ne vidimo vašu frazu za oporavak niti držimo vaše kriptovalute',
-            'Saveti o ulaganju',
-          ],
-        },
-        price: {
-          fromEur: null,
-          basis: { en: 'By the hour, agreed before we start.', sr: 'Po satu, dogovara se pre početka.' },
-          approved: false,
-        },
-        audience: ['individual', 'business'],
-      },
-      {
-        slug: 'crypto-node',
-        name: { en: 'Your own Bitcoin or Monero node', sr: 'Sopstveni Bitcoin ili Monero čvor' },
-        summary: {
-          en: 'A node on your own computer or small server, reachable over Tor, so your wallet checks the network itself instead of trusting someone else’s server. We run ours the same way.',
-          sr: 'Čvor na vašem računaru ili malom serveru, dostupan preko Tor-a, tako da vaš novčanik sam proverava mrežu umesto da veruje tuđem serveru. Mi svoj vodimo isto tako.',
-        },
-        forWho: {
-          en: [
-            'Holders who care about privacy',
-            'Businesses accepting crypto who want to verify payments themselves',
-            'Anyone who wants to learn how the network works, hands on',
-          ],
-          sr: [
-            'Vlasnici kojima je važna privatnost',
-            'Firme koje primaju kripto i žele same da proveravaju uplate',
-            'Svi koji žele da nauče kako mreža radi, u praksi',
-          ],
-        },
-        deliverables: {
-          en: [
-            'Hardware advice: a small PC or mini server and the disk it needs',
-            'Bitcoin Core and/or a Monero node installed and synced',
-            'Reachable over Tor and connected to your wallet',
-            'Updates and monitoring set up, with a short written guide',
-          ],
-          sr: [
-            'Savet za opremu: mali računar ili mini server i disk koji mu treba',
-            'Bitcoin Core i/ili Monero čvor instaliran i sinhronizovan',
-            'Dostupan preko Tor-a i povezan sa vašim novčanikom',
-            'Podešena ažuriranja i praćenje rada, uz kratko pisano uputstvo',
-          ],
-        },
-        notIncluded: {
-          en: ['Hardware (we tell you what to buy)', 'Mining', 'Buying or exchanging crypto'],
-          sr: ['Oprema (kažemo vam šta da kupite)', 'Rudarenje', 'Kupovina ili zamena kriptovaluta'],
-        },
-        price: {
-          fromEur: null,
-          basis: { en: 'A fixed price once we know your hardware, or by the hour.', sr: 'Fiksna cena kada znamo opremu, ili po satu.' },
-          approved: false,
-        },
-        audience: ['individual', 'business'],
-      },
-      {
-        slug: 'crypto-payments',
-        name: { en: 'Accept crypto payments', sr: 'Prijem kripto plaćanja' },
-        summary: {
-          en: 'Let customers pay in Bitcoin, Lightning, Monero or stablecoins on your site, in your shop or by invoice. Payments go through your own payment server (BTCPay Server) or a payment processor. The money lands in a wallet you control, or gets converted to your currency.',
-          sr: 'Kupci mogu da plaćaju Bitcoin-om, preko Lightning-a, Monero-om ili stablecoinima, na sajtu, u radnji ili po fakturi. Naplata ide preko vašeg servera za naplatu (BTCPay Server) ili preko procesora plaćanja. Novac stiže u novčanik koji vi kontrolišete ili se konvertuje u vašu valutu.',
-        },
-        forWho: {
-          en: [
-            'Web shops and service businesses whose customers ask to pay in crypto',
-            'Freelancers and creators paid from abroad',
-            'Businesses that already take cards and want another option',
-          ],
-          sr: [
-            'Onlajn prodavnice i uslužne delatnosti čiji kupci traže da plate kriptom',
-            'Frilenseri i kreatori koji primaju uplate iz inostranstva',
-            'Firme koje već primaju kartice i žele još jednu opciju',
-          ],
-        },
-        deliverables: {
-          en: [
-            'Your own payment server or a processor. We explain the choice, with fees and conversion',
-            'BTCPay Server or a processor set up and connected to your site or shop (WooCommerce, Shopify and others)',
-            'Payments into a wallet you control, or converted to your currency through a licensed processor',
-            'Invoices, refunds and records your accountant can use',
-            'Tested with small payments before going live',
-          ],
-          sr: [
-            'Sopstveni server za naplatu ili procesor. Objasnimo razliku, sa provizijama i konverzijom',
-            'BTCPay Server ili procesor podešen i povezan sa sajtom ili prodavnicom (WooCommerce, Shopify i drugi)',
-            'Uplate u novčanik koji vi kontrolišete, ili konverzija u vašu valutu preko licenciranog procesora',
-            'Računi, povraćaji i evidencija koje vaš knjigovođa može da koristi',
-            'Provereno malim uplatama pre puštanja u rad',
-          ],
-        },
-        notIncluded: {
-          en: [
-            'Provider fees, paid to them directly',
-            'We never hold your money or your keys',
-            'Legal and tax advice. Check with your accountant what applies to you',
-          ],
-          sr: [
-            'Provizije provajdera, plaćaju se direktno njima',
-            'Nikada ne držimo vaš novac ni vaše ključeve',
-            'Pravni i poreski savet. Sa knjigovođom proverite šta važi za vas',
-          ],
-        },
-        price: {
-          fromEur: null,
-          basis: { en: 'A fixed price once we know your site and setup.', sr: 'Fiksna cena kada znamo vaš sajt i postavku.' },
-          approved: false,
-        },
-        audience: ['business', 'individual'],
-      },
-      {
-        slug: 'crypto-records',
-        name: { en: 'Crypto records for your accountant', sr: 'Evidencija kripto transakcija za knjigovođu' },
-        summary: {
-          en: 'Your transactions from wallets and exchanges gathered into one clear report your accountant can work with: what came in, what went out, and when.',
-          sr: 'Vaše transakcije iz novčanika i sa menjačnica sakupljene u jedan pregledan izveštaj sa kojim vaš knjigovođa može da radi: šta je ušlo, šta je izašlo i kada.',
-        },
-        forWho: {
-          en: ['People who must report crypto and have transactions in several places', 'Businesses receiving crypto payments'],
-          sr: ['Oni koji moraju da prijave kripto, a transakcije su im na više mesta', 'Firme koje primaju kripto plaćanja'],
-        },
-        deliverables: {
-          en: [
-            'Exports from the wallets and exchanges you use',
-            'One spreadsheet with dates, amounts and the value in EUR or RSD at the time',
-            'Notes for your accountant on anything unclear',
-            'Optional: a setup that keeps the record up to date',
-          ],
-          sr: [
-            'Izvoz iz novčanika i sa menjačnica koje koristite',
-            'Jedna tabela sa datumima, iznosima i vrednošću u EUR ili RSD u tom trenutku',
-            'Napomene za knjigovođu o svemu što je nejasno',
-            'Po želji: postavka koja evidenciju drži ažurnom',
-          ],
-        },
-        notIncluded: {
-          en: ['Tax advice or filing (your accountant does that)', 'Access to your funds. We work only from read-only exports'],
-          sr: ['Poreski savet ili prijava (to radi vaš knjigovođa)', 'Pristup vašim sredstvima. Radimo samo iz izvoza za čitanje'],
-        },
-        price: {
-          fromEur: null,
-          basis: { en: 'By the hour, depending on how many wallets and exchanges.', sr: 'Po satu, zavisno od broja novčanika i menjačnica.' },
-          approved: false,
-        },
-        audience: ['individual', 'business'],
-      },
-      {
-        slug: 'crypto-lessons',
-        name: { en: 'One-to-one crypto and privacy lessons', sr: 'Obuka 1 na 1: kripto i privatnost' },
-        summary: {
-          en: 'An hour or two with an engineer, on your own phone or computer: how wallets work, how to receive and send safely, how to spot scams, and how to keep your privacy.',
-          sr: 'Sat-dva sa inženjerom, na vašem telefonu ili računaru: kako novčanici rade, kako bezbedno da primate i šaljete, kako da prepoznate prevaru i kako da sačuvate privatnost.',
-        },
-        forWho: {
-          en: ['Complete beginners', 'People who lost access to a wallet or got caught by a scam', 'Business owners deciding whether to accept crypto'],
-          sr: ['Potpuni početnici', 'Oni koji su izgubili pristup novčaniku ili naseli na prevaru', 'Vlasnici firmi koji odlučuju da li da primaju kripto'],
-        },
-        deliverables: {
-          en: [
-            'A plan for the session based on what you want to learn',
-            'Practice on your own device with small amounts',
-            'How to spot common scams and fake wallets',
-            'Written notes to keep',
-          ],
-          sr: [
-            'Plan obuke prema onome što želite da naučite',
-            'Vežba na vašem uređaju sa malim iznosima',
-            'Kako da prepoznate česte prevare i lažne novčanike',
-            'Pisane beleške koje ostaju kod vas',
-          ],
-        },
-        notIncluded: {
-          en: ['Investment advice or tips on what to buy', 'Buying or selling crypto for you'],
-          sr: ['Saveti o ulaganju ili šta da kupite', 'Kupovina ili prodaja kriptovaluta umesto vas'],
-        },
-        price: {
-          fromEur: null,
-          unit: { en: 'per hour', sr: 'po satu' },
-          basis: { en: 'Billed per hour.', sr: 'Naplata po satu.' },
-          approved: false,
-        },
-        audience: ['individual', 'business'],
-      },
-    ],
-    faqs: [
-      {
-        q: { en: 'Can you buy crypto for me?', sr: 'Možete li da kupite kripto za mene?' },
-        a: {
-          en: 'No. Buying, selling or exchanging crypto for others needs a licence, so we do not do it. We help you set up your own wallet and show you how to buy from a licensed provider.',
-          sr: 'Ne. Za kupovinu, prodaju ili zamenu kriptovaluta za druge potrebna je dozvola, pa to ne radimo. Pomažemo vam da podesite sopstveni novčanik i pokazujemo kako da kupite kod licenciranog pružaoca.',
-        },
-      },
-      {
-        q: { en: 'Do you ever hold my crypto or recovery phrase?', sr: 'Da li ikada držite moje kriptovalute ili frazu za oporavak?' },
-        a: {
-          en: 'Never. Everything is set up on your own devices; you type your recovery phrase and keep the backup yourself.',
-          sr: 'Nikada. Sve se podešava na vašim uređajima; frazu za oporavak kucate vi i rezervnu kopiju čuvate vi.',
         },
       },
     ],

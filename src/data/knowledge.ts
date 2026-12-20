@@ -180,14 +180,14 @@ export const knowledge: KnowledgeEntry[] = [
       sr: 'Možemo, za kupce u Srbiji, Evropi i SAD. U Srbiji je to obično e-commerce usluga banke ili licencirana platna institucija, uz IPS QR instant plaćanje. Za inostranstvo zavisi od toga gde je firma registrovana. Podešavamo naplatu, povraćaje i evidenciju, a novac ide na račun firme.',
     },
     words: 'payment payments placanje placanja kartica kartice card cards online onlajn naplata checkout stripe paypal ips qr web shop prodavnica',
-    link: 'services/crypto/crypto-payments',
+    link: 'services/software-engineering/online-payments',
   },
   {
     id: 'individuals',
     q: { en: 'Do you work with individuals, not only businesses?', sr: 'Da li radite i sa pojedincima, ne samo sa firmama?' },
     a: {
-      en: 'Yes. For individuals we build apps and personal websites, set up personal AI on your own computer and teach AI tools 1:1, secure your accounts, photos and crypto wallet, build a personal brand, launch creator channels, edit films from your own footage, restore old photos and shoot portraits. On the Services page, choose “For individuals”.',
-      sr: 'Da. Za pojedince pravimo aplikacije i lične sajtove, podešavamo lični AI na vašem računaru i učimo vas AI alatima 1 na 1, obezbeđujemo naloge, fotografije i kripto novčanik, pravimo lični brend, pokrećemo kanale za kreatore, montiramo filmove od vaših snimaka, restauriramo stare fotografije i snimamo portrete. Na stranici Usluge izaberite „Za pojedince“.',
+      en: 'Yes. For individuals we build apps and personal websites, set up personal AI on your own computer and teach AI tools 1:1, secure your accounts and photos, build a personal brand, launch creator channels, edit films from your own footage, restore old photos and shoot portraits. On the Services page, choose “For individuals”.',
+      sr: 'Da. Za pojedince pravimo aplikacije i lične sajtove, podešavamo lični AI na vašem računaru i učimo vas AI alatima 1 na 1, obezbeđujemo naloge i fotografije, pravimo lični brend, pokrećemo kanale za kreatore, montiramo filmove od vaših snimaka, restauriramo stare fotografije i snimamo portrete. Na stranici Usluge izaberite „Za pojedince“.',
     },
     words: 'individual individuals pojedinac pojedinci licno licni privatno person personal me mene za mene fizicko lice',
     link: 'services',
@@ -201,16 +201,6 @@ export const knowledge: KnowledgeEntry[] = [
     },
     words: 'trener trainer personal coach kouc fitness teretana gym nutricionista instruktor tutor klijenti clients plan treninga',
     link: 'services/software-engineering/apps',
-  },
-  {
-    id: 'wallet',
-    q: { en: 'Can you help me secure my crypto wallet?', sr: 'Možete li da mi pomognete da obezbedim kripto novčanik?' },
-    a: {
-      en: 'Yes. We set up a hardware wallet with you and show you how to back up the recovery phrase safely, or your own Bitcoin or Monero node. You stay the only owner: we never see or keep your recovery phrase, keys or coins, and we do not buy or exchange crypto for you.',
-      sr: 'Da. Zajedno sa vama podešavamo hardverski novčanik i pokažemo vam kako da bezbedno sačuvate frazu za oporavak, ili sopstveni Bitcoin ili Monero čvor. Vi ostajete jedini vlasnik: nikada ne vidimo i ne čuvamo vašu frazu, ključeve ni kriptovalute, i ne kupujemo ni ne menjamo kripto za vas.',
-    },
-    words: 'novcanik wallet obezbedim obezbediti secure sigurno bezbedno ledger trezor hardverski hardware seed fraza recovery cvor node cuvanje',
-    link: 'services/crypto/crypto-wallets',
   },
   {
     id: 'vpn-sim',
@@ -239,8 +229,8 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'Yes. We can add Bitcoin, Monero, stablecoins and other coins at checkout, through a crypto payment processor or a payment server on your own infrastructure. You choose whether to keep the crypto or convert it to money in your account through a licensed provider. Tax, accounting and licensing are confirmed with your accountant or lawyer before going live.',
       sr: 'Mogu. Na naplatu možemo da dodamo Bitcoin, Monero, stablecoine i druge kriptovalute, preko procesora za kripto plaćanje ili servera za naplatu na vašoj infrastrukturi. Vi birate da li kriptovalute zadržavate ili ih preko licenciranog provajdera pretvarate u novac na računu. Porezi, knjigovodstvo i dozvole proveravaju se sa vašim knjigovođom ili pravnikom pre puštanja u rad.',
     },
-    words: 'crypto kripto kriptovalute cryptocurrency bitcoin btc monero xmr usdt usdc stablecoin ethereum eth wallet novcanik',
-    link: 'work/online-payments',
+    words: 'crypto kripto kriptovalute cryptocurrency bitcoin btc monero xmr usdt usdc stablecoin ethereum eth wallet novcanik btcpay',
+    link: 'services/software-engineering/online-payments',
   },
   {
     id: 'not-sure',

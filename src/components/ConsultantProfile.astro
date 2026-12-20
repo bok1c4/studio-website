@@ -1,5 +1,9 @@
 ---
-/** A consultant's full profile on the team page: who, what they focus on, terms, and past work. */
+/**
+ * A consultant on the team page: role, the systems they work on, their focus,
+ * and at the bottom how they bill and how long they have done it. What is the
+ * same for everyone (contract, names still to come) is said once on the page.
+ */
 import PersonAvatar from './PersonAvatar.astro';
 import ExperienceList from './ExperienceList.astro';
 import type { Person } from '../data/people';
@@ -17,7 +21,7 @@ const billed = person.billing.map((b) => t.team.billing[b]).join(', ');
 // Which systems this person works on, as badges named after the area's tabs.
 const groups = families.find((f) => f.slug === person.family)?.groups ?? [];
 const badges = (person.systems ?? []).map((id) => groups.find((g) => g.id === id)).filter((g) => g !== undefined);
-const years = person.experienceYears !== null ? `${person.experienceYears}${person.experiencePlus ? '+' : ''}` : null;
+const years = person.experienceYears !== null ? `${person.experienceYears}${person.experiencePlus ? '+' : ''} ${t.team.years}` : null;
 ---
 
 <article class="profile" id={id}>
@@ -25,40 +29,21 @@ const years = person.experienceYears !== null ? `${person.experienceYears}${pers
     <PersonAvatar discipline={person.discipline} />
     <div class="profile-id">
       <h3>{person.role[lang]}</h3>
-      {
-        badges.length > 0 && (
-          <ul class="role-badges" aria-label={t.team.worksOn}>
-            {badges.map((g) => (
-              <li class={`role-badge role-${g.id}`}>{g.name[lang]}</li>
-            ))}
-          </ul>
-        )
-      }
-      <p class="name">
-        {person.name ?? t.team.nameTba}
-        {!person.name && <span class="tag tag-draft">{t.draft.placeholder}</span>}
-      </p>
-    </div>
-    <div class="profile-years">
-      {years ? (
-        <>
-          <strong>{years}</strong>
-          <span>{t.team.years}</span>
-        </>
-      ) : (
-        <span class="tag tag-draft">{t.draft.tbc}</span>
-      )}
+      {person.name && <p class="name">{person.name}</p>}
     </div>
   </header>
 
-  <p class="profile-focus">{person.focus[lang]}</p>
+  {
+    badges.length > 0 && (
+      <ul class="role-badges" aria-label={t.team.worksOn}>
+        {badges.map((g) => (
+          <li class={`role-badge role-${g.id}`}>{g.name[lang]}</li>
+        ))}
+      </ul>
+    )
+  }
 
-  <p class="profile-terms">
-    <span>{t.team.contract[person.contract]}</span>
-    <span>
-      {t.team.billedLabel}: {billed}
-    </span>
-  </p>
+  <p class="profile-focus">{person.focus[lang]}</p>
 
   {
     person.work && person.work.length > 0 && (
@@ -68,4 +53,19 @@ const years = person.experienceYears !== null ? `${person.experienceYears}${pers
       </div>
     )
   }
+
+  <dl class="profile-facts">
+    <div>
+      <dt>{t.team.billedLabel}</dt>
+      <dd>{billed}</dd>
+    </div>
+    {
+      years && (
+        <div>
+          <dt>{t.team.experience}</dt>
+          <dd>{years}</dd>
+        </div>
+      )
+    }
+  </dl>
 </article>

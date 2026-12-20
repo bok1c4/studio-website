@@ -1,0 +1,53 @@
+---
+/**
+ * The team on the home page: one equal card per consultant, with the area as
+ * a small label. Terms that are the same for everyone (contract, billing) are
+ * in the section text, not repeated on every card.
+ */
+import PersonAvatar from './PersonAvatar.astro';
+import { people } from '../data/people';
+import { families } from '../data/services';
+import { href, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const areaName = (slug: string) => families.find((f) => f.slug === slug)?.name[lang] ?? '';
+const pending = site.draft && people.some((p) => !p.name || p.experienceYears === null);
+---
+
+<ul class="crew">
+  {
+    people.map((p, i) => (
+      <li class={`crew-card crew-${p.discipline}`}>
+        <a class="crew-link" href={`${href(lang, 'team')}#t-${p.family}`}>
+          <PersonAvatar discipline={p.discipline} />
+          <span class="crew-text">
+            <span class="crew-area">{areaName(p.family)}</span>
+            <span class="crew-role">{p.role[lang]}</span>
+            {p.name && <span class="crew-name">{p.name}</span>}
+            <span class="crew-focus">{p.focus[lang]}</span>
+          </span>
+          {p.experienceYears !== null && (
+            <span class="crew-years">
+              <strong>{`${p.experienceYears}${p.experiencePlus ? '+' : ''}`}</strong>
+              <span>{t.team.years}</span>
+            </span>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+{
+  pending && (
+    <p class="people-note">
+      <span class="tag tag-draft">{t.draft.placeholder}</span>
+      {t.team.pendingNote}
+    </p>
+  )
+}

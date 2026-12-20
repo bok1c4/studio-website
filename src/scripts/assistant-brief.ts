@@ -287,9 +287,11 @@ export function createBrief(ctx: BriefContext) {
     } catch {
       /* the booking form still opens */
     }
+    // The area the description was written for is already chosen on the booking form.
+    const areaSlug = state?.topic?.area;
     state = null;
     save();
-    location.href = ctx.bookUrl;
+    location.href = areaSlug ? `${ctx.bookUrl}?service=${encodeURIComponent(areaSlug)}` : ctx.bookUrl;
   }
 
   function next() {

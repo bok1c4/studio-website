@@ -385,6 +385,9 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
       error.hidden = false;
     }
 
-    show(0, false);
+    // Arriving with a description for a known area: that step is done, open the description.
+    const handedOver = !!form.querySelector<HTMLTextAreaElement>('#b-desc')?.value;
+    const areaChosen = !!form.querySelector<HTMLInputElement>('input[name="service"]:checked');
+    show(handedOver && areaChosen ? 1 : 0, false);
   }
 </script>

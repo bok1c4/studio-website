@@ -5,9 +5,7 @@ import Logo from '../../../../components/Logo.astro';
 import { cardTools } from '../../../../data/tech';
 import WorkArt from '../../../../components/WorkArt.astro';
 import PriceLine from '../../../../components/PriceLine.astro';
-import ConsultantProfile from '../../../../components/ConsultantProfile.astro';
 import CallBlock from '../../../../components/CallBlock.astro';
-import PrivateContact from '../../../../components/PrivateContact.astro';
 import { href, langs, type Lang } from '../../../../i18n';
 import { ui } from '../../../../i18n/ui';
 import { families } from '../../../../data/services';
@@ -121,13 +119,6 @@ const tabs = family.groups?.map((g) => ({
   </section>
 
   <section class="wrap section-tight">
-    <div class="head"><div class="head-text"><h2>{t.services.who}</h2></div></div>
-    <div class="profiles">
-      {team.map((p) => <ConsultantProfile person={p} lang={lang} />)}
-    </div>
-  </section>
-
-  <section class="wrap section-tight">
     <div class="head">
       <div class="head-text"><h2>{t.services.related}</h2></div>
       <a class="link" href={href(lang, 'work')}>{t.home.workLink}</a>
@@ -144,6 +135,7 @@ const tabs = family.groups?.map((g) => ({
     </div>
   </section>
 
+  {family.faqs.length > 0 && (
   <section class="wrap section-tight">
     <div class="split">
       <h2>{t.services.faqH}</h2>
@@ -159,8 +151,7 @@ const tabs = family.groups?.map((g) => ({
       </div>
     </div>
   </section>
-
-  {family.slug === 'crypto' && <PrivateContact lang={lang} />}
+  )}
 
   <script>
     // Tabs: arrow keys move between them, and the address (#ai, #infra) opens one directly.
