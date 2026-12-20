@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Plate from '../../components/Plate.astro';
 import WorkArt from '../../components/WorkArt.astro';
 import PeopleRoster from '../../components/PeopleRoster.astro';
+import AssistantVideo from '../../components/AssistantVideo.astro';
 import Logo from '../../components/Logo.astro';
 import TechMarquee from '../../components/TechMarquee.astro';
 import TechGroups from '../../components/TechGroups.astro';
@@ -82,16 +83,19 @@ const featured = [...firstPerArea, ...work.filter((w) => !firstPerArea.includes(
       <div class="head">
         <div class="head-text"><h2>{t.home.howH}</h2></div>
       </div>
-      <ol class="steps">
-        {
-          t.home.steps.map((s) => (
-            <li>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="how">
+        <AssistantVideo lang={lang} />
+        <ol class="steps">
+          {
+            t.home.steps.map((s) => (
+              <li>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </div>
   </section>
 

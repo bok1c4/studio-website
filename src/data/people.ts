@@ -115,7 +115,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'video-editor-long',
-    role: { en: 'Video editor, long-form', sr: 'Video montažer za duže formate' },
+    role: { en: 'Long-form video editor', sr: 'Video montažer za duže formate' },
     discipline: 'video',
     family: 'video-editing',
     focus: { en: 'YouTube videos, podcasts, interviews and multi-camera edits', sr: 'YouTube video, podkasti, intervjui i montaža sa više kamera' },

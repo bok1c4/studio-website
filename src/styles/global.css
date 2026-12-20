@@ -641,15 +641,9 @@ h3 {
 /* --------------------------------------------------------- service tiles */
 .tiles {
   display: grid;
-  /* Five areas: the two technical ones wide in the first row, three creative ones in the second. */
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* Four areas, all the same size: none is worth more than another. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.75rem);
-}
-.tiles > * {
-  grid-column: span 3;
-}
-.tiles > :nth-child(n + 3) {
-  grid-column: span 2;
 }
 .tile {
   display: flex;
@@ -679,16 +673,9 @@ a.tile:hover .plate {
 a.tile:hover h3 {
   color: var(--accent);
 }
-@media (max-width: 52rem) {
+@media (max-width: 64rem) {
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .tiles > *,
-  .tiles > :nth-child(n + 3) {
-    grid-column: auto;
-  }
-  .tiles > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
 }
 @media (max-width: 34rem) {
@@ -3107,6 +3094,8 @@ input:checked + .slot {
 /* family tiles and service rows */
 .tile-logos {
   display: flex;
+  align-items: center;
+  min-height: 1.5rem;
   gap: 0.7rem;
   margin-top: auto;
   padding-top: 0.9rem;
@@ -3123,10 +3112,16 @@ input:checked + .slot {
   gap: 0.6rem;
 }
 .tool-row li {
-  padding: 0.55rem 0.8rem;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
+}
+.tool-row + .hint {
+  margin-top: 0.85rem;
 }
 
 /* technology groups */
@@ -3414,87 +3409,99 @@ input:checked + .slot {
 .people-note .tag {
   margin-right: 0.4rem;
 }
-.roster + .people-note {
-  margin: 1.25rem 0 0;
-}
-/* Home page: the team at a glance, one column per area. */
-.roster {
+/* Home page: the team, one equal card per consultant. */
+.crew {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+  grid-auto-rows: 1fr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.roster-area {
+.crew-card {
   display: flex;
-  flex-direction: column;
+}
+.crew-link {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
   gap: 1rem;
   padding: 1.25rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-plate);
-}
-.roster-area h3 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--line);
-}
-.roster-area h3 a {
   color: inherit;
   text-decoration: none;
+  transition: border-color 0.2s ease;
 }
-.roster-area h3 a:hover {
-  color: var(--accent);
+.crew-link:hover {
+  border-color: var(--accent);
 }
-.roster-area ul {
+.crew-link .avatar {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.crew-link .avatar svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.crew-text {
   display: grid;
-  gap: 1.1rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  gap: 0.2rem;
 }
-.roster-person {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-}
-.roster-person .avatar {
-  width: 2.25rem;
-  height: 2.25rem;
-}
-.roster-person .avatar svg {
-  width: 1.05rem;
-  height: 1.05rem;
-}
-.roster-role {
+.crew-area {
+  color: var(--accent-2);
+  font-size: 0.8rem;
   font-weight: 600;
-  line-height: 1.3;
 }
-.roster-years {
-  margin-left: 0.4rem;
-  font-weight: 400;
-  color: var(--accent);
-  font-size: 0.85rem;
-  white-space: nowrap;
+.crew-role {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  text-wrap: balance;
 }
-.roster-name {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.roster-focus {
-  margin-top: 0.2rem;
+.crew-name {
   color: var(--muted);
   font-size: 0.875rem;
+}
+.crew-focus {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
   line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.crew-years {
+  display: grid;
+  justify-items: end;
+  line-height: 1;
+}
+.crew-years strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+.crew-years span {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.crew + .people-note {
+  margin: 1.25rem 0 0;
 }
 @media (max-width: 64rem) {
-  .roster {
+  .crew {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 40rem) {
-  .roster {
+  .crew {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -4680,4 +4687,48 @@ html {
 }
 .pay-done {
   margin-bottom: 1.5rem;
+}
+
+/* Home, How it works: the recording beside the three steps. */
+.how {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+.how .steps {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.how-video {
+  margin: 0;
+}
+.how-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-plate);
+}
+.how-video figcaption {
+  margin-top: 0.6rem;
+}
+@media (max-width: 52rem) {
+  .how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A draft tag next to a heading sits on the heading's centre line, not its baseline. */
+:is(h1, h2, h3, h4):has(> .tag) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+:is(h1, h2, h3, h4) > .tag {
+  font-family: var(--sans, inherit);
+  letter-spacing: normal;
 }

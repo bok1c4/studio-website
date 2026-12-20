@@ -4,6 +4,11 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Home: a two-minute demo video of the assistant in "How it works", one in Serbian and one in English, matching the page language.
+- Home: the team as equal cards, one per consultant; the four area cards are the same size.
+- Alignment: tool chips, draft tags next to headings and logo rows line up.
+- Booking: a description sent from the assistant arrives with its area chosen and opens on the description step.
+
 - Crypto: no separate area any more. A new "Online payments" service under Software and web covers cards, IPS QR, PayPal and crypto (BTCPay or a processor), with payment and cost reports for the accountant. Wallet setup, own node and crypto lessons are gone, and so are the crypto questions and the crypto private-contact block. The site now has four areas.
 - Team: the home page shows the team at a glance (one column per area, equal heights) instead of nine full cards. Team page cards show role, systems, focus and, at the bottom, billing and experience; cards in a row share one height. What is the same for everyone (contract, names to come) is one note at the top instead of on every card. Area, service and work pages no longer repeat the team.
 - Pre-launch check: logos are drawn once in `/logos.svg` and referenced from pages (home page HTML 941 KB to 230 KB; phone Lighthouse 60 to 75). Share images per language (`og-sr.png`, `og-en.png`) with `og:url`, `og:image` and `twitter:card`; meta descriptions cut to about 160 characters at a sentence; darker cyan and readable pending channels for contrast; the draft bar is a labelled landmark. Accessibility check: no violations on 16 pages, both themes, phone and desktop. nginx serves gzip (STATUS.md).

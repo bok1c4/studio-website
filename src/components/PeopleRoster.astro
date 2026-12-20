@@ -1,8 +1,8 @@
 ---
 /**
- * The team at a glance on the home page: one column per area, each role on
- * one line with its focus. Terms that are the same for everyone (contract,
- * billing) are in the section text, not repeated on every person.
+ * The team on the home page: one equal card per consultant, with the area as
+ * a small label. Terms that are the same for everyone (contract, billing) are
+ * in the section text, not repeated on every card.
  */
 import PersonAvatar from './PersonAvatar.astro';
 import { people } from '../data/people';
@@ -16,44 +16,38 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = ui[lang];
-const areas = families
-  .map((f) => ({ f, crew: people.filter((p) => p.family === f.slug) }))
-  .filter((a) => a.crew.length > 0);
+const areaName = (slug: string) => families.find((f) => f.slug === slug)?.name[lang] ?? '';
 const pending = site.draft && people.some((p) => !p.name || p.experienceYears === null);
 ---
 
-<div class="roster">
+<ul class="crew">
   {
-    areas.map(({ f, crew }) => (
-      <section class="roster-area" aria-labelledby={`roster-${f.slug}`}>
-        <h3 id={`roster-${f.slug}`}>
-          <a href={href(lang, `team`) + `#t-${f.slug}`}>{f.name[lang]}</a>
-        </h3>
-        <ul>
-          {crew.map((p) => (
-            <li class="roster-person">
-              <PersonAvatar discipline={p.discipline} />
-              <div>
-                <p class="roster-role">
-                  {p.role[lang]}
-                  {p.experienceYears !== null && (
-                    <span class="roster-years">{`${p.experienceYears}${p.experiencePlus ? '+' : ''} ${t.team.years}`}</span>
-                  )}
-                </p>
-                {p.name && <p class="roster-name">{p.name}</p>}
-                <p class="roster-focus">{p.focus[lang]}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+    people.map((p, i) => (
+      <li class={`crew-card crew-${p.discipline}`}>
+        <a class="crew-link" href={`${href(lang, 'team')}#t-${p.family}`}>
+          <PersonAvatar discipline={p.discipline} />
+          <span class="crew-text">
+            <span class="crew-area">{areaName(p.family)}</span>
+            <span class="crew-role">{p.role[lang]}</span>
+            {p.name && <span class="crew-name">{p.name}</span>}
+            <span class="crew-focus">{p.focus[lang]}</span>
+          </span>
+          {p.experienceYears !== null && (
+            <span class="crew-years">
+              <strong>{`${p.experienceYears}${p.experiencePlus ? '+' : ''}`}</strong>
+              <span>{t.team.years}</span>
+            </span>
+          )}
+        </a>
+      </li>
     ))
   }
-</div>
+</ul>
 {
   pending && (
     <p class="people-note">
-      <span class="tag tag-draft">{t.draft.placeholder}</span> {t.team.pendingNote}
+      <span class="tag tag-draft">{t.draft.placeholder}</span>
+      {t.team.pendingNote}
     </p>
   )
 }
