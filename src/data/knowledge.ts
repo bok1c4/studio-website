@@ -203,6 +203,46 @@ export const knowledge: KnowledgeEntry[] = [
     link: 'services/software-engineering/apps',
   },
   {
+    id: 'computer-help',
+    q: { en: 'Can you help with my computer?', sr: 'Možete li da mi pomognete oko računara?' },
+    a: {
+      en: 'Yes. IT consulting covers anything around computers: a slow or broken computer, new equipment, Linux or Windows, a home or office network, backups and privacy. The first 20–30 minute call is free, and the engineer tells you what it will take.',
+      sr: 'Da. IT konsalting obuhvata sve oko računara: spor ili pokvaren računar, novu opremu, Linux ili Windows, kućnu ili kancelarijsku mrežu, rezervne kopije i privatnost. Prvi razgovor od 20–30 minuta je besplatan, a inženjer vam kaže šta je potrebno.',
+    },
+    words: 'racunar računar kompjuter computer laptop pc hardver hardware softver software popravka repair spor slow ne radi broken mreza mreža wifi network backup linux windows instalacija install pomoc pomoć help it',
+    link: 'services/software-engineering/it-consulting',
+  },
+  {
+    id: 'privacy-phone',
+    q: { en: 'Can you set up a GrapheneOS phone?', sr: 'Možete li da mi podesite GrapheneOS telefon?' },
+    a: {
+      en: 'Yes. We help you choose a phone, install GrapheneOS and set up Proton, Tor and encrypted messaging, then show you how to use it. The first call is free.',
+      sr: 'Da. Pomažemo vam da izaberete telefon, instaliramo GrapheneOS i podesimo Proton, Tor i šifrovane poruke, pa vam pokažemo kako se koristi. Prvi razgovor je besplatan.',
+    },
+    words: 'grapheneos graphene kripto telefon crypto phone privatan telefon private phone privatnost privacy pixel android tor proton anonimno anonymous',
+    link: 'services/software-engineering/it-consulting',
+  },
+  {
+    id: 'learn',
+    q: { en: 'Where can I learn about privacy and anonymity?', sr: 'Gde mogu da naučim nešto o privatnosti i anonimnosti?' },
+    a: {
+      en: 'On the Privacy and anonymity page we explain GrapheneOS, Tor, Monero, your own node, hardware wallets and VPNs: what they are, why people use them and what to keep in mind. It is for educational purposes only.',
+      sr: 'Na stranici Privatnost i anonimnost objašnjavamo GrapheneOS, Tor, Monero, sopstveni čvor, hardverske novčanike i VPN: šta su, zašto ih ljudi koriste i na šta da pazite. Samo je u obrazovne svrhe.',
+    },
+    words: 'naucim naučim learn ucenje učenje edukacija education vodic vodič guide blog privatnost privacy anonimnost anonymity anoniman objasnjenje objašnjenje sta je šta je what is',
+    link: 'learn',
+  },
+  {
+    id: 'node',
+    q: { en: 'Can you set up a Monero or Bitcoin node over Tor?', sr: 'Možete li da podesite Monero ili Bitcoin čvor preko Tor-a?' },
+    a: {
+      en: 'Yes. We set up your own Monero or Bitcoin node on Linux, reachable over Tor, plus a hardware wallet if you want one, and explain how it works. You keep the keys; we never hold crypto or keys and do not buy or sell crypto.',
+      sr: 'Da. Podešavamo vaš sopstveni Monero ili Bitcoin čvor na Linux-u, dostupan preko Tor-a, i hardverski novčanik ako ga želite, pa objasnimo kako sve radi. Ključeve čuvate vi; mi nikada ne držimo kriptovalute ni ključeve i ne kupujemo i ne prodajemo kripto.',
+    },
+    words: 'monero xmr bitcoin btc cvor čvor node full node monerod tor onion linux unix novcanik novčanik wallet hardverski hardware ledger trezor sopstveni own',
+    link: 'services/software-engineering/it-consulting',
+  },
+  {
     id: 'vpn-sim',
     q: { en: 'Can you set up a VPN or an eSIM for me?', sr: 'Možete li da mi podesite VPN ili eSIM?' },
     a: {

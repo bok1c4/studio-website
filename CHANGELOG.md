@@ -4,6 +4,10 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- New page "Privacy and anonymity" (`/learn/`, footer link): GrapheneOS, Tor, Monero, your own node, hardware wallets and VPNs explained, marked for educational purposes only. The same educational note appears on IT consulting, Privacy and home server, and Digital safety; the assistant links to it.
+
+- IT consulting: now general help with anything around computers (hardware, software, Linux or Windows, networks, backups), privacy (GrapheneOS, Proton, Tor) and your own Monero or Bitcoin node over Tor, for people and businesses. The first call is free. Tool row and assistant answers to match; Keycloak and Vault no longer named in Security.
+
 - Contact: SimpleX and XMPP removed. We talk by email, calls are on Google Meet (booking, assistant and contact page say so), and the Discord community is shown as "Community and forum".
 
 ## v0.2.0 (2026-12-20): Kibnet, payments, guided requests
