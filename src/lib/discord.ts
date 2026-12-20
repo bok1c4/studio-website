@@ -34,6 +34,8 @@ export interface DiscordConfig {
   kindTags: Record<PostKind, string[]>;
   /** A role to notify with each new brief, e.g. @Tim. */
   notifyRoleId?: string;
+  /** A role per service area (designers, editors...), pinged instead of notifyRoleId. */
+  areaRoleIds: Record<string, string>;
   /** Upload limit per file and per message in bytes (DISCORD_UPLOAD_LIMIT_MB, default 10). */
   uploadBytes: number;
 }
@@ -59,6 +61,13 @@ export function discordConfig(): DiscordConfig | null {
       lab: ids('DISCORD_TAGS_LAB'),
     },
     notifyRoleId: role && SNOWFLAKE.test(role) ? role : undefined,
+    // DISCORD_AREA_ROLE_IDS=software-engineering=ID,design-branding=ID,video-editing=ID,photography=ID
+    areaRoleIds: Object.fromEntries(
+      (env('DISCORD_AREA_ROLE_IDS') ?? '')
+        .split(',')
+        .map((pair) => pair.split('=').map((s) => s.trim()))
+        .filter(([area, id]) => area && id && SNOWFLAKE.test(id)),
+    ),
     // A whole request may be at most 25 MiB, so one message stays a little under that.
     uploadBytes: Math.round(Math.min(24, Number.isFinite(mb) && mb > 0 ? mb : 10) * 1024 * 1024),
   };
@@ -204,13 +213,15 @@ export interface Post {
   skippedNote?: (names: string[]) => string;
   /** Ping the notify role (default true). */
   notify?: boolean;
+  /** The service area, so the area's own role is pinged when one is set. */
+  area?: string;
 }
 
 /** Creates the post or thread and fills it. Throws DiscordError when the brief did not arrive. */
 export async function sendPost(cfg: DiscordConfig, post: Post) {
   const channelId = post.kind === 'lab' ? cfg.labChannelId : cfg.channelId;
   const title = oneLine(post.title, THREAD_NAME_MAX) || 'Upit';
-  const role = post.notify !== false ? cfg.notifyRoleId : undefined;
+  const role = post.notify !== false ? (post.area && cfg.areaRoleIds[post.area]) || cfg.notifyRoleId : undefined;
   const ping = role ? `<@&${role}>\n` : '';
   const first = (ping + post.summary).slice(0, CONTENT_MAX);
   const firstMentions = role ? { allowed_mentions: { parse: [], roles: [role] } } : {};

@@ -23,7 +23,7 @@ Last updated: 2026-12-20. Version: v0.1.0 (first full draft, not deployed).
 1. Name: **Kibnet**, for the studio and the assistant (chosen 2026-12-19, replacing Krugbit). On 2026-12-19 `kibnet.rs` and `kibnet.io` were free, GitHub `kibnet-studio` was free; `kibnet.com` and GitHub `kibnet` are taken (no site on `kibnet.com`). Still to do: check trademarks (WIPO Global Brand Database and the Serbian register at zis.gov.rs, which needs an account), buy the domains, file the trademark, create the GitHub organization `kibnet-studio`, LinkedIn and Instagram.
 2. Domain and a server that runs Node 20 (a VPS, for example Hetzner or a Serbian provider).
 3. Company details for the site: full name, PIB, registration number, address, email and phone (`src/data/site.ts`, `legalEntity`).
-4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`.
+4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`. Optionally one role per area (programeri, dizajneri, montažeri, fotografi) in `DISCORD_AREA_ROLE_IDS`, so each request pings the people who do that work.
 5. `FILES_SECRET` in `.env`, at least 32 random characters.
 6. An AI key (Anthropic or OpenAI) with a monthly spending limit set at the provider.
 7. Lawyer: privacy policy, terms of use, the online payments text (crypto) and the SIM wording.
@@ -137,7 +137,7 @@ HTTPS with `certbot --nginx`. Files older than 30 days are deleted by the servic
 1. Written consent for a public profile: name, photo, years of experience, which work may be named.
 2. Profile in `src/data/people.ts`: area, the systems they work on (`systems`: `web`, `ai`, `infra`), how they bill.
 3. Their work in `src/data/experience.ts` and its `id` in their `work` list.
-4. Discord: the `@Tim` role, so they see `#upiti`.
+4. Discord: the `@Tim` role, so they see `#upiti`, plus the role for their area if `DISCORD_AREA_ROLE_IDS` is set.
 5. GitHub: member of the organization, access only to the repositories they work on.
 6. LinkedIn: linked to the company page.
 

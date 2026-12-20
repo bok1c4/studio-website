@@ -5,6 +5,7 @@
  */
 import { saveFiles } from './handoff';
 import { humanToken } from './turnstile';
+import { roleFor, withRole } from './roles';
 
 export interface BriefContext {
   t: Record<string, string>;
@@ -72,7 +73,11 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
 }
 
 export function createBrief(ctx: BriefContext) {
-  const { t } = ctx;
+  // Messages name who will read the description: the developer, designer,
+  // video editor or photographer for the area, or the specialist.
+  const t = new Proxy(ctx.t, {
+    get: (strings, key: string) => withRole(strings[key] ?? '', roleFor(strings.roles ?? '', state?.topic?.area)),
+  });
   let state: State | null = load();
 
   function load(): State | null {

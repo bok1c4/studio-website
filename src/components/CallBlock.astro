@@ -38,6 +38,7 @@ const config = {
   live: site.integrations.booking,
   selected: t.call.selected,
 };
+import { roleFor, withRole } from '../scripts/roles';
 ---
 
 <div class="wrap section-tight">
@@ -51,7 +52,7 @@ const config = {
         <div><dt>{t.call.length}</dt><dd>{t.call.lengthValue}</dd></div>
       </dl>
       <div class="call-describe">
-        <p>{planner ? t.call.describePlanner[familySlug === 'photography' ? 'photo' : 'design'] : t.call.describeP}</p>
+        <p>{planner ? t.call.describePlanner[familySlug === 'photography' ? 'photo' : 'design'] : withRole(t.call.describeP, roleFor(t.assistant.roles, familySlug))}</p>
         {plannerHref ? (
           <a class="btn btn-ghost btn-small" href={plannerHref}>{t.call.plannerBtn[familySlug === 'photography' ? 'photo' : 'design']}</a>
         ) : (

@@ -1,3 +1,5 @@
+import { roleFor } from '../../scripts/roles';
+import { ui } from '../../i18n/ui';
 import type { APIRoute } from 'astro';
 import { checkHuman, humanRefusal } from '../../lib/turnstile';
 import { z } from 'zod';
@@ -153,6 +155,7 @@ function bookingPost(b: Booking, files: Sent[]): Post {
     row('Firma', plain(oneLine(b.company))),
     row('Za', b.audience === 'business' ? 'firmu' : 'lično'),
     row('Usluga', plain(service)),
+    row('Specijalista', b.service ? roleFor(ui.sr.assistant.roles, b.service).who : ''),
     row('Željeni termin', b.slot ? `${when(b.slot)} (po beogradskom vremenu; posetilac je u zoni ${plain(oneLine(b.tz, 64)) || 'nepoznato'}). Kalendar još nije povezan, termin treba potvrditi imejlom.` : ''),
     row('Jezik razgovora', b.language === 'sr' ? 'srpski' : 'engleski'),
     row('Jezik sajta', b.page === 'sr' ? 'srpski' : 'engleski'),
@@ -172,6 +175,7 @@ function bookingPost(b: Booking, files: Sent[]): Post {
   }
   return {
     kind: fromAssistant ? 'assistant' : 'booking',
+    area: b.service || undefined,
     title: `${oneLine(b.name, 50)} · ${serviceName(b.service) ?? 'Upit'}`,
     summary,
     messages,
