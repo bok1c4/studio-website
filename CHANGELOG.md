@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Online payments demo: a guide of seven short questions (what you sell, where, to whom, how customers want to pay, what you already use such as a fiscal register, what gets in the way, how many payments) that writes the description for the engineer. The demo now links to the Online payments service.
+
 - Home: a two-minute demo video of the assistant in "How it works", one in Serbian and one in English, matching the page language.
 - Home: the team as equal cards, one per consultant; the four area cards are the same size.
 - Alignment: tool chips, draft tags next to headings and logo rows line up.

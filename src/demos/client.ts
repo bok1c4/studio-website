@@ -1,4 +1,5 @@
 import { mountDiscovery } from '../scripts/discovery';
+import { mountPayGuide } from '../scripts/pay-guide';
 /**
  * Browser side of the AI demos: collects the idea, asks the server for
  * follow-up questions, then for the concept, and renders the structured
@@ -443,6 +444,8 @@ export function mountDemo(root: HTMLElement) {
   // Problem discovery: five questions that write the description for the visitor.
   const disc = root.querySelector<HTMLElement>('[data-disc]');
   if (disc) mountDiscovery(disc, input, checkLength);
+  const pay = root.querySelector<HTMLElement>('[data-pay]');
+  if (pay) mountPayGuide(pay, input, checkLength);
 
   // Problem-first guide: category → situation → starting text in the field.
   const guide = root.querySelector<HTMLElement>('[data-guide]');

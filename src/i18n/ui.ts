@@ -218,6 +218,11 @@ const en = {
       detailSay: 'In short: {detail}.',
       and: 'and',
     },
+    pay: {
+      h: 'Not sure what you need for payments? Let’s work it out together',
+      p: 'A few short questions about what you sell, where and to whom, and what you already use, such as a fiscal register or online shop. Your answers become a description you can edit.',
+      ready: 'Your description is ready below. On the call the engineer suggests a provider for each market and payment method, and how payments connect to orders, the fiscal register and your accountant.',
+    },
     guideEdit: 'Now finish it in your own words. Replace … with your details',
     betterFit: 'This may be solved better by:',
     start: 'Continue',
@@ -866,6 +871,11 @@ const sr: typeof en = {
       sourcesSay: 'Danas to ide kroz: {list}.',
       detailSay: 'Ukratko: {detail}.',
       and: 'i',
+    },
+    pay: {
+      h: 'Ne znate šta vam treba za naplatu? Hajde da razmislimo zajedno',
+      p: 'Nekoliko kratkih pitanja o tome šta prodajete, gde i kome, i sa čim već radite, na primer fiskalna kasa ili web prodavnica. Od odgovora nastaje opis koji možete da izmenite.',
+      ready: 'Opis je spreman ispod. Na razgovoru inženjer predlaže provajdera za svako tržište i način plaćanja, i kako se uplate povezuju sa porudžbinama, fiskalnom kasom i knjigovođom.',
     },
     guideEdit: 'Sada dovršite svojim rečima. Umesto … upišite svoje podatke',
     betterFit: 'Ovo možda bolje rešava:',
