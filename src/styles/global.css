@@ -4769,3 +4769,121 @@ html {
     grid-template-columns: 1fr;
   }
 }
+.learn-lab {
+  margin-top: 2.5rem;
+  max-width: 52rem;
+}
+.learn-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9375rem;
+}
+.learn-table th,
+.learn-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.learn-table thead th {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+@media (max-width: 40rem) {
+  .learn-table thead {
+    display: none;
+  }
+  .learn-table tr {
+    display: grid;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .learn-table th,
+  .learn-table td {
+    border: 0;
+    padding: 0.15rem 0;
+  }
+}
+.learn-item {
+  padding: 0;
+}
+.learn-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.25rem 1.4rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+}
+.learn-link p {
+  margin: 0;
+  color: var(--muted);
+}
+.learn-link:hover h2,
+.learn-link:focus-visible h2 {
+  color: var(--accent);
+}
+.learn-more {
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.learn-list {
+  grid-auto-rows: 1fr;
+}
+.learn-opsec {
+  margin-top: 2.5rem;
+  max-width: 52rem;
+}
+.opsec-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.opsec-item {
+  border: 1px solid var(--line);
+  border-radius: var(--r-plate);
+  background: var(--surface);
+}
+.opsec-item summary {
+  cursor: pointer;
+  padding: 0.9rem 1.1rem;
+  display: grid;
+  gap: 0.2rem;
+}
+.opsec-title {
+  font-weight: 600;
+}
+.opsec-short {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.opsec-item p {
+  margin: 0;
+  padding: 0 1.1rem 1rem;
+}
+.learn-facts {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.learn-detail {
+  max-width: 48rem;
+  display: grid;
+  gap: 1.75rem;
+}
+.learn-detail h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.learn-sources {
+  padding-left: 1.2rem;
+}
+.crumbs {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}

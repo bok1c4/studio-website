@@ -1,0 +1,83 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { href, langs, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { topics } from '../../../data/learn';
+import { learnMore } from '../../../data/learnMore';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => topics.map((x) => ({ params: { lang, topic: x.id } })));
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang].learn;
+const topic = topics.find((x) => x.id === Astro.params.topic)!;
+const more = learnMore[topic.id];
+const i = topics.indexOf(topic);
+const next = topics[(i + 1) % topics.length];
+---
+
+<Base lang={lang} title={`${topic.name[lang]} | ${t.title}`} description={topic.what[lang]}>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href={href(lang, 'learn')}>{t.title}</a></p>
+    <h1 class="h1-page">{topic.name[lang]}</h1>
+    <p class="lede">{topic.what[lang]}</p>
+    <p class="notice learn-note" role="note"><strong>{t.eduH}</strong> {t.eduShort}</p>
+  </div>
+
+  <div class="wrap section-tight learn-detail">
+    {
+      more && (
+        <section>
+          <h2>{t.facts}</h2>
+          <ul class="learn-facts">{more.facts.map((f) => <li>{f[lang]}</li>)}</ul>
+        </section>
+      )
+    }
+    <section>
+      <h2>{t.why}</h2>
+      <p>{topic.why[lang]}</p>
+    </section>
+    {
+      more && (
+        <section>
+          <h2>{t.how}</h2>
+          <ul class="learn-facts">{more.how.map((f) => <li>{f[lang]}</li>)}</ul>
+        </section>
+      )
+    }
+    {
+      more && (
+        <section>
+          <h2>{t.practices}</h2>
+          <ul class="checks">{more.practices.map((f) => <li>{f[lang]}</li>)}</ul>
+        </section>
+      )
+    }
+    <section>
+      <h2>{t.mind}</h2>
+      <p>{topic.mind[lang]}</p>
+      {topic.more?.map((p) => <p>{p[lang]}</p>)}
+    </section>
+    {
+      more && (
+        <section>
+          <h2>{t.sources}</h2>
+          <ul class="learn-sources">
+            {more.sources.map((x) => (
+              <li>
+                <a href={x.url} rel="noopener">{x.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="learn-cta">
+      <p>{t.cta}</p>
+      <a class="btn btn-primary" href={href(lang, 'book')}>{ui[lang].nav.book}</a>
+      <a class="btn btn-ghost" href={href(lang, `learn/${next.id}`)}>{t.next}: {next.name[lang]}</a>
+      <a class="link" href={href(lang, 'learn')}>{t.all}</a>
+    </div>
+  </div>
+</Base>

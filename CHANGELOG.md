@@ -4,6 +4,12 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Privacy and anonymity: every topic is clickable and opens its own page (`/learn/<topic>/`) with key facts, how it is used, good practices, what to keep in mind and sources (facts paraphrased from Wikipedia, December 2026). New OPSEC section with expandable items (separating identities, digital footprint, a separate phone, first activation, SIM and payment). Mullvad's April 2023 search warrant is described. The GrapheneOS note says installation erases the phone because the bootloader is unlocked.
+- Assistant: answers every learning topic and OPSEC with a link to its page; "what is X" prefers the learning page, "how long" no longer triggers the price answer, and an exact word beats a shared prefix.
+
+- The free first call is now up to an hour (was 20–30 minutes), everywhere on the site, and the copy says it is fine to book just to get to know us.
+- Privacy and anonymity page: new topics on kill switches, isolated virtual machines, Whonix, an offline wallet machine and Qubes OS; Mullvad named with Proton; an overview of our own research lab (four VMs inside a Mullvad tunnel with a kill switch, Tor-only node with no keys, offline vault). IT consulting lists Mullvad, kill switch, VMs and Qubes OS.
+
 - New page "Privacy and anonymity" (`/learn/`, footer link): GrapheneOS, Tor, Monero, your own node, hardware wallets and VPNs explained, marked for educational purposes only. The same educational note appears on IT consulting, Privacy and home server, and Digital safety; the assistant links to it.
 
 - IT consulting: now general help with anything around computers (hardware, software, Linux or Windows, networks, backups), privacy (GrapheneOS, Proton, Tor) and your own Monero or Bitcoin node over Tor, for people and businesses. The first call is free. Tool row and assistant answers to match; Keycloak and Vault no longer named in Security.
