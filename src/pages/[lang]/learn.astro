@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { href, langPaths, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import { topics } from '../../data/learn';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang].learn;
+---
+
+<Base lang={lang} title={t.title} description={t.lede}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.title}</h1>
+    <p class="lede">{t.lede}</p>
+    <p class="notice learn-note" role="note"><strong>{t.eduH}</strong> {t.edu}</p>
+  </div>
+
+  <div class="wrap section-tight">
+    <ul class="learn-list">
+      {
+        topics.map((x) => (
+          <li class="learn-item" id={x.id}>
+            <h2>{x.name[lang]}</h2>
+            <dl>
+              <dt>{t.what}</dt>
+              <dd>{x.what[lang]}</dd>
+              <dt>{t.why}</dt>
+              <dd>{x.why[lang]}</dd>
+              <dt>{t.mind}</dt>
+              <dd>{x.mind[lang]}</dd>
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="learn-cta">
+      <p>{t.cta}</p>
+      <a class="btn btn-primary" href={href(lang, 'book')}>{ui[lang].nav.book}</a>
+      <a class="btn btn-ghost" href={href(lang, 'services/software-engineering/it-consulting')}>{t.ctaService}</a>
+    </div>
+  </div>
+</Base>

@@ -223,6 +223,16 @@ export const knowledge: KnowledgeEntry[] = [
     link: 'services/software-engineering/it-consulting',
   },
   {
+    id: 'learn',
+    q: { en: 'Where can I learn about privacy and anonymity?', sr: 'Gde mogu da naučim nešto o privatnosti i anonimnosti?' },
+    a: {
+      en: 'On the Privacy and anonymity page we explain GrapheneOS, Tor, Monero, your own node, hardware wallets and VPNs: what they are, why people use them and what to keep in mind. It is for educational purposes only.',
+      sr: 'Na stranici Privatnost i anonimnost objašnjavamo GrapheneOS, Tor, Monero, sopstveni čvor, hardverske novčanike i VPN: šta su, zašto ih ljudi koriste i na šta da pazite. Samo je u obrazovne svrhe.',
+    },
+    words: 'naucim naučim learn ucenje učenje edukacija education vodic vodič guide blog privatnost privacy anonimnost anonymity anoniman objasnjenje objašnjenje sta je šta je what is',
+    link: 'learn',
+  },
+  {
     id: 'node',
     q: { en: 'Can you set up a Monero or Bitcoin node over Tor?', sr: 'Možete li da podesite Monero ili Bitcoin čvor preko Tor-a?' },
     a: {
