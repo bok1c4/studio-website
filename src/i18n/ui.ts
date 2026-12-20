@@ -25,6 +25,7 @@ const en = {
     toLight: 'Switch to light theme',
   },
   draft: {
+    label: 'Draft notice',
     bar: 'Draft preview. Placeholders and draft prices are marked and must be confirmed before launch.',
     placeholder: 'Placeholder',
     draftPrice: 'Draft price',
@@ -673,6 +674,7 @@ const sr: typeof en = {
     toLight: 'Uključi svetlu temu',
   },
   draft: {
+    label: 'Napomena o radnoj verziji',
     bar: 'Radna verzija. Privremeni sadržaj i radne cene su označeni i moraju se potvrditi pre objave.',
     placeholder: 'Privremeno',
     draftPrice: 'Radna cena',

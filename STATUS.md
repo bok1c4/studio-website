@@ -111,6 +111,9 @@ nginx, in front of the service. The two `proxy_set_header` lines are required: w
 server {
     server_name example.com www.example.com;
     client_max_body_size 26m;
+    # Pages carry hundreds of logo references; compressed they are a tenth of the size.
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
     location / {
         proxy_pass http://127.0.0.1:4321;
         proxy_set_header Host $host;

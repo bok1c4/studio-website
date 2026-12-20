@@ -4,8 +4,8 @@
  * the text colour so they stay visible in dark mode). Without an icon, the
  * name is set as a quiet wordmark instead.
  */
-import * as icons from 'simple-icons';
 import { tech } from '../data/tech';
+import { spriteHref } from '../lib/logo-sprite';
 
 interface Props {
   id?: string;
@@ -24,14 +24,8 @@ const slug = Astro.props.icon ?? entry?.icon;
 const lang = (Astro.params.lang === 'sr' ? 'sr' : 'en') as 'en' | 'sr';
 const entryName = entry ? (typeof entry.name === 'string' ? entry.name : entry.name[lang]) : undefined;
 const name = Astro.props.name ?? entryName ?? slug ?? '';
-const key = slug ? `si${slug.charAt(0).toUpperCase()}${slug.slice(1)}` : '';
-const icon = key ? ((icons as Record<string, { path: string; hex: string } | undefined>)[key] ?? null) : null;
-
-function isDark(hex: string) {
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.28;
-}
-const fill = icon && !isDark(icon.hex) ? `#${icon.hex}` : 'currentColor';
+// The logo itself lives once in /logos.svg (see src/lib/logo-sprite.ts).
+const icon = spriteHref(slug);
 // No logo available: a neutral badge with initials, the same size as a logo, so rows line up.
 const initials = name
   .replace(/^(Adobe|Microsoft|Apache)\s+/, '')
@@ -46,11 +40,11 @@ const initials = name
   {
     icon && crop ? (
       <svg viewBox={crop} width={(size * cw) / ch} height={size} role="img" aria-label={name}>
-        <path d={icon.path} fill={fill} />
+        <use href={icon} />
       </svg>
     ) : icon ? (
       <svg viewBox="0 0 24 24" width={entry?.wordmark ? size * 1.8 : size} height={entry?.wordmark ? size * 1.8 : size} role="img" aria-label={name} style={entry?.wordmark ? `margin-block:${-size * 0.4}px` : undefined}>
-        <path d={icon.path} fill={fill} />
+        <use href={icon} />
       </svg>
     ) : entry?.group === 'photo' ? null : (
       <span class="logo-badge" style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px`} aria-hidden="true">

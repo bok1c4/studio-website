@@ -295,23 +295,21 @@ function renderPhoto(d: Result<'photo-shoot'>, t: T) {
   ];
 }
 
-type TechLogos = Record<string, { n: string; p?: string; c?: string }>;
+type TechLogos = Record<string, { n: string; u?: string }>;
 
 function techChip(id: string, logos: TechLogos | undefined) {
   const x = logos?.[id];
   const name = x?.n ?? id;
   const chip = el('span', 'logo stack-chip');
-  if (x?.p) {
+  if (x?.u) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('width', '18');
     svg.setAttribute('height', '18');
     svg.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', x.p);
-    const [r, g, b] = [0, 2, 4].map((i) => parseInt((x.c ?? '000000').slice(i, i + 2), 16) / 255);
-    path.setAttribute('fill', 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.28 ? 'currentColor' : `#${x.c}`);
-    svg.append(path);
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', x.u);
+    svg.append(use);
     chip.append(svg);
   } else {
     const initials = name

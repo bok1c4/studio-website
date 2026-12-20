@@ -23,6 +23,15 @@ const t = ui[lang];
 const other: Lang = lang === 'en' ? 'sr' : 'en';
 const pathname = Astro.url.pathname;
 const fullTitle = `${title} | ${site.name}`;
+// Search results show about 160 characters: end at a sentence if one fits, else at a word.
+function shortDescription(text: string) {
+  if (text.length <= 160) return text;
+  const cut = text.slice(0, 160);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+  return end >= 80 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '')}…`;
+}
+const metaDescription = shortDescription(description ?? t.meta.description);
+const shareImage = new URL(`/og-${lang}.png`, site.url).href;
 const canonical = new URL(pathname, site.url).href;
 
 const nav = [
@@ -48,13 +57,20 @@ const assistantData = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description ?? t.meta.description} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
     {!single && langs.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={new URL(swapLang(pathname, l), site.url).href} />)}
     {!single && <link rel="alternate" hreflang="x-default" href={new URL(swapLang(pathname, 'en'), site.url).href} />}
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description ?? t.meta.description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${site.descriptor[lang]}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'sr_RS'} />
     {(site.draft || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -73,7 +89,7 @@ const assistantData = {
   </head>
   <body data-lang={lang} data-other={other}>
     <a class="skip" href="#main">{t.nav.skip}</a>
-    {site.draft && <p class="draftbar">{t.draft.bar}</p>}
+    {site.draft && <aside class="draftbar" aria-label={t.draft.label}>{t.draft.bar}</aside>}
 
     <header class="header" data-header>
       <div class="wrap header-row">
