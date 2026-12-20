@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { checkHuman, humanRefusal } from '../../lib/turnstile';
 import { z } from 'zod';
 import { LIMITS, readFile, type ReadResult } from '../../lib/read-files';
 import { createLimiter } from '../../lib/limits';
@@ -264,6 +265,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json(400, { error: 'invalid_request' });
   }
   if (limited(clientAddress)) return json(429, { error: 'rate_limited' });
+  const human = humanRefusal(await checkHuman(form.get('cf-turnstile-response'), clientAddress, 'brief'));
+  if (human) return json(human.status, { error: human.error });
 
   const cfg = discordConfig();
   if (!cfg) {

@@ -4,6 +4,7 @@
  * used; the answers are put together as the visitor wrote them.
  */
 import { saveFiles } from './handoff';
+import { humanToken } from './turnstile';
 
 export interface BriefContext {
   t: Record<string, string>;
@@ -170,6 +171,8 @@ export function createBrief(ctx: BriefContext) {
       const body = new FormData();
       files.forEach((f) => body.append('files', f));
       try {
+        const token = await humanToken('files');
+        if (token) body.set('cf-turnstile-response', token);
         const res = await fetch('/api/files/', { method: 'POST', body });
         if (!res.ok) throw new Error(String(res.status));
         results = ((await res.json()) as { files: FileInfo[] }).files.map(({ name, ok, kind, error, pages, sheets, words: w, truncated, preview }) => ({
