@@ -67,8 +67,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'process',
     q: { en: 'How does working with you go?', sr: 'Kako izgleda saradnja?' },
     a: {
-      en: 'Three steps. First a free 20–30 minute call with the specialist who would do the work. Then a written scope and price. Then the work, with check-ins we agree on. Nothing starts before you approve the scope.',
-      sr: 'Tri koraka. Prvo besplatan razgovor od 20–30 minuta sa specijalistom koji bi radio posao. Zatim pisani obim posla i cena. Onda rad, uz provere koje dogovorimo. Ništa ne počinje dok ne odobrite obim.',
+      en: 'Three steps. First a free call of up to an hour with the specialist who would do the work. Then a written scope and price. Then the work, with check-ins we agree on. Nothing starts before you approve the scope.',
+      sr: 'Tri koraka. Prvo besplatan razgovor do sat vremena sa specijalistom koji bi radio posao. Zatim pisani obim posla i cena. Onda rad, uz provere koje dogovorimo. Ništa ne počinje dok ne odobrite obim.',
     },
     words: 'process proces how kako works radi saradnja start pocetak steps koraci begin',
     link: 'book',
@@ -77,8 +77,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'call',
     q: { en: 'What is the free call?', sr: 'Šta je besplatan razgovor?' },
     a: {
-      en: 'A 20–30 minute video call on Google Meet with the specialist for your project, to understand what you need and whether we are the right fit. It is free and you are not committing to anything. The Meet link comes by email.',
-      sr: 'Video razgovor od 20–30 minuta preko Google Meet-a sa specijalistom za vaš projekat, da razumemo šta vam treba i da li smo pravi izbor. Besplatan je i ničim vas ne obavezuje. Link za Meet stiže imejlom.',
+      en: 'A video call of up to an hour on Google Meet with the specialist for your project, to understand what you need and whether we are the right fit. It is free, you are not committing to anything, and you are welcome even if you just want to get to know us. The Meet link comes by email.',
+      sr: 'Video razgovor do sat vremena preko Google Meet-a sa specijalistom za vaš projekat, da razumemo šta vam treba i da li smo pravi izbor. Besplatan je, ničim vas ne obavezuje, i dobrodošli ste i ako samo želite da nas upoznate. Link za Meet stiže imejlom.',
     },
     words: 'call razgovor poziv free besplatno meeting sastanak consultation konsultacija book zakazati termin video zoom google meet',
     link: 'book',
@@ -206,8 +206,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'computer-help',
     q: { en: 'Can you help with my computer?', sr: 'Možete li da mi pomognete oko računara?' },
     a: {
-      en: 'Yes. IT consulting covers anything around computers: a slow or broken computer, new equipment, Linux or Windows, a home or office network, backups and privacy. The first 20–30 minute call is free, and the engineer tells you what it will take.',
-      sr: 'Da. IT konsalting obuhvata sve oko računara: spor ili pokvaren računar, novu opremu, Linux ili Windows, kućnu ili kancelarijsku mrežu, rezervne kopije i privatnost. Prvi razgovor od 20–30 minuta je besplatan, a inženjer vam kaže šta je potrebno.',
+      en: 'Yes. IT consulting covers anything around computers: a slow or broken computer, new equipment, Linux or Windows, a home or office network, backups and privacy. The first call, up to an hour, is free, and the engineer tells you what it will take.',
+      sr: 'Da. IT konsalting obuhvata sve oko računara: spor ili pokvaren računar, novu opremu, Linux ili Windows, kućnu ili kancelarijsku mrežu, rezervne kopije i privatnost. Prvi razgovor do sat vremena je besplatan, a inženjer vam kaže šta je potrebno.',
     },
     words: 'racunar računar kompjuter computer laptop pc hardver hardware softver software popravka repair spor slow ne radi broken mreza mreža wifi network backup linux windows instalacija install pomoc pomoć help it',
     link: 'services/software-engineering/it-consulting',
@@ -229,7 +229,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'On the Privacy and anonymity page we explain GrapheneOS, Tor, Monero, your own node, hardware wallets and VPNs: what they are, why people use them and what to keep in mind. It is for educational purposes only.',
       sr: 'Na stranici Privatnost i anonimnost objašnjavamo GrapheneOS, Tor, Monero, sopstveni čvor, hardverske novčanike i VPN: šta su, zašto ih ljudi koriste i na šta da pazite. Samo je u obrazovne svrhe.',
     },
-    words: 'naucim naučim learn ucenje učenje edukacija education vodic vodič guide blog privatnost privacy anonimnost anonymity anoniman objasnjenje objašnjenje sta je šta je what is',
+    words: 'mullvad kill switch killswitch qubes whonix virtuelne masine mašine virtual machines vm cold offline naucim naučim learn ucenje učenje edukacija education vodic vodič guide blog privatnost privacy anonimnost anonymity anoniman objasnjenje objašnjenje sta je šta je what is',
     link: 'learn',
   },
   {

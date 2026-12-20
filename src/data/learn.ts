@@ -95,10 +95,10 @@ export const topics: Topic[] = [
   },
   {
     id: 'vpn',
-    name: { en: 'Proton and VPN', sr: 'Proton i VPN' },
+    name: { en: 'Proton, Mullvad and VPN', sr: 'Proton, Mullvad i VPN' },
     what: {
-      en: 'Encrypted email, files and passwords (Proton), and a VPN, which hides your traffic from your internet provider and your network.',
-      sr: 'Šifrovana pošta, fajlovi i lozinke (Proton), i VPN, koji vaš saobraćaj krije od internet provajdera i mreže na kojoj ste.',
+      en: 'Encrypted email, files and passwords (Proton), and a VPN such as Mullvad or Proton VPN, which hides your traffic from your internet provider and your network. Mullvad needs no email: you get an account number and can pay in cash or Monero.',
+      sr: 'Šifrovana pošta, fajlovi i lozinke (Proton), i VPN kao što su Mullvad ili Proton VPN, koji vaš saobraćaj krije od internet provajdera i mreže na kojoj ste. Za Mullvad ne treba imejl: dobijate broj naloga i možete platiti gotovinom ili Monerom.',
     },
     why: {
       en: 'Less of your mail and browsing read by companies you never chose.',
@@ -109,4 +109,123 @@ export const topics: Topic[] = [
       sr: 'VPN vas ne čini anonimnim: umesto provajdera, vaš saobraćaj vidi firma koja pruža VPN.',
     },
   },
+  {
+    id: 'killswitch',
+    name: { en: 'Kill switch', sr: 'Kill switch' },
+    what: {
+      en: 'A rule that blocks all internet traffic whenever the VPN tunnel is down, so nothing slips out over your normal connection. Mullvad has it built in (lockdown mode), and it can also be enforced by the firewall and routing on a Linux host.',
+      sr: 'Pravilo koje blokira sav internet saobraćaj kad god VPN tunel nije aktivan, da ništa ne izađe preko obične veze. Mullvad ga ima ugrađenog (lockdown režim), a na Linux računaru može se postaviti i kroz firewall i rutiranje.',
+    },
+    why: {
+      en: 'A VPN that drops for ten seconds can reveal your real address. With a kill switch, a drop means no connection instead of an exposed one.',
+      sr: 'VPN koji pukne na deset sekundi može da otkrije vašu pravu adresu. Sa kill switch-om, prekid znači da nema veze, a ne da ste izloženi.',
+    },
+    mind: {
+      en: 'It has to be tested, not just switched on: pull the tunnel down on purpose and check that nothing leaves the machine, IPv6 and DNS included.',
+      sr: 'Mora da se testira, ne samo da se uključi: namerno spustite tunel i proverite da ništa ne izlazi sa računara, uključujući IPv6 i DNS.',
+    },
+  },
+  {
+    id: 'vms',
+    name: { en: 'Isolated virtual machines', sr: 'Izolovane virtuelne mašine' },
+    what: {
+      en: 'Separate computers running inside one physical computer, each on its own private network. The host is connected only through the VPN with a kill switch, so every machine inherits that protection.',
+      sr: 'Odvojeni računari koji rade unutar jednog fizičkog računara, svaki na svojoj privatnoj mreži. Domaćin je povezan samo preko VPN-a sa kill switch-om, pa svaka mašina nasleđuje tu zaštitu.',
+    },
+    why: {
+      en: 'Each task gets its own machine: browsing in one, a node in another, keys in a third. A mistake in one does not expose the others.',
+      sr: 'Svaki zadatak dobija svoju mašinu: pretraživanje u jednoj, čvor u drugoj, ključevi u trećoj. Greška u jednoj ne otkriva ostale.',
+    },
+    mind: {
+      en: 'It needs a computer with enough memory and disk, and the networks have to be planned before the machines are built.',
+      sr: 'Potreban je računar sa dovoljno memorije i diska, a mreže treba isplanirati pre nego što se mašine naprave.',
+    },
+  },
+  {
+    id: 'whonix',
+    name: { en: 'Whonix', sr: 'Whonix' },
+    what: {
+      en: 'A pair of virtual machines: a Gateway that sends everything through Tor, and machines behind it that can reach the internet only through that Gateway.',
+      sr: 'Par virtuelnih mašina: Gateway koji sve šalje kroz Tor, i mašine iza njega koje internetu mogu da pristupe samo preko tog Gateway-a.',
+    },
+    why: {
+      en: 'Even a program that tries to bypass Tor cannot, because the machine behind the Gateway has no other way out. A node can run there and be reachable only as an onion service.',
+      sr: 'Ni program koji pokuša da zaobiđe Tor to ne može, jer mašina iza Gateway-a nema drugi izlaz. Tu može da radi čvor, dostupan samo kao onion servis.',
+    },
+    mind: {
+      en: 'Everything is slower over Tor, and the first sync of a full node takes much longer than on a normal connection.',
+      sr: 'Preko Tor-a je sve sporije, a prva sinhronizacija celog čvora traje mnogo duže nego na običnoj vezi.',
+    },
+  },
+  {
+    id: 'cold',
+    name: { en: 'Offline wallet machine', sr: 'Offline mašina za novčanik' },
+    what: {
+      en: 'A virtual machine with no network device at all, created offline and never connected. It holds the wallet seed and private key and only signs transactions, which move in and out as files.',
+      sr: 'Virtuelna mašina bez ikakvog mrežnog uređaja, napravljena offline i nikada povezana. Na njoj su seed i privatni ključ novčanika i ona samo potpisuje transakcije, koje ulaze i izlaze kao fajlovi.',
+    },
+    why: {
+      en: 'Keys that have never touched the internet cannot be stolen over it. A separate view-only wallet shows the balance without being able to spend.',
+      sr: 'Ključevi koji nikada nisu dodirnuli internet ne mogu se ukrasti preko njega. Poseban novčanik samo za pregled pokazuje stanje, a ne može da troši.',
+    },
+    mind: {
+      en: 'Spending takes a few manual steps, and the seed still needs a paper or metal backup outside the computer.',
+      sr: 'Slanje traje nekoliko ručnih koraka, a seed i dalje treba sačuvati na papiru ili metalu, van računara.',
+    },
+  },
+  {
+    id: 'qubes',
+    name: { en: 'Qubes OS', sr: 'Qubes OS' },
+    what: {
+      en: 'An operating system built around isolation: every part of your work runs in its own virtual machine (a "qube"), with separate qubes for work, banking, browsing and Whonix.',
+      sr: 'Operativni sistem zasnovan na izolaciji: svaki deo vašeg rada radi u svojoj virtuelnoj mašini („qube“), sa odvojenim qube-ovima za posao, banku, pretraživanje i Whonix.',
+    },
+    why: {
+      en: 'The same idea as our lab, ready out of the box: a malicious file or site stays trapped in one qube, and qubes without a network can hold keys and documents.',
+      sr: 'Ista ideja kao naša laboratorija, spremna odmah: zlonamerni fajl ili sajt ostaje zarobljen u jednom qube-u, a qube-ovi bez mreže mogu da čuvaju ključeve i dokumente.',
+    },
+    mind: {
+      en: 'It needs supported hardware and plenty of memory, and it takes time to learn. Check the hardware list before buying a computer for it.',
+      sr: 'Traži podržan hardver i dosta memorije, i treba vremena da se nauči. Proverite listu podržanog hardvera pre kupovine računara za njega.',
+    },
+  },
 ];
+
+/** Our own research lab, as an example of how the topics above fit together. */
+export const lab = {
+  title: { en: 'Example: our research lab', sr: 'Primer: naša laboratorija' },
+  intro: {
+    en: 'One Linux computer runs four virtual machines, all inside a Mullvad tunnel with a kill switch. The rule everything follows: no machine has both a network connection and the ability to spend, and when the VPN is down, nothing reaches the internet at all.',
+    sr: 'Jedan Linux računar pokreće četiri virtuelne mašine, sve unutar Mullvad tunela sa kill switch-om. Pravilo kojeg se sve drži: nijedna mašina nema i pristup mreži i mogućnost da troši, a kada VPN padne, ništa ne stiže do interneta.',
+  },
+  machines: [
+    {
+      name: { en: 'Whonix Gateway', sr: 'Whonix Gateway' },
+      role: { en: 'The Tor router for the machines behind it, and home of the node’s onion services.', sr: 'Tor ruter za mašine iza njega, i mesto gde su onion servisi čvora.' },
+      net: { en: 'Inside the VPN', sr: 'Unutar VPN-a' },
+    },
+    {
+      name: { en: 'xmr-node', sr: 'xmr-node' },
+      role: { en: 'The node: the full Monero blockchain and no keys. It cannot spend and cannot see balances.', sr: 'Čvor: ceo Monero blockchain i nijedan ključ. Ne može da troši i ne vidi stanja.' },
+      net: { en: 'Tor only', sr: 'Samo Tor' },
+    },
+    {
+      name: { en: 'Whonix Workstation', sr: 'Whonix Workstation' },
+      role: { en: 'The view machine: a view-only wallet that sees incoming payments and balance, but cannot spend.', sr: 'Mašina za pregled: novčanik samo za pregled, vidi uplate i stanje, ali ne može da troši.' },
+      net: { en: 'Tor only', sr: 'Samo Tor' },
+    },
+    {
+      name: { en: 'xmr-cold', sr: 'xmr-cold' },
+      role: { en: 'The vault: holds the seed and signs transactions offline. Files in, signed files out.', sr: 'Trezor: čuva seed i potpisuje transakcije offline. Fajl uđe, potpisan fajl izađe.' },
+      net: { en: 'No network device, ever', sr: 'Bez mrežnog uređaja, nikada' },
+    },
+  ],
+  killswitch: {
+    en: 'The kill switch is enforced four separate ways (the VM networks are tied to the tunnel device, Mullvad’s own firewall, the routing table, and an internal network with no way out), so a bug in one piece of software does not open it. It was tested by disconnecting the tunnel, killing the VPN service and recording the wire: nothing left the computer.',
+    sr: 'Kill switch je postavljen na četiri odvojena načina (mreže virtuelnih mašina vezane su za tunel, Mullvad-ov firewall, tabela rutiranja i interna mreža bez izlaza), pa greška u jednom programu ne može da ga otvori. Testiran je prekidom tunela, gašenjem VPN servisa i snimanjem saobraćaja: ništa nije izašlo sa računara.',
+  },
+  more: {
+    en: 'A detailed step-by-step guide will be published here after review.',
+    sr: 'Detaljan vodič korak po korak objavićemo ovde posle pregleda.',
+  },
+};

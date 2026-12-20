@@ -120,14 +120,14 @@ export const families: Family[] = [
           en: [
             'Hardware and software help: finding the problem, upgrades, choosing new equipment, installing Linux or Windows',
             'Home and office network, Wi-Fi and backups',
-            'Privacy setup: a GrapheneOS phone, Proton Mail, VPN and Pass, Tor',
+            'Privacy setup: a GrapheneOS phone, Proton, Mullvad VPN with a kill switch, Tor, isolated virtual machines or Qubes OS',
             'Your own Monero or Bitcoin node on Linux over Tor, and a hardware wallet. You keep the keys',
             'For businesses: a review of tools, costs and security, with a written plan',
           ],
           sr: [
             'Pomoć oko hardvera i softvera: pronalaženje kvara, nadogradnja, izbor nove opreme, instalacija Linux-a ili Windows-a',
             'Kućna i kancelarijska mreža, Wi-Fi i rezervne kopije',
-            'Podešavanje privatnosti: GrapheneOS telefon, Proton Mail, VPN i Pass, Tor',
+            'Podešavanje privatnosti: GrapheneOS telefon, Proton, Mullvad VPN sa kill switch-om, Tor, izolovane virtuelne mašine ili Qubes OS',
             'Sopstveni Monero ili Bitcoin čvor na Linux-u preko Tor-a i hardverski novčanik. Ključeve čuvate vi',
             'Za firme: pregled alata, troškova i bezbednosti, uz pisani plan',
           ],
@@ -138,7 +138,7 @@ export const families: Family[] = [
         },
         price: {
           fromEur: null,
-          basis: { en: 'The first 20–30 minute call is free. After that, by the hour, or a fixed price once we know the scope.', sr: 'Prvi razgovor od 20–30 minuta je besplatan. Posle toga po satu, ili fiksna cena kada znamo obim.' },
+          basis: { en: 'The first call, up to an hour, is free. After that, by the hour, or a fixed price once we know the scope.', sr: 'Prvi razgovor do sat vremena je besplatan. Posle toga po satu, ili fiksna cena kada znamo obim.' },
           approved: false,
         },
         audience: ['business', 'individual'],
@@ -821,8 +821,8 @@ export const families: Family[] = [
       {
         q: { en: 'Is the first call free?', sr: 'Da li je prvi razgovor besplatan?' },
         a: {
-          en: 'Yes. It is a 20–30 minute conversation to see whether we are a fit. A detailed technical specification is a separate, paid discovery step.',
-          sr: 'Da. To je razgovor od 20–30 minuta da vidimo da li smo pravi izbor. Detaljna tehnička specifikacija je poseban, plaćen korak.',
+          en: 'Yes. It is a conversation of up to an hour to see whether we are a fit. A detailed technical specification is a separate, paid discovery step.',
+          sr: 'Da. To je razgovor do sat vremena da vidimo da li smo pravi izbor. Detaljna tehnička specifikacija je poseban, plaćen korak.',
         },
       },
       {

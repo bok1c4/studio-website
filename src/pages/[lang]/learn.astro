@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { href, langPaths, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
-import { topics } from '../../data/learn';
+import { topics, lab } from '../../data/learn';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -34,6 +34,23 @@ const t = ui[lang].learn;
         ))
       }
     </ul>
+
+    <section class="learn-lab" aria-labelledby="lab-h">
+      <h2 id="lab-h">{lab.title[lang]}</h2>
+      <p>{lab.intro[lang]}</p>
+      <table class="learn-table">
+        <thead>
+          <tr><th scope="col">{t.labMachine}</th><th scope="col">{t.labRole}</th><th scope="col">{t.labNet}</th></tr>
+        </thead>
+        <tbody>
+          {lab.machines.map((m) => (
+            <tr><th scope="row">{m.name[lang]}</th><td>{m.role[lang]}</td><td>{m.net[lang]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>{lab.killswitch[lang]}</p>
+      <p class="muted">{lab.more[lang]}</p>
+    </section>
 
     <div class="learn-cta">
       <p>{t.cta}</p>
