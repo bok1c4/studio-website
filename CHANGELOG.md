@@ -4,7 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
-- IT consulting: who it is for now groups privacy (GrapheneOS, Proton, Mullvad, Tor, own node) in one line and adds automation, businesses that need private AI, and anyone with a question or idea. What you get is shorter: a free first call, hardware and software help, privacy setup with guidance, an automation plan, and a review or private AI for businesses. Home network and backups were removed.
+- IT consulting: who it is for now groups privacy (GrapheneOS, Proton, Mullvad, Tor, own node) in one line and adds automation, businesses that need private AI, and anyone with a question or an idea about these systems, even a rough one. What you get is shorter: a free first call, hardware and software help, privacy setup with guidance, an automation plan, and a review or private AI for businesses. Home network and backups were removed.
 
 - Privacy and anonymity: every topic is clickable and opens its own page (`/learn/<topic>/`) with key facts, how it is used, good practices, what to keep in mind and sources (facts paraphrased from Wikipedia, December 2026). New OPSEC section with expandable items (separating identities, digital footprint, a separate phone, first activation, SIM and payment). Mullvad's April 2023 search warrant is described. The GrapheneOS note says installation erases the phone because the bootloader is unlocked.
 - Assistant: answers every learning topic and OPSEC with a link to its page; "what is X" prefers the learning page, "how long" no longer triggers the price answer, and an exact word beats a shared prefix.

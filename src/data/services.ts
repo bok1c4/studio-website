@@ -108,14 +108,14 @@ export const families: Family[] = [
             'People who want more privacy and control: GrapheneOS, Proton, Mullvad, Tor or their own Monero node',
             'People and businesses with a problem or a repetitive workflow they would like to automate',
             'Businesses whose data must not end up with third-party AI services or train someone else’s model',
-            'Anyone with a question, an idea or just curiosity. You do not need to have anything ready',
+            'Anyone with a question or an idea about these systems, even a rough one',
           ],
           sr: [
             'Svi kojima računar, telefon ili mreža rade sporo, ne rade ili ih zbunjuju',
             'Oni koji žele više privatnosti i kontrole: GrapheneOS, Proton, Mullvad, Tor ili sopstveni Monero čvor',
             'Pojedinci i firme sa problemom ili poslom koji se ponavlja, a voleli bi da ga automatizuju',
             'Firme čiji podaci ne smeju da završe kod tuđih AI servisa niti da treniraju tuđi model',
-            'Svi koji imaju pitanje, ideju ili su samo radoznali. Ne morate ništa da imate spremno',
+            'Svi koji imaju pitanje ili ideju u vezi sa ovim sistemima, makar i grubu',
           ],
         },
         deliverables: {
