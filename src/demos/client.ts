@@ -627,7 +627,7 @@ export function mountDemo(root: HTMLElement) {
     );
 
     const send = el('a', 'btn btn-primary', t.sendBrief);
-    send.href = `${cfg.bookUrl}?service=${encodeURIComponent(cfg.family)}`;
+    send.href = `${cfg.bookUrl}?service=${encodeURIComponent(cfg.family)}&topic=${encodeURIComponent(`work:${cfg.slug}`)}`;
     send.addEventListener('click', () => {
       // The brief travels in session storage, not in the URL.
       try {

@@ -1,3 +1,4 @@
+import { bookTopics } from '../../data/bookTopics';
 import { roleFor } from '../../scripts/roles';
 import { ui } from '../../i18n/ui';
 import type { APIRoute } from 'astro';
@@ -57,6 +58,8 @@ const Booking = z.object({
   tz: text(64).default(''),
   // Where the description was written before it reached the form.
   source: z.enum(['form', 'assistant', 'planner', 'demo']).default('form'),
+  // What the visitor was looking at; only known keys are shown.
+  topic: text(120).default(''),
   ...Common,
 });
 const Question = z.object({
@@ -142,6 +145,7 @@ function when(iso: string) {
 
 const row = (label: string, value: string | undefined) => (value ? `**${label}:** ${value}` : '');
 // Mentions are off for every message, so the address can stay copyable.
+const TOPICS = bookTopics('sr');
 const email = (e: string) => plain(oneLine(e)).replace(/@​/g, '@');
 const serviceName = (slug: string) => families.find((f) => f.slug === slug)?.name.sr;
 
@@ -155,6 +159,7 @@ function bookingPost(b: Booking, files: Sent[]): Post {
     row('Firma', plain(oneLine(b.company))),
     row('Za', b.audience === 'business' ? 'firmu' : 'lično'),
     row('Usluga', plain(service)),
+    row('Tema', Object.hasOwn(TOPICS, b.topic) ? plain(TOPICS[b.topic].label) : ''),
     row('Specijalista', b.service ? roleFor(ui.sr.assistant.roles, b.service).who : ''),
     row('Željeni termin', b.slot ? `${when(b.slot)} (po beogradskom vremenu; posetilac je u zoni ${plain(oneLine(b.tz, 64)) || 'nepoznato'}). Kalendar još nije povezan, termin treba potvrditi imejlom.` : ''),
     row('Jezik razgovora', b.language === 'sr' ? 'srpski' : 'engleski'),

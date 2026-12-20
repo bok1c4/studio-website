@@ -71,7 +71,7 @@ const t = ui[lang].learn;
 
     <div class="learn-cta">
       <p>{t.cta}</p>
-      <a class="btn btn-primary" href={href(lang, 'book')}>{ui[lang].nav.book}</a>
+      <a class="btn btn-primary" href={`${href(lang, 'book')}?topic=learn`}>{ui[lang].nav.book}</a>
       <a class="btn btn-ghost" href={href(lang, 'services/software-engineering/it-consulting')}>{t.ctaService}</a>
     </div>
   </div>

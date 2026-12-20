@@ -27,7 +27,7 @@ const others = family.services.filter((s) => s.slug !== service.slug);
 const price = service.price;
 const showAmount = price.fromEur !== null && (price.approved || site.showDraftPrices);
 const tools = toolsByService[service.slug] ?? [];
-const bookUrl = `${href(lang, 'book')}?service=${family.slug}`;
+const bookUrl = `${href(lang, 'book')}?service=${family.slug}&topic=service:${service.slug}`;
 // Services that name privacy and crypto tools carry the educational note.
 const EDU = new Set(['it-consulting', 'privacy-homelab', 'digital-safety']);
 ---

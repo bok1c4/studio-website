@@ -75,7 +75,7 @@ const next = topics[(i + 1) % topics.length];
 
     <div class="learn-cta">
       <p>{t.cta}</p>
-      <a class="btn btn-primary" href={href(lang, 'book')}>{ui[lang].nav.book}</a>
+      <a class="btn btn-primary" href={`${href(lang, 'book')}?topic=learn:${topic.id}`}>{ui[lang].nav.book}</a>
       <a class="btn btn-ghost" href={href(lang, `learn/${next.id}`)}>{t.next}: {next.name[lang]}</a>
       <a class="link" href={href(lang, 'learn')}>{t.all}</a>
     </div>
