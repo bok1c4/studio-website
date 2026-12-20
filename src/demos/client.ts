@@ -1,11 +1,12 @@
 import { mountDiscovery } from '../scripts/discovery';
+import { mountPayGuide } from '../scripts/pay-guide';
 /**
  * Browser side of the AI demos: collects the idea, asks the server for
  * follow-up questions, then for the concept, and renders the structured
  * result with DOM calls only (model text is never inserted as HTML).
  */
 import type { DemoKind, Questions, Result } from './schemas';
-import { attachLengthCheck } from '../scripts/brief-length';
+import { attachLengthCheck, MIN_GUIDED } from '../scripts/brief-length';
 
 type T = Record<string, any>;
 interface Config {
@@ -442,7 +443,15 @@ export function mountDemo(root: HTMLElement) {
 
   // Problem discovery: five questions that write the description for the visitor.
   const disc = root.querySelector<HTMLElement>('[data-disc]');
-  if (disc) mountDiscovery(disc, input, checkLength);
+  // A description the guide wrote from the visitor's answers needs a lower minimum.
+  let guided = false;
+  const afterGuide = () => {
+    guided = true;
+    checkLength.setMin(MIN_GUIDED);
+  };
+  if (disc) mountDiscovery(disc, input, afterGuide);
+  const pay = root.querySelector<HTMLElement>('[data-pay]');
+  if (pay) mountPayGuide(pay, input, afterGuide);
 
   // Problem-first guide: category → situation → starting text in the field.
   const guide = root.querySelector<HTMLElement>('[data-guide]');
@@ -487,7 +496,7 @@ export function mountDemo(root: HTMLElement) {
     const res = await fetch('/api/demo/', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ kind: cfg.kind, lang: cfg.lang, stage, brief, answers, slug: cfg.slug, token: labToken() }),
+      body: JSON.stringify({ kind: cfg.kind, lang: cfg.lang, stage, brief, answers, slug: cfg.slug, token: labToken(), guided }),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body.error ?? 'default');

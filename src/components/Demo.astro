@@ -6,6 +6,7 @@ import { samples, samplesBySlug, sampleQuestions } from '../demos/samples';
 import { guides } from '../data/guides';
 import { discoverySlugs } from '../data/discovery';
 import Discovery from './Discovery.astro';
+import PayGuide from './PayGuide.astro';
 import { work } from '../data/work';
 import { families } from '../data/services';
 import { tech } from '../data/tech';
@@ -19,6 +20,7 @@ const { item, lang } = Astro.props;
 const t = ui[lang];
 const guide = guides[item.slug] ?? [];
 const discovery = discoverySlugs.has(item.slug);
+const payGuide = item.slug === 'online-payments';
 const betterOf = (slug?: string) => {
   const w = slug ? work.find((x) => x.slug === slug) : undefined;
   return w ? { url: href(lang, `work/${w.slug}`), name: w.title[lang] } : null;
@@ -49,10 +51,11 @@ const config = {
   <form class="demo-form" data-demo-brief novalidate>
     <h2 id={`demo-h-${item.slug}`}>{t.demo.h}</h2>
     {discovery && <Discovery lang={lang} slug={item.slug} />}
+    {payGuide && <PayGuide lang={lang} />}
     {
       guide.length > 0 && (
-        <details class="guide" data-guide open={!discovery}>
-          <summary class="guide-q" id={`guide-q-${item.slug}`}>{discovery ? t.demo.disc.examples : t.demo.guideQ}</summary>
+        <details class="guide" data-guide open={!discovery && !payGuide}>
+          <summary class="guide-q" id={`guide-q-${item.slug}`}>{discovery || payGuide ? t.demo.disc.examples : t.demo.guideQ}</summary>
           <div class="guide-cats" role="group" aria-labelledby={`guide-q-${item.slug}`}>
             {guide.map((cat, i) => (
               <button class="chip" type="button" data-cat={i} aria-pressed="false">

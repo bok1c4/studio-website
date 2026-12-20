@@ -1,0 +1,84 @@
+---
+/**
+ * The online payments guide: a few questions, one at a time, that turn into the
+ * description in the demo's idea field. Same look as the problem discovery guide.
+ * Questions are in src/data/payGuide.ts, the logic in src/scripts/pay-guide.ts.
+ */
+import { paySteps, paySpecial } from '../data/payGuide';
+import { type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = ui[lang].demo.disc;
+const p = ui[lang].demo.pay;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const data = {
+  t: { step: d.step, of: d.of, next: d.next, done: d.done, pick: d.pick, and: d.and },
+  steps: paySteps.map((s) => ({
+    id: s.id,
+    multi: s.multi,
+    optional: !!s.optional,
+    say: s.say[lang],
+    otherSay: s.other?.say[lang],
+    options: s.options.map((o) => ({ id: o.id, says: (o.says ?? o.label)[lang] })),
+  })),
+  special: Object.fromEntries(Object.entries(paySpecial).map(([k, v]) => [k, v[lang]])),
+};
+---
+
+<div class="disc" data-pay>
+  <div class="disc-intro" data-pay-intro>
+    <div>
+      <p class="disc-h">{p.h}</p>
+      <p class="muted small">{p.p}</p>
+    </div>
+    <div class="disc-intro-actions">
+      <button class="btn btn-primary" type="button" data-pay-start>{d.start}</button>
+      <button class="btn btn-ghost" type="button" data-pay-skip>{d.skip}</button>
+    </div>
+  </div>
+
+  <div class="disc-panel" data-pay-panel hidden>
+    <div class="disc-progress" aria-hidden="true"><span data-pay-bar></span></div>
+    <p class="disc-count muted small" data-pay-count></p>
+
+    {
+      paySteps.map((s, i) => (
+        <fieldset class="disc-step" data-pay-step={s.id} hidden={i > 0}>
+          <legend class="disc-q">{s.q[lang]}</legend>
+          {s.hint && <p class="muted small">{s.hint[lang]}</p>}
+          <div class="disc-options disc-options-wide">
+            {s.options.map((o) => (
+              <label class="disc-opt">
+                <input type={s.multi ? 'checkbox' : 'radio'} name={`pay-${s.id}`} value={o.id} />
+                <span>{cap(o.label[lang])}</span>
+              </label>
+            ))}
+          </div>
+          {s.other && (
+            <label class="disc-field">
+              <span>{s.other.label[lang]}</span>
+              <input type="text" maxlength="140" data-pay-other />
+            </label>
+          )}
+        </fieldset>
+      ))
+    }
+
+    <p class="disc-error" data-pay-error role="alert" hidden></p>
+    <div class="disc-nav">
+      <button class="btn btn-ghost" type="button" data-pay-back hidden>{d.back}</button>
+      <button class="btn btn-primary" type="button" data-pay-next>{d.next}</button>
+    </div>
+  </div>
+
+  <div class="disc-ready notice" data-pay-ready hidden>
+    <p>{p.ready}</p>
+    <button class="link-btn" type="button" data-pay-again>{d.again}</button>
+  </div>
+
+  <script type="application/json" data-pay-config set:html={JSON.stringify(data)} />
+</div>
