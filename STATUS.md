@@ -2,7 +2,7 @@
 
 Where the site stands, what is waiting on whom, and the steps to production. Update this file in the same pull request as the change it describes.
 
-Last updated: 2026-12-20. Version: v0.1.0 (first full draft, not deployed).
+Last updated: 2026-12-20. Version: v0.2.0 (Kibnet, payments, guided requests; not deployed).
 
 ## At a glance
 
@@ -11,16 +11,19 @@ Last updated: 2026-12-20. Version: v0.1.0 (first full draft, not deployed).
 | Site (EN + SR, light and dark theme, all pages) | Done, draft mode on (yellow "to be confirmed" tags) |
 | Kibnet assistant (knowledge base, guided project description, file reading) | Done, no AI model needed |
 | AI demos and private lab | Done; tested only with fixed examples, never with a real model |
-| Booking and contact to Discord | Works with the real bot; posts go to `#general` for now |
+| Booking and contact to Discord | Works with the real bot; posts go to `#general` for now; each request names the area's specialist |
 | Large files (signed links, deleted after 30 days) | Done; needs `FILES_SECRET` |
 | CI (check, build, tests, key scan) | `ci.yml` on every pull request and push to main; required on `main` |
 | Deploy | `deploy.yml` written, off: no server yet |
 | Legal (privacy, terms, company details) | Drafts on the site, waiting for a lawyer |
+| Payments (payment link per invoice, IPS QR, BTCPay, PayPal) | Done; needs `PAY_*`, Discord commands and BTCPay once on the domain |
+| Turnstile (bot protection on forms and demos) | Done; off until the Cloudflare keys are set |
+| Demo video (SR and EN, all four areas) | Done, on the home page |
 | Domain, hosting | Not chosen |
 
 ## Waiting on the owner
 
-1. Name: **Kibnet**, for the studio and the assistant (chosen 2026-12-19, replacing Krugbit). On 2026-12-19 `kibnet.rs` and `kibnet.io` were free, GitHub `kibnet-studio` was free; `kibnet.com` and GitHub `kibnet` are taken (no site on `kibnet.com`). Still to do: check trademarks (WIPO Global Brand Database and the Serbian register at zis.gov.rs, which needs an account), buy the domains, file the trademark, create the GitHub organization `kibnet-studio`, LinkedIn and Instagram.
+1. Name: **Kibnet**, the owner's registered company (paušalac), for the studio and the assistant. On 2026-12-19 `kibnet.rs` and `kibnet.io` were free, GitHub `kibnet-studio` was free; `kibnet.com` and GitHub `kibnet` are taken (no site on `kibnet.com`). Still to do: buy the domains, create the GitHub organization `kibnet-studio`, LinkedIn and Instagram. A trademark filing is optional, for work abroad.
 2. Domain and a server that runs Node 20 (a VPS, for example Hetzner or a Serbian provider).
 3. Company details for the site: full name, PIB, registration number, address, email and phone (`src/data/site.ts`, `legalEntity`).
 4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`. Optionally one role per area (programeri, dizajneri, montažeri, fotografi) in `DISCORD_AREA_ROLE_IDS`, so each request pings the people who do that work.
