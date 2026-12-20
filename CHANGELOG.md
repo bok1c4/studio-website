@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Requests go to the right specialist: the assistant, booking block and Discord post name the developer, designer, video editor or photographer for the area ("specialist" when no area is chosen). Optional `DISCORD_AREA_ROLE_IDS` pings each area's own Discord role.
+
 - Demo video: now covers all four areas (software and AI, design, video, photography), about 2 minutes 20 seconds in each language.
 - Design and photo briefs: question labels no longer end in "?:" in the text sent to booking.
 - Cloudflare Turnstile on booking, contact, file reading and AI demos: each request carries a one-time token checked with Cloudflare on the server. Off until `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set; tests in `scripts/test-turnstile.mjs`.

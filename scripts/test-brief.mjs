@@ -34,6 +34,7 @@ Object.assign(process.env, {
   DISCORD_TAGS_QUESTION: TAG.question,
   DISCORD_TAGS_LAB: TAG.lab,
   DISCORD_BRIEFS_NOTIFY_ROLE_ID: '300000000000000001',
+  DISCORD_AREA_ROLE_IDS: 'design-branding=300000000000000002',
   DISCORD_UPLOAD_LIMIT_MB: '10',
   FILES_SECRET,
   FILES_DIR: path.join(TMP, 'uploads'),
@@ -184,6 +185,7 @@ try {
   assert.deepEqual(thread.json.message.allowed_mentions, { parse: [], roles: ['300000000000000001'] });
   assert.match(thread.json.message.content, /^<@&300000000000000001>\n\*\*Novi zahtev za razgovor\*\*\n/);
   assert.match(thread.json.message.content, /\*\*Imejl:\*\* visitor@example\.org/);
+  assert.match(thread.json.message.content, /\*\*Specijalista:\*\* programer/);
   assert.match(thread.json.message.content, /\*\*Opis napisan u:\*\* formular za zakazivanje/);
   assert.match(thread.json.message.content, /\*\*Fajlovi:\*\* 2 prošlo proveru, 1 odbijeno/);
   let texts = textOf(c.filter((x) => x !== thread));
@@ -203,6 +205,18 @@ try {
   if (process.env.SHOW) console.log(`\n--- ${thread.json.name} ---\n${thread.json.message.content}\n${texts}\n--- uploads: ${uploads.map((f) => f.name).join(', ')}\n`);
   passed('forum post with files, escaping, refused file kept out');
 
+
+  // 1b. A design request pings the design role and names the designer, not the developer.
+  mark = calls.length;
+  r = await post(form({ service: 'design-branding' }), true);
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  {
+    const design = firstPost(since(mark));
+    assert.deepEqual(design.json.message.allowed_mentions, { parse: [], roles: ['300000000000000002'] });
+    assert.match(design.json.message.content, /^<@&300000000000000002>\n/);
+    assert.match(design.json.message.content, /\*\*Specijalista:\*\* dizajner/);
+  }
+  passed('a design request goes to the designers');
   // 2. Compression: a large photo with EXIF/GPS is resized and cleaned, a PNG
   //    with transparency becomes WebP, a text file over 1 MB is zipped.
   const photo = await sharp({ create: { width: 4000, height: 3000, channels: 3, noise: { type: 'gaussian', mean: 128, sigma: 40 } } })
