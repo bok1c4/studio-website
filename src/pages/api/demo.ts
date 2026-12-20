@@ -4,7 +4,7 @@ import { demoKinds, questionsSchema, resultSchemas, type DemoKind } from '../../
 import { SYSTEM_PROMPT, userTurn } from '../../demos/prompt';
 import { DemoError, generate, provider } from '../../demos/providers';
 import { work } from '../../data/work';
-import { MIN_BRIEF } from '../../scripts/brief-length';
+import { MIN_BRIEF, MIN_GUIDED } from '../../scripts/brief-length';
 import { verifyToken, remaining, recordUse, refundUse, saveConcept } from '../../lib/lab-access.mjs';
 import { createLimiter, readLimited } from '../../lib/limits';
 import { notifyLabConcept } from '../../lib/lab-notify';
@@ -12,12 +12,15 @@ import { notifyLabConcept } from '../../lib/lab-notify';
 // Runs on the server, never at build time.
 export const prerender = false;
 
-const bodySchema = z.object({
+const bodySchema = z
+  .object({
   kind: z.enum(demoKinds),
   lang: z.enum(['en', 'sr']),
   stage: z.enum(['questions', 'result']),
   // Private lab links allow a longer description than the public demos.
-  brief: z.string().trim().min(MIN_BRIEF).max(3000),
+  brief: z.string().trim().min(MIN_GUIDED).max(3000),
+  // Written by a guide from the visitor's answers; those need fewer characters.
+  guided: z.boolean().optional(),
   // The model asks at most 3 questions, so at most 3 answers come back.
   answers: z
     .record(z.string().max(200), z.string().max(400))
@@ -25,7 +28,8 @@ const bodySchema = z.object({
     .optional(),
   slug: z.string().max(80).optional(),
   token: z.string().max(600).optional(),
-});
+  })
+  .refine((b) => b.guided || b.brief.length >= MIN_BRIEF);
 
 // Private lab links: one concept at a time per link, and at most one new
 // concept every 10 seconds.

@@ -5,6 +5,8 @@
  * The demo endpoint checks the same number on the server.
  */
 export const MIN_BRIEF = 200;
+/** A description written by a guide from the visitor's answers is already structured, so it needs less. */
+export const MIN_GUIDED = 60;
 
 /**
  * Shows how many characters are still needed under a textarea, with a
@@ -25,5 +27,10 @@ export function attachLengthCheck(field: HTMLTextAreaElement, counter: HTMLEleme
   };
   field.addEventListener('input', update);
   update();
-  return update;
+  return Object.assign(update, {
+    setMin(next: number) {
+      min = next;
+      update();
+    },
+  });
 }
