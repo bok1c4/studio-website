@@ -4692,12 +4692,10 @@ html {
 /* Home, How it works: the recording beside the three steps. */
 .how {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
-  align-items: start;
+  gap: clamp(2rem, 4vw, 3rem);
 }
 .how .steps {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 .how-video {
@@ -4715,8 +4713,14 @@ html {
 .how-video figcaption {
   margin-top: 0.6rem;
 }
+/* The recording has no sound, so the player shows no volume control. */
+.how-video video::-webkit-media-controls-mute-button,
+.how-video video::-webkit-media-controls-volume-slider,
+.how-video video::-webkit-media-controls-volume-control-container {
+  display: none;
+}
 @media (max-width: 52rem) {
-  .how {
+  .how .steps {
     grid-template-columns: minmax(0, 1fr);
   }
 }
