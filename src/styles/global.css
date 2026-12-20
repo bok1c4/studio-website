@@ -11,7 +11,8 @@
   --lavender: #fbf6ff;
   --pink: #d81b7a;
   --pink-neon: #ff3d9a;
-  --cyan: #0a8fa0;
+  /* Dark enough for small text on the lavender background (at least 4.5:1). */
+  --cyan: #06717e;
   --cyan-neon: #2de2e6;
 
   /* Older names still used by a few rules, pointed at the new palette. */
@@ -2755,9 +2756,6 @@ input:checked + .slot {
   text-decoration: none;
   min-width: 0;
 }
-.channel-main.is-pending {
-  opacity: 0.75;
-}
 .channel-name {
   font-weight: 600;
 }
@@ -3911,7 +3909,7 @@ html {
   .sidenav-item.is-active > a {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
   }
 }
 .work-area {

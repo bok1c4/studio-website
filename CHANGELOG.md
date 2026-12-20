@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Pre-launch check: logos are drawn once in `/logos.svg` and referenced from pages (home page HTML 941 KB to 230 KB; phone Lighthouse 60 to 75). Share images per language (`og-sr.png`, `og-en.png`) with `og:url`, `og:image` and `twitter:card`; meta descriptions cut to about 160 characters at a sentence; darker cyan and readable pending channels for contrast; the draft bar is a labelled landmark. Accessibility check: no violations on 16 pages, both themes, phone and desktop. nginx serves gzip (STATUS.md).
 - Payments: a payment link per invoice (`/pay/<id>/`) with IPS QR in dinars, transfer from abroad, crypto through BTCPay, and PayPal in euros. No cash. Discord commands `/status`, `/naplata`, `/placeno` keep each job's status on its thread; the BTCPay webhook marks crypto payments paid. See docs/PAYMENTS.md.
 - Booking: the first time offered is a week from the day the visitor opens the site (was 1 to 3 working days).
 - Assistant: visitors can resize the panel (drag the top-left corner, arrow keys, or the bigger/smaller button); the size is remembered.

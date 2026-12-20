@@ -9,7 +9,7 @@ import Discovery from './Discovery.astro';
 import { work } from '../data/work';
 import { families } from '../data/services';
 import { tech } from '../data/tech';
-import * as icons from 'simple-icons';
+import { spriteHref } from '../lib/logo-sprite';
 
 interface Props {
   item: WorkItem;
@@ -28,9 +28,7 @@ const techLogos =
   item.demo === 'blueprint'
     ? Object.fromEntries(
         Object.entries(tech).map(([id, x]) => {
-          const key = x.icon ? `si${x.icon.charAt(0).toUpperCase()}${x.icon.slice(1)}` : '';
-          const icon = key ? (icons as Record<string, { path: string; hex: string } | undefined>)[key] : undefined;
-          return [id, { n: typeof x.name === 'string' ? x.name : x.name[lang], p: icon?.path, c: icon?.hex }];
+          return [id, { n: typeof x.name === 'string' ? x.name : x.name[lang], u: spriteHref(x.icon) ?? undefined }];
         }),
       )
     : undefined;
@@ -81,7 +79,7 @@ const config = {
             </div>
           ))}
           <p class="guide-better notice" data-better hidden>
-            {t.demo.betterFit} <a data-better-link href="#"></a>
+            {t.demo.betterFit} <a data-better-link></a>
           </p>
         </details>
       )
