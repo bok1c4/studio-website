@@ -71,8 +71,8 @@ const en = {
     servicesP: 'Developers build software and payments. AI engineers automate and connect your systems. Designers, editors and photographers each do their own job. You talk to the person who does the work.',
     servicesLink: 'See all services',
     howH: 'How it works',
-    videoLabel: 'Screen recording: building a request with the Kibnet assistant for software, graphic design and video',
-    videoNote: 'A recording of this site, without sound. Software, graphic design and video, from the first question to booking.',
+    videoLabel: 'Screen recording: building a request with the Kibnet assistant for software and AI, design, video and photography',
+    videoNote: 'A recording of this site, without sound. Software and AI, design, video and photography, from the first question to booking.',
     steps: [
       { t: 'Choose the expertise', d: 'Find the service you need, or describe the problem and we will point you to the right one.' },
       { t: 'Meet the specialist', d: 'Book a call and discuss your project directly with the person who would deliver it.' },
@@ -725,8 +725,8 @@ const sr: typeof en = {
     servicesP: 'Programeri prave softver i naplatu. AI inženjeri automatizuju i povezuju vaše sisteme. Dizajneri, montažeri i fotografi rade svako svoj deo. Razgovarate sa osobom koja radi posao.',
     servicesLink: 'Sve usluge',
     howH: 'Kako radimo',
-    videoLabel: 'Snimak ekrana: sastavljanje upita sa Kibnet asistentom za softver, grafički dizajn i video',
-    videoNote: 'Snimak ovog sajta, bez zvuka. Softver, grafički dizajn i video, od prvog pitanja do zakazivanja.',
+    videoLabel: 'Snimak ekrana: sastavljanje upita sa Kibnet asistentom za softver i AI, dizajn, video i fotografiju',
+    videoNote: 'Snimak ovog sajta, bez zvuka. Softver i AI, dizajn, video i fotografija, od prvog pitanja do zakazivanja.',
     steps: [
       { t: 'Izaberite oblast', d: 'Pronađite uslugu koja vam treba ili opišite problem, a mi ćemo vas uputiti na pravu.' },
       { t: 'Upoznajte specijalistu', d: 'Zakažite razgovor i o projektu pričajte direktno sa osobom koja bi ga radila.' },

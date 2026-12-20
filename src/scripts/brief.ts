@@ -127,7 +127,8 @@ export function mountBrief(root: HTMLElement) {
 
   function text(): string {
     const lines: string[] = [];
-    const add = (label: string, value: string) => value && lines.push(`${label}: ${value}`);
+    // Labels are the form's questions; drop their question mark before the colon.
+    const add = (label: string, value: string) => value && lines.push(`${label.replace(/\?\s*$/, '')}: ${value}`);
     const when = cfg.deadlines[radio('when')] ?? '';
     if (cfg.kind === 'design') {
       lines.push(t.briefTitle);
