@@ -259,10 +259,10 @@ export const groupOrder: TechGroup[] = ['backend', 'web', 'devops', 'security', 
 
 /** Which logos a service page shows under "What we build with". */
 export const toolsByService: Record<string, string[]> = {
-  'it-consulting': ['python', 'nextjs', 'kubernetes', 'anthropic', 'go', 'fastapi', 'laravel', 'docker', 'terraform', 'grafana', 'prometheus', 'owasp', 'odoo'],
+  'it-consulting': ['linux', 'graphene', 'proton', 'tor', 'monero', 'bitcoin', 'wireguard', 'pihole', 'proxmox', 'nextcloud', 'docker', 'anthropic'],
   'devops-cloud': ['docker', 'kubernetes', 'terraform', 'grafana', 'prometheus', 'ansible', 'helm', 'githubactions', 'gitlab', 'argo', 'sentry', 'nginx', 'traefik', 'proxmox', 'hetzner', 'cloudflare', 'googlecloud'],
   'privacy-homelab': ['graphene', 'tor', 'proxmox', 'jellyfin', 'protonmail', 'protonvpn', 'mullvad', 'signal', 'truenas', 'nextcloud', 'immich', 'pihole', 'homeassistant', 'monero', 'bitcoin'],
-  security: ['owasp', 'keycloak', 'wireguard', 'proton', 'vault', 'letsencrypt', 'opnsense', 'kali', 'wireshark', 'tor'],
+  security: ['owasp', 'wireguard', 'proton', 'letsencrypt', 'opnsense', 'kali', 'wireshark', 'tor'],
   websites: ['wordpress', 'webflow', 'nextjs', 'shopify', 'astro', 'woocommerce', 'stripe', 'paypal'],
   'business-applications': ['python', 'fastapi', 'react', 'postgres', 'laravel', 'django', 'go', 'nextjs', 'redis', 'odoo', 'docker'],
   apps: ['flutter', 'react', 'android', 'ios', 'expo', 'kotlin', 'swift', 'supabase', 'stripe'],
