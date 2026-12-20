@@ -1048,22 +1048,7 @@ export const families: Family[] = [
         audience: ['individual', 'business'],
       },
     ],
-    faqs: [
-      {
-        q: { en: 'Can you buy crypto for me?', sr: 'Možete li da kupite kripto za mene?' },
-        a: {
-          en: 'No. Buying, selling or exchanging crypto for others needs a licence, so we do not do it. We help you set up your own wallet and show you how to buy from a licensed provider.',
-          sr: 'Ne. Za kupovinu, prodaju ili zamenu kriptovaluta za druge potrebna je dozvola, pa to ne radimo. Pomažemo vam da podesite sopstveni novčanik i pokazujemo kako da kupite kod licenciranog pružaoca.',
-        },
-      },
-      {
-        q: { en: 'Do you ever hold my crypto or recovery phrase?', sr: 'Da li ikada držite moje kriptovalute ili frazu za oporavak?' },
-        a: {
-          en: 'Never. Everything is set up on your own devices; you type your recovery phrase and keep the backup yourself.',
-          sr: 'Nikada. Sve se podešava na vašim uređajima; frazu za oporavak kucate vi i rezervnu kopiju čuvate vi.',
-        },
-      },
-    ],
+    faqs: [],
   },
   {
     slug: 'design-branding',

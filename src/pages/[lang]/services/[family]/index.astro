@@ -144,6 +144,7 @@ const tabs = family.groups?.map((g) => ({
     </div>
   </section>
 
+  {family.faqs.length > 0 && (
   <section class="wrap section-tight">
     <div class="split">
       <h2>{t.services.faqH}</h2>
@@ -159,6 +160,7 @@ const tabs = family.groups?.map((g) => ({
       </div>
     </div>
   </section>
+  )}
 
   {family.slug === 'crypto' && <PrivateContact lang={lang} />}
 

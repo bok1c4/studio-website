@@ -123,6 +123,7 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}`;
           </section>
         )
       }
+      {family.faqs.length > 0 && (
       <section>
         <h2>{t.services.faqH}</h2>
         <div class="faq">
@@ -136,6 +137,7 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}`;
           }
         </div>
       </section>
+      )}
       <section>
         <h2>{t.services.otherIn} {family.name[lang]}</h2>
         <ul class="rows">
