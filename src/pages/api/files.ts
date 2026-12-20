@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { LIMITS, readFile, type ReadResult } from '../../lib/read-files';
 import { createLimiter } from '../../lib/limits';
+import { checkHuman, humanRefusal } from '../../lib/turnstile';
 
 // Reads attached documents in memory and returns their text. Nothing is stored.
 export const prerender = false;
@@ -30,6 +31,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   } catch {
     return json(400, { error: 'invalid_request' });
   }
+  const human = humanRefusal(await checkHuman(form.get('cf-turnstile-response'), clientAddress, 'files'));
+  if (human) return json(human.status, { error: human.error });
   const files = form.getAll('files').filter((f): f is File => f instanceof File);
   if (!files.length) return json(400, { error: 'no_files' });
   if (files.length > LIMITS.files) return json(400, { error: 'too_many' });

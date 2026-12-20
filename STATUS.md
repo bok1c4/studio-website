@@ -2,7 +2,7 @@
 
 Where the site stands, what is waiting on whom, and the steps to production. Update this file in the same pull request as the change it describes.
 
-Last updated: 2026-12-19. Version: v0.1.0 (first full draft, not deployed).
+Last updated: 2026-12-20. Version: v0.1.0 (first full draft, not deployed).
 
 ## At a glance
 
@@ -31,6 +31,7 @@ Last updated: 2026-12-19. Version: v0.1.0 (first full draft, not deployed).
 9. Consultants on the site from day one, each with written consent (see "Adding a consultant").
 10. SimpleX and XMPP addresses (`src/data/channels.ts`), the Discord community invite.
 11. Payments (docs/PAYMENTS.md): every payment is invoiced and paid to the company account, so no fiscal receipt is needed (owner, 2026-12-20). Ask the accountant about crypto in the KPO book and the IPS payment code; then fill in `PAY_*` in `.env`. Once the site is on the domain: Discord interactions URL and `npm run discord-commands`; BTCPay store, API key and webhook.
+12. Cloudflare: a free account, a Turnstile widget for the site's domain, its two keys in `.env` as `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (the code is done and off until then).
 
 ## Timeline to launch
 
@@ -39,7 +40,7 @@ Dates are a proposal and skip 1, 2 and 7 January.
 | Week | What |
 | --- | --- |
 | 21 to 27 Dec | GitHub organization, name, domain and server, company details, Discord `#upiti`, `FILES_SECRET`, AI key, drafts to the lawyer, first real AI test |
-| 28 Dec to 3 Jan | prices, consultants with consent, channel addresses, photos, LinkedIn, Serbian copy review, Cloudflare Turnstile on forms and demos |
+| 28 Dec to 3 Jan | prices, consultants with consent, channel addresses, photos, LinkedIn, Serbian copy review, Turnstile keys from Cloudflare |
 | 4 to 10 Jan | real domain in the code, final legal texts, server set up (below), staging on `staging.` with indexing blocked, full check on phone and desktop |
 | 11 to 17 Jan | `draft: false`, indexing on, privacy and terms links in the Discord Developer Portal, Discord community opened, tag `v1.0.0`, announcement on LinkedIn |
 

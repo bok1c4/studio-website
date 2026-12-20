@@ -5,6 +5,7 @@ import { SYSTEM_PROMPT, userTurn } from '../../demos/prompt';
 import { DemoError, generate, provider } from '../../demos/providers';
 import { work } from '../../data/work';
 import { MIN_BRIEF, MIN_GUIDED } from '../../scripts/brief-length';
+import { checkHuman, humanRefusal } from '../../lib/turnstile';
 import { verifyToken, remaining, recordUse, refundUse, saveConcept } from '../../lib/lab-access.mjs';
 import { createLimiter, readLimited } from '../../lib/limits';
 import { notifyLabConcept } from '../../lib/lab-notify';
@@ -28,6 +29,7 @@ const bodySchema = z
     .optional(),
   slug: z.string().max(80).optional(),
   token: z.string().max(600).optional(),
+  turnstile: z.string().max(2048).optional(),
   })
   .refine((b) => b.guided || b.brief.length >= MIN_BRIEF);
 
@@ -58,6 +60,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json(400, { error: 'invalid_request' });
   }
   if (body.kind !== 'blueprint' && body.brief.length > 1500) return json(400, { error: 'invalid_request' });
+  const human = humanRefusal(await checkHuman(body.turnstile, clientAddress, 'demo'));
+  if (human) return json(human.status, { error: human.error });
 
   // The blueprint is only for people the studio has given a private link.
   const link = body.kind === 'blueprint' ? verifyToken(body.token) : null;
