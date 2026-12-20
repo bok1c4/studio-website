@@ -388,6 +388,8 @@ const en = {
     proposal: 'Prepare a first proposal for the call',
     proposalHint: 'The specialist comes to the call with an approach, a rough scope and questions, so you spend the time on your project instead of introductions. The written quote follows after the call.',
     proposalYes: 'Yes',
+    topicAbout: 'Call about:',
+    topicPicks: 'Tap what fits, then add a sentence in your own words:',
     describeExamples: {
       default: 'For example: we run a small bakery and take orders by phone. We want customers to order online and pick up in the shop. Ideally live by March.',
       'software-engineering': 'For example: we run a small bakery and take orders by phone. We want customers to order and pay online and pick up in the shop. Ideally live by March.',
@@ -1068,6 +1070,8 @@ const sr: typeof en = {
     proposal: 'Pripremite prvi predlog za razgovor',
     proposalHint: 'Specijalista dolazi na razgovor sa idejom kako bi to radio, okvirnim obimom i pitanjima. Tako vreme ide na vaš projekat, a ne na upoznavanje. Pisana ponuda stiže posle razgovora.',
     proposalYes: 'Da',
+    topicAbout: 'Razgovor o:',
+    topicPicks: 'Izaberite šta vam odgovara, pa dopišite rečenicu svojim rečima:',
     describeExamples: {
       default: 'Na primer: imamo malu pekaru i porudžbine primamo telefonom. Želimo da kupci poručuju preko sajta i preuzimaju u radnji. Idealno do marta.',
       'software-engineering': 'Na primer: imamo malu pekaru i porudžbine primamo telefonom. Želimo da kupci poručuju i plaćaju preko sajta i preuzimaju u radnji. Idealno do marta.',

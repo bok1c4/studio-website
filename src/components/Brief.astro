@@ -281,7 +281,7 @@ const startType = kind === 'photo' ? shootTypes.find((s) => s.id === preset[0]) 
           </div>
         )
       }
-      <a class="btn btn-primary brief-send" href={`${href(lang, 'book')}?service=${family}`} data-brief-send>
+      <a class="btn btn-primary brief-send" href={`${href(lang, 'book')}?service=${family}&topic=work:${slug}`} data-brief-send>
         {t.send}
       </a>
       <p class="muted small">{t.sendNote}</p>

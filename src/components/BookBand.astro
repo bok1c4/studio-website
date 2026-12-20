@@ -4,10 +4,12 @@ import { ui } from '../i18n/ui';
 interface Props {
   lang: Lang;
   service?: string;
+  topic?: string;
 }
-const { lang, service } = Astro.props;
+const { lang, service, topic } = Astro.props;
 const t = ui[lang];
-const url = href(lang, 'book') + (service ? `?service=${service}` : '');
+const query = new URLSearchParams({ ...(service ? { service } : {}), ...(topic ? { topic } : {}) }).toString();
+const url = href(lang, 'book') + (query ? `?${query}` : '');
 ---
 
 <div class="wrap section-tight">

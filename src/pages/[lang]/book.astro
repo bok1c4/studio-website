@@ -4,11 +4,14 @@ import { langPaths, langName, langs, href, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
 import { families } from '../../data/services';
 import { site } from '../../data/site';
+import { bookTopics, topicFamily } from '../../data/bookTopics';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
+const topicMap = bookTopics(lang);
+const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k, { ...v, family: topicFamily(k) }]));
 ---
 
 <Base lang={lang} title={t.book.title} description={t.book.lede}>
@@ -18,7 +21,7 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
   </div>
 
   <div class="wrap book-layout">
-    <form class="form" data-book novalidate data-required={t.book.required}>
+    <form class="form" data-book novalidate data-required={t.book.required} data-topics={JSON.stringify(topicData)}>
       <!-- Step 1: service -->
       <fieldset class="field" data-step>
         <legend>
@@ -60,6 +63,13 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
               <input type="radio" name="audience" value="individual" data-label={t.book.forMe} />
               <span><strong>{t.book.forMe}</strong></span>
             </label>
+          </div>
+          <div class="book-topic" data-topic-box hidden>
+            <p class="book-topic-label">{t.book.topicAbout} <strong data-topic-label></strong></p>
+            <div data-topic-picks-wrap hidden>
+              <p class="hint">{t.book.topicPicks}</p>
+              <div class="chips" data-topic-picks></div>
+            </div>
           </div>
           <div class="field">
             <label for="b-desc">{t.book.describe}</label>
@@ -151,6 +161,7 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
       <input type="hidden" name="kind" value="booking" />
       <!-- Where the description was written: the assistant, a planner or a demo. -->
       <input type="hidden" name="source" value="form" data-source />
+      <input type="hidden" name="topic" value="" data-topic />
       <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-pick-first={t.call.pickFirst} data-failed={t.book.sendFailed} data-rate-limited={t.book.rateLimited} data-challenge={t.book.challenge}>{t.book.required}</p>
       <div class="form-actions">
         <button class="btn btn-ghost" type="button" data-back hidden>{t.book.back}</button>
@@ -177,7 +188,7 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
 
 <script>
   import { renderSlots, formatSlot, type Slot } from '../../scripts/slots';
-  import { attachLengthCheck } from '../../scripts/brief-length';
+  import { attachLengthCheck, MIN_GUIDED } from '../../scripts/brief-length';
   import { takeFiles } from '../../scripts/handoff';
   import { humanToken } from '../../scripts/turnstile';
   // Booking flow. Without JavaScript all four steps are shown at once.
@@ -228,14 +239,47 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
     // The example in the description field follows the chosen service.
     const descField = form.querySelector<HTMLTextAreaElement>('#b-desc');
     const examples = JSON.parse(descField?.dataset.examples ?? '{}') as Record<string, string>;
+    // What the visitor was looking at (?topic=...): name it, show a fitting example and lines to tap.
+    type Topic = { label: string; example: string; picks: string[]; family?: string };
+    const topics = JSON.parse(form.dataset.topics ?? '{}') as Record<string, Topic>;
+    const topicKey = new URLSearchParams(location.search).get('topic') ?? '';
+    const topic = Object.hasOwn(topics, topicKey) ? topics[topicKey] : undefined;
+    if (topic) {
+      form.querySelector<HTMLInputElement>('[data-topic]')!.value = topicKey;
+      form.querySelector<HTMLElement>('[data-topic-box]')!.hidden = false;
+      form.querySelector<HTMLElement>('[data-topic-label]')!.textContent = topic.label;
+      const picks = form.querySelector<HTMLElement>('[data-topic-picks]')!;
+      form.querySelector<HTMLElement>('[data-topic-picks-wrap]')!.hidden = !topic.picks.length;
+      for (const line of topic.picks) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = line;
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => {
+          if (!descField) return;
+          const lines = descField.value.split('\n').filter((l) => l.trim());
+          const on = b.getAttribute('aria-pressed') === 'true';
+          descField.value = (on ? lines.filter((l) => l !== line) : [...lines, line]).join('\n') + (on ? '' : '\n');
+          b.setAttribute('aria-pressed', String(!on));
+          descField.dispatchEvent(new Event('input'));
+          descField.focus();
+        });
+        picks.append(b);
+      }
+      if (topic.family && !new URLSearchParams(location.search).get('service')) {
+        const radio = form.querySelector<HTMLInputElement>(`input[name="service"][value="${CSS.escape(topic.family)}"]`);
+        if (radio) radio.checked = true;
+      }
+    }
     const syncExample = () => {
       const service = form.querySelector<HTMLInputElement>('input[name="service"]:checked')?.value ?? 'default';
-      if (descField) descField.placeholder = examples[service] ?? examples.default;
+      if (descField) descField.placeholder = topic?.example ?? examples[service] ?? examples.default;
     };
     form.querySelectorAll('input[name="service"]').forEach((r) => r.addEventListener('change', syncExample));
 
     const descEl = form.querySelector<HTMLTextAreaElement>('#b-desc');
-    if (descEl) attachLengthCheck(descEl, form.querySelector('[data-desc-count]')!, descEl.dataset.count!, descEl.dataset.short!, descEl.dataset.ok, structured ? 1 : undefined);
+    if (descEl) attachLengthCheck(descEl, form.querySelector('[data-desc-count]')!, descEl.dataset.count!, descEl.dataset.short!, descEl.dataset.ok, structured ? 1 : MIN_GUIDED);
 
     // Optional material: list chosen files; at most 10 MB a file and 25 MB together.
     const fileInput = form.querySelector<HTMLInputElement>('#b-files');
@@ -389,8 +433,9 @@ const titles = [t.book.s1, t.book.s2, t.book.s3, t.book.s4];
     }
 
     // Arriving with a description for a known area: that step is done, open the description.
+    // Arriving from a page about a known topic: the area is known too, so start at the description.
     const handedOver = !!form.querySelector<HTMLTextAreaElement>('#b-desc')?.value;
     const areaChosen = !!form.querySelector<HTMLInputElement>('input[name="service"]:checked');
-    show(handedOver && areaChosen ? 1 : 0, false);
+    show((handedOver || topic) && areaChosen ? 1 : 0, false);
   }
 </script>

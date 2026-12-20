@@ -4887,3 +4887,26 @@ html {
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
 }
+.book-topic {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-plate);
+  background: var(--surface);
+}
+.book-topic-label {
+  margin: 0;
+}
+.book-topic .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.book-topic .chip {
+  text-align: left;
+}
+.book-topic .chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}

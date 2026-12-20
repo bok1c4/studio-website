@@ -217,6 +217,17 @@ try {
     assert.match(design.json.message.content, /\*\*Specijalista:\*\* dizajner/);
   }
   passed('a design request goes to the designers');
+
+  // 1c. The topic the visitor came from is named; an unknown key is ignored.
+  mark = calls.length;
+  r = await post(form({ topic: 'service:it-consulting' }), true);
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.match(firstPost(since(mark)).json.message.content, /\*\*Tema:\*\* IT konsalting/);
+  mark = calls.length;
+  r = await post(form({ topic: 'service:<@everyone>' }));
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.doesNotMatch(firstPost(since(mark)).json.message.content, /Tema/);
+  passed('booking names the topic; unknown topic ignored');
   // 2. Compression: a large photo with EXIF/GPS is resized and cleaned, a PNG
   //    with transparency becomes WebP, a text file over 1 MB is zipped.
   const photo = await sharp({ create: { width: 4000, height: 3000, channels: 3, noise: { type: 'gaussian', mean: 128, sigma: 40 } } })
