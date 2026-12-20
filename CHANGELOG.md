@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Contact: SimpleX and XMPP removed. We talk by email, calls are on Google Meet (booking, assistant and contact page say so), and the Discord community is shown as "Community and forum".
+
 ## v0.2.0 (2026-12-20): Kibnet, payments, guided requests
 
 - Requests go to the right specialist: the assistant, booking block and Discord post name the developer, designer, video editor or photographer for the area ("specialist" when no area is chosen). Optional `DISCORD_AREA_ROLE_IDS` pings each area's own Discord role.

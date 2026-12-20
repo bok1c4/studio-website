@@ -32,7 +32,7 @@ Last updated: 2026-12-20. Version: v0.2.0 (Kibnet, payments, guided requests; no
 7. Lawyer: privacy policy, terms of use, the online payments text (crypto) and the SIM wording.
 8. Prices confirmed (with or without VAT), then `approved: true` per service.
 9. Consultants on the site from day one, each with written consent (see "Adding a consultant").
-10. SimpleX and XMPP addresses (`src/data/channels.ts`), the Discord community invite.
+10. Contact is by email, calls on Google Meet, and the Discord community and forum (owner, 2026-12-20; SimpleX and XMPP removed). Still needed: the studio email address (`src/data/site.ts`) and a permanent Discord community invite (`src/data/channels.ts`).
 11. Payments (docs/PAYMENTS.md): every payment is invoiced and paid to the company account, so no fiscal receipt is needed (owner, 2026-12-20). Ask the accountant about crypto in the KPO book and the IPS payment code; then fill in `PAY_*` in `.env`. Once the site is on the domain: Discord interactions URL and `npm run discord-commands`; BTCPay store, API key and webhook.
 12. Cloudflare: a free account, a Turnstile widget for the site's domain, its two keys in `.env` as `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (the code is done and off until then).
 

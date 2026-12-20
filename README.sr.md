@@ -34,7 +34,7 @@ Bez ključeva sve radi u prikaznom režimu: demoi pokazuju pripremljene primere,
 | Radovi i AI demoi | `src/data/work.ts`, `src/demos/`, `src/pages/api/demo.ts` |
 | Baza znanja asistenta | `src/data/knowledge.ts`, `src/data/searchWords.ts` |
 | Asistent i vođeni opis ideje | `src/scripts/site.ts`, `src/scripts/assistant-brief.ts` |
-| Kanali za kontakt (SimpleX, XMPP, Discord…) | `src/data/channels.ts` |
+| Kanali za kontakt (imejl, Google Meet, Discord zajednica, mreže) | `src/data/channels.ts` |
 | Alati i logoi | `src/data/tech.ts` |
 | Tekstovi interfejsa (EN + SR) | `src/i18n/ui.ts` |
 | Boje, tipografija, raspored, teme | `src/styles/global.css` |
@@ -71,7 +71,7 @@ Dok je `site.draft` uključen, sve nepotvrđeno ima žutu oznaku na sajtu:
 - naziv i znak studija
 - imena, fotografije i godine iskustva konsultanata
 - radne cene (`approved: false`)
-- adrese za SimpleX i XMPP
+- imejl studija i stalni link za Discord zajednicu
 - podaci o firmi (PIB, matični broj, adresa)
 - politika privatnosti i uslovi korišćenja, koji čekaju pravni pregled
 - termini u zakazivanju su primeri dok se ne poveže kalendar
