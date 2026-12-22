@@ -20,11 +20,12 @@ Last updated: 2026-12-20. Version: v0.2.0 (Kibnet, payments, guided requests; no
 | Payments (payment link per invoice, IPS QR, BTCPay, PayPal) | Done; needs `PAY_*`, Discord commands and BTCPay once on the domain |
 | Turnstile (bot protection on forms and demos) | Done; off until the Cloudflare keys are set |
 | Demo video (SR and EN, all four areas) | Done, on the home page |
-| Domain, hosting | Not chosen |
+| Domain | `kibnet.io` set in the code, `kibnet.rs` redirects to it; not bought yet (owner buys both at launch) |
+| Hosting | Not chosen |
 
 ## Founder and journal
 
-The team page lists Boris Nikolić as founder. Service pages link to Serbian articles on his portfolio. Set `PUBLIC_BORIS_PORTFOLIO_URL` at build time to link a portfolio preview. Deploy the portfolio blog before exposing the new Kibnet links.
+The team page lists Boris Nikolić as founder, with his portfolio, blog, CV and profiles (`founderLinks` in `src/data/founder.ts`). Service pages link to articles on his blog, which is live in both languages (checked 2026-12-22). Educational content about privacy tools lives there, not on this site. Set `PUBLIC_BORIS_PORTFOLIO_URL` at build time to link a portfolio preview.
 
 ## Project documents in the assistant
 
@@ -123,7 +124,7 @@ nginx, in front of the service. The two `proxy_set_header` lines are required: w
 
 ```nginx
 server {
-    server_name example.com www.example.com;
+    server_name kibnet.io www.kibnet.io;
     client_max_body_size 26m;
     # Pages carry hundreds of logo references; compressed they are a tenth of the size.
     gzip on;
@@ -137,7 +138,16 @@ server {
 }
 ```
 
-HTTPS with `certbot --nginx`. Files older than 30 days are deleted by the service itself, at start and every 6 hours, so no cron is needed. Back up `shared/data/` and `shared/.env`.
+Send `kibnet.rs` and `www.kibnet.rs` to the main address:
+
+```nginx
+server {
+    server_name kibnet.rs www.kibnet.rs;
+    return 301 https://kibnet.io$request_uri;
+}
+```
+
+HTTPS with `certbot --nginx`, for both names. Files older than 30 days are deleted by the service itself, at start and every 6 hours, so no cron is needed. Back up `shared/data/` and `shared/.env`.
 
 ### GitHub, once
 
@@ -149,10 +159,11 @@ HTTPS with `certbot --nginx`. Files older than 30 days are deleted by the servic
 
 1. Written consent for a public profile: name, photo, years of experience, which work may be named.
 2. Profile in `src/data/people.ts`: area, the systems they work on (`systems`: `web`, `ai`, `infra`), how they bill.
-3. Their work in `src/data/experience.ts` and its `id` in their `work` list.
-4. Discord: the `@Tim` role, so they see `#upiti`, plus the role for their area if `DISCORD_AREA_ROLE_IDS` is set.
-5. GitHub: member of the organization, access only to the repositories they work on.
-6. LinkedIn: linked to the company page.
+3. Their `links` in the same file: portfolio, blog, CV, GitHub, LinkedIn, Behance, Instagram or YouTube. Only the filled ones show.
+4. Their work in `src/data/experience.ts` and its `id` in their `work` list.
+5. Discord: the `@Tim` role, so they see `#upiti`, plus the role for their area if `DISCORD_AREA_ROLE_IDS` is set.
+6. GitHub: member of the organization, access only to the repositories they work on.
+7. LinkedIn: linked to the company page.
 
 ## Known gaps
 

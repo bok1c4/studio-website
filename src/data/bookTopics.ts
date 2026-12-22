@@ -1,7 +1,6 @@
 import type { Lang } from '../i18n';
 import { families } from './services';
 import { work } from './work';
-import { topics as learnTopics } from './learn';
 
 /**
  * What a visitor was looking at when they clicked "Book a call", passed to
@@ -32,12 +31,12 @@ function pickOf(line: string): string | null {
 const OWN: Record<string, { example: Record<Lang, string>; picks: Record<Lang, string[]> }> = {
   'it-consulting': {
     example: {
-      en: 'For example: I want a GrapheneOS phone and Mullvad VPN, and I use a Windows laptop. I would also like to know what I need to run AI locally.',
-      sr: 'Na primer: želim GrapheneOS telefon i Mullvad VPN, a koristim Windows laptop. Zanima me i šta mi treba da pokrećem AI lokalno.',
+      en: 'For example: I want Proton and a VPN set up, and I use a Windows laptop. I would also like to know what I need to run AI locally.',
+      sr: 'Na primer: želim da podesim Proton i VPN, a koristim Windows laptop. Zanima me i šta mi treba da pokrećem AI lokalno.',
     },
     picks: {
-      en: ['Privacy: GrapheneOS, Proton, Mullvad, Tor', 'My own Monero node over Tor', 'Hardware for running AI locally', 'My computer, phone or network is slow', 'Automating work I repeat every day', 'Private AI for our company', 'A question before I buy something'],
-      sr: ['Privatnost: GrapheneOS, Proton, Mullvad, Tor', 'Sopstveni Monero čvor preko Tor-a', 'Hardver za lokalni AI', 'Računar, telefon ili mreža rade sporo', 'Automatizacija posla koji svakog dana ponavljam', 'Privatni AI za našu firmu', 'Pitanje pre nego što nešto kupim'],
+      en: ['Privacy: Proton, a VPN, encrypted messages', 'Hardware for running AI locally', 'My computer, phone or network is slow', 'Automating work I repeat every day', 'Private AI for our company', 'A question before I buy something'],
+      sr: ['Privatnost: Proton, VPN, šifrovane poruke', 'Hardver za lokalni AI', 'Računar, telefon ili mreža rade sporo', 'Automatizacija posla koji svakog dana ponavljam', 'Privatni AI za našu firmu', 'Pitanje pre nego što nešto kupim'],
     },
   },
 };
@@ -70,17 +69,6 @@ export function bookTopics(lang: Lang): Record<string, BookTopic> {
       picks: w.ideas.map((i) => i[lang]),
     };
   }
-  for (const x of learnTopics) {
-    out[`learn:${x.id}`] = {
-      label: x.name[lang],
-      example: sr
-        ? `Na primer: pročitao sam o temi „${x.name.sr}“ i želim to da podesim kod sebe. Šta trenutno koristim i šta mi treba.`
-        : `For example: I read about "${x.name.en}" and want to set it up myself. What I use today and what I need.`,
-      picks: sr
-        ? [`Želim da podesim: ${x.name.sr}`, 'Imam pitanje pre nego što počnem', 'Treba mi pomoć sa hardverom']
-        : [`I want to set up: ${x.name.en}`, 'I have a question before I start', 'I need help with the hardware'],
-    };
-  }
   const general = (key: string, labelEn: string, labelSr: string) => {
     out[key] = {
       label: sr ? labelSr : labelEn,
@@ -93,7 +81,6 @@ export function bookTopics(lang: Lang): Record<string, BookTopic> {
   general('team', 'Our team', 'Naš tim');
   general('about', 'About us', 'O nama');
   general('work', 'Our work', 'Radovi');
-  general('learn', 'Privacy and anonymity', 'Privatnost i anonimnost');
   return out;
 }
 
@@ -103,7 +90,6 @@ export function topicFamily(key: string): string | undefined {
     const slug = key.slice(8);
     return families.find((f) => f.services.some((s) => s.slug === slug))?.slug;
   }
-  if (key.startsWith('learn')) return 'software-engineering';
   if (key.startsWith('work:')) {
     return work.find((x) => x.slug === key.slice(5))?.family;
   }

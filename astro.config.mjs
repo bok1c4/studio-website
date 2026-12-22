@@ -24,8 +24,10 @@ function oldAreaRedirects() {
   return out;
 }
 
-// TODO before launch: replace with the real domain (see src/data/site.ts).
-const SITE = 'https://example.com';
+// The site's address, for canonical links, the sitemap and share images
+// (src/data/site.ts reads it from here). TODO before launch: buy kibnet.io and
+// kibnet.rs; kibnet.rs redirects here (STATUS.md, nginx).
+const SITE = 'https://kibnet.io';
 
 export default defineConfig({
   site: SITE,
