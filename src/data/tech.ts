@@ -261,7 +261,7 @@ export const groupOrder: TechGroup[] = ['backend', 'web', 'devops', 'security', 
 export const toolsByService: Record<string, string[]> = {
   'it-consulting': ['linux', 'graphene', 'proton', 'tor', 'monero', 'bitcoin', 'wireguard', 'pihole', 'proxmox', 'nextcloud', 'docker', 'anthropic'],
   'devops-cloud': ['docker', 'kubernetes', 'terraform', 'grafana', 'prometheus', 'ansible', 'helm', 'githubactions', 'gitlab', 'argo', 'sentry', 'nginx', 'traefik', 'proxmox', 'hetzner', 'cloudflare', 'googlecloud'],
-  'privacy-homelab': ['graphene', 'tor', 'proxmox', 'jellyfin', 'protonmail', 'protonvpn', 'mullvad', 'signal', 'truenas', 'nextcloud', 'immich', 'pihole', 'homeassistant', 'monero', 'bitcoin'],
+  'privacy-setup': ['graphene', 'tor', 'protonmail', 'protonvpn', 'mullvad', 'signal'],
   security: ['owasp', 'wireguard', 'proton', 'letsencrypt', 'opnsense', 'kali', 'wireshark', 'tor'],
   websites: ['wordpress', 'webflow', 'nextjs', 'shopify', 'astro', 'woocommerce', 'stripe', 'paypal'],
   'business-applications': ['python', 'fastapi', 'react', 'postgres', 'laravel', 'django', 'go', 'nextjs', 'redis', 'odoo', 'docker'],

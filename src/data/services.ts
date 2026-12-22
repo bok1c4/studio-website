@@ -88,10 +88,10 @@ export const families: Family[] = [
         id: 'infra',
         name: { en: 'Infrastructure & security', sr: 'Infrastruktura i bezbednost' },
         short: {
-          en: 'DevOps and cloud, security reviews, privacy setup, home labs and digital safety.',
-          sr: 'DevOps i cloud, bezbednosni pregledi, podešavanje privatnosti, kućni serveri i digitalna bezbednost.',
+          en: 'DevOps and cloud, security reviews, privacy setup and digital safety.',
+          sr: 'DevOps i cloud, bezbednosni pregledi, podešavanje privatnosti i digitalna bezbednost.',
         },
-        services: ['devops-cloud', 'security', 'privacy-homelab', 'digital-safety'],
+        services: ['devops-cloud', 'security', 'privacy-setup', 'digital-safety'],
       },
     ],
     services: [
@@ -708,20 +708,18 @@ export const families: Family[] = [
         audience: ['business', 'individual'],
       },
       {
-        slug: 'privacy-homelab',
-        name: { en: 'Privacy setup and home lab', sr: 'Privatnost i kućni server (home lab)' },
+        slug: 'privacy-setup',
+        name: { en: 'Privacy setup', sr: 'Podešavanje privatnosti' },
         summary: {
-          en: 'For people who want their phone, messages and media under their own control: a privacy-focused phone, encrypted messaging, Tor and VPN, and a home server that replaces paid subscriptions for storage, photos and your own media library.',
-          sr: 'Za one koji žele da telefon, poruke i sadržaj budu pod njihovom kontrolom: telefon usmeren na privatnost, šifrovane poruke, Tor i VPN, i kućni server koji zamenjuje plaćene pretplate za skladište, fotografije i vašu medijsku biblioteku.',
+          en: 'Help choosing and setting up a privacy-focused phone, encrypted messaging apps, Tor and a VPN.',
+          sr: 'Pomoć pri izboru i podešavanju telefona usmerenog na privatnost, aplikacija za šifrovane poruke, Tor-a i VPN-a.',
         },
         forWho: {
           en: [
             'People who want to know which phone and apps actually protect their privacy',
-            'Anyone tired of paying several subscriptions for storage, photos and streaming their own files',
           ],
           sr: [
             'Oni koji žele da znaju koji telefon i aplikacije zaista čuvaju privatnost',
-            'Svi kojima je dosta plaćanja više pretplata za skladište, fotografije i puštanje sopstvenih fajlova',
           ],
         },
         deliverables: {
@@ -729,18 +727,16 @@ export const families: Family[] = [
             'A privacy review and a plan in plain words: what to change, in what order',
             'Help choosing and setting up a privacy-focused phone (for example GrapheneOS)',
             'Encrypted, anonymous messaging set up for you and your contacts (SimpleX, XMPP, Signal), Proton Mail and Proton VPN, plus Tor',
-            'A home lab: Proxmox or TrueNAS with Nextcloud, Immich for photos, Jellyfin for your own media, Pi-hole and Home Assistant',
           ],
           sr: [
             'Pregled privatnosti i plan jednostavnim rečima: šta da promenite i kojim redom',
             'Pomoć u izboru i podešavanju telefona usmerenog na privatnost (na primer GrapheneOS)',
             'Šifrovane, anonimne poruke za vas i vaše kontakte (SimpleX, XMPP, Signal), Proton Mail i Proton VPN, uz Tor',
-            'Kućni server: Proxmox ili TrueNAS sa Nextcloud-om, Immich za fotografije, Jellyfin za vaše medije, Pi-hole i Home Assistant',
           ],
         },
         notIncluded: {
-          en: ['Hardware (we tell you what to buy)', 'Content you do not have the rights to'],
-          sr: ['Oprema (kažemo vam šta da kupite)', 'Sadržaj na koji nemate prava'],
+          en: ['Hardware (we tell you what to buy)'],
+          sr: ['Oprema (kažemo vam šta da kupite)'],
         },
         price: {
           fromEur: null,
@@ -751,17 +747,15 @@ export const families: Family[] = [
       },
       {
         slug: "digital-safety",
-        name: { en: "Digital safety and private cloud", sr: "Digitalna bezbednost i privatni oblak" },
-        summary: { en: "We set up your devices and accounts so they are hard to break into and easy to recover: password manager, two-step sign-in, backups and a private cloud at home for your photos and files.", sr: "Podešavamo vaše uređaje i naloge tako da ih je teško provaliti, a lako vratiti: menadžer lozinki, dvostepena prijava, rezervne kopije i privatni oblak kod kuće za fotografije i fajlove." },
+        name: { en: "Digital safety for devices and accounts", sr: "Digitalna bezbednost uređaja i naloga" },
+        summary: { en: "We set up your devices and accounts so they are hard to break into and easy to recover: password manager, two-step sign-in and backups.", sr: "Podešavamo vaše uređaje i naloge tako da ih je teško provaliti, a lako vratiti: menadžer lozinki, dvostepena prijava i rezervne kopije." },
         forWho: {
           en: [
             "Individuals and families who want their accounts and photos safe",
-            "People who want to stop paying for cloud storage and keep their files at home",
             "Travellers and anyone who wants a separate number for work or online accounts",
           ],
           sr: [
             "Pojedinci i porodice koji žele da su im nalozi i fotografije bezbedni",
-            "Oni koji ne žele više da plaćaju oblak i žele fajlove kod kuće",
             "Oni koji putuju ili žele poseban broj za posao i naloge na internetu",
           ],
         },
@@ -772,7 +766,6 @@ export const families: Family[] = [
             "VPN: Proton VPN or Mullvad VPN",
             "eSIM and second-number packages. Details on the call",
             "Automatic backups of phone and computer",
-            "Optional: a private cloud at home for photos and files, reachable from your phone",
             "A one-page written guide to what was set up and what to do if a device is lost",
           ],
           sr: [
@@ -781,18 +774,15 @@ export const families: Family[] = [
             "VPN: Proton VPN ili Mullvad VPN",
             "Paketi za eSIM i drugi broj. Detalje dogovaramo na razgovoru",
             "Automatske rezervne kopije telefona i računara",
-            "Po želji: privatni oblak kod kuće za fotografije i fajlove, dostupan sa telefona",
             "Uputstvo na jednoj strani: šta je podešeno i šta da radite ako izgubite uređaj",
           ],
         },
         notIncluded: {
           en: [
-            "Hardware (home server, disks). We tell you what to buy",
             "We never keep your passwords",
             "VPN subscriptions and SIM cards. You buy them in your own name"
           ],
           sr: [
-            "Oprema (kućni server, diskovi). Kažemo vam šta da kupite",
             "Nikada ne čuvamo vaše lozinke",
             "Pretplate za VPN i SIM kartice. Kupujete ih vi, na svoje ime"
           ],

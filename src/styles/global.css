@@ -2452,6 +2452,12 @@ input:checked + .slot {
 .msg-price {
   font-weight: 600;
 }
+.msg-quote {
+  margin: 0.75rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--line);
+  overflow-wrap: anywhere;
+}
 .msg-related {
   font-size: 0.875rem;
   color: var(--muted);

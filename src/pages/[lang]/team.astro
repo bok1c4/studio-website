@@ -1,4 +1,5 @@
 ---
+import { portfolioUrl, founder } from '../../data/founder';
 import { site } from '../../data/site';
 import Base from '../../layouts/Base.astro';
 import ConsultantProfile from '../../components/ConsultantProfile.astro';
@@ -25,13 +26,24 @@ const pending = site.draft && people.some((p) => !p.name || p.experienceYears ==
   <div class="wrap with-nav">
     <SideNav
       label={t.team.title}
-      items={areas.map((f) => ({
+      items={[{ id: "founder", label: founder.name, children: [] }, ...areas.map((f) => ({
         id: `t-${f.slug}`,
         label: f.name[lang],
         children: people.filter((p) => p.family === f.slug).map((p, i) => ({ id: `t-${f.slug}-${i}`, label: p.role[lang] })),
-      })).concat([{ id: 't-model', label: t.team.modelH, children: [] }])}
+      })), { id: 't-model', label: t.team.modelH, children: [] }]}
     />
     <div class="with-nav-main">
+    <section id="founder" class="team-area">
+      <header class="team-area-head">
+        <p class="muted">{founder.role[lang]}</p>
+        <h2>{founder.name}</h2>
+        <p>{founder.intro[lang]}</p>
+        <div class="founder-links">
+          <a class="btn btn-primary" href={portfolioUrl(lang).href}>{lang === 'sr' ? 'Borisov portfolio' : 'Boris’s portfolio'}</a>
+          <a class="btn btn-ghost" href={portfolioUrl(lang, 'blog').href}>{lang === 'sr' ? 'Borisov blog' : 'Boris’s blog'}</a>
+        </div>
+      </header>
+    </section>
     {
       pending && (
         <p class="people-note">
@@ -70,3 +82,7 @@ const pending = site.draft && people.some((p) => !p.name || p.experienceYears ==
 
   <BookBand lang={lang} topic="team" />
 </Base>
+
+<style>
+  .founder-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+</style>

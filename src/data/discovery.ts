@@ -109,7 +109,6 @@ export const tasks: Record<PlaceId, Task[]> = {
     T('budget', 'tracking the household budget', 'praćenje kućnog budžeta', 'workflow-automation'),
     T('paperwork', 'paperwork, forms and applications', 'papirologija, formulari i prijave', 'document-processing'),
     T('meals', 'planning meals, training or shopping', 'planiranje obroka, treninga ili kupovine', 'business-application'),
-    T('subscriptions', 'paying for many subscriptions and cloud storage', 'plaćanje mnogo pretplata i cloud skladišta', 'private-ai'),
   ],
 };
 

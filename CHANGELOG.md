@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Assistant: answers questions about our public projects by quoting their documentation, with a link to the exact lines at the exact commit. The documents are kept in a local SQLite file, refreshed every 6 hours from an approved list and searched on our server without an AI model. The privacy page says what happens to the question. New dependency: `better-sqlite3`.
+
 - Booking remembers what the visitor was looking at (`?topic=` from a service, a demo, a learning topic, team, about or work). It names the topic, shows a matching example instead of the bakery, offers short lines to tap into the description and opens straight at the description. The minimum for a description on the booking form is now 60 characters. The topic appears in the Discord post as "Tema"; unknown keys are ignored.
 
 - IT consulting: who it is for now groups privacy (GrapheneOS, Proton, Mullvad, Tor, own node) in one line and adds automation, businesses that need private AI, and anyone with a question or an idea about these systems, even a rough one. What you get is shorter: a free first call, hardware and software help, privacy setup with guidance, an automation plan, and a review or private AI for businesses. Home network and backups were removed.

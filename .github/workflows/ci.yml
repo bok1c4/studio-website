@@ -44,6 +44,8 @@ jobs:
       - run: npm run build
       # Booking and contact to Discord, against a fake Discord API (no token).
       - run: node scripts/test-brief.mjs
+      # The assistant's copy of public documents, against a fake GitHub.
+      - run: node scripts/test-sources.mjs
 
   keys:
     runs-on: ubuntu-latest
