@@ -4,13 +4,14 @@ Guidance for Claude Code when working in this repository.
 
 ## Project
 
-The website of an IT consulting and solutions studio, in English and Serbian. Static pages built by Astro, plus a small Node API for AI demos, document reading, booking and contact (sent to Discord). [STATUS.md](./STATUS.md) says where things stand and what comes next; read it first and update it in the same pull request as a change it describes.
+The website of an IT consulting and solutions studio, in English and Serbian. Static pages built by Astro, plus a small Node API for AI demos, document reading, booking and contact (sent to Discord), and payment links (see [docs/PAYMENTS.md](./docs/PAYMENTS.md)). [STATUS.md](./STATUS.md) says where things stand and what comes next; read it first and update it in the same pull request as a change it describes.
 
 ## Stack
 
 - Astro 5 with `@astrojs/node` (standalone), TypeScript, Zod
 - No CSS framework: one stylesheet, `src/styles/global.css`, with light and dark theme tokens
 - AI: `@anthropic-ai/sdk` or any OpenAI-compatible API, chosen in `src/demos/providers.ts`
+- SQLite (`better-sqlite3`): only the assistant's copy of approved public GitHub documents, `src/lib/sources.mjs`
 - Files: `unpdf`, `mammoth`, `exceljs`, `fflate`, `sharp`
 
 ## Commands
@@ -18,7 +19,8 @@ The website of an IT consulting and solutions studio, in English and Serbian. St
 ```bash
 npm run dev       # http://localhost:4321
 npm run check     # tsc --noEmit
-npm test          # build, then scripts/test-brief.mjs against a fake Discord API
+npm test          # build, then scripts/test-{brief,pay,turnstile,sources}.mjs against fake APIs, no network
+node scripts/test-pay.mjs   # one test script; needs a current build in dist/
 npm run build     # dist/client (pages) and dist/server (API)
 ```
 
