@@ -10,6 +10,7 @@ Last updated: 2026-12-20. Version: v0.2.0 (Kibnet, payments, guided requests; no
 | --- | --- |
 | Site (EN + SR, light and dark theme, all pages) | Done, draft mode on (yellow "to be confirmed" tags) |
 | Kibnet assistant (knowledge base, guided project description, file reading) | Done, no AI model needed |
+| Project questions in the assistant (public GitHub documents in SQLite, exact links, refresh every 6 hours) | Done; three READMEs approved, no AI model |
 | AI demos and private lab | Done; tested only with fixed examples, never with a real model |
 | Booking and contact to Discord | Works with the real bot; posts go to `#general` for now; each request names the area's specialist |
 | Large files (signed links, deleted after 30 days) | Done; needs `FILES_SECRET` |
@@ -20,6 +21,14 @@ Last updated: 2026-12-20. Version: v0.2.0 (Kibnet, payments, guided requests; no
 | Turnstile (bot protection on forms and demos) | Done; off until the Cloudflare keys are set |
 | Demo video (SR and EN, all four areas) | Done, on the home page |
 | Domain, hosting | Not chosen |
+
+## Founder and journal
+
+The team page lists Boris Nikolić as founder. Service pages link to Serbian articles on his portfolio. Set `PUBLIC_BORIS_PORTFOLIO_URL` at build time to link a portfolio preview. Deploy the portfolio blog before exposing the new Kibnet links.
+
+## Project documents in the assistant
+
+`src/lib/approved-sources.mjs` lists the public documents the assistant may quote; add one only after the owner approves it. The server reads them from GitHub without a token, keeps them in `SOURCES_DB` and refreshes them every 6 hours. A failed refresh keeps the last copy; a repository that becomes private or is deleted is removed. Private notes stay out of that file: the site opens no other database. By hand: `npm run sync-sources`. State: `GET /api/sources/`.
 
 ## Waiting on the owner
 
@@ -92,6 +101,7 @@ EnvironmentFile=/srv/studio-website/shared/.env
 Environment=HOST=127.0.0.1 PORT=4321 NODE_ENV=production
 Environment=FILES_DIR=/srv/studio-website/shared/data/uploads
 Environment=LAB_USAGE_FILE=/srv/studio-website/shared/data/lab-usage.json
+Environment=SOURCES_DB=/srv/studio-website/shared/data/sources.sqlite
 ExecStart=/usr/bin/node dist/server/entry.mjs
 Restart=on-failure
 NoNewPrivileges=true

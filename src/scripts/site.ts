@@ -85,16 +85,19 @@ void other;
 
 /* --------------------------------------------------------------- assistant
    Answers only from the studio's knowledge base (/<lang>/knowledge.json, built
-   from src/data/). It searches the entries in the browser — no AI model, no
-   cost — and never invents prices, people or bookings. */
+   from src/data/) and, for our public projects, from their documentation
+   (/api/sources/). The entries are searched in the browser and the documents
+   on our server — no AI model, no cost — and it never invents prices, people
+   or bookings. */
 interface KEntry {
   id: string;
-  kind: 'answer' | 'service' | 'faq' | 'demo' | 'team';
+  kind: 'answer' | 'service' | 'faq' | 'demo' | 'team' | 'source';
   q: string;
   a: string;
   words: string;
   url?: string;
   price?: string;
+  repository?: string;
 }
 interface AData {
   t: Record<string, string>;
@@ -240,6 +243,68 @@ function reply(entry: KEntry, related: KEntry[]) {
   say(entry.kind === 'service' ? `${entry.q}: ${entry.a}` : entry.a, extra);
 }
 
+/** The project a question names: "Scout", "scouta", "cross shop". */
+const names = (entry: KEntry, question: string) =>
+  Boolean(entry.repository) && new RegExp(`\\b${entry.q.toLowerCase().split('-').join('[\\s-]?')}`).test(norm(question));
+
+interface Passage {
+  repository: string;
+  path: string;
+  heading: string;
+  text: string;
+  firstLine: number;
+  lastLine: number;
+  commit: string;
+  url: string;
+}
+/**
+ * Quotes approved public documents, each with a link to the exact lines.
+ * Returns false when there is nothing to quote.
+ */
+async function quote(question: string, entry?: KEntry) {
+  const t = data!.t;
+  let found: { matched: boolean; results: Passage[] } = { matched: false, results: [] };
+  try {
+    const res = await fetch('/api/sources/', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ question: question.slice(0, 400), repository: entry?.repository }),
+      signal: AbortSignal.timeout(12_000),
+    });
+    if (res.ok) found = await res.json();
+  } catch {
+    /* no server: the short description below still answers */
+  }
+  if (!found.results.length) {
+    if (entry) reply(entry, []);
+    return Boolean(entry);
+  }
+  const extra = document.createElement('div');
+  if (entry && !found.matched) {
+    const p = document.createElement('p');
+    p.textContent = t.srcNone;
+    extra.append(p);
+  }
+  for (const r of found.results) {
+    const box = document.createElement('blockquote');
+    box.className = 'msg-quote';
+    const text = document.createElement('p');
+    text.lang = 'en';
+    text.textContent = r.text;
+    const cite = document.createElement('p');
+    cite.className = 'msg-related';
+    const lines = r.firstLine === r.lastLine ? `${r.firstLine}` : `${r.firstLine}-${r.lastLine}`;
+    const a = link(r.url, `${r.repository}, ${r.path}, ${t.srcLine} ${lines}`);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    cite.append(`${t.srcFrom} `, a, ` (${t.srcVersion} ${r.commit.slice(0, 7)})`);
+    box.append(text, cite);
+    extra.append(box);
+  }
+  say(entry ? entry.a : t.srcFound, extra);
+  return true;
+}
+
 async function answer(kind: string, question = '') {
   if (!data) return;
   const t = data.t;
@@ -250,6 +315,9 @@ async function answer(kind: string, question = '') {
     const entry = kb.find((e) => e.id === (kind === 'price' ? 'pricing' : 'where'));
     return entry ? reply(entry, []) : say(t.unknown, bookLink());
   }
+
+  const named = kb.find((e) => names(e, question));
+  if (named) return void (await quote(question, named));
 
   const tokens = tokenize(question);
   // "How much is X?" — answer with service X and its price, not the general pricing note.
@@ -272,9 +340,11 @@ async function answer(kind: string, question = '') {
     .sort((a, b) => b.score - a.score);
   if (!ranked.length) {
     if (/(person|human|someone|osob|covek|coveku)/.test(norm(question))) return answer('human');
+    if (tokens.length && (await quote(question))) return;
     return say(t.unknown, bookLink());
   }
   const [top, ...rest] = ranked;
+  if (top.entry.repository) return void (await quote(question, top.entry));
   const related = rest
     .filter((r) => r.score >= top.score * 0.6 && r.entry.url && r.entry.url !== top.entry.url)
     .slice(0, 3)
@@ -357,5 +427,7 @@ form?.addEventListener('submit', async (event) => {
   say(question, undefined, true);
   await answer('free', question);
   if (brief?.listening) return brief.resume();
+  // A question about one of our own projects is not a request for a new one.
+  if (entries?.some((e) => names(e, question))) return;
   if (!brief?.active && question.split(/\s+/).length >= 5 && PROJECT.test(norm(question))) offerBrief(question);
 });

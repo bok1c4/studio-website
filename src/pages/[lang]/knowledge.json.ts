@@ -15,6 +15,7 @@ import { work } from '../../data/work';
 import { knowledge } from '../../data/knowledge';
 import { searchWords } from '../../data/searchWords';
 import { site } from '../../data/site';
+import { approvedSources } from '../../lib/approved-sources.mjs';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -22,12 +23,14 @@ export function getStaticPaths() {
 
 export interface KEntry {
   id: string;
-  kind: 'answer' | 'service' | 'faq' | 'demo' | 'team';
+  kind: 'answer' | 'service' | 'faq' | 'demo' | 'team' | 'source';
   q: string;
   a: string;
   words: string;
   url?: string;
   price?: string;
+  /** A public repository the server can quote from (/api/sources/). */
+  repository?: string;
 }
 
 // Extra search words for each learning topic, so questions land on the right page.
@@ -131,6 +134,15 @@ export const GET: APIRoute = ({ params }) => {
         url: href(lang, 'team'),
       };
     }),
+    ...approvedSources.map((s) => ({
+      id: `source:${s.name}`,
+      kind: 'source' as const,
+      q: s.name,
+      a: s.about[lang],
+      words: s.words,
+      url: `https://github.com/${s.repository}`,
+      repository: s.repository,
+    })),
   ];
   return new Response(JSON.stringify(entries), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 };

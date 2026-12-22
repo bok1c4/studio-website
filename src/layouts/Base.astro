@@ -7,6 +7,7 @@ import '../styles/global.css';
 import { href, htmlLang, hreflang, langs, swapLang, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
 import { site } from '../data/site';
+import { portfolioUrl } from '../data/founder';
 import { families } from '../data/services';
 
 interface Props {
@@ -169,6 +170,7 @@ const assistantData = {
               <li><a href={href(lang, 'book')}>{t.nav.book}</a></li>
               <li><a href={href(lang, 'contact')}>{t.links.allChannels}</a></li>
               <li><a href={href(lang, 'learn')}>{t.learn.link}</a></li>
+              <li><a href={portfolioUrl(lang, 'blog').href}>{lang === 'sr' ? 'Borisov blog' : 'Boris’s blog'}</a></li>
             </ul>
           </div>
           <div>

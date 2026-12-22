@@ -15,9 +15,11 @@ function oldAreaRedirects() {
       out[`/${lang}/services/${area}/`] = `${to}#${tab}`;
       for (const slug of services) {
         // Online payments became part of websites and apps.
-        out[`/${lang}/services/${area}/${slug}/`] = slug === 'online-services' ? `${to}websites/` : `${to}${slug}/`;
+        const destination = slug === 'online-services' ? 'websites' : slug === 'privacy-homelab' ? 'privacy-setup' : slug;
+        out[`/${lang}/services/${area}/${slug}/`] = `${to}${destination}/`;
       }
     }
+    out[`${to}privacy-homelab/`] = `${to}privacy-setup/`;
   }
   return out;
 }

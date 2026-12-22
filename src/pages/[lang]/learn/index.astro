@@ -1,4 +1,5 @@
 ---
+import { serviceArticle } from '../../../data/founder';
 import Base from '../../../layouts/Base.astro';
 import { href, langPaths, type Lang } from '../../../i18n';
 import { ui } from '../../../i18n/ui';
@@ -14,6 +15,9 @@ const t = ui[lang].learn;
   <div class="wrap page-head">
     <h1 class="h1-page">{t.title}</h1>
     <p class="lede">{t.lede}</p>
+    <p><a class="link" href={serviceArticle(lang, 'software-engineering', 'digital-safety')}>
+      {lang === 'sr' ? 'Vodič na Borisovom blogu' : 'Read Boris’s privacy guide'}
+    </a></p>
     <p class="notice learn-note" role="note"><strong>{t.eduH}</strong> {t.edu}</p>
   </div>
 

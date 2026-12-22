@@ -10,6 +10,7 @@ import { ui } from '../../../../i18n/ui';
 import { families } from '../../../../data/services';
 import { people } from '../../../../data/people';
 import { work } from '../../../../data/work';
+import { serviceArticle } from '../../../../data/founder';
 import { site } from '../../../../data/site';
 
 export function getStaticPaths() {
@@ -29,7 +30,7 @@ const showAmount = price.fromEur !== null && (price.approved || site.showDraftPr
 const tools = toolsByService[service.slug] ?? [];
 const bookUrl = `${href(lang, 'book')}?service=${family.slug}&topic=service:${service.slug}`;
 // Services that name privacy and crypto tools carry the educational note.
-const EDU = new Set(['it-consulting', 'privacy-homelab', 'digital-safety']);
+const EDU = new Set(['it-consulting', 'privacy-setup', 'digital-safety']);
 ---
 
 <Base lang={lang} title={service.name[lang]} description={service.summary[lang]}>
@@ -52,6 +53,12 @@ const EDU = new Set(['it-consulting', 'privacy-homelab', 'digital-safety']);
 
   <div class="wrap detail">
     <div class="detail-main">
+      <section>
+        <h2>{lang === 'sr' ? 'Primer iz prakse' : 'How it could work'}</h2>
+        <a class="link" href={serviceArticle(lang, family.slug, service.slug)}>
+          {lang === 'sr' ? 'Pročitajte na Borisovom blogu' : 'Read on Boris’s blog'}
+        </a>
+      </section>
       <section>
         <h2>{t.services.whoFor}</h2>
         <ul class="checks">{service.forWho[lang].map((x) => <li>{x}</li>)}</ul>

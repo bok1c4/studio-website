@@ -71,6 +71,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: node scripts/test-brief.mjs
+      - run: node scripts/test-sources.mjs
       - name: Upload the release and switch to it
         env:
           TAG: ${{ steps.tag.outputs.name }}
@@ -100,5 +101,6 @@ jobs:
             sudo systemctl restart studio-website
             sleep 3
             curl -fsS -o /dev/null http://127.0.0.1:4321/en/
+            curl -fsS -o /dev/null http://127.0.0.1:4321/api/sources/
             cd '$DEPLOY_PATH/releases' && ls -1t | tail -n +6 | xargs -r rm -rf"
           rm -rf "$dir"

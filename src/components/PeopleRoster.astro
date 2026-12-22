@@ -5,6 +5,7 @@
  * in the section text, not repeated on every card.
  */
 import PersonAvatar from './PersonAvatar.astro';
+import { founder } from '../data/founder';
 import { people } from '../data/people';
 import { families } from '../data/services';
 import { href, type Lang } from '../i18n';
@@ -21,8 +22,17 @@ const pending = site.draft && people.some((p) => !p.name || p.experienceYears ==
 ---
 
 <ul class="crew">
+  <li class="crew-card crew-tech">
+    <a class="crew-link" href={`${href(lang, 'team')}#founder`}>
+      <PersonAvatar discipline="tech" />
+      <span class="crew-text">
+        <span class="crew-role">{founder.role[lang]}</span>
+        <span class="crew-name">{founder.name}</span>
+      </span>
+    </a>
+  </li>
   {
-    people.map((p, i) => (
+    people.map((p) => (
       <li class={`crew-card crew-${p.discipline}`}>
         <a class="crew-link" href={`${href(lang, 'team')}#t-${p.family}`}>
           <PersonAvatar discipline={p.discipline} />
