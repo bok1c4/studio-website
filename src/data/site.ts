@@ -8,8 +8,8 @@ export const site = {
   // Brand name of the studio and its assistant, chosen 2026-12-19 (replaces Krugbit). The registered company name may differ (legalEntity).
   name: 'Kibnet',
   descriptor: { en: 'IT consulting & solutions', sr: 'IT konsalting i rešenja' } as Loc,
-  // TODO: real domain (also in astro.config.mjs).
-  url: 'https://example.com',
+  // Set in astro.config.mjs (SITE).
+  url: import.meta.env.SITE,
   // Confirmed: the company is physically based in Serbia. City / address not confirmed.
   country: { en: 'Serbia', sr: 'Srbija' } as Loc,
   // TODO: contact details. null = shown as "to be confirmed".

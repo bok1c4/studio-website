@@ -29,8 +29,6 @@ const price = service.price;
 const showAmount = price.fromEur !== null && (price.approved || site.showDraftPrices);
 const tools = toolsByService[service.slug] ?? [];
 const bookUrl = `${href(lang, 'book')}?service=${family.slug}&topic=service:${service.slug}`;
-// Services that name privacy and crypto tools carry the educational note.
-const EDU = new Set(['it-consulting', 'privacy-setup', 'digital-safety']);
 ---
 
 <Base lang={lang} title={service.name[lang]} description={service.summary[lang]}>
@@ -42,13 +40,6 @@ const EDU = new Set(['it-consulting', 'privacy-setup', 'digital-safety']);
     </ol>
     <h1 class="h1-page">{service.name[lang]}</h1>
     <p class="lede">{service.summary[lang]}</p>
-    {
-      EDU.has(service.slug) && (
-        <p class="notice edu-note" role="note">
-          {ui[lang].learn.serviceNote} <a href={href(lang, 'learn')}>{ui[lang].learn.serviceNoteLink}</a>
-        </p>
-      )
-    }
   </div>
 
   <div class="wrap detail">

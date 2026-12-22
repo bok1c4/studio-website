@@ -105,14 +105,14 @@ export const families: Family[] = [
         forWho: {
           en: [
             'Anyone whose computer, phone or network is slow, broken or confusing',
-            'People who want more privacy and control: GrapheneOS, Proton, Mullvad, Tor or their own Monero node',
+            'People who want more privacy and control over their phone, messages and accounts',
             'People and businesses with a problem or a repetitive workflow they would like to automate',
             'Businesses whose data must not end up with third-party AI services or train someone else’s model',
             'Anyone with a question or an idea about these systems, even a rough one',
           ],
           sr: [
             'Svi kojima računar, telefon ili mreža rade sporo, ne rade ili ih zbunjuju',
-            'Oni koji žele više privatnosti i kontrole: GrapheneOS, Proton, Mullvad, Tor ili sopstveni Monero čvor',
+            'Oni koji žele više privatnosti i kontrole nad telefonom, porukama i nalozima',
             'Pojedinci i firme sa problemom ili poslom koji se ponavlja, a voleli bi da ga automatizuju',
             'Firme čiji podaci ne smeju da završe kod tuđih AI servisa niti da treniraju tuđi model',
             'Svi koji imaju pitanje ili ideju u vezi sa ovim sistemima, makar i grubu',
@@ -711,8 +711,8 @@ export const families: Family[] = [
         slug: 'privacy-setup',
         name: { en: 'Privacy setup', sr: 'Podešavanje privatnosti' },
         summary: {
-          en: 'Help choosing and setting up a privacy-focused phone, encrypted messaging apps, Tor and a VPN.',
-          sr: 'Pomoć pri izboru i podešavanju telefona usmerenog na privatnost, aplikacija za šifrovane poruke, Tor-a i VPN-a.',
+          en: 'Help choosing and setting up a privacy-focused phone, encrypted messaging apps and a VPN.',
+          sr: 'Pomoć pri izboru i podešavanju telefona usmerenog na privatnost, aplikacija za šifrovane poruke i VPN-a.',
         },
         forWho: {
           en: [
@@ -725,13 +725,13 @@ export const families: Family[] = [
         deliverables: {
           en: [
             'A privacy review and a plan in plain words: what to change, in what order',
-            'Help choosing and setting up a privacy-focused phone (for example GrapheneOS)',
-            'Encrypted, anonymous messaging set up for you and your contacts (SimpleX, XMPP, Signal), Proton Mail and Proton VPN, plus Tor',
+            'Help choosing and setting up a privacy-focused phone',
+            'Encrypted messaging set up for you and your contacts, Proton Mail and Proton VPN',
           ],
           sr: [
             'Pregled privatnosti i plan jednostavnim rečima: šta da promenite i kojim redom',
-            'Pomoć u izboru i podešavanju telefona usmerenog na privatnost (na primer GrapheneOS)',
-            'Šifrovane, anonimne poruke za vas i vaše kontakte (SimpleX, XMPP, Signal), Proton Mail i Proton VPN, uz Tor',
+            'Pomoć u izboru i podešavanju telefona usmerenog na privatnost',
+            'Šifrovane poruke za vas i vaše kontakte, Proton Mail i Proton VPN',
           ],
         },
         notIncluded: {

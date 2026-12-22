@@ -5,6 +5,7 @@
  * same for everyone (contract, names still to come) is said once on the page.
  */
 import PersonAvatar from './PersonAvatar.astro';
+import PersonLinks from './PersonLinks.astro';
 import ExperienceList from './ExperienceList.astro';
 import type { Person } from '../data/people';
 import { families } from '../data/services';
@@ -53,6 +54,8 @@ const years = person.experienceYears !== null ? `${person.experienceYears}${pers
       </div>
     )
   }
+
+  <PersonLinks links={person.links} lang={lang} who={person.name ?? person.role[lang]} />
 
   <dl class="profile-facts">
     <div>

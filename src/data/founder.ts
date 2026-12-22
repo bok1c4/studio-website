@@ -1,4 +1,5 @@
-import type { Lang } from "../i18n";
+import type { Lang, Loc } from '../i18n';
+import type { PersonLinks } from './people';
 
 export const founder = {
   name: 'Boris Nikolić',
@@ -13,6 +14,16 @@ export const founder = {
 export function portfolioUrl(lang: Lang, path = '') {
   return new URL(lang === 'sr' ? `sr/${path}` : path, founder.portfolio);
 }
+
+const both = (path = ''): Loc => ({ en: portfolioUrl('en', path).href, sr: portfolioUrl('sr', path).href });
+
+export const founderLinks: PersonLinks = {
+  portfolio: both(),
+  blog: both('blog'),
+  cv: both('resume'),
+  github: 'https://github.com/bok1c4',
+  linkedin: 'https://www.linkedin.com/in/boris-nikolic-a44a2126a/',
+};
 
 const softwareArticles: Record<string, string> = {
   'it-consulting': 'budzet-za-softver',

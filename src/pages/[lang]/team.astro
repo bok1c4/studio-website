@@ -1,8 +1,9 @@
 ---
-import { portfolioUrl, founder } from '../../data/founder';
+import { founderLinks, founder } from '../../data/founder';
 import { site } from '../../data/site';
 import Base from '../../layouts/Base.astro';
 import ConsultantProfile from '../../components/ConsultantProfile.astro';
+import PersonLinks from '../../components/PersonLinks.astro';
 import BookBand from '../../components/BookBand.astro';
 import { href, langPaths, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
@@ -38,10 +39,7 @@ const pending = site.draft && people.some((p) => !p.name || p.experienceYears ==
         <p class="muted">{founder.role[lang]}</p>
         <h2>{founder.name}</h2>
         <p>{founder.intro[lang]}</p>
-        <div class="founder-links">
-          <a class="btn btn-primary" href={portfolioUrl(lang).href}>{lang === 'sr' ? 'Borisov portfolio' : 'Boris’s portfolio'}</a>
-          <a class="btn btn-ghost" href={portfolioUrl(lang, 'blog').href}>{lang === 'sr' ? 'Borisov blog' : 'Boris’s blog'}</a>
-        </div>
+        <PersonLinks links={founderLinks} lang={lang} who={founder.name} />
       </header>
     </section>
     {
@@ -82,7 +80,3 @@ const pending = site.draft && people.some((p) => !p.name || p.experienceYears ==
 
   <BookBand lang={lang} topic="team" />
 </Base>
-
-<style>
-  .founder-links { display: flex; flex-wrap: wrap; gap: .75rem; }
-</style>

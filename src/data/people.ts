@@ -12,6 +12,10 @@ export type Contract = 'hourly' | 'project' | 'hourly-or-project';
 /** How the client is charged for this person's work. */
 export type Billing = 'hour' | 'project' | 'product' | 'session';
 
+/** A person's own pages, in the order they are shown. A plain address is the same in both languages. */
+export const linkKinds = ['portfolio', 'blog', 'cv', 'github', 'linkedin', 'behance', 'instagram', 'youtube'] as const;
+export type PersonLinks = Partial<Record<(typeof linkKinds)[number], string | Loc>>;
+
 export interface Person {
   id: string;
   /** null until the person approves a public profile. */
@@ -36,9 +40,11 @@ export interface Person {
   languages: string[] | null;
   /** Path under public/, e.g. /images/team/photographer.jpg */
   photo: string | null;
+  /** Portfolio, CV and profiles, with the person's permission; null until then. */
+  links: PersonLinks | null;
 }
 
-const blank = { name: null, experienceYears: null, bio: null, languages: null, photo: null };
+const blank = { name: null, experienceYears: null, bio: null, languages: null, photo: null, links: null };
 
 export const people: Person[] = [
   {

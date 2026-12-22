@@ -4,19 +4,17 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Team: each person can have a portfolio, blog, CV and profile links (`links` in `src/data/people.ts`); the founder's are filled in.
+- Removed the "Privacy and anonymity" pages, the educational note on services and the assistant's answers about GrapheneOS, Tor and running a node. Privacy articles are on the founder's blog. Services keep general privacy help and crypto as a payment method.
+- Address: `kibnet.io` in canonical links, the sitemap and share images; `kibnet.rs` redirects to it. Neither is bought yet.
+
 - Assistant: answers questions about our public projects by quoting their documentation, with a link to the exact lines at the exact commit. The documents are kept in a local SQLite file, refreshed every 6 hours from an approved list and searched on our server without an AI model. The privacy page says what happens to the question. New dependency: `better-sqlite3`.
 
 - Booking remembers what the visitor was looking at (`?topic=` from a service, a demo, a learning topic, team, about or work). It names the topic, shows a matching example instead of the bakery, offers short lines to tap into the description and opens straight at the description. The minimum for a description on the booking form is now 60 characters. The topic appears in the Discord post as "Tema"; unknown keys are ignored.
 
 - IT consulting: who it is for now groups privacy (GrapheneOS, Proton, Mullvad, Tor, own node) in one line and adds automation, businesses that need private AI, and anyone with a question or an idea about these systems, even a rough one. What you get is shorter: a free first call, hardware and software help, privacy setup with guidance, an automation plan, and a review or private AI for businesses. Home network and backups were removed.
 
-- Privacy and anonymity: every topic is clickable and opens its own page (`/learn/<topic>/`) with key facts, how it is used, good practices, what to keep in mind and sources (facts paraphrased from Wikipedia, December 2026). New OPSEC section with expandable items (separating identities, digital footprint, a separate phone, first activation, SIM and payment). Mullvad's April 2023 search warrant is described. The GrapheneOS note says installation erases the phone because the bootloader is unlocked.
-- Assistant: answers every learning topic and OPSEC with a link to its page; "what is X" prefers the learning page, "how long" no longer triggers the price answer, and an exact word beats a shared prefix.
-
 - The free first call is now up to an hour (was 20–30 minutes), everywhere on the site, and the copy says it is fine to book just to get to know us.
-- Privacy and anonymity page: new topics on kill switches, isolated virtual machines, Whonix, an offline wallet machine and Qubes OS; Mullvad named with Proton; an overview of our own research lab (four VMs inside a Mullvad tunnel with a kill switch, Tor-only node with no keys, offline vault). IT consulting lists Mullvad, kill switch, VMs and Qubes OS.
-
-- New page "Privacy and anonymity" (`/learn/`, footer link): GrapheneOS, Tor, Monero, your own node, hardware wallets and VPNs explained, marked for educational purposes only. The same educational note appears on IT consulting, Privacy and home server, and Digital safety; the assistant links to it.
 
 - IT consulting: now general help with anything around computers (hardware, software, Linux or Windows, networks, backups), privacy (GrapheneOS, Proton, Tor) and your own Monero or Bitcoin node over Tor, for people and businesses. The first call is free. Tool row and assistant answers to match; Keycloak and Vault no longer named in Security.
 

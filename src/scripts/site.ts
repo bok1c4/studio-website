@@ -209,7 +209,7 @@ function score(entry: KEntry, tokens: string[]) {
   for (const tok of tokens) {
     let best = 0;
     for (const [words, weight] of fields) if (weight > best && words.some((w) => same(tok, w))) best = weight;
-    // An exact word beats a shared prefix ("grapheneos" over "graph...").
+    // An exact word beats a shared prefix ("grafana" over "graf...").
     if (best && fields.some(([words]) => words.includes(tok))) best += 0.5;
     total += best;
   }
@@ -332,10 +332,8 @@ async function answer(kind: string, question = '') {
       .sort((a, b) => b.score - a.score)[0];
     if (best && best.score >= 3) return reply(best.entry, []);
   }
-  // "What is X?" prefers the explanation on the learning page over a service.
-  const whatIs = /^(sta|what|sto) (je|is|su|are)\b/.test(norm(question).trim());
   const ranked = kb
-    .map((entry) => ({ entry, score: score(entry, tokens) + (whatIs && entry.id.startsWith('learn:') ? 1 : 0) }))
+    .map((entry) => ({ entry, score: score(entry, tokens) }))
     .filter((r) => r.score >= 3)
     .sort((a, b) => b.score - a.score);
   if (!ranked.length) {
