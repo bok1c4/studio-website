@@ -1,0 +1,135 @@
+---
+/**
+ * One person on the team, the same card on the home and team pages: picture,
+ * name, role, what they do (each linking to the service) and their own pages.
+ * Without an approved photo the card shows the artwork of their discipline;
+ * without a name the role is the title.
+ */
+import Plate from './Plate.astro';
+import PersonLinks from './PersonLinks.astro';
+import ExperienceList from './ExperienceList.astro';
+import { shortNames, type Person } from '../data/people';
+import { families } from '../data/services';
+import { href, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+interface Props {
+  person: Person;
+  lang: Lang;
+  id?: string;
+}
+const { person, lang, id } = Astro.props;
+const t = ui[lang].team;
+const all = families.flatMap((f) => f.services.map((s) => ({ family: f.slug, slug: s.slug, name: s.name })));
+const services = person.services.map((slug) => {
+  const s = all.find((x) => x.slug === slug);
+  if (!s) throw new Error(`people.ts: ${person.id} lists an unknown service "${slug}"`);
+  return { url: href(lang, `services/${s.family}/${s.slug}`), label: (shortNames[slug] ?? s.name)[lang] };
+});
+const years = person.experienceYears !== null ? `${person.experienceYears}${person.experiencePlus ? '+' : ''} ${t.years}` : null;
+---
+
+<article class="person-card" id={id}>
+  <div class="person-pic">
+    {
+      person.photo ? (
+        <img src={person.photo} alt="" width="400" height="250" loading="lazy" decoding="async" />
+      ) : (
+        <Plate kind={person.plate ?? person.discipline} />
+      )
+    }
+    {person.founder && <span class="person-badge">{t.founder}</span>}
+  </div>
+  <div class="person-body">
+    <h3>{person.name ?? person.role[lang]}</h3>
+    <p class="person-role">{[person.name && person.role[lang], years].filter(Boolean).join(', ') || families.find((f) => f.slug === person.family)?.name[lang]}</p>
+    <ul class="person-services" aria-label={t.worksOn}>
+      {services.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
+    </ul>
+    {person.work && person.work.length > 0 && <ExperienceList lang={lang} ids={person.work} />}
+    <PersonLinks links={person.links} lang={lang} who={person.name ?? person.role[lang]} />
+  </div>
+</article>
+
+<style>
+  .person-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-plate);
+  }
+  .person-pic {
+    position: relative;
+    aspect-ratio: 8 / 5;
+    background: var(--p-bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .person-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .person-pic :global(.plate) {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .person-badge {
+    z-index: 1;
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .person-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+  h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .person-role {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .person-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .person-services a {
+    display: block;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+  .person-services a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>

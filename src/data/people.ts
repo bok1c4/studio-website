@@ -1,5 +1,6 @@
 import type { Loc } from '../i18n';
-import type { PlateKind } from './services';
+import type { AreaPlate, PlateKind } from './services';
+import { founder, founderLinks } from './founder';
 
 /**
  * Team profiles. Every specialist works as a consultant under contract,
@@ -22,6 +23,12 @@ export interface Person {
   name: string | null;
   role: Loc;
   discipline: PlateKind;
+  /** Artwork shown until there is a photo, when it differs from the discipline's. */
+  plate?: AreaPlate;
+  /** Shows the founder badge. */
+  founder?: boolean;
+  /** What they do: service slugs from data/services.ts, most important first. */
+  services: string[];
   family: string; // family slug
   focus: Loc;
   contract: Contract;
@@ -38,7 +45,7 @@ export interface Person {
   work?: string[];
   bio: Loc | null;
   languages: string[] | null;
-  /** Path under public/, e.g. /images/team/photographer.jpg */
+  /** Picture under public/, 8:5 with the face in the middle, e.g. /images/team/photographer.webp */
   photo: string | null;
   /** Portfolio, CV and profiles, with the person's permission; null until then. */
   links: PersonLinks | null;
@@ -46,12 +53,47 @@ export interface Person {
 
 const blank = { name: null, experienceYears: null, bio: null, languages: null, photo: null, links: null };
 
+/** Shorter labels for the team cards, where a service's full name is too long. */
+export const shortNames: Record<string, Loc> = {
+  'business-applications': { en: 'Business applications', sr: 'Poslovne aplikacije' },
+  'ai-automation': { en: 'AI automation', sr: 'AI automatizacija' },
+  chatbots: { en: 'AI assistants', sr: 'AI asistenti' },
+  'document-ai': { en: 'Document processing', sr: 'Obrada dokumenata' },
+  'knowledge-assistant': { en: 'Knowledge assistant', sr: 'Asistent za znanje firme' },
+  'personal-ai': { en: 'Personal AI and training', sr: 'Lični AI i obuka' },
+  'ai-infrastructure': { en: 'Private AI and integration', sr: 'Privatni AI i povezivanje' },
+  'devops-cloud': { en: 'DevOps and cloud', sr: 'DevOps i cloud' },
+  security: { en: 'Security', sr: 'Bezbednost' },
+  'digital-safety': { en: 'Digital safety', sr: 'Digitalna bezbednost' },
+  'personal-brand': { en: 'Personal brand', sr: 'Lični brend' },
+  'long-form': { en: 'YouTube and podcast', sr: 'YouTube i podkast' },
+  'creator-launch': { en: 'Channel launch', sr: 'Pokretanje kanala' },
+};
+
 export const people: Person[] = [
   {
     ...blank,
+    id: 'founder',
+    services: ['it-consulting', 'websites', 'apps', 'business-applications', 'online-payments', 'ai-automation', 'chatbots', 'document-ai', 'knowledge-assistant', 'ai-infrastructure', 'devops-cloud'],
+    founder: true,
+    name: founder.name,
+    photo: founder.photo,
+    links: founderLinks,
+    role: founder.role,
+    discipline: 'tech',
+    family: 'software-engineering',
+    systems: ['web', 'ai'],
+    focus: { en: 'Business software, private AI and system integration', sr: 'Poslovni softver, privatni AI i povezivanje sistema' },
+    contract: 'hourly-or-project',
+    billing: ['project', 'hour'],
+  },
+  {
+    ...blank,
     id: 'software-developer-1',
+    services: ['it-consulting', 'websites', 'apps', 'business-applications', 'online-payments', 'ai-automation', 'chatbots'],
     // Consent to a public profile confirmed by the owner, 2026-12-22.
     name: 'Nikola Kostić',
+    photo: '/images/team/nikola-kostic.webp',
     languages: ['sr', 'en'],
     links: {
       portfolio: { en: 'https://madebykole.dev/en', sr: 'https://madebykole.dev/sr' },
@@ -70,6 +112,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'software-developer-2',
+    services: ['ai-automation', 'chatbots', 'document-ai', 'knowledge-assistant', 'personal-ai', 'ai-infrastructure', 'websites', 'apps'],
     role: { en: 'AI and automation developer', sr: 'Programer za AI i automatizaciju' },
     discipline: 'ai',
     family: 'software-engineering',
@@ -84,6 +127,8 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'senior-engineer',
+    plate: 'infra',
+    services: ['it-consulting', 'business-applications', 'apps', 'ai-automation', 'ai-infrastructure', 'devops-cloud', 'security', 'privacy-setup', 'digital-safety'],
     role: { en: 'Senior software engineer', sr: 'Senior softverski inženjer' },
     discipline: 'tech',
     family: 'software-engineering',
@@ -100,6 +145,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'ui-ux-designer',
+    services: ['ui-ux-design', 'websites', 'apps'],
     role: { en: 'UI/UX designer', sr: 'UI/UX dizajner' },
     discipline: 'design',
     family: 'design-branding',
@@ -110,6 +156,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'graphic-designer',
+    services: ['graphic-design', 'brand-identity', 'personal-brand'],
     role: { en: 'Graphic designer', sr: 'Grafički dizajner' },
     discipline: 'design',
     family: 'design-branding',
@@ -120,6 +167,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'video-editor',
+    services: ['short-form', 'promo-edits', 'creator-launch'],
     role: { en: 'Video editor', sr: 'Video montažer' },
     discipline: 'video',
     family: 'video-editing',
@@ -130,6 +178,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'video-editor-long',
+    services: ['long-form', 'creator-launch', 'memory-film'],
     role: { en: 'Long-form video editor', sr: 'Video montažer za duže formate' },
     discipline: 'video',
     family: 'video-editing',
@@ -140,6 +189,8 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'ai-video-creator',
+    plate: 'ai',
+    services: ['ai-video', 'promo-edits', 'short-form'],
     role: { en: 'AI video creator', sr: 'Kreator AI videa' },
     discipline: 'video',
     family: 'video-editing',
@@ -150,6 +201,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'photographer',
+    services: ['product', 'brand-business', 'portraits', 'events-weddings', 'photo-restoration'],
     role: { en: 'Photographer', sr: 'Fotograf' },
     discipline: 'photo',
     family: 'photography',

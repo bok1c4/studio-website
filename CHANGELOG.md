@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Team: one card for everyone on the home and team pages, the founder included with a badge. It shows a photo (or the discipline's artwork), name, role, services with links and the person's own pages. First photos: Boris Nikolić and Nikola Kostić.
 - Team: Nikola Kostić, software consultant and developer, with portfolio, CV, GitHub and LinkedIn links.
 - Team: each person can have a portfolio, blog, CV and profile links (`links` in `src/data/people.ts`); the founder's are filled in.
 - Removed the "Privacy and anonymity" pages, the educational note on services and the assistant's answers about GrapheneOS, Tor and running a node. Privacy articles are on the founder's blog. Services keep general privacy help and crypto as a payment method.
