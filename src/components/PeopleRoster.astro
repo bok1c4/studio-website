@@ -1,14 +1,8 @@
 ---
-/**
- * The team on the home page: one equal card per consultant, with the area as
- * a small label. Terms that are the same for everyone (contract, billing) are
- * in the section text, not repeated on every card.
- */
-import PersonAvatar from './PersonAvatar.astro';
-import { founder } from '../data/founder';
+/** The team on the home page: the same card for everyone (PersonCard). */
+import PersonCard from './PersonCard.astro';
 import { people } from '../data/people';
-import { families } from '../data/services';
-import { href, type Lang } from '../i18n';
+import type { Lang } from '../i18n';
 import { ui } from '../i18n/ui';
 import { site } from '../data/site';
 
@@ -17,41 +11,11 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = ui[lang];
-const areaName = (slug: string) => families.find((f) => f.slug === slug)?.name[lang] ?? '';
-const pending = site.draft && people.some((p) => !p.name || p.experienceYears === null);
+const pending = site.draft && people.some((p) => !p.name || !p.photo);
 ---
 
-<ul class="crew">
-  <li class="crew-card crew-tech">
-    <a class="crew-link" href={`${href(lang, 'team')}#founder`}>
-      <PersonAvatar discipline="tech" />
-      <span class="crew-text">
-        <span class="crew-role">{founder.role[lang]}</span>
-        <span class="crew-name">{founder.name}</span>
-      </span>
-    </a>
-  </li>
-  {
-    people.map((p) => (
-      <li class={`crew-card crew-${p.discipline}`}>
-        <a class="crew-link" href={`${href(lang, 'team')}#t-${p.family}`}>
-          <PersonAvatar discipline={p.discipline} />
-          <span class="crew-text">
-            <span class="crew-area">{areaName(p.family)}</span>
-            <span class="crew-role">{p.role[lang]}</span>
-            {p.name && <span class="crew-name">{p.name}</span>}
-            <span class="crew-focus">{p.focus[lang]}</span>
-          </span>
-          {p.experienceYears !== null && (
-            <span class="crew-years">
-              <strong>{`${p.experienceYears}${p.experiencePlus ? '+' : ''}`}</strong>
-              <span>{t.team.years}</span>
-            </span>
-          )}
-        </a>
-      </li>
-    ))
-  }
+<ul class="crew" aria-label={t.team.title}>
+  {people.map((p) => <li><PersonCard person={p} lang={lang} /></li>)}
 </ul>
 {
   pending && (

@@ -1,9 +1,7 @@
 ---
-import { founderLinks, founder } from '../../data/founder';
 import { site } from '../../data/site';
 import Base from '../../layouts/Base.astro';
-import ConsultantProfile from '../../components/ConsultantProfile.astro';
-import PersonLinks from '../../components/PersonLinks.astro';
+import PersonCard from '../../components/PersonCard.astro';
 import BookBand from '../../components/BookBand.astro';
 import { href, langPaths, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
@@ -15,7 +13,7 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const areas = families.filter((f) => people.some((p) => p.family === f.slug));
-const pending = site.draft && people.some((p) => !p.name || p.experienceYears === null);
+const pending = site.draft && people.some((p) => !p.name || !p.photo);
 ---
 
 <Base lang={lang} title={t.team.title} description={t.team.lede}>
@@ -27,21 +25,13 @@ const pending = site.draft && people.some((p) => !p.name || p.experienceYears ==
   <div class="wrap with-nav">
     <SideNav
       label={t.team.title}
-      items={[{ id: "founder", label: founder.name, children: [] }, ...areas.map((f) => ({
+      items={[...areas.map((f) => ({
         id: `t-${f.slug}`,
         label: f.name[lang],
-        children: people.filter((p) => p.family === f.slug).map((p, i) => ({ id: `t-${f.slug}-${i}`, label: p.role[lang] })),
+        children: people.filter((p) => p.family === f.slug).map((p, i) => ({ id: `t-${f.slug}-${i}`, label: p.name ?? p.role[lang] })),
       })), { id: 't-model', label: t.team.modelH, children: [] }]}
     />
     <div class="with-nav-main">
-    <section id="founder" class="team-area">
-      <header class="team-area-head">
-        <p class="muted">{founder.role[lang]}</p>
-        <h2>{founder.name}</h2>
-        <p>{founder.intro[lang]}</p>
-        <PersonLinks links={founderLinks} lang={lang} who={founder.name} />
-      </header>
-    </section>
     {
       pending && (
         <p class="people-note">
@@ -61,7 +51,7 @@ const pending = site.draft && people.some((p) => !p.name || p.experienceYears ==
             {people
               .filter((p) => p.family === f.slug)
               .map((p, i) => (
-                <ConsultantProfile person={p} lang={lang} id={`t-${f.slug}-${i}`} />
+                <PersonCard person={p} lang={lang} id={`t-${f.slug}-${i}`} />
               ))}
           </div>
         </section>

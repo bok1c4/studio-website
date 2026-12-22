@@ -782,77 +782,6 @@ a.work-item:hover h3 {
 }
 
 /* ---------------------------------------------------------------- people */
-.people {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.75rem);
-}
-.person {
-  display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  gap: 1.1rem;
-  align-items: start;
-  padding: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-plate);
-}
-.avatar {
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  background: var(--p-bg);
-  color: var(--p-accent);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 0 1px var(--p-edge);
-}
-.avatar svg {
-  width: 1.75rem;
-  height: 1.75rem;
-}
-.person h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 1.375rem;
-  letter-spacing: -0.01em;
-}
-.person .name {
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-.person .focus {
-  margin-top: 0.6rem;
-  font-size: 0.9875rem;
-  line-height: 1.45;
-}
-.person-facts {
-  margin-top: 0.8rem;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.2rem 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-.person-facts dt {
-  color: var(--muted);
-}
-.person .tags {
-  margin-top: 0.8rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-@media (max-width: 62rem) {
-  .people {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 40rem) {
-  .people {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* ------------------------------------------------------------- two-column */
 .split {
@@ -3304,69 +3233,10 @@ input:checked + .slot {
 }
 .profiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  /* Cards in a row share one height; the facts row sits at the bottom of each. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  /* Cards in a row share one height; the links sit at the bottom of each. */
   align-items: stretch;
   gap: 1rem;
-}
-.profile {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: 1.5rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-plate);
-}
-.profile-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.9rem;
-}
-.profile-head .avatar {
-  width: 3rem;
-  height: 3rem;
-}
-.profile-head .avatar svg {
-  width: 1.35rem;
-  height: 1.35rem;
-}
-.profile-id h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 1.3rem;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-.profile-id .name {
-  margin-top: 0.15rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.profile .role-badges {
-  margin-top: 0;
-}
-.profile-focus {
-  font-size: 0.975rem;
-  color: var(--ink);
-}
-.profile-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.75rem;
-  margin: auto 0 0;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.875rem;
-}
-.profile-facts dt {
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.profile-facts dd {
-  margin: 0.1rem 0 0;
-  font-weight: 600;
 }
 .people-note {
   margin: 0 0 1.5rem;
@@ -3377,88 +3247,14 @@ input:checked + .slot {
 .people-note .tag {
   margin-right: 0.4rem;
 }
-/* Home page: the team, one equal card per consultant. */
+/* Home page: the team, one equal card per person. */
 .crew {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  grid-auto-rows: 1fr;
   list-style: none;
   margin: 0;
   padding: 0;
-}
-.crew-card {
-  display: flex;
-}
-.crew-link {
-  flex: 1;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 1rem;
-  padding: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-plate);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.2s ease;
-}
-.crew-link:hover {
-  border-color: var(--accent);
-}
-.crew-link .avatar {
-  width: 3.25rem;
-  height: 3.25rem;
-}
-.crew-link .avatar svg {
-  width: 1.4rem;
-  height: 1.4rem;
-}
-.crew-text {
-  display: grid;
-  gap: 0.2rem;
-}
-.crew-area {
-  color: var(--accent-2);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.crew-role {
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-.crew-name {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-.crew-focus {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.crew-years {
-  display: grid;
-  justify-items: end;
-  line-height: 1;
-}
-.crew-years strong {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 1.6rem;
-  color: var(--accent);
-}
-.crew-years span {
-  margin-top: 0.2rem;
-  color: var(--muted);
-  font-size: 0.75rem;
 }
 .crew + .people-note {
   margin: 1.25rem 0 0;
@@ -3468,33 +3264,19 @@ input:checked + .slot {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* On a phone the cards sit in one row to swipe through, not ten screens tall. */
 @media (max-width: 40rem) {
   .crew {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(84%, 20rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
   }
-}
-.profile-work {
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-.profile-work-h {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 0.75rem;
-}
-.profile .experience {
-  gap: 0.75rem;
-}
-.profile .exp {
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  padding: 0;
-  background: none;
-  border: 0;
-}
-.profile .exp-mark {
-  width: 5.5rem;
-  height: 2.75rem;
+  .crew > li {
+    scroll-snap-align: start;
+  }
 }
 .exp h4 {
   display: flex;
@@ -3536,16 +3318,6 @@ input:checked + .slot {
     grid-column: 1;
     grid-row: auto;
     justify-self: start;
-  }
-  .profile-head {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .profile-years {
-    grid-column: 1 / -1;
-    justify-items: start;
-    display: flex;
-    gap: 0.4rem;
-    align-items: baseline;
   }
 }
 

@@ -318,6 +318,7 @@ const en = {
   },
   team: {
     worksOn: 'Works on',
+    founder: 'Founder',
     title: 'Team',
     lede: 'Our consultants. Every discipline has its own specialist, working with us under contract and paid by the hour or per project. When a project needs more hands, we bring in developers and specialists from a wider circle.',
     consultant: 'Consultant',
@@ -983,6 +984,7 @@ const sr: typeof en = {
   },
   team: {
     worksOn: 'Radi na',
+    founder: 'Osnivač',
     title: 'Tim',
     lede: 'Naši konsultanti. Svaka oblast ima svog specijalistu koji sa nama radi po ugovoru, uz naplatu po satu ili po projektu. Kada projektu treba više ljudi, uključujemo programere i stručnjake iz šireg kruga saradnika.',
     consultant: 'Konsultant',

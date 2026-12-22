@@ -3,12 +3,9 @@ import type { PersonLinks } from './people';
 
 export const founder = {
   name: 'Boris Nikolić',
+  photo: '/images/team/boris-nikolic.webp',
   portfolio: new URL(import.meta.env.PUBLIC_BORIS_PORTFOLIO_URL || 'https://bok1c4.com'),
-  role: { en: 'Founder and software engineer', sr: 'Osnivač i softverski inženjer' },
-  intro: {
-    en: 'Boris works on business software, private AI and integrations. His portfolio includes project notes and examples of how these systems fit into day-to-day work.',
-    sr: 'Boris radi na poslovnom softveru, privatnom AI-ju i integracijama. Na portfoliju piše o projektima i pokazuje kako se ovi sistemi uklapaju u svakodnevni posao.',
-  },
+  role: { en: 'Software engineer', sr: 'Softverski inženjer' },
 } as const;
 
 export function portfolioUrl(lang: Lang, path = '') {

@@ -158,7 +158,7 @@ HTTPS with `certbot --nginx`, for both names. Files older than 30 days are delet
 ## Adding a consultant
 
 1. Written consent for a public profile: name, photo, years of experience, which work may be named.
-2. Profile in `src/data/people.ts`: area, the systems they work on (`systems`: `web`, `ai`, `infra`), how they bill.
+2. Profile in `src/data/people.ts`: name, `photo` (8:5, at least 800 px wide, face in the middle, in `public/images/team/`), `services` (slugs, shown on the card), area, the systems they work on (`systems`: `web`, `ai`, `infra`), how they bill.
 3. Their `links` in the same file: portfolio, blog, CV, GitHub, LinkedIn, Behance, Instagram or YouTube. Only the filled ones show.
 4. Their work in `src/data/experience.ts` and its `id` in their `work` list.
 5. Discord: the `@Tim` role, so they see `#upiti`, plus the role for their area if `DISCORD_AREA_ROLE_IDS` is set.
