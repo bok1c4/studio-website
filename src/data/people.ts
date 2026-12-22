@@ -101,7 +101,7 @@ export const people: Person[] = [
       github: 'https://github.com/kole284',
       linkedin: 'https://www.linkedin.com/in/nikolakostic-dev',
     },
-    role: { en: 'Software consultant and developer', sr: 'Softverski konsultant i programer' },
+    role: { en: 'Software engineer and consultant', sr: 'Softverski inženjer i konsultant' },
     discipline: 'tech',
     family: 'software-engineering',
     systems: ['web'],
