@@ -5,7 +5,7 @@ import type { PlateKind } from './services';
  * Team profiles. Every specialist works as a consultant under contract,
  * paid by the hour or per project (founder decision, 19 Dec 2026).
  *
- * Each profile below is a PLACEHOLDER for a role that exists at launch.
+ * A profile without a name is a PLACEHOLDER for a role that exists at launch.
  * Fill in only verified facts, with the person's permission.
  */
 export type Contract = 'hourly' | 'project' | 'hourly-or-project';
@@ -50,7 +50,16 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'software-developer-1',
-    role: { en: 'Software developer', sr: 'Softverski inženjer' },
+    // Consent to a public profile confirmed by the owner, 2026-12-22.
+    name: 'Nikola Kostić',
+    languages: ['sr', 'en'],
+    links: {
+      portfolio: { en: 'https://madebykole.dev/en', sr: 'https://madebykole.dev/sr' },
+      cv: 'https://madebykole.dev/cv/nikola-kostic-cv.pdf',
+      github: 'https://github.com/kole284',
+      linkedin: 'https://www.linkedin.com/in/nikolakostic-dev',
+    },
+    role: { en: 'Software consultant and developer', sr: 'Softverski konsultant i programer' },
     discipline: 'tech',
     family: 'software-engineering',
     systems: ['web'],
