@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Prices for websites, business applications, apps, AI automation and AI assistants are recalculated from hours of work at 35 EUR an hour (founder decision, 23 Dec 2026). Websites start at 1,200 EUR, business applications at 1,500, apps at 2,500, automation at 350 and assistants at 900. The template site, smart form and site-as-an-app packages are gone; apps have three packages by scope. Still draft prices.
 - Work pages: a "How it works" section under the demo, with the steps of that job (`src/data/how.ts`), for 13 pages from business applications to AI video. Photography pages link the photographer's portfolio once there is one.
 - Home, How it works: the three steps sit beside the recording as one numbered path, with links to the services and to booking, instead of three columns under it.
 - Team: one card for everyone on the home and team pages, the founder included with a badge. It shows a photo (or the discipline's artwork), name, role, services with links and the person's own pages. First photos: Boris Nikolić and Nikola Kostić.
