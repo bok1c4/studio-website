@@ -70,11 +70,17 @@ export const shortNames: Record<string, Loc> = {
   'creator-launch': { en: 'Channel launch', sr: 'Pokretanje kanala' },
 };
 
+/**
+ * What every named software engineer on the team does (founder decision, 23 Dec 2026).
+ * A person's own additions follow it in their entry.
+ */
+const engineering = ['it-consulting', 'websites', 'apps', 'business-applications', 'ai-automation', 'chatbots', 'document-ai', 'knowledge-assistant', 'ai-infrastructure'];
+
 export const people: Person[] = [
   {
     ...blank,
     id: 'founder',
-    services: ['it-consulting', 'websites', 'apps', 'business-applications', 'online-payments', 'ai-automation', 'chatbots', 'document-ai', 'knowledge-assistant', 'ai-infrastructure', 'devops-cloud'],
+    services: [...engineering, 'online-payments', 'devops-cloud'],
     founder: true,
     name: founder.name,
     photo: founder.photo,
@@ -90,7 +96,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'software-developer-1',
-    services: ['it-consulting', 'websites', 'apps', 'business-applications', 'online-payments', 'ai-automation', 'chatbots'],
+    services: [...engineering, 'online-payments'],
     // Consent to a public profile confirmed by the owner, 2026-12-22.
     name: 'Nikola Kostić',
     photo: '/images/team/nikola-kostic.webp',
@@ -101,11 +107,33 @@ export const people: Person[] = [
       github: 'https://github.com/kole284',
       linkedin: 'https://www.linkedin.com/in/nikolakostic-dev',
     },
-    role: { en: 'Software engineer and consultant', sr: 'Softverski inženjer i konsultant' },
+    role: { en: 'AI and software engineer, consultant', sr: 'AI i softverski inženjer, konsultant' },
     discipline: 'tech',
     family: 'software-engineering',
     systems: ['web'],
     focus: { en: 'Websites, custom business applications and online payments', sr: 'Veb-sajtovi, poslovne aplikacije po meri i online plaćanje' },
+    contract: 'hourly-or-project',
+    billing: ['project', 'hour'],
+  },
+  {
+    ...blank,
+    id: 'ai-engineer-1',
+    services: [...engineering, 'devops-cloud'],
+    // Added at the owner's request, 2026-12-23. Facts are from the person's own portfolio and CV.
+    name: 'Pavle Josić',
+    photo: '/images/team/pavle-josic.webp',
+    languages: ['sr', 'en'],
+    links: {
+      portfolio: 'https://pavlejosic.vercel.app/',
+      cv: 'https://pavlejosic.vercel.app/Pavle-Josic-CV.pdf',
+      github: 'https://github.com/jxpaa25',
+      linkedin: 'https://www.linkedin.com/in/pavlejosic',
+    },
+    role: { en: 'AI and software engineer, consultant', sr: 'AI i softverski inženjer, konsultant' },
+    discipline: 'ai',
+    family: 'software-engineering',
+    systems: ['ai', 'web'],
+    focus: { en: 'AI assistants that cite their sources, LLM tools and production web systems', sr: 'AI asistenti koji navode izvore, LLM alati i veb-sistemi u produkciji' },
     contract: 'hourly-or-project',
     billing: ['project', 'hour'],
   },

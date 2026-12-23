@@ -5,7 +5,7 @@ export const founder = {
   name: 'Boris Nikolić',
   photo: '/images/team/boris-nikolic.webp',
   portfolio: new URL(import.meta.env.PUBLIC_BORIS_PORTFOLIO_URL || 'https://bok1c4.com'),
-  role: { en: 'Software engineer and consultant', sr: 'Softverski inženjer i konsultant' },
+  role: { en: 'AI and software engineer, consultant', sr: 'AI i softverski inženjer, konsultant' },
 } as const;
 
 export function portfolioUrl(lang: Lang, path = '') {
