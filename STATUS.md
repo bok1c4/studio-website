@@ -14,6 +14,7 @@ Last updated: 2026-12-20. Version: v0.2.0 (Kibnet, payments, guided requests; no
 | AI demos and private lab | Done; tested only with fixed examples, never with a real model |
 | Booking and contact to Discord | Works with the real bot; posts go to `#general` for now; each request names the area's specialist |
 | Large files (signed links, deleted after 30 days) | Done; needs `FILES_SECRET` |
+| Files over 10 MB through Cloudflare R2 (up to 100 MB a file, deleted after 14 days, capped at 8 GB) | Done with a fake R2 in tests; off until the `R2_*` keys are set; not yet tried with a real R2 account (docs/FILES.md) |
 | CI (check, build, tests, key scan) | `ci.yml` on every pull request and push to main; required on `main` |
 | Deploy | `deploy.yml` written, off: no server yet |
 | Legal (privacy, terms, company details) | Drafts on the site, waiting for a lawyer |
@@ -44,7 +45,7 @@ The team page lists Boris Nikolić as founder, with his portfolio, blog, CV and 
 9. Consultants on the site from day one, each with written consent (see "Adding a consultant").
 10. Contact is by email, calls on Google Meet, and the Discord community and forum (owner, 2026-12-20; SimpleX and XMPP removed). Still needed: the studio email address (`src/data/site.ts`) and a permanent Discord community invite (`src/data/channels.ts`).
 11. Payments (docs/PAYMENTS.md): every payment is invoiced and paid to the company account, so no fiscal receipt is needed (owner, 2026-12-20). Ask the accountant about crypto in the KPO book and the IPS payment code; then fill in `PAY_*` in `.env`. Once the site is on the domain: Discord interactions URL and `npm run discord-commands`; BTCPay store, API key and webhook.
-12. Cloudflare: a free account, a Turnstile widget for the site's domain, its two keys in `.env` as `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (the code is done and off until then).
+12. Cloudflare: a free account, a Turnstile widget for the site's domain, its two keys in `.env` as `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (the code is done and off until then). In the same account: an R2 bucket with a CORS rule, a lifecycle rule and an API token, its four `R2_*` settings in `.env` (docs/FILES.md).
 
 ## Timeline to launch
 
@@ -169,5 +170,6 @@ HTTPS with `certbot --nginx`, for both names. Files older than 30 days are delet
 
 - Request limits are kept in memory: they reset on restart and are not shared between servers.
 - Booking times are examples until a calendar is connected.
+- Large files in R2 are not read by the server (only the first bytes, to refuse programs): no macro check and no EXIF removal. The signed upload address binds the file size; that and the bucket's CORS rule are untested against a real R2 account.
 - Discord's upload limit is set to 10 MB; Discord's documentation says 20 MiB per file, not yet tried with the real bot.
 - The Serbian copy is a first full draft and needs a native editor.

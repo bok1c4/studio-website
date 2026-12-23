@@ -1,4 +1,5 @@
 ---
+import { LARGE_EXTENSIONS } from '../../lib/upload-rules';
 import Base from '../../layouts/Base.astro';
 import { langPaths, langName, langs, href, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
@@ -88,9 +89,10 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
             <div class="field">
               <label for="b-files">{t.book.files}</label>
               <p class="hint" id="b-files-hint">{t.book.filesHint}</p>
-              <input id="b-files" name="files" type="file" multiple accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.webp" aria-describedby="b-files-hint" />
-              <ul class="file-list" data-file-list></ul>
-              <p class="notice" data-file-error hidden role="alert">{t.book.filesTooBig}</p>
+              <input id="b-files" name="files" type="file" multiple accept={LARGE_EXTENSIONS.map((e) => `.${e}`).join(',')} aria-describedby="b-files-hint b-files-later" />
+              <ul class="file-list" data-file-list data-large={t.book.filesLarge}></ul>
+              <p class="notice" data-file-error hidden role="alert" data-too-big={t.book.filesTooBig} data-too-many={t.book.filesTooMany} data-unsupported={t.book.filesUnsupported}>{t.book.filesTooBig}</p>
+              <p class="hint" id="b-files-later">{t.book.filesLater}</p>
             </div>
             <label class="check-line">
               <input type="checkbox" name="proposal" id="b-proposal" data-label={t.book.proposalYes} />
@@ -162,11 +164,11 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
       <!-- Where the description was written: the assistant, a planner or a demo. -->
       <input type="hidden" name="source" value="form" data-source />
       <input type="hidden" name="topic" value="" data-topic />
-      <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-pick-first={t.call.pickFirst} data-failed={t.book.sendFailed} data-rate-limited={t.book.rateLimited} data-challenge={t.book.challenge}>{t.book.required}</p>
+      <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-pick-first={t.call.pickFirst} data-failed={t.book.sendFailed} data-upload-failed={t.book.uploadFailed} data-upload-off={t.book.uploadOff} data-upload-full={t.book.uploadFull} data-rate-limited={t.book.rateLimited} data-challenge={t.book.challenge}>{t.book.required}</p>
       <div class="form-actions">
         <button class="btn btn-ghost" type="button" data-back hidden>{t.book.back}</button>
         <button class="btn btn-primary" type="button" data-next hidden>{t.book.next}</button>
-        <button class="btn btn-primary" type="submit" data-submit data-sending={t.book.sending}>{t.book.submit}</button>
+        <button class="btn btn-primary" type="submit" data-submit data-sending={t.book.sending} data-uploading={t.book.uploading}>{t.book.submit}</button>
       </div>
     </form>
     <aside class="book-aside" aria-labelledby="book-aside-h">
@@ -191,6 +193,7 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
   import { attachLengthCheck, MIN_GUIDED } from '../../scripts/brief-length';
   import { takeFiles } from '../../scripts/handoff';
   import { humanToken } from '../../scripts/turnstile';
+  import { splitFiles, uploadLarge } from '../../scripts/large-files';
   // Booking flow. Without JavaScript all four steps are shown at once.
   // The request goes to /api/brief/, which posts it to the studio's private
   // Discord channel. The calendar is not connected yet: the chosen time is a wish.
@@ -281,20 +284,24 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
     const descEl = form.querySelector<HTMLTextAreaElement>('#b-desc');
     if (descEl) attachLengthCheck(descEl, form.querySelector('[data-desc-count]')!, descEl.dataset.count!, descEl.dataset.short!, descEl.dataset.ok, structured ? 1 : MIN_GUIDED);
 
-    // Optional material: list chosen files; at most 10 MB a file and 25 MB together.
+    // Optional material: list chosen files. Documents and images up to 10 MB go
+    // with the request; anything larger goes to storage when the form is sent.
     const fileInput = form.querySelector<HTMLInputElement>('#b-files');
     fileInput?.addEventListener('change', () => {
       const list = form.querySelector<HTMLElement>('[data-file-list]')!;
       const tooBig = form.querySelector<HTMLElement>('[data-file-error]')!;
       const files = [...(fileInput.files ?? [])];
-      const total = files.reduce((sum, f) => sum + f.size, 0);
-      tooBig.hidden = total <= 25 * 1024 * 1024 && files.every((f) => f.size <= 10 * 1024 * 1024);
-      if (!tooBig.hidden) fileInput.value = '';
+      const split = splitFiles(files);
+      tooBig.hidden = !split.error;
+      if (split.error) {
+        tooBig.textContent = split.error === 'too_many' ? tooBig.dataset.tooMany! : split.error === 'unsupported' ? tooBig.dataset.unsupported! : tooBig.dataset.tooBig!;
+        fileInput.value = '';
+      }
       list.replaceChildren(
         ...(tooBig.hidden ? files : []).map((f) => {
           const li = document.createElement('li');
           const size = f.size < 1024 * 1024 ? `${Math.max(1, Math.round(f.size / 1024))} KB` : `${(f.size / 1024 / 1024).toFixed(1)} MB`;
-          li.textContent = `${f.name} (${size})`;
+          li.textContent = `${f.name} (${size})${split.large.includes(f) ? `, ${list.dataset.large}` : ''}`;
           return li;
         }),
       );
@@ -408,6 +415,27 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
       body.set('slot', chosen!.start.toISOString());
       body.set('tz', Intl.DateTimeFormat().resolvedOptions().timeZone);
       let status = 0;
+      // Large files go to storage first; the request then only names them.
+      const { small, large } = splitFiles([...(form!.querySelector<HTMLInputElement>('#b-files')?.files ?? [])]);
+      if (large.length) {
+        try {
+          const uploaded = await uploadLarge(large, (n, of) => (submit.textContent = (submit.dataset.uploading ?? '').replace('{n}', String(n)).replace('{of}', String(of))));
+          body.delete('files');
+          small.forEach((f) => body.append('files', f));
+          body.set('uploads', JSON.stringify(uploaded));
+        } catch (e) {
+          const code = (e as Error).message;
+          sending = false;
+          submit.textContent = label;
+          submit.disabled = false;
+          back.disabled = false;
+          error.textContent =
+            code === 'off' ? error.dataset.uploadOff! : code === 'full' ? error.dataset.uploadFull! : code === 'challenge' ? error.dataset.challenge! : code === 'rate_limited' ? error.dataset.rateLimited! : error.dataset.uploadFailed!;
+          error.hidden = false;
+          return;
+        }
+        submit.textContent = submit.dataset.sending ?? label;
+      }
       try {
         const token = await humanToken('brief');
         if (token) body.set('cf-turnstile-response', token);

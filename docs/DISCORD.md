@@ -98,7 +98,7 @@ Ako je token negde procureo: u Developer Portalu kliknite **Reset Token**, upiš
 ## 4. Ograničenja
 
 - Do 5 zahteva na sat po posetiocu i 60 na sat za ceo sajt (`src/pages/api/brief.ts`), zajedno za zakazivanje i kontakt. Iznad toga posetilac dobija poruku da pokuša kasnije.
-- Do 5 fajlova, 10 MB po fajlu, 25 MB ukupno (isto kao pri čitanju fajlova u asistentu).
+- Do 5 fajlova, 10 MB po fajlu, 25 MB ukupno (isto kao pri čitanju fajlova u asistentu). Veći fajlovi, do 100 MB, idu u Cloudflare R2: [FILES.md](./FILES.md).
 - Polje koje ljudi ne vide (`website`) hvata botove: takav zahtev se tiho odbaci.
 - Brojanje je u memoriji; ako sajt radi na više servera, treba deljeno skladište (npr. Redis).
 
@@ -120,6 +120,8 @@ Pre slanja (`src/lib/compress.ts`):
 - **PDF, Word, Excel** su već kompresovani i idu bez izmena.
 
 ## 6. Fajlovi preveliki za Discord
+
+Fajlovi preko 10 MB koje posetilac izabere u formi idu u Cloudflare R2 i opisani su u [FILES.md](./FILES.md). Ovaj odeljak važi za fajl koji je stigao uz zahtev, a bot ga ipak ne može da okači.
 
 Ako je fajl i posle kompresije veći od `DISCORD_UPLOAD_LIMIT_MB`:
 

@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Booking form: files over 10 MB (up to 100 MB each, 200 MB a request) go from the browser straight to Cloudflare R2, and the Discord post gets a private link. Files are deleted after 14 days and new ones are refused once the bucket holds 8 GB, to stay in the free tier. The form says working material (raw footage, photo sets, design sources) is shared later through the client's own link. Off until the `R2_*` settings are in `.env` (docs/FILES.md).
 - Booking: the first times offered are two days from today instead of a week (founder decision, 23 Dec 2026).
 - Prices for websites, business applications, apps, AI automation and AI assistants are recalculated from hours of work at 35 EUR an hour (founder decision, 23 Dec 2026). Websites start at 1,200 EUR, business applications at 1,500, apps at 2,500, automation at 350 and assistants at 900. The template site, smart form and site-as-an-app packages are gone; apps have three packages by scope. Still draft prices.
 - Work pages: a "How it works" section under the demo, with the steps of that job (`src/data/how.ts`), for 13 pages from business applications to AI video. Photography pages link the photographer's portfolio once there is one.

@@ -10,6 +10,7 @@ import { discordConfig, sendPost, plain, oneLine, chunks, DiscordError, type Upl
 import { prepareFile, kb, type Prepared } from '../../lib/compress';
 import { storeFile, startCleaning, KEEP_DAYS } from '../../lib/stored-files.mjs';
 import { env } from '../../lib/env';
+import { confirmUpload, r2Config, R2_KEEP_DAYS, type Confirmed } from '../../lib/r2';
 import { families } from '../../data/services';
 import { langs } from '../../i18n';
 
@@ -21,7 +22,9 @@ import { langs } from '../../i18n';
 // Files are checked again here; only those that pass the checks in
 // src/lib/read-files.ts are passed on, after compression (src/lib/compress.ts).
 // A file still too large for Discord is kept on this server for 30 days and
-// the post links to it (src/lib/stored-files.mjs). Text from the visitor and
+// the post links to it (src/lib/stored-files.mjs). Larger files never come
+// here: the browser sends them to object storage and the form only names them
+// (`uploads`, checked in src/lib/r2.ts). Text from the visitor and
 // their files is data, never instructions.
 export const prerender = false;
 
@@ -88,6 +91,16 @@ const SOURCE: Record<Booking['source'], string> = {
   demo: 'AI demo na stranici Radovi, pa formular',
 };
 
+/** A large file the form says it sent to object storage. */
+interface Large {
+  name: string;
+  origin: string;
+  ok: Confirmed | null;
+}
+const Uploads = z
+  .array(z.object({ key: z.string().max(200), size: z.number().int().positive(), ticket: z.string().max(100), name: z.string().max(200).default('') }))
+  .max(LIMITS.files);
+
 /** What happened to one file on its way to Discord. */
 interface Sent {
   result: ReadResult;
@@ -149,7 +162,7 @@ const TOPICS = bookTopics('sr');
 const email = (e: string) => plain(oneLine(e)).replace(/@​/g, '@');
 const serviceName = (slug: string) => families.find((f) => f.slug === slug)?.name.sr;
 
-function bookingPost(b: Booking, files: Sent[]): Post {
+function bookingPost(b: Booking, files: Sent[], large: Large[] = []): Post {
   const service = serviceName(b.service) ?? 'nije siguran/sigurna, treba pomoć oko izbora';
   const fromAssistant = b.source === 'assistant';
   const summary = [
@@ -167,6 +180,7 @@ function bookingPost(b: Booking, files: Sent[]): Post {
     row('Opis napisan u', SOURCE[b.source]),
     row('Predlog pre razgovora', b.proposal ? 'da' : 'ne'),
     row('Fajlovi', files.length ? `${files.filter((f) => f.result.ok).length} prošlo proveru, ${files.filter((f) => !f.result.ok).length} odbijeno` : 'nema'),
+    row('Veliki fajlovi', large.length ? `${large.filter((f) => f.ok).length} u skladištu, link u nastavku` : ''),
   ]
     .filter(Boolean)
     .join('\n');
@@ -177,6 +191,18 @@ function bookingPost(b: Booking, files: Sent[]): Post {
   if (links.length) messages.push(...chunks(`**Linkovi:**\n${links.join('\n')}`));
   if (files.length) {
     messages.push(...chunks(`**Fajlovi** (pročitani u memoriji; dalje idu samo oni koji su prošli proveru; veličina: original → poslato):\n${files.map(fileLine).join('\n')}`));
+  }
+  if (large.length) {
+    const lines = large.map((f) =>
+      f.ok
+        ? `- ${plain(f.ok.name)} (${kb(f.ok.size)}): <${f.origin}${f.ok.path}>`
+        : `- ${plain(oneLine(f.name, 120))}: nije stigao ili nije prošao proveru, zatražite ga od posetioca imejlom.`,
+    );
+    messages.push(
+      ...chunks(
+        `**Veliki fajlovi** (poslati pravo u skladište; server ih nije čitao, pa ih otvarajte pažljivo; brišu se posle ${R2_KEEP_DAYS} dana):\n${lines.join('\n')}`,
+      ),
+    );
   }
   return {
     kind: fromAssistant ? 'assistant' : 'booking',
@@ -299,7 +325,24 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (parsed.data.kind === 'question') post = questionPost(parsed.data);
   else {
     const files = form.getAll('files').filter((f): f is File => f instanceof File && f.size > 0);
-    if (files.length > LIMITS.files) return json(400, { error: 'too_many' });
+    // Large files were uploaded by the browser; here they are only checked.
+    let large: Large[] = [];
+    const claimed = form.get('uploads');
+    if (typeof claimed === 'string' && claimed) {
+      let list;
+      try {
+        list = Uploads.safeParse(JSON.parse(claimed));
+      } catch {
+        return json(400, { error: 'invalid_fields', fields: ['uploads'] });
+      }
+      if (!list.success) return json(400, { error: 'invalid_fields', fields: ['uploads'] });
+      const r2 = r2Config();
+      const origin = siteOrigin(request);
+      large = await Promise.all(
+        list.data.map(async (u) => ({ name: u.name || u.key.split('/').pop() || 'fajl', origin, ok: r2 ? await confirmUpload(r2, u) : null })),
+      );
+    }
+    if (files.length + large.length > LIMITS.files) return json(400, { error: 'too_many' });
     if (files.reduce((sum, f) => sum + f.size, 0) > LIMITS.totalBytes) return json(413, { error: 'too_big' });
     const run = queue.then(() => handleFiles(files, cfg.uploadBytes, siteOrigin(request)));
     queue = run.catch(() => undefined);
@@ -309,7 +352,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       console.error('brief: files could not be prepared', err instanceof Error ? err.message : '');
       return json(500, { error: 'server' });
     }
-    post = bookingPost(parsed.data, sent);
+    post = bookingPost(parsed.data, sent, large);
   }
 
   try {
