@@ -11,6 +11,7 @@ import { ui } from '../../../i18n/ui';
 import { families } from '../../../data/services';
 import { work } from '../../../data/work';
 import { people } from '../../../data/people';
+import { howFor } from '../../../data/how';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => work.map((w) => ({ params: { lang, slug: w.slug } })));
@@ -21,6 +22,10 @@ const item = work.find((w) => w.slug === Astro.params.slug)!;
 const family = families.find((f) => f.slug === item.family)!;
 const service = family.services.find((s) => s.slug === item.service)!;
 const brief = Boolean(briefFor[item.slug]);
+const how = howFor[item.slug];
+// A photography page links the photographer's own portfolio once they have approved one.
+const folio = item.gallery ? people.find((p) => p.id === 'photographer')?.links?.portfolio : undefined;
+const folioHref = typeof folio === 'string' ? folio : folio?.[lang];
 ---
 
 <Base lang={lang} title={item.title[lang]} description={item.intro[lang]}>
@@ -54,6 +59,31 @@ const brief = Boolean(briefFor[item.slug]);
           <a class="btn btn-ghost" href={href(lang, `services/${family.slug}/${service.slug}`)}>{t.services.view}</a>
         </aside>
       </div>
+    )
+  }
+
+  {
+    how && (
+      <section class="wrap section-tight how-work">
+        <h2>{how.title[lang]}</h2>
+        <ol class="steps">
+          {how.steps.map((s) => (
+            <li>
+              <h3>{s.t[lang]}</h3>
+              <p>{s.d[lang]}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="muted small">{t.work.howNote}</p>
+      </section>
+    )
+  }
+
+  {
+    folioHref && (
+      <p class="wrap section-tight">
+        <a class="link" href={folioHref} rel="noopener">{t.work.photographerPortfolio}</a>
+      </p>
     )
   }
 

@@ -87,10 +87,12 @@ const featured = [...firstPerArea, ...work.filter((w) => !firstPerArea.includes(
         <AssistantVideo lang={lang} />
         <ol class="steps">
           {
-            t.home.steps.map((s) => (
+            t.home.steps.map((s, i) => (
               <li>
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
+                {i === 0 && <a class="link" href={href(lang, 'services')}>{t.home.servicesLink}</a>}
+                {i === 1 && <a class="link" href={href(lang, 'book')}>{t.nav.book}</a>}
               </li>
             ))
           }
