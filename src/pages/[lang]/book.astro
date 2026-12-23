@@ -164,7 +164,7 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
       <!-- Where the description was written: the assistant, a planner or a demo. -->
       <input type="hidden" name="source" value="form" data-source />
       <input type="hidden" name="topic" value="" data-topic />
-      <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-pick-first={t.call.pickFirst} data-failed={t.book.sendFailed} data-upload-failed={t.book.uploadFailed} data-upload-off={t.book.uploadOff} data-upload-full={t.book.uploadFull} data-rate-limited={t.book.rateLimited} data-challenge={t.book.challenge}>{t.book.required}</p>
+      <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-pick-first={t.call.pickFirst} data-failed={t.book.sendFailed} data-upload-failed={t.book.uploadFailed} data-upload-off={t.book.uploadOff} data-upload-full={t.book.uploadFull} data-upload-too-big={t.book.uploadTooBig} data-rate-limited={t.book.rateLimited} data-challenge={t.book.challenge}>{t.book.required}</p>
       <div class="form-actions">
         <button class="btn btn-ghost" type="button" data-back hidden>{t.book.back}</button>
         <button class="btn btn-primary" type="button" data-next hidden>{t.book.next}</button>
@@ -430,7 +430,7 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
           submit.disabled = false;
           back.disabled = false;
           error.textContent =
-            code === 'off' ? error.dataset.uploadOff! : code === 'full' ? error.dataset.uploadFull! : code === 'challenge' ? error.dataset.challenge! : code === 'rate_limited' ? error.dataset.rateLimited! : error.dataset.uploadFailed!;
+            code.startsWith('too_big:') ? error.dataset.uploadTooBig!.replace('{mb}', code.slice(8)) : code === 'off' ? error.dataset.uploadOff! : code === 'full' ? error.dataset.uploadFull! : code === 'challenge' ? error.dataset.challenge! : code === 'rate_limited' ? error.dataset.rateLimited! : error.dataset.uploadFailed!;
           error.hidden = false;
           return;
         }

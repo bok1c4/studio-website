@@ -37,7 +37,8 @@ export function splitFiles(files: File[]): { small: File[]; large: File[]; error
 
 /**
  * Sends large files to storage. Throws an Error whose message is a short code:
- * 'off' (storage is not set up), 'full', 'challenge', 'rate_limited' or 'failed'.
+ * 'off' (storage is not set up), 'full', 'challenge', 'rate_limited', 'failed',
+ * or 'too_big:<MB>' with the limit that applies right now.
  */
 export async function uploadLarge(files: File[], onProgress: (done: number, of: number) => void): Promise<Uploaded[]> {
   let token: string | undefined;
@@ -56,6 +57,11 @@ export async function uploadLarge(files: File[], onProgress: (done: number, of: 
   if (res.status === 507) throw new Error('full');
   if (res.status === 403) throw new Error('challenge');
   if (res.status === 429) throw new Error('rate_limited');
+  if (res.status === 400) {
+    const refused = (await res.json().catch(() => ({}))) as { error?: string; maxBytes?: number };
+    // The limit is lower while storage is filling up.
+    if (refused.error === 'too_big' && refused.maxBytes) throw new Error(`too_big:${Math.floor(refused.maxBytes / 1024 / 1024)}`);
+  }
   if (!res.ok) throw new Error('failed');
   const granted = ((await res.json()) as { files: { key: string; size: number; url: string; ticket: string }[] }).files;
   const done: Uploaded[] = [];

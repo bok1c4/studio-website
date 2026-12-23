@@ -21,7 +21,7 @@ const SNOWFLAKE = /^\d{17,20}$/;
 // Channel types: 0 text, 15 forum, 16 media (works like a forum).
 const FORUM_TYPES = new Set([15, 16]);
 
-export type PostKind = 'booking' | 'assistant' | 'question' | 'lab';
+export type PostKind = 'booking' | 'assistant' | 'question' | 'lab' | 'system';
 
 export interface DiscordConfig {
   token: string;
@@ -59,6 +59,7 @@ export function discordConfig(): DiscordConfig | null {
       assistant: ids('DISCORD_TAGS_ASSISTANT'),
       question: ids('DISCORD_TAGS_QUESTION'),
       lab: ids('DISCORD_TAGS_LAB'),
+      system: [],
     },
     notifyRoleId: role && SNOWFLAKE.test(role) ? role : undefined,
     // DISCORD_AREA_ROLE_IDS=software-engineering=ID,design-branding=ID,video-editing=ID,photography=ID
