@@ -88,10 +88,10 @@ export const families: Family[] = [
         id: 'infra',
         name: { en: 'Infrastructure & security', sr: 'Infrastruktura i bezbednost' },
         short: {
-          en: 'DevOps and cloud, security reviews, privacy setup and digital safety.',
-          sr: 'DevOps i cloud, bezbednosni pregledi, podešavanje privatnosti i digitalna bezbednost.',
+          en: 'DevOps and cloud, server and website care, urgent help, security reviews, privacy setup and digital safety.',
+          sr: 'DevOps i cloud, održavanje servera i sajtova, hitna pomoć, bezbednosni pregledi, podešavanje privatnosti i digitalna bezbednost.',
         },
-        services: ['devops-cloud', 'security', 'privacy-setup', 'digital-safety'],
+        services: ['devops-cloud', 'server-care', 'website-care', 'incident-help', 'security', 'privacy-setup', 'digital-safety'],
       },
     ],
     services: [
@@ -640,12 +640,14 @@ export const families: Family[] = [
           en: [
             'Infrastructure as code (Terraform, Ansible), so servers can be rebuilt',
             'Docker or Kubernetes setup and CI/CD pipelines',
+            'Security checks in the pipeline: dependencies with known flaws, secrets left in code, container images',
             'Monitoring and alerts with Grafana and Prometheus, error tracking',
             'Backups with a tested restore, and written runbooks',
           ],
           sr: [
             'Infrastruktura kao kod (Terraform, Ansible), da se serveri mogu ponovo podići',
             'Docker ili Kubernetes i CI/CD procesi',
+            'Bezbednosne provere u CI/CD procesu: zavisnosti sa poznatim propustima, tajni ključevi ostavljeni u kodu, slike kontejnera',
             'Monitoring i upozorenja uz Grafana i Prometheus, praćenje grešaka',
             'Rezervne kopije sa proverenim vraćanjem i pisana uputstva',
           ],
@@ -656,10 +658,154 @@ export const families: Family[] = [
         },
         price: {
           fromEur: null,
-          basis: { en: 'By the hour, per project, or a monthly fee for ongoing care.', sr: 'Po satu, po projektu ili mesečno za stalno održavanje.' },
+          basis: { en: 'By the hour or per project. Ongoing care is a separate service, Server care.', sr: 'Po satu ili po projektu. Stalno održavanje je posebna usluga, Održavanje servera.' },
           approved: false,
         },
         audience: ['business'],
+      },
+      {
+        slug: 'server-care',
+        name: { en: 'Server care and Linux administration', sr: 'Održavanje servera i Linux administracija' },
+        summary: {
+          en: 'We look after your Linux servers month after month: updates, monitoring, backups and security settings. We also take over servers someone else set up.',
+          sr: 'Brinemo o vašim Linux serverima iz meseca u mesec: ažuriranja, nadzor, rezervne kopije i bezbednosna podešavanja. Preuzimamo i servere koje je postavio neko drugi.',
+        },
+        forWho: {
+          en: [
+            'Businesses with a server and nobody whose job it is to look after it',
+            'Teams whose developer left and took the knowledge of the server along',
+            'Anyone who wants updates and backups done on schedule, not after a problem',
+          ],
+          sr: [
+            'Firme koje imaju server, a nikome nije posao da brine o njemu',
+            'Timovi kojima je programer otišao i odneo znanje o serveru',
+            'Svi koji žele da se ažuriranja i kopije rade po rasporedu, a ne posle problema',
+          ],
+        },
+        deliverables: {
+          en: [
+            'A first review and a written inventory: what runs where, who has access, what is exposed to the internet',
+            'Hardening: SSH keys, firewall, automatic security updates, fail2ban',
+            'Regular system and package updates, with a note of what changed',
+            'Monitoring and alerts for disk, memory, certificates and uptime',
+            'Backups with a restore that is actually tested',
+            'A short monthly report: what was done, what we noticed, what we suggest',
+          ],
+          sr: [
+            'Prvi pregled i pisani popis: šta gde radi, ko ima pristup, šta je izloženo internetu',
+            'Zaštita servera: SSH ključevi, firewall, automatska bezbednosna ažuriranja, fail2ban',
+            'Redovna ažuriranja sistema i paketa, sa beleškom šta je promenjeno',
+            'Nadzor i upozorenja za disk, memoriju, sertifikate i dostupnost',
+            'Rezervne kopije sa vraćanjem koje je zaista isprobano',
+            'Kratak mesečni izveštaj: šta je urađeno, šta smo primetili, šta predlažemo',
+          ],
+        },
+        notIncluded: {
+          en: ['Hosting and cloud bills, paid directly to the provider', '24/7 on-call and guaranteed response times, unless agreed in writing', 'New features in your application'],
+          sr: ['Računi za hosting i cloud, plaćaju se direktno provajderu', 'Dežurstvo 24/7 i garantovani rokovi odgovora, osim ako se dogovore pisano', 'Nove funkcije u vašoj aplikaciji'],
+        },
+        price: {
+          fromEur: 100,
+          unit: { en: 'a month', sr: 'mesečno' },
+          basis: { en: 'For one server and about three hours of work a month. More servers or more work are quoted after the first review.', sr: 'Za jedan server i oko tri sata rada mesečno. Više servera ili više posla procenjujemo posle prvog pregleda.' },
+          approved: false,
+        },
+        audience: ['business'],
+      },
+      {
+        slug: 'website-care',
+        name: { en: 'Website care and protection', sr: 'Održavanje i zaštita sajta' },
+        summary: {
+          en: 'Your WordPress or other site kept updated, backed up, fast and protected, whether we built it or not.',
+          sr: 'Vaš WordPress ili drugi sajt ostaje ažuran, sa rezervnim kopijama, brz i zaštićen, bez obzira na to da li smo ga mi pravili.',
+        },
+        forWho: {
+          en: [
+            'Owners of a WordPress site whose plugins have not been updated in months',
+            'Businesses whose site is slow, or has been hacked before',
+            'Clients whose site we built and who want us to keep looking after it',
+          ],
+          sr: [
+            'Vlasnici WordPress sajta čiji dodaci mesecima nisu ažurirani',
+            'Firme čiji je sajt spor ili je već bio hakovan',
+            'Klijenti kojima smo napravili sajt i žele da nastavimo da brinemo o njemu',
+          ],
+        },
+        deliverables: {
+          en: [
+            'Updates of WordPress, themes and plugins, checked on a copy of the site first',
+            'Automatic backups kept away from the site, with a tested restore',
+            'Protection: a firewall in front of the site (Cloudflare), safe sign-in for administrators, removal of unused plugins',
+            'Speed: caching, image sizes and a check on phones',
+            'Checks that the site is up and that the certificate and domain are not about to expire',
+            'Small content changes within the agreed monthly hours',
+          ],
+          sr: [
+            'Ažuriranja WordPress-a, tema i dodataka, prvo proverena na kopiji sajta',
+            'Automatske rezervne kopije koje se čuvaju van sajta, sa isprobanim vraćanjem',
+            'Zaštita: firewall ispred sajta (Cloudflare), bezbedna prijava za administratore, uklanjanje dodataka koji se ne koriste',
+            'Brzina: keširanje, veličina slika i provera na telefonima',
+            'Provera da sajt radi i da sertifikat i domen ne ističu uskoro',
+            'Male izmene sadržaja u okviru dogovorenih mesečnih sati',
+          ],
+        },
+        notIncluded: {
+          en: ['Hosting, domain and paid plugin licences, paid directly to the provider', 'A redesign or new sections, quoted as a separate job', '24/7 on-call, unless agreed in writing'],
+          sr: ['Hosting, domen i licence plaćenih dodataka, plaćaju se direktno provajderu', 'Redizajn ili nove sekcije, to je poseban posao sa svojom ponudom', 'Dežurstvo 24/7, osim ako se dogovori pisano'],
+        },
+        price: {
+          fromEur: 50,
+          unit: { en: 'a month', sr: 'mesečno' },
+          basis: { en: 'For one site and about an hour and a half of work a month.', sr: 'Za jedan sajt i oko sat i po rada mesečno.' },
+          approved: false,
+        },
+        audience: ['business', 'individual'],
+      },
+      {
+        slug: 'incident-help',
+        name: { en: 'Urgent help: hacked site or server down', sr: 'Hitna pomoć: hakovan sajt ili pao server' },
+        summary: {
+          en: 'When a site is hacked or a server stops working: we stop the damage, keep the evidence, get you back online and find how it happened.',
+          sr: 'Kada je sajt hakovan ili server prestane da radi: zaustavimo štetu, sačuvamo dokaze, vratimo vas na mrežu i nađemo kako se to desilo.',
+        },
+        forWho: {
+          en: [
+            'A site that shows strange content, redirects visitors or is flagged by the browser',
+            'A server or application that is down and nobody knows why',
+            'A business that suspects someone got into an account or a server',
+          ],
+          sr: [
+            'Sajt koji prikazuje čudan sadržaj, preusmerava posetioce ili ga pregledač označava kao opasan',
+            'Server ili aplikacija koja ne radi, a niko ne zna zašto',
+            'Firma koja sumnja da je neko ušao u nalog ili na server',
+          ],
+        },
+        deliverables: {
+          en: [
+            'First step: stop the damage and save logs and a copy of the current state before anything is changed',
+            'Getting back online: from a clean backup, or by cleaning what is there',
+            'Finding the cause: how they got in, or why it fell over',
+            'Closing the hole: updates, changed passwords and keys, access rules',
+            'A written report: what happened, what was done and what to change so it does not repeat',
+          ],
+          sr: [
+            'Prvi korak: zaustaviti štetu i sačuvati logove i kopiju trenutnog stanja pre bilo kakve izmene',
+            'Vraćanje u rad: iz čiste rezervne kopije ili čišćenjem onoga što postoji',
+            'Pronalaženje uzroka: kako su ušli ili zašto je palo',
+            'Zatvaranje propusta: ažuriranja, promenjene lozinke i ključevi, pravila pristupa',
+            'Pisani izveštaj: šta se desilo, šta je urađeno i šta promeniti da se ne ponovi',
+          ],
+        },
+        notIncluded: {
+          en: ['A guaranteed response time. We answer as soon as an engineer is free, and clients with a care plan come first', 'Recovery of data that has no backup. We try, but cannot promise it', 'Legal steps and reports to authorities, which stay with you and your lawyer'],
+          sr: ['Garantovan rok odgovora. Javljamo se čim je inženjer slobodan, a klijenti sa ugovorenim održavanjem imaju prednost', 'Vraćanje podataka za koje ne postoji rezervna kopija. Pokušamo, ali ne možemo da obećamo', 'Pravni koraci i prijave nadležnima, to ostaje vama i vašem advokatu'],
+        },
+        price: {
+          fromEur: null,
+          basis: { en: 'By the hour. You get an estimate after the first look, before we do paid work.', sr: 'Po satu. Procenu dobijate posle prvog pregleda, pre plaćenog rada.' },
+          approved: false,
+        },
+        audience: ['business', 'individual'],
       },
       {
         slug: 'security',
@@ -846,8 +992,22 @@ export const families: Family[] = [
       {
         q: { en: 'Can you look after our servers after setup?', sr: 'Možete li da održavate servere i posle podešavanja?' },
         a: {
-          en: 'Yes, if we agree on it: updates, monitoring and backups. We write down what is covered before we start.',
-          sr: 'Da, po dogovoru: ažuriranja, praćenje i rezervne kopije. Pre početka napišemo šta je obuhvaćeno.',
+          en: 'Yes. Server care is a monthly service: updates, monitoring, backups and a short report. We write down what is covered before we start.',
+          sr: 'Da. Održavanje servera je mesečna usluga: ažuriranja, nadzor, rezervne kopije i kratak izveštaj. Pre početka napišemo šta je obuhvaćeno.',
+        },
+      },
+      {
+        q: { en: 'Can you take over a server or site someone else set up?', sr: 'Možete li da preuzmete server ili sajt koji je postavio neko drugi?' },
+        a: {
+          en: 'Yes. We first make an inventory and write down what exists and how it works. Only then do we change anything.',
+          sr: 'Da. Prvo napravimo popis i zapišemo šta postoji i kako radi. Tek onda nešto menjamo.',
+        },
+      },
+      {
+        q: { en: 'Our site was hacked. What do we do first?', sr: 'Sajt nam je hakovan. Šta prvo da uradimo?' },
+        a: {
+          en: 'Do not delete anything and do not restore over it yet: the logs show how it happened. Write to us and mark the request as urgent. We stop the damage and save the evidence first, then look for the cause.',
+          sr: 'Ništa ne brišite i još ne vraćajte kopiju preko toga: logovi pokazuju kako se desilo. Pišite nam i označite zahtev kao hitan. Prvo zaustavljamo štetu i čuvamo dokaze, pa tek onda tražimo uzrok.',
         },
       },
     ],

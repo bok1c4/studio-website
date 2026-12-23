@@ -42,6 +42,7 @@ The team page lists Boris Nikolić as founder, with his portfolio, blog, CV and 
 6. An AI key (Anthropic or OpenAI) with a monthly spending limit set at the provider.
 7. Lawyer: privacy policy, terms of use, the online payments text (crypto) and the SIM wording.
 8. Prices confirmed (with or without VAT), then `approved: true` per service.
+   Server care (100 EUR a month), website care (50 EUR a month) and urgent help (by the hour) were added on 2026-12-23 with working prices. Still needed from the owner: who is on call, the response time the studio can promise, and a phone or chat contact for urgent cases. Until then the site promises no response time and these three services are on no team card.
 9. Consultants on the site from day one, each with written consent (see "Adding a consultant").
 10. Contact is by email, calls on Google Meet, and the Discord community and forum (owner, 2026-12-20; SimpleX and XMPP removed). Still needed: the studio email address (`src/data/site.ts`) and a permanent Discord community invite (`src/data/channels.ts`).
 11. Payments (docs/PAYMENTS.md): every payment is invoiced and paid to the company account, so no fiscal receipt is needed (owner, 2026-12-20). Ask the accountant about crypto in the KPO book and the IPS payment code; then fill in `PAY_*` in `.env`. Once the site is on the domain: Discord interactions URL and `npm run discord-commands`; BTCPay store, API key and webhook.
