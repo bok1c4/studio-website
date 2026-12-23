@@ -474,7 +474,7 @@ const en = {
       photo: 'Before the call, plan the shoot: what we photograph, how many shots, where and for what. The photographer prepares from it.',
     },
     plannerBtn: { design: 'Fill in the design brief', photo: 'Plan the shoot' },
-    prep: 'The first times are a week from today, so the specialist can read what you sent, review your files and come to the call with a draft.',
+    prep: 'The first times are two days from today, so the specialist can read what you sent, review your files and come to the call with a draft.',
     previewH: 'Preview: nothing was booked',
     previewP: 'No meeting was created and no one was notified. Once a calendar is connected, this is what happens instead:',
     steps: [
@@ -1142,7 +1142,7 @@ const sr: typeof en = {
       photo: 'Pre razgovora isplanirajte snimanje: šta fotografišemo, koliko kadrova, gde i za šta. Fotograf se priprema na osnovu toga.',
     },
     plannerBtn: { design: 'Popunite brief za dizajn', photo: 'Isplanirajte snimanje' },
-    prep: 'Prvi termini su nedelju dana od danas, da bi specijalista pročitao šta ste poslali, pregledao fajlove i došao na razgovor sa nacrtom.',
+    prep: 'Prvi termini su dva dana od danas, da bi specijalista pročitao šta ste poslali, pregledao fajlove i došao na razgovor sa nacrtom.',
     previewH: 'Prikaz: ništa nije zakazano',
     previewP: 'Sastanak nije napravljen i niko nije obavešten. Kada se kalendar poveže, umesto ovoga se dešava sledeće:',
     steps: [
