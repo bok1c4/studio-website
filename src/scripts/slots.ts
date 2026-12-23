@@ -6,7 +6,7 @@
  * visitor's own time zone. When a booking provider is connected, replace
  * `getAvailability()` with a call to it and keep the rest.
  *
- * Preparation time: the first slot is a week after the day the visitor
+ * Preparation time: the first slot is two days after the day the visitor
  * opens the site (`LEAD_DAYS`), so the specialist can read what was sent and
  * come to the call with a draft.
  */
@@ -35,10 +35,10 @@ const HOLIDAYS = new Set([
 
 /**
  * Calendar days between the day the visitor opens the site and the first
- * bookable day: a week for the specialist to read what was sent, review files
+ * bookable day: two days for the specialist to read what was sent, review files
  * and prepare a draft for the call.
  */
-export const LEAD_DAYS = 7;
+export const LEAD_DAYS = 2;
 
 /** Date in Belgrade as YYYY-MM-DD. */
 function belgradeDay(date: Date) {
@@ -72,7 +72,7 @@ function zonedTime(y: number, m: number, d: number, h: number, tz: string) {
 
 export async function getAvailability(_family: string): Promise<{ example: boolean; days: Slot[][] }> {
   const days: Slot[][] = [];
-  // The first day is a week from today, as it is in Belgrade wherever the
+  // The first day is two days from today, as it is in Belgrade wherever the
   // visitor is; weekends and holidays are skipped from there.
   const [y, m, d] = belgradeDay(new Date()).split('-').map(Number);
   const cursor: Day = new Date(Date.UTC(y, m - 1, d + LEAD_DAYS));
