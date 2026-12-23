@@ -4,6 +4,7 @@ import { createLimiter, readLimited } from '../../lib/limits';
 import { checkHuman, humanRefusal } from '../../lib/turnstile';
 import { grantUploads, listObjects, r2Config, startR2Cleaning } from '../../lib/r2';
 import { MAX_FILES } from '../../lib/upload-rules';
+import { fileLimitAt, levelOf, overDaily, record, reservedBytes, warnTeam } from '../../lib/r2-budget';
 
 // Gives the booking form one-time addresses for files too large for Discord.
 // The files go from the browser straight to object storage (src/lib/r2.ts);
@@ -45,14 +46,24 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const human = humanRefusal(await checkHuman(parsed.data.token, clientAddress, 'files'));
   if (human) return json(human.status, { error: human.error });
 
-  let used: number;
+  const asked = parsed.data.files.reduce((sum, f) => sum + f.size, 0);
+  if (overDaily(clientAddress, asked)) return json(429, { error: 'rate_limited' });
+
+  let objects;
   try {
-    used = (await listObjects(cfg)).reduce((sum, o) => sum + o.size, 0);
+    objects = await listObjects(cfg);
   } catch {
     console.error('upload: storage could not be reached');
     return json(502, { error: 'unavailable' });
   }
-  const result = grantUploads(cfg, parsed.data.files, used);
-  if ('error' in result) return json(result.error === 'full' ? 507 : 400, { error: result.error, name: result.name, maxBytes: cfg.maxFile });
+  // What is on its way counts too; the file limit shrinks as the bucket fills.
+  const used = objects.reduce((sum, o) => sum + o.size, 0) + reservedBytes(new Set(objects.map((o) => o.key)));
+  const level = levelOf(used, cfg.maxTotal);
+  const maxFile = fileLimitAt(level, cfg.maxFile);
+  void warnTeam(level, used, cfg.maxTotal, cfg.maxFile);
+  if (level === 100) return json(507, { error: 'full', name: parsed.data.files[0].name, maxBytes: 0 });
+  const result = grantUploads(cfg, parsed.data.files, used, maxFile);
+  if ('error' in result) return json(result.error === 'full' ? 507 : 400, { error: result.error, name: result.name, maxBytes: maxFile });
+  record(clientAddress, result.grants);
   return json(200, { files: result.grants.map(({ key, size, url, ticket }) => ({ key, size, url, ticket })) });
 };

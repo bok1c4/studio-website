@@ -25,7 +25,7 @@ Object.assign(process.env, {
   R2_ACCESS_KEY_ID: 'test-access-key',
   R2_SECRET_ACCESS_KEY: 'test-secret-key-not-real',
   R2_BUCKET: BUCKET,
-  R2_MAX_TOTAL_MB: '400',
+  R2_MAX_TOTAL_MB: '2000',
 });
 
 const realFetch = globalThis.fetch;
@@ -205,16 +205,44 @@ assert.equal(r.status, 200);
 assert.ok(!bucket.has(bad.key), 'the program is removed from storage');
 passed('a program under a video name is deleted');
 
-// 5. Limits: type, size per file, size per request, and the bucket's own cap.
+// 5. Limits: type, size per file, size per request.
 assert.deepEqual((await ask([{ name: 'setup.exe', size: MB }])).data.error, 'unsupported');
 assert.deepEqual((await ask([{ name: 'raw.mov', size: 101 * MB }])).data.error, 'too_big');
 assert.deepEqual((await ask([{ name: 'a.mov', size: 70 * MB }, { name: 'b.mov', size: 70 * MB }, { name: 'c.mov', size: 70 * MB }])).data.error, 'too_big');
 assert.equal((await ask(Array.from({ length: 6 }, (_, i) => ({ name: `${i}.pdf`, size: MB })))).status, 400);
-bucket.set(`${'C'.repeat(22)}/other.mov`, { head: new Uint8Array(16), size: 300 * MB, modified: Date.now() });
-r = await ask([{ name: 'one-more.mov', size: 70 * MB }]); // 40 + 300 + 70 > 400
+passed('type, per-file and per-request limits');
+
+// 5b. The fuller the bucket, the smaller the files. The cap is 2000 MB here.
+const fill = (mb) => bucket.set(`${'C'.repeat(22)}/other.mov`, { head: new Uint8Array(16), size: mb * MB, modified: Date.now() });
+const warnings = () => discord.filter((c) => /Skladište za velike fajlove/.test(c.json?.name ?? '')).map((c) => c.json.name);
+fill(970); // with the 40 MB clip: 1010 of 2000, past 50 %
+r = await ask([{ name: 'big.mov', size: 60 * MB }]);
+assert.equal(r.data.error, 'too_big');
+assert.equal(r.data.maxBytes, 50 * MB, 'half the limit past 50 %');
+assert.equal((await ask([{ name: 'ok.mov', size: 45 * MB }])).status, 200);
+// The 45 MB just granted is on its way and counts.
+fill(1520); // 40 + 1520 + 45 reserved = 1605 of 2000, past 80 %
+r = await ask([{ name: 'mid.mov', size: 30 * MB }]);
+assert.equal(r.data.maxBytes, 25 * MB, 'a quarter of the limit past 80 %');
+assert.equal((await ask([{ name: 'small.mov', size: 20 * MB }])).status, 200);
+fill(1900); // 40 + 1900 + 65 reserved: over the cap
+r = await ask([{ name: 'tiny.mov', size: MB }]);
 assert.equal(r.status, 507);
 assert.equal(r.data.error, 'full');
-passed('type, per-file, per-request and total limits');
+await new Promise((res) => setTimeout(res, 200));
+assert.deepEqual(warnings(), ['Skladište za velike fajlove: 50 %', 'Skladište za velike fajlove: 80 %', 'Skladište za velike fajlove: 100 %'], 'one warning per level');
+await ask([{ name: 'tiny.mov', size: MB }]);
+await new Promise((res) => setTimeout(res, 200));
+assert.equal(warnings().length, 3, 'no repeat within a day');
+bucket.delete(`${'C'.repeat(22)}/other.mov`);
+passed('limit shrinks at 50 % and 80 %, nothing at the cap, reserved uploads count, team warned once per level');
+
+// 5c. One visitor's daily amount: 400 MB.
+visitor += 1;
+const day = [];
+for (let i = 0; i < 5; i++) day.push((await ask([{ name: 'a.mov', size: 45 * MB }, { name: 'b.mov', size: 45 * MB }], true)).status);
+assert.deepEqual(day, [200, 200, 200, 200, 429]);
+passed('daily amount per visitor');
 
 // 6. Storage unreachable or not set up: a clear answer, and the form can fall back to a link.
 r2Down = true;

@@ -9,7 +9,9 @@
  *
  * Staying inside the free tier (10 GB) is this code's job, because R2 has no
  * spending cap of its own:
- * - nothing is granted once the bucket holds R2_MAX_TOTAL_MB (default 8192);
+ * - nothing is granted once the bucket holds R2_MAX_TOTAL_MB (default 8192),
+ *   and the file limit shrinks as it fills (r2-budget.ts, with daily amounts
+ *   per visitor and for the site, and a warning to the team);
  * - one file is at most R2_MAX_FILE_MB (default 100) and one request 200 MB:
  *   this is for a first brief, not for working material;
  * - the signed upload address is bound to the declared size, so a visitor
@@ -146,15 +148,16 @@ export interface Grant {
 
 /**
  * Upload addresses for a set of files, or the reason the first unacceptable
- * one was refused. `used` is what the bucket holds now.
+ * one was refused. `used` is what the bucket holds now plus what is on its way;
+ * `maxFile` is the limit for one file at this fill level (r2-budget.ts).
  */
-export function grantUploads(cfg: Config, files: { name: string; size: number }[], used: number): { grants: Grant[] } | { error: GrantError; name: string } {
+export function grantUploads(cfg: Config, files: { name: string; size: number }[], used: number, maxFile = cfg.maxFile): { grants: Grant[] } | { error: GrantError; name: string } {
   let total = used;
   let asked = 0;
   const grants: Grant[] = [];
   for (const f of files) {
     if (!largeAllowed(f.name)) return { error: 'unsupported', name: f.name };
-    if (!Number.isSafeInteger(f.size) || f.size <= 0 || f.size > cfg.maxFile) return { error: 'too_big', name: f.name };
+    if (!Number.isSafeInteger(f.size) || f.size <= 0 || f.size > maxFile) return { error: 'too_big', name: f.name };
     asked += f.size;
     if (asked > LARGE_TOTAL) return { error: 'too_big', name: f.name };
     total += f.size;

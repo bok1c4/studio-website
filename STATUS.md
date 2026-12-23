@@ -14,7 +14,7 @@ Last updated: 2026-12-20. Version: v0.2.0 (Kibnet, payments, guided requests; no
 | AI demos and private lab | Done; tested only with fixed examples, never with a real model |
 | Booking and contact to Discord | Works with the real bot; posts go to `#general` for now; each request names the area's specialist |
 | Large files (signed links, deleted after 30 days) | Done; needs `FILES_SECRET` |
-| Files over 10 MB through Cloudflare R2 (up to 100 MB a file, deleted after 14 days, capped at 8 GB) | Done with a fake R2 in tests; off until the `R2_*` keys are set; not yet tried with a real R2 account (docs/FILES.md) |
+| Files over 10 MB through Cloudflare R2 (up to 100 MB a file, deleted after 14 days, capped at 8 GB) | Done with a fake R2 in tests, with limits that tighten as the bucket fills. The bucket, CORS rule, lifecycle rule and a 1 USD budget alert exist in Cloudflare (23 Dec 2026); the API token and its keys in `.env` are still to do, so it has not run against the real bucket (docs/FILES.md) |
 | CI (check, build, tests, key scan) | `ci.yml` on every pull request and push to main; required on `main` |
 | Deploy | `deploy.yml` written, off: no server yet |
 | Legal (privacy, terms, company details) | Drafts on the site, waiting for a lawyer |
