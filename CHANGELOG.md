@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Work pages: a "How it works" section under the demo, with the steps of that job (`src/data/how.ts`), for 13 pages from business applications to AI video. Photography pages link the photographer's portfolio once there is one.
+- Home, How it works: the three steps sit beside the recording as one numbered path, with links to the services and to booking, instead of three columns under it.
 - Team: one card for everyone on the home and team pages, the founder included with a badge. It shows a photo (or the discipline's artwork), name, role, services with links and the person's own pages. First photos: Boris Nikolić and Nikola Kostić.
 - Team cards share one layout: picture, name, role, services and links line up across a row, with the links at the bottom. Without own links, the bottom row books a call.
 - Team: Pavle Josić, with photo and portfolio, CV, GitHub and LinkedIn links. The founder's photo is replaced with a sharper one (960 px wide).

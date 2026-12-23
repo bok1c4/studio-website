@@ -688,34 +688,60 @@ a.tile:hover h3 {
 }
 
 /* ----------------------------------------------------------------- steps */
+/* Home, How it works: a path of numbered stops joined by one line. */
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 3rem);
   counter-reset: step;
 }
 .steps li {
   counter-increment: step;
-  border-top: 1px solid var(--ink);
-  padding-top: 1.25rem;
+  position: relative;
+  padding: 0.15rem 0 2rem 3.25rem;
+}
+.steps li:last-child {
+  padding-bottom: 0;
 }
 .steps li::before {
   content: counter(step);
-  display: block;
-  font-family: var(--serif);
-  font-size: 2.75rem;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  font-weight: 600;
   line-height: 1;
   color: var(--accent);
-  margin-bottom: 1rem;
+}
+.steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(1.05rem - 0.5px);
+  top: 2.6rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: var(--line);
 }
 .steps p {
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
   color: var(--muted);
 }
-@media (max-width: 48rem) {
-  .steps {
-    grid-template-columns: 1fr;
-  }
+.steps .link {
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+/* Work pages, How it works: the same path under the demo. */
+.how-work h2 {
+  margin-bottom: 2rem;
+}
+.how-work .steps {
+  max-width: 46rem;
+}
+.how-work > .small {
+  margin-top: 1.5rem;
 }
 
 /* ------------------------------------------------------------------ work */
@@ -4525,11 +4551,13 @@ html {
 /* Home, How it works: the recording beside the three steps. */
 .how {
   display: grid;
-  gap: clamp(2rem, 4vw, 3rem);
+  gap: clamp(2rem, 4vw, 3.5rem);
 }
-.how .steps {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+@media (min-width: 60rem) {
+  .how {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: center;
+  }
 }
 .how-video {
   margin: 0;
@@ -4551,11 +4579,6 @@ html {
 .how-video video::-webkit-media-controls-volume-slider,
 .how-video video::-webkit-media-controls-volume-control-container {
   display: none;
-}
-@media (max-width: 52rem) {
-  .how .steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* A draft tag next to a heading sits on the heading's centre line, not its baseline. */
