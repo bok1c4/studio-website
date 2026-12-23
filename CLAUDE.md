@@ -19,7 +19,7 @@ The website of an IT consulting and solutions studio, in English and Serbian. St
 ```bash
 npm run dev       # http://localhost:4321
 npm run check     # tsc --noEmit
-npm test          # build, then scripts/test-{brief,pay,turnstile,sources}.mjs against fake APIs, no network
+npm test          # build, then scripts/test-{brief,upload,pay,turnstile,sources}.mjs against fake APIs, no network
 node scripts/test-pay.mjs   # one test script; needs a current build in dist/
 npm run build     # dist/client (pages) and dist/server (API)
 ```
