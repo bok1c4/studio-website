@@ -2,7 +2,7 @@
 
 Where the site stands, what is waiting on whom, and the steps to production. Update this file in the same pull request as the change it describes.
 
-Last updated: 2026-12-20. Version: v0.2.0 (Kibnet, payments, guided requests; not deployed).
+Last updated: 2026-12-24. Version: v0.2.0 (Kibnet, payments, guided requests; not deployed).
 
 ## At a glance
 
@@ -17,7 +17,7 @@ Last updated: 2026-12-20. Version: v0.2.0 (Kibnet, payments, guided requests; no
 | Files over 10 MB through Cloudflare R2 (up to 100 MB a file, deleted after 14 days, capped at 8 GB) | Done with a fake R2 in tests, with limits that tighten as the bucket fills. The bucket, CORS rule, lifecycle rule and a 1 USD budget alert exist in Cloudflare (23 Dec 2026); the API token and its keys in `.env` are still to do, so it has not run against the real bucket (docs/FILES.md) |
 | CI (check, build, tests, key scan) | `ci.yml` on every pull request and push to main; required on `main` |
 | Deploy | `deploy.yml` written, off: no server yet |
-| Legal (privacy, terms, company details) | Drafts on the site, waiting for a lawyer |
+| Legal (privacy, terms, cookies, company details) | Privacy and cookies are working texts that describe what the code does today, not reviewed. Terms have no text yet. Company details are missing. Waiting for a lawyer |
 | Payments (payment link per invoice, IPS QR, BTCPay, PayPal) | Done; needs `PAY_*`, Discord commands and BTCPay once on the domain |
 | Turnstile (bot protection on forms and demos) | Done; off until the Cloudflare keys are set |
 | Demo video (SR and EN, all four areas) | Done, on the home page |
@@ -35,12 +35,12 @@ The team page lists Boris Nikolić as founder, with his portfolio, blog, CV and 
 ## Waiting on the owner
 
 1. Name: **Kibnet**, the owner's registered company (paušalac), for the studio and the assistant. On 2026-12-19 `kibnet.rs` and `kibnet.io` were free, GitHub `kibnet-studio` was free; `kibnet.com` and GitHub `kibnet` are taken (no site on `kibnet.com`). Still to do: buy the domains, create the GitHub organization `kibnet-studio`, LinkedIn and Instagram. A trademark filing is optional, for work abroad.
-2. Domain and a server that runs Node 20 (a VPS, for example Hetzner or a Serbian provider).
+2. Domain and a server that runs Node 22 (a VPS, for example Hetzner or a Serbian provider).
 3. Company details for the site: full name, PIB, registration number, address, email and phone (`src/data/site.ts`, `legalEntity`).
 4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`. Optionally one role per area (programeri, dizajneri, montažeri, fotografi) in `DISCORD_AREA_ROLE_IDS`, so each request pings the people who do that work.
 5. `FILES_SECRET` in `.env`, at least 32 random characters.
 6. An AI key (Anthropic or OpenAI) with a monthly spending limit set at the provider.
-7. Lawyer: privacy policy, terms of use, the online payments text (crypto) and the SIM wording.
+7. Lawyer: review the privacy and cookies texts (written from the code on 2026-12-24), write the terms of use, the online payments text (crypto) and the SIM wording, and say whether a cookie notice is needed (the site sets no cookies; it uses browser storage for the theme, language and the draft of a request). The privacy text still needs four facts from the owner: which AI service runs the demos, how long requests stay in Discord, who hosts the server and how long its logs are kept, and an address for deletion requests (it points to the contact page for now).
 8. Prices confirmed (with or without VAT), then `approved: true` per service.
    Server care (100 EUR a month), website care (50 EUR a month) and urgent help (by the hour) were added on 2026-12-23 with working prices. Still needed from the owner: who is on call, the response time the studio can promise, and a phone or chat contact for urgent cases. Until then the site promises no response time and these three services are on no team card.
 9. Consultants on the site from day one, each with written consent (see "Adding a consultant").
@@ -83,7 +83,7 @@ git push origin v0.2.0
 ```bash
 # as root on the server (Ubuntu or Debian)
 apt install -y nginx rsync curl
-# Node 20 from your distribution or nodesource
+# Node 22 from nodesource (Node 20 is past its end of life)
 useradd --system --create-home --shell /bin/bash studio
 mkdir -p /srv/studio-website/{releases,shared/data}
 chown -R studio:studio /srv/studio-website
@@ -105,6 +105,7 @@ Environment=HOST=127.0.0.1 PORT=4321 NODE_ENV=production
 Environment=FILES_DIR=/srv/studio-website/shared/data/uploads
 Environment=LAB_USAGE_FILE=/srv/studio-website/shared/data/lab-usage.json
 Environment=SOURCES_DB=/srv/studio-website/shared/data/sources.sqlite
+Environment=PAY_DIR=/srv/studio-website/shared/data/invoices
 ExecStart=/usr/bin/node dist/server/entry.mjs
 Restart=on-failure
 NoNewPrivileges=true
@@ -131,6 +132,14 @@ server {
     # Pages carry hundreds of logo references; compressed they are a tenth of the size.
     gzip on;
     gzip_types text/css application/javascript application/json image/svg+xml;
+    # Security headers. Keep them here, at server level: an add_header inside a location replaces them all.
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://*.r2.cloudflarestorage.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+    # Add this one only after HTTPS works for every name, staging included:
+    # add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
     location / {
         proxy_pass http://127.0.0.1:4321;
         proxy_set_header Host $host;
@@ -148,6 +157,10 @@ server {
     return 301 https://kibnet.io$request_uri;
 }
 ```
+
+The policy above was tried on 2026-12-24 against the built site behind a stand-in for nginx: home, booking, a work page, team, privacy, cookies and the 404 page loaded with no blocked resource (`font-src` needs `data:` because the build inlines one small font). Turnstile, an R2 upload and the payment page were not running in that test, so check them on staging with the browser console open. Scripts still allow `'unsafe-inline'`, because the build inlines small scripts; tightening that is a later step.
+
+`robots.txt` is built from `site.draft` (`src/pages/robots.txt.ts`): everything is disallowed while the site is a draft, and at launch it allows the pages and names the sitemap.
 
 HTTPS with `certbot --nginx`, for both names. Files older than 30 days are deleted by the service itself, at start and every 6 hours, so no cron is needed. Back up `shared/data/` and `shared/.env`.
 

@@ -4,6 +4,12 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Privacy: three new sections written from the code (AI demos and the private lab, protection against abuse, calls and payments), the list of what a booking request carries is complete, and the page says where to ask for deletion. Marked as a working text until legal review.
+- Cookies: the page now has a text. The site sets no cookies; it lists what is kept in the browser's storage, what for and for how long.
+- `robots.txt` is built from `site.draft` instead of being a fixed file, and names the sitemap once the site is live.
+- CI and deploy run on Node 22 (Node 20 reached its end of life).
+- `.env.example`: comments moved above their settings. A comment after `NAME=` on the same line was read as the value, so an empty `PAY_RECIPIENT` would have shown the comment as the payment recipient.
+- Server notes in `STATUS.md`: `PAY_DIR` in the service (invoices were written inside the release folder and lost on deploy) and security headers for nginx, tried against the built site.
 - Home, "What we build with": the twelve uneven cards are now one panel. The areas are a list of tabs with the number of tools in each, and one area's tools show at a time in an even grid, so the section keeps one height. Without scripts every area is listed.
 - Pixels: the logo assembles from its pixels on load and turns a quarter on hover; team photos come into focus out of large pixels when they enter the view; changing the theme spreads the new one out from its button; a sent form gets a short burst of pixel confetti (`src/scripts/confetti.ts`).
 - 404 page: now rendered on request, so an unknown address under `/sr/` is answered in Serbian (it was English only, with a language switch that led nowhere). It has a pixel bug that runs from the pointer and can be caught (`src/scripts/bug.ts`).

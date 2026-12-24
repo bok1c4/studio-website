@@ -46,7 +46,7 @@ flowchart LR
 
 ## Run it
 
-Node 20 or later.
+Node 22 or later. Node 20 still runs the site but is past its end of life.
 
 ```bash
 npm install
