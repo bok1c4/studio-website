@@ -20,6 +20,7 @@ Last updated: 2026-12-24. Version: v0.2.0 (Kibnet, payments, guided requests; no
 | Legal (privacy, terms, cookies, company details) | Privacy and cookies are working texts that describe what the code does today, not reviewed. Terms have no text yet. Company details are missing. Waiting for a lawyer |
 | Payments (payment link per invoice, IPS QR, BTCPay, PayPal) | Done; needs `PAY_*`, Discord commands and BTCPay once on the domain |
 | Turnstile (bot protection on forms and demos) | Done; off until the Cloudflare keys are set |
+| Free times from Google Calendar (read-only, one calendar group for software and one for design, video and photography) | Done with a fake Google in tests; off until the key file and calendar IDs are set (docs/CALENDAR.md). Not yet tried with a real account |
 | Demo video (SR and EN, all four areas) | Done, on the home page |
 | Domain | `kibnet.io` set in the code, `kibnet.rs` redirects to it; not bought yet (owner buys both at launch) |
 | Hosting | Not chosen |
@@ -47,6 +48,7 @@ The team page lists Boris Nikolić as founder, with his portfolio, blog, CV and 
 10. Contact is by email, calls on Google Meet, and the Discord community and forum (owner, 2026-12-20; SimpleX and XMPP removed). Still needed: the studio email address (`src/data/site.ts`) and a permanent Discord community invite (`src/data/channels.ts`).
 11. Payments (docs/PAYMENTS.md): every payment is invoiced and paid to the company account, so no fiscal receipt is needed (owner, 2026-12-20). Ask the accountant about crypto in the KPO book and the IPS payment code; then fill in `PAY_*` in `.env`. Once the site is on the domain: Discord interactions URL and `npm run discord-commands`; BTCPay store, API key and webhook.
 12. Cloudflare: a free account, a Turnstile widget for the site's domain, its two keys in `.env` as `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (the code is done and off until then). In the same account: an R2 bucket with a CORS rule, a lifecycle rule and an API token, its four `R2_*` settings in `.env` (docs/FILES.md).
+13. Google Calendar (docs/CALENDAR.md): a Google Cloud project with the Calendar API on, a service account and its JSON key on the server (`GOOGLE_CALENDAR_KEY_FILE`). Boris and David each share their calendar with the service account as "See only free/busy" and give the calendar IDs for `CALENDAR_SOFTWARE_IDS` and `CALENDAR_CREATIVE_IDS`. To decide: whether software calls read only Boris's calendar or a shared one.
 
 ## Timeline to launch
 
@@ -59,7 +61,7 @@ Dates are a proposal and skip 1, 2 and 7 January.
 | 4 to 10 Jan | real domain in the code, final legal texts, server set up (below), staging on `staging.` with indexing blocked, full check on phone and desktop |
 | 11 to 17 Jan | `draft: false`, indexing on, privacy and terms links in the Discord Developer Portal, Discord community opened, tag `v1.0.0`, announcement on LinkedIn |
 
-After launch: client outreach and consultations, a calendar for booking (only `getAvailability()` in `src/scripts/slots.ts` changes), a community bot on Discord, real work with clients' written permission.
+After launch: client outreach and consultations, automatic booking with an invite and a Meet link (today the calendar is only read, `src/lib/calendar.ts`), a community bot on Discord, real work with clients' written permission.
 
 ## Releases and tags
 
@@ -183,7 +185,7 @@ HTTPS with `certbot --nginx`, for both names. Files older than 30 days are delet
 ## Known gaps
 
 - Request limits are kept in memory: they reset on restart and are not shared between servers.
-- Booking times are examples until a calendar is connected.
+- Booking times are examples until a calendar is connected (docs/CALENDAR.md). With one connected, busy hours are left out, but nothing is reserved: the time is still confirmed by email and the meeting is made by hand. Reading a personal calendar shared with the service account is untested against a real Google account.
 - Large files in R2 are not read by the server (only the first bytes, to refuse programs): no macro check and no EXIF removal. The signed upload address binds the file size; that and the bucket's CORS rule are untested against a real R2 account.
 - Discord's upload limit is set to 10 MB; Discord's documentation says 20 MiB per file, not yet tried with the real bot.
 - The Serbian copy is a first full draft and needs a native editor.

@@ -1336,6 +1336,14 @@ fieldset {
   font-size: 0.9375rem;
   line-height: 1.5;
 }
+/* The times on screen were read from the calendar: a plain line, not a warning. */
+.notice.notice-live {
+  padding: 0 0 0 0.85rem;
+  background: none;
+  color: var(--ink);
+  border-left: 2px solid var(--accent-2);
+  border-radius: 0;
+}
 .form-actions {
   display: flex;
   gap: 0.75rem;

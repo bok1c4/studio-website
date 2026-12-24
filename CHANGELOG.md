@@ -5,6 +5,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 ## Unreleased
 
 - Home page: the moving strip of technology logos sits in the middle of the page, as wide as the text column, with every logo and name on the same line. Before it ran from edge to edge and logos of different heights sat at different heights.
+- Booking: the form can offer real free times. The server reads busy hours from Google Calendar (read-only, no event names) and leaves them out; software requests read one group of calendars, design, video and photography another. The Discord post says whether the chosen time was free. Off until a key file and calendar IDs are set; without them the form shows example times as before (docs/CALENDAR.md).
 - Footer: a Services column with the four areas and prices, and no more duplicate "All channels" link or the link to the founder's blog. The studio email, phone, address, registration number and tax number appear there once they are filled in.
 - Team page: everyone is in one list, with the founder first and the creative director right after. The areas follow below as two cards, each with its people and links to its services.
 - Businesses first: "Who it is for" on IT consulting, Web and mobile apps, Website care, Long-form video and Portraits lists businesses before individuals, and so do the summaries that name both. In every area the services a business can order come before the ones that are only for individuals. David Nikolić is listed right after the founder.
