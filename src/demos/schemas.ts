@@ -238,7 +238,7 @@ export const resultSchemas = {
     pricingBasis: z
       .enum(['per_hour', 'per_product', 'per_session', 'quote'])
       .describe('Which pricing model fits; never invent an amount'),
-    pricingNote: z.string().describe('Why that basis fits; mention a "from" price only if it appears in the provided catalogue'),
+    pricingNote: z.string().describe('Why that basis fits; never name an amount, every price is on request'),
   }),
 } satisfies Record<DemoKind, z.ZodTypeAny>;
 

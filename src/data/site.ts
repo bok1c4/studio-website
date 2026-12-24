@@ -25,12 +25,7 @@ export const site = {
 
   /** Shows the "draft preview" bar and placeholder tags. Set to false only at launch. */
   draft: true,
-  /**
-   * For prices with `approved: false` in services.ts. The confirmed ones always show.
-   * true  = show them with a "draft" tag (internal review).
-   * false = show "Quote on request" everywhere.
-   */
-  showDraftPrices: true,
+  // Prices: always on request (owner, 24 Dec 2026). The site names no amount, so there is no price switch here.
 
   /** Integrations. None are connected yet — the UI says so instead of pretending. */
   integrations: {

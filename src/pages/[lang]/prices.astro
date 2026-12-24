@@ -1,17 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BookBand from '../../components/BookBand.astro';
-import PriceLine from '../../components/PriceLine.astro';
 import SideNav from '../../components/SideNav.astro';
 import { href, langPaths, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
 import { families } from '../../data/services';
-import { site } from '../../data/site';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
-const shown = (approved: boolean) => approved || site.showDraftPrices;
 // One table per area. Software engineering is split by its tabs, so the list stays readable.
 const areas = families.map((f) => ({
   ...f,
@@ -41,7 +38,7 @@ const areas = families.map((f) => ({
       <section class="price-how" id="p-how">
         <h2>{t.prices.howH}</h2>
         <ul>
-          <li>{t.prices.howRate}</li>
+          <li><strong>{t.price.quote}.</strong> {t.prices.howRate}</li>
           <li>{t.prices.howFrom}</li>
           <li>{t.prices.howQuote}</li>
           <li>{t.price.net}</li>
@@ -64,9 +61,6 @@ const areas = families.map((f) => ({
                   <tr>
                     <th scope="col">{t.prices.service}</th>
                     <th scope="col">{t.prices.assumes}</th>
-                    <th scope="col" class="num">
-                      {t.prices.price}
-                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -77,18 +71,13 @@ const areas = families.map((f) => ({
                           <a href={href(lang, `services/${f.slug}/${s.slug}`)}>{s.name[lang]}</a>
                         </th>
                         <td>{s.price.basis[lang]}</td>
-                        <td class="num">
-                          <PriceLine price={s.price} lang={lang} />
-                        </td>
                       </tr>
-                      {shown(s.price.approved) &&
-                        s.price.tiers?.map((tier) => (
-                          <tr class="price-tier">
-                            <th scope="row">{tier.name[lang]}</th>
-                            <td>{tier.includes[lang]}</td>
-                            <td class="num">€{tier.fromEur.toLocaleString('en-US')}</td>
-                          </tr>
-                        ))}
+                      {s.price.tiers?.map((tier) => (
+                        <tr class="price-tier">
+                          <th scope="row">{tier.name[lang]}</th>
+                          <td>{tier.includes[lang]}</td>
+                        </tr>
+                      ))}
                     </>
                   ))}
                 </tbody>

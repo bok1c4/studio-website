@@ -70,7 +70,6 @@ Dok je `site.draft` uključen, sve nepotvrđeno ima žutu oznaku na sajtu:
 
 - naziv i znak studija
 - imena, fotografije i godine iskustva konsultanata
-- radne cene (`approved: false`)
 - imejl studija i stalni link za Discord zajednicu
 - podaci o firmi (PIB, matični broj, adresa)
 - politika privatnosti i uslovi korišćenja, koji čekaju pravni pregled
