@@ -14,7 +14,7 @@ import { href, langs, type Lang } from '../../../i18n';
 import { ui } from '../../../i18n/ui';
 import { families } from '../../../data/services';
 import { work } from '../../../data/work';
-import { areasOf, linkKinds, people, personSlug, shortNames } from '../../../data/people';
+import { areasOf, badgeOf, linkKinds, people, personSlug, shortNames } from '../../../data/people';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => people.filter((p) => p.name).map((p) => ({ params: { lang, person: personSlug(p)! } })));
@@ -55,7 +55,7 @@ const facts = [
       </ol>
       <h1 class="h1-page">{name}</h1>
       <p class="profile-role">
-        {person.founder && <span class="person-badge">{t.team.founder}</span>}
+        {badgeOf(person, t.team.founder, lang) && <span class="person-badge">{badgeOf(person, t.team.founder, lang)}</span>}
         {person.role[lang]}
       </p>
       <p class="lede">{person.focus[lang]}</p>

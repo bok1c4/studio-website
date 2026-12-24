@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Team: David Nikolić carries a "Creative director" badge on his picture, like the founder's. The texts on the team page and on the design, video and photography pages now say that these are three separate services, each with its own team, and that the director manages all three.
 - Team: every named person has a page of their own, opened from the photo, the name or "Profile" on their card (for example `/en/team/boris-nikolic/`). It shows their role and focus, areas, how they are engaged and charged, each service they work on with its description, demos to try, their links and the rest of the team. A fact that is not in `people.ts` (bio, years, languages) is left out. The names under "Who works on this" open the profile too.
 - Team: David Nikolić's section is now "Design, video and photography" with links to all three areas, and his title is art director for design, video and photography.
 - Work pages: the page of one piece of work now opens with its illustration and two buttons (to the demo or brief, and to booking), shows the steps as numbered cards side by side instead of a plain list, lists the tools used for that service, and ends with other work from the same area.
