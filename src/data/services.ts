@@ -7,7 +7,7 @@ import type { Loc, LocList } from '../i18n';
  *
  * Prices are taken from the working rate card
  * (handoff/03_PRICING/studio_pricing_rate_card_and_market_benchmarks_updated.xlsx).
- * The founder confirmed every price shown on 23 Dec 2026. A new price starts with
+ * A price the founder confirmed has `approved: true`. A new price starts with
  * `approved: false` and carries the draft tag until it is confirmed too.
  */
 
