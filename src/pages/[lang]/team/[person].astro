@@ -36,13 +36,15 @@ const links = linkKinds.flatMap((kind) => {
 const demos = work.filter((w) => person.services.includes(w.service)).slice(0, 6);
 const others = people.filter((p) => p !== person && p.name);
 const years = person.experienceYears !== null ? `${person.experienceYears}${person.experiencePlus ? '+' : ''} ${t.team.years}` : null;
+// Each fact reads as its own line, so it starts with a capital letter.
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const facts = [
   { label: t.team.areas, links: areas.map((f) => ({ label: f.name[lang], url: href(lang, `services/${f.slug}`) })) },
   tabs.length > 0 && { label: t.team.focus, text: tabs.map((g) => g.name[lang]).join(', ') },
   years && { label: t.team.experience, text: years },
-  person.languages && { label: t.team.languages, text: person.languages.map((l) => t.team.langNames[l as Lang] ?? l).join(', ') },
+  person.languages && { label: t.team.languages, text: cap(person.languages.map((l) => t.team.langNames[l as Lang] ?? l).join(', ')) },
   { label: t.team.engagement, text: t.team.contract[person.contract] },
-  { label: t.team.billedLabel, text: person.billing.map((b) => t.team.billing[b]).join(', ') },
+  { label: t.team.billedLabel, text: cap(person.billing.map((b) => t.team.billing[b]).join(', ')) },
 ].filter(Boolean) as { label: string; text?: string; links?: { label: string; url: string }[] }[];
 ---
 
