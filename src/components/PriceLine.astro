@@ -1,26 +1,11 @@
 ---
-import type { Price } from '../data/services';
+// Every price is on request (owner, 24 Dec 2026): the site names no amount.
 import type { Lang } from '../i18n';
 import { ui } from '../i18n/ui';
-import { site } from '../data/site';
 interface Props {
-  price: Price;
   lang: Lang;
 }
-const { price, lang } = Astro.props;
-const t = ui[lang];
-const show = price.fromEur !== null && (price.approved || site.showDraftPrices);
-const amount = price.fromEur !== null ? `€${price.fromEur.toLocaleString('en-US')}` : '';
+const { lang } = Astro.props;
 ---
 
-{
-  show ? (
-    <span class="price-line">
-      <span>{`${t.price.from} ${amount}`}</span>
-      {price.unit && <span class="muted small">{` ${price.unit[lang]}`}</span>}
-      {!price.approved && <span class="tag tag-draft">{t.draft.draftPrice}</span>}
-    </span>
-  ) : (
-    <span>{t.price.quote}</span>
-  )
-}
+<span>{ui[lang].price.quote}</span>

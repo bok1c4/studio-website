@@ -89,11 +89,11 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'pricing',
     q: { en: 'How does pricing work?', sr: 'Kako se formiraju cene?' },
     a: {
-      en: 'Repeatable services have a “from” price in EUR. We are not registered for VAT, so no VAT is added. Bigger or less predictable work (apps, AI assistants, integrations) gets a quote after a call. Every price is confirmed in a written quote.',
-      sr: 'Usluge koje se ponavljaju imaju cenu „od“ u evrima. Nismo u sistemu PDV-a, pa se PDV ne dodaje. Za veće ili manje predvidive poslove (aplikacije, AI asistente, integracije) šaljemo ponudu posle razgovora. Svaka cena se potvrđuje u pisanoj ponudi.',
+      en: 'Every price is on request, so the site names no amounts. Tell us what you need on a free first call and you get a written quote with the scope and the price. Work is priced by the hour or per project. We are not registered for VAT, so no VAT is added.',
+      sr: 'Sve cene su na upit, pa na sajtu nema iznosa. Na besplatnom prvom razgovoru nam kažete šta vam treba i dobijate pisanu ponudu sa obimom i cenom. Posao naplaćujemo po satu ili po projektu. Nismo u sistemu PDV-a, pa se PDV ne dodaje.',
     },
-    words: 'price cena cene pricing cost kosta koliko how much quote ponuda budget budzet eur evro vat pdv charge charged',
-    link: 'services',
+    words: 'price cena cene pricing cost kosta koliko how much quote ponuda budget budzet eur evro vat pdv charge charged upit request cenovnik',
+    link: 'prices',
   },
   {
     id: 'billing',

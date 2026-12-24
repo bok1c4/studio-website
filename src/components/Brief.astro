@@ -271,7 +271,7 @@ const startType = kind === 'photo' ? shootTypes.find((s) => s.id === preset[0]) 
               {photoServices.map((s) => (
                 <p class="plan-price" data-price-for={shootTypes.find((x) => x.service === s.slug)?.id ?? ''} hidden>
                   <span>{L(s.name)}</span>
-                  <PriceLine price={s.price} lang={lang} />
+                  <PriceLine lang={lang} />
                 </p>
               ))}
             </div>

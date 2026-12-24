@@ -13,7 +13,6 @@ import { work } from '../../data/work';
 import { knowledge } from '../../data/knowledge';
 import { portfolioUrl } from '../../data/founder';
 import { searchWords } from '../../data/searchWords';
-import { site } from '../../data/site';
 import { approvedSources } from '../../lib/approved-sources.mjs';
 
 export function getStaticPaths() {
@@ -35,17 +34,10 @@ export interface KEntry {
 export const GET: APIRoute = ({ params }) => {
   const lang = params.lang as Lang;
   const t = ui[lang];
-  const price = (p: {
-    fromEur: number | null;
-    approved: boolean;
-    basis: { en: string; sr: string };
-    tiers?: { name: { en: string; sr: string }; fromEur: number }[];
-  }) => {
-    if (p.fromEur === null || !(p.approved || site.showDraftPrices)) return t.assistant.quote;
-    const base = `${t.assistant.from} €${p.fromEur.toLocaleString('en-US')}${p.approved ? '' : ` (${t.assistant.draft})`}`;
-    if (!p.tiers) return base;
-    const list = p.tiers.map((tier) => `${tier.name[lang]} ${t.assistant.from.toLowerCase()} €${tier.fromEur.toLocaleString('en-US')}`).join('; ');
-    return `${base}. ${t.price.packages}: ${list}.`;
+  // Every price is on request: the assistant names no amount, only what the price depends on and the usual packages.
+  const price = (p: { basis: { en: string; sr: string }; tiers?: { name: { en: string; sr: string } }[] }) => {
+    const packages = p.tiers ? ` ${t.price.packages}: ${p.tiers.map((tier) => tier.name[lang]).join('; ')}.` : '';
+    return `${t.assistant.quote}. ${p.basis[lang]}${/[.!?]$/.test(p.basis[lang]) ? '' : '.'}${packages}`;
   };
 
   const entries: KEntry[] = [
@@ -65,7 +57,7 @@ export const GET: APIRoute = ({ params }) => {
         a: `${s.summary[lang]} ${t.assistant.forWho}: ${s.forWho[lang].join('; ')}.`,
         words: `${s.name.en} ${s.name.sr} ${f.name.en} ${f.name.sr} ${searchWords[s.slug] ?? ''}`,
         url: href(lang, `services/${f.slug}/${s.slug}`),
-        price: `${price(s.price)}. ${s.price.basis[lang]}`,
+        price: price(s.price),
       })),
     ),
     ...families.flatMap((f) =>

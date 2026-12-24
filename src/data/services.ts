@@ -5,10 +5,9 @@ import type { Loc, LocList } from '../i18n';
  * and, later, for the AI assistant. Only services confirmed as deliverable at
  * launch are listed (confirmed by the founder on 19 Dec 2026).
  *
- * Prices are taken from the working rate card
- * (handoff/03_PRICING/studio_pricing_rate_card_and_market_benchmarks_updated.xlsx).
- * A price the founder confirmed has `approved: true`. A new price starts with
- * `approved: false` and carries the draft tag until it is confirmed too.
+ * Prices: always on request (owner, 24 Dec 2026). The site names no amount for any
+ * service, so this file holds none. A service says what its price depends on (`basis`)
+ * and, where it helps, the usual shapes of the job with what each includes (`tiers`).
  */
 
 export type PlateKind = 'tech' | 'ai' | 'design' | 'video' | 'photo';
@@ -17,14 +16,10 @@ export type AreaPlate = PlateKind | 'infra';
 export type Audience = 'business' | 'individual';
 
 export interface Price {
-  /** Net amount in EUR. null = always quoted individually. */
-  fromEur: number | null;
-  unit?: Loc;
-  /** What the "from" price assumes. */
+  /** What the price of this job depends on. */
   basis: Loc;
-  /** Typical packages, cheapest first. `fromEur` above is the cheapest one. */
-  tiers?: { name: Loc; includes: Loc; fromEur: number }[];
-  approved: boolean;
+  /** The usual shapes of the job, smallest first, with what each includes. No amounts. */
+  tiers?: { name: Loc; includes: Loc }[];
 }
 
 export interface Service {
@@ -140,9 +135,7 @@ export const families: Family[] = [
           sr: ['Izrada onoga što plan preporučuje (posebna ponuda)', 'Kupovina, prodaja ili zamena kriptovaluta, ni čuvanje vaših ključeva ili novca', 'Pravni, poreski i finansijski saveti'],
         },
         price: {
-          fromEur: null,
           basis: { en: 'The first call, up to an hour, is free. After that, by the hour, or a fixed price once we know the scope.', sr: 'Prvi razgovor do sat vremena je besplatan. Posle toga po satu, ili fiksna cena kada znamo obim.' },
-          approved: false,
         },
         audience: ['business', 'individual'],
       },
@@ -186,14 +179,12 @@ export const families: Family[] = [
           sr: ['Hosting, domen i plaćeni dodaci ili planovi platformi', 'Pisanje tekstova i fotografija, osim ako je dogovoreno'],
         },
         price: {
-          fromEur: 1200,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "One-page site", sr: "Sajt od jedne stranice" }, includes: { en: "Design made for you, your texts and photos, contact form, works on phones, your own domain connected", sr: "Dizajn rađen za vas, vaši tekstovi i fotografije, kontakt forma, radi na telefonu, povezan vaš domen" }, fromEur: 1200 },
-            { name: { en: "Business site", sr: "Poslovni sajt" }, includes: { en: "Up to 10 pages, two languages, content you can edit yourself, blog or booking, basic search optimisation", sr: "Do 10 stranica, dva jezika, sadržaj koji sami menjate, blog ili zakazivanje, osnovna optimizacija za pretragu" }, fromEur: 2000 },
-            { name: { en: "Web shop or site with custom features", sr: "Prodavnica ili sajt sa posebnim funkcijama" }, includes: { en: "A shop with products, payments and delivery, or custom code for what a standard site cannot do", sr: "Prodavnica sa proizvodima, naplatom i dostavom, ili kod po meri za ono što običan sajt ne može" }, fromEur: 3500 },
+            { name: { en: "One-page site", sr: "Sajt od jedne stranice" }, includes: { en: "Design made for you, your texts and photos, contact form, works on phones, your own domain connected", sr: "Dizajn rađen za vas, vaši tekstovi i fotografije, kontakt forma, radi na telefonu, povezan vaš domen" } },
+            { name: { en: "Business site", sr: "Poslovni sajt" }, includes: { en: "Up to 10 pages, two languages, content you can edit yourself, blog or booking, basic search optimisation", sr: "Do 10 stranica, dva jezika, sadržaj koji sami menjate, blog ili zakazivanje, osnovna optimizacija za pretragu" } },
+            { name: { en: "Web shop or site with custom features", sr: "Prodavnica ili sajt sa posebnim funkcijama" }, includes: { en: "A shop with products, payments and delivery, or custom code for what a standard site cannot do", sr: "Prodavnica sa proizvodima, naplatom i dostavom, ili kod po meri za ono što običan sajt ne može" } },
           ],
-          approved: true,
         },
         audience: ['business', 'individual'],
       },
@@ -235,14 +226,12 @@ export const families: Family[] = [
           sr: ['Veći ili regulisani sistemi (posebna procena)', 'Hosting i troškovi eksternih servisa'],
         },
         price: {
-          fromEur: 1500,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Internal tool", sr: "Interni alat" }, includes: { en: "Sign-in, a database and 3–5 screens for one workflow", sr: "Prijava, baza podataka i 3–5 ekrana za jedan proces" }, fromEur: 1500 },
-            { name: { en: "Client portal", sr: "Portal za klijente" }, includes: { en: "Accounts for your customers, status tracking, files and messages", sr: "Nalozi za vaše klijente, praćenje statusa, fajlovi i poruke" }, fromEur: 3500 },
-            { name: { en: "Larger system", sr: "Veći sistem" }, includes: { en: "Several user roles, connections to your existing systems, reports", sr: "Više vrsta korisnika, povezivanje sa postojećim sistemima, izveštaji" }, fromEur: 7000 },
+            { name: { en: "Internal tool", sr: "Interni alat" }, includes: { en: "Sign-in, a database and 3–5 screens for one workflow", sr: "Prijava, baza podataka i 3–5 ekrana za jedan proces" } },
+            { name: { en: "Client portal", sr: "Portal za klijente" }, includes: { en: "Accounts for your customers, status tracking, files and messages", sr: "Nalozi za vaše klijente, praćenje statusa, fajlovi i poruke" } },
+            { name: { en: "Larger system", sr: "Veći sistem" }, includes: { en: "Several user roles, connections to your existing systems, reports", sr: "Više vrsta korisnika, povezivanje sa postojećim sistemima, izveštaji" } },
           ],
-          approved: true,
         },
         audience: ['business'],
       },
@@ -293,14 +282,12 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: 2500,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Web app that installs on the phone", sr: "Web aplikacija koja se instalira na telefon" }, includes: { en: "Accounts, a calendar and bookings for your clients, e.g. training sessions. Opens from the home screen, no app stores needed", sr: "Nalozi, kalendar i zakazivanje za vaše klijente, npr. treninga. Otvara se sa početnog ekrana, bez prodavnica aplikacija" }, fromEur: 2500 },
-            { name: { en: "The same app on the App Store and Google Play", sr: "Ista aplikacija na App Store-u i Google Play-u" }, includes: { en: "A first version for iPhone and Android with accounts, a calendar, bookings and notifications", sr: "Prva verzija za iPhone i Android sa nalozima, kalendarom, zakazivanjem i obaveštenjima" }, fromEur: 4500 },
-            { name: { en: "App with payments and administration", sr: "Aplikacija sa naplatom i administracijom" }, includes: { en: "Payments, memberships or packages, and an admin view for your team", sr: "Naplata, članarine ili paketi, i pregled za administraciju vašeg tima" }, fromEur: 8000 },
+            { name: { en: "Web app that installs on the phone", sr: "Web aplikacija koja se instalira na telefon" }, includes: { en: "Accounts, a calendar and bookings for your clients, e.g. training sessions. Opens from the home screen, no app stores needed", sr: "Nalozi, kalendar i zakazivanje za vaše klijente, npr. treninga. Otvara se sa početnog ekrana, bez prodavnica aplikacija" } },
+            { name: { en: "The same app on the App Store and Google Play", sr: "Ista aplikacija na App Store-u i Google Play-u" }, includes: { en: "A first version for iPhone and Android with accounts, a calendar, bookings and notifications", sr: "Prva verzija za iPhone i Android sa nalozima, kalendarom, zakazivanjem i obaveštenjima" } },
+            { name: { en: "App with payments and administration", sr: "Aplikacija sa naplatom i administracijom" }, includes: { en: "Payments, memberships or packages, and an admin view for your team", sr: "Naplata, članarine ili paketi, i pregled za administraciju vašeg tima" } },
           ],
-          approved: true,
         },
         audience: ['business',  'individual'],
       },
@@ -354,9 +341,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: null,
           basis: { en: 'A fixed price once we know your site and which payment methods you need.', sr: 'Fiksna cena kada znamo vaš sajt i koje načine plaćanja želite.' },
-          approved: false,
         },
         audience: ['business', 'individual'],
       },
@@ -398,14 +383,12 @@ export const families: Family[] = [
           sr: ['Troškovi korišćenja AI modela i API-ja', 'Potpuno samostalne finansijske odluke (čovek uvek odobrava)'],
         },
         price: {
-          fromEur: 350,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Simple automation", sr: "Jednostavna automatizacija" }, includes: { en: "Two tools connected, e.g. a form that fills a sheet and sends an email", sr: "Dva povezana alata, npr. forma koja upisuje u tabelu i šalje mejl" }, fromEur: 350 },
-            { name: { en: "Workflow with an AI step", sr: "Proces sa AI korakom" }, includes: { en: "AI reads, sorts or drafts; a person approves", sr: "AI čita, razvrstava ili piše nacrt; osoba odobrava" }, fromEur: 1200 },
-            { name: { en: "Connected workflows", sr: "Povezani procesi" }, includes: { en: "A process across several systems, with monitoring", sr: "Proces kroz više sistema, sa praćenjem rada" }, fromEur: 3000 },
+            { name: { en: "Simple automation", sr: "Jednostavna automatizacija" }, includes: { en: "Two tools connected, e.g. a form that fills a sheet and sends an email", sr: "Dva povezana alata, npr. forma koja upisuje u tabelu i šalje mejl" } },
+            { name: { en: "Workflow with an AI step", sr: "Proces sa AI korakom" }, includes: { en: "AI reads, sorts or drafts; a person approves", sr: "AI čita, razvrstava ili piše nacrt; osoba odobrava" } },
+            { name: { en: "Connected workflows", sr: "Povezani procesi" }, includes: { en: "A process across several systems, with monitoring", sr: "Proces kroz više sistema, sa praćenjem rada" } },
           ],
-          approved: true,
         },
         audience: ['business'],
       },
@@ -457,14 +440,12 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: 900,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Website chat assistant", sr: "Čet asistent na sajtu" }, includes: { en: "Answers from your FAQ and price list, hands over to a person", sr: "Odgovara iz vaših čestih pitanja i cenovnika, prebacuje na osobu" }, fromEur: 900 },
-            { name: { en: "Assistant connected to your systems", sr: "Asistent povezan sa vašim sistemima" }, includes: { en: "Books, checks orders or writes to your CRM; messaging apps too", sr: "Zakazuje, proverava porudžbine ili upisuje u CRM; i u aplikacijama za poruke" }, fromEur: 2000 },
-            { name: { en: "Phone assistant", sr: "Telefonski asistent" }, includes: { en: "Answers calls, transcribes and summarises; phone line and AI usage billed at cost", sr: "Javlja se na pozive, pravi transkript i rezime; linija i korišćenje AI-ja po stvarnom trošku" }, fromEur: 2500 },
+            { name: { en: "Website chat assistant", sr: "Čet asistent na sajtu" }, includes: { en: "Answers from your FAQ and price list, hands over to a person", sr: "Odgovara iz vaših čestih pitanja i cenovnika, prebacuje na osobu" } },
+            { name: { en: "Assistant connected to your systems", sr: "Asistent povezan sa vašim sistemima" }, includes: { en: "Books, checks orders or writes to your CRM; messaging apps too", sr: "Zakazuje, proverava porudžbine ili upisuje u CRM; i u aplikacijama za poruke" } },
+            { name: { en: "Phone assistant", sr: "Telefonski asistent" }, includes: { en: "Answers calls, transcribes and summarises; phone line and AI usage billed at cost", sr: "Javlja se na pozive, pravi transkript i rezime; linija i korišćenje AI-ja po stvarnom trošku" } },
           ],
-          approved: true,
         },
         audience: ['business'],
       },
@@ -488,9 +469,7 @@ export const families: Family[] = [
           sr: ['Korišćenje AI modela ili hostinga, po stvarnom trošku', 'Sređivanje starih arhiva, osim ako se dogovori'],
         },
         price: {
-          fromEur: null,
-          basis: { en: 'Quoted after a call, by document types and volume', sr: 'Cena po upitu, prema vrstama i broju dokumenata' },
-          approved: false,
+          basis: { en: 'Quoted after a call, by document types and volume', sr: 'Cena na upit, prema vrstama i broju dokumenata' },
         },
         audience: ['business'],
       },
@@ -514,9 +493,7 @@ export const families: Family[] = [
           sr: ['Korišćenje AI modela ili hostinga, po stvarnom trošku', 'Pisanje dokumentacije koja ne postoji'],
         },
         price: {
-          fromEur: null,
-          basis: { en: 'Quoted after a call, by sources, users and where it runs', sr: 'Cena po upitu, prema izvorima, broju korisnika i mestu gde radi' },
-          approved: false,
+          basis: { en: 'Quoted after a call, by sources, users and where it runs', sr: 'Cena na upit, prema izvorima, broju korisnika i mestu gde radi' },
         },
         audience: ['business'],
       },
@@ -561,9 +538,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: null,
           basis: { en: "Billed per hour or per project, agreed in writing before work starts", sr: "Naplata po satu ili po projektu, dogovara se pisano pre početka rada" },
-          approved: false,
         },
         audience: ['individual'],
       },
@@ -609,12 +584,10 @@ export const families: Family[] = [
           sr: ['Kupovina hardvera i korišćenje GPU-a ili clouda, naplaćuje se po stvarnom trošku', 'Licence za softver trećih strana'],
         },
         price: {
-          fromEur: null,
           basis: {
             en: 'Quoted after a call and a short look at your current systems',
-            sr: 'Cena po upitu, posle razgovora i kratkog pregleda vaših postojećih sistema',
+            sr: 'Cena na upit, posle razgovora i kratkog pregleda vaših postojećih sistema',
           },
-          approved: false,
         },
         audience: ['business'],
       },
@@ -658,9 +631,7 @@ export const families: Family[] = [
           sr: ['Računi za hosting i cloud, plaćaju se direktno provajderu', 'Dežurstvo 24/7, osim ako se posebno dogovori'],
         },
         price: {
-          fromEur: null,
           basis: { en: 'By the hour or per project. Ongoing care is a separate service, Server care.', sr: 'Po satu ili po projektu. Stalno održavanje je posebna usluga, Održavanje servera.' },
-          approved: false,
         },
         audience: ['business'],
       },
@@ -706,10 +677,7 @@ export const families: Family[] = [
           sr: ['Računi za hosting i cloud, plaćaju se direktno provajderu', 'Dežurstvo 24/7 i garantovani rokovi odgovora, osim ako se dogovore pisano', 'Nove funkcije u vašoj aplikaciji'],
         },
         price: {
-          fromEur: 100,
-          unit: { en: 'a month', sr: 'mesečno' },
-          basis: { en: 'For one server and about three hours of work a month. More servers or more work are quoted after the first review.', sr: 'Za jedan server i oko tri sata rada mesečno. Više servera ili više posla procenjujemo posle prvog pregleda.' },
-          approved: true,
+          basis: { en: 'A monthly price. It depends on the number of servers and the hours of work a month, and is quoted after the first review.', sr: 'Mesečna cena. Zavisi od broja servera i sati rada mesečno, a ponudu dajemo posle prvog pregleda.' },
         },
         audience: ['business'],
       },
@@ -755,10 +723,7 @@ export const families: Family[] = [
           sr: ['Hosting, domen i licence plaćenih dodataka, plaćaju se direktno provajderu', 'Redizajn ili nove sekcije, to je poseban posao sa svojom ponudom', 'Dežurstvo 24/7, osim ako se dogovori pisano'],
         },
         price: {
-          fromEur: 50,
-          unit: { en: 'a month', sr: 'mesečno' },
-          basis: { en: 'For one site and about an hour and a half of work a month.', sr: 'Za jedan sajt i oko sat i po rada mesečno.' },
-          approved: true,
+          basis: { en: 'A monthly price. It depends on the number of sites and the hours of work a month.', sr: 'Mesečna cena. Zavisi od broja sajtova i sati rada mesečno.' },
         },
         audience: ['business', 'individual'],
       },
@@ -802,9 +767,7 @@ export const families: Family[] = [
           sr: ['Garantovan rok odgovora. Javljamo se čim je inženjer slobodan, a klijenti sa ugovorenim održavanjem imaju prednost', 'Vraćanje podataka za koje ne postoji rezervna kopija. Pokušamo, ali ne možemo da obećamo', 'Pravni koraci i prijave nadležnima, to ostaje vama i vašem advokatu'],
         },
         price: {
-          fromEur: null,
           basis: { en: 'By the hour. You get an estimate after the first look, before we do paid work.', sr: 'Po satu. Procenu dobijate posle prvog pregleda, pre plaćenog rada.' },
-          approved: false,
         },
         audience: ['business', 'individual'],
       },
@@ -846,9 +809,7 @@ export const families: Family[] = [
           sr: ['Testiranje sistema koji nisu vaši ili za koje nemate pisanu dozvolu', 'Pravna potvrda usklađenosti'],
         },
         price: {
-          fromEur: null,
           basis: { en: 'Fixed price per review once we know the scope, or by the hour.', sr: 'Fiksna cena po pregledu kada znamo obim, ili po satu.' },
-          approved: false,
         },
         audience: ['business', 'individual'],
       },
@@ -884,9 +845,7 @@ export const families: Family[] = [
           sr: ['Oprema (kažemo vam šta da kupite)'],
         },
         price: {
-          fromEur: null,
           basis: { en: 'By the hour, or a fixed price once we know what you want set up.', sr: 'Po satu, ili fiksna cena kada znamo šta želite da podesimo.' },
-          approved: false,
         },
         audience: ['individual', 'business'],
       },
@@ -933,9 +892,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: null,
           basis: { en: "Billed per hour or per project, agreed in writing before work starts", sr: "Naplata po satu ili po projektu, dogovara se pisano pre početka rada" },
-          approved: false,
         },
         audience: ['individual'],
       },
@@ -1065,14 +1022,12 @@ export const families: Family[] = [
           sr: ['Programiranje dizajna', 'Pisanje tekstova i ilustracije, osim ako je dogovoreno'],
         },
         price: {
-          fromEur: 300,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Review of an existing site or app", sr: "Pregled postojećeg sajta ili aplikacije" }, includes: { en: "Usability review with a prioritised list of fixes", sr: "Pregled upotrebljivosti sa spiskom izmena po važnosti" }, fromEur: 300 },
-            { name: { en: "Key screens", sr: "Ključni ekrani" }, includes: { en: "Up to 5 screens, designed and clickable", sr: "Do 5 ekrana, dizajnirani i klikabilni" }, fromEur: 700 },
-            { name: { en: "Full product design", sr: "Kompletan dizajn proizvoda" }, includes: { en: "All screens, components and a handoff for developers", sr: "Svi ekrani, komponente i predaja programerima" }, fromEur: 2000 },
+            { name: { en: "Review of an existing site or app", sr: "Pregled postojećeg sajta ili aplikacije" }, includes: { en: "Usability review with a prioritised list of fixes", sr: "Pregled upotrebljivosti sa spiskom izmena po važnosti" } },
+            { name: { en: "Key screens", sr: "Ključni ekrani" }, includes: { en: "Up to 5 screens, designed and clickable", sr: "Do 5 ekrana, dizajnirani i klikabilni" } },
+            { name: { en: "Full product design", sr: "Kompletan dizajn proizvoda" }, includes: { en: "All screens, components and a handoff for developers", sr: "Svi ekrani, komponente i predaja programerima" } },
           ],
-          approved: true,
         },
         audience: ['business'],
       },
@@ -1112,14 +1067,12 @@ export const families: Family[] = [
           sr: ['Štampa', 'Pisanje tekstova, stock fotografije i fontovi koji zahtevaju licencu'],
         },
         price: {
-          fromEur: 90,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Set of 3 graphics", sr: "Set od 3 grafike" }, includes: { en: "Three social posts or banners in one style", sr: "Tri objave za mreže ili banera u istom stilu" }, fromEur: 90 },
-            { name: { en: "Print material", sr: "Materijal za štampu" }, includes: { en: "Flyer, poster or menu, print-ready", sr: "Flajer, plakat ili jelovnik, spremni za štampu" }, fromEur: 120 },
-            { name: { en: "Social media set", sr: "Set za društvene mreže" }, includes: { en: "10 posts in one consistent style, with templates", sr: "10 objava u istom stilu, sa šablonima" }, fromEur: 350 },
+            { name: { en: "Set of 3 graphics", sr: "Set od 3 grafike" }, includes: { en: "Three social posts or banners in one style", sr: "Tri objave za mreže ili banera u istom stilu" } },
+            { name: { en: "Print material", sr: "Materijal za štampu" }, includes: { en: "Flyer, poster or menu, print-ready", sr: "Flajer, plakat ili jelovnik, spremni za štampu" } },
+            { name: { en: "Social media set", sr: "Set za društvene mreže" }, includes: { en: "10 posts in one consistent style, with templates", sr: "10 objava u istom stilu, sa šablonima" } },
           ],
-          approved: true,
         },
         audience: ['business', 'individual'],
       },
@@ -1151,14 +1104,12 @@ export const families: Family[] = [
           sr: ['Provera i registracija žiga', 'Osmišljavanje naziva i strategija brenda'],
         },
         price: {
-          fromEur: 300,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Logo", sr: "Logo" }, includes: { en: "2 concepts, 2 rounds of changes, files for web and print", sr: "2 predloga, 2 kruga izmena, fajlovi za web i štampu" }, fromEur: 300 },
-            { name: { en: "Small identity", sr: "Mali identitet" }, includes: { en: "Logo, colours, type and a one-page guide", sr: "Logo, boje, tipografija i uputstvo na jednoj strani" }, fromEur: 600 },
-            { name: { en: "Full identity", sr: "Kompletan identitet" }, includes: { en: "Brand guide, templates and business stationery", sr: "Knjiga standarda, šabloni i poslovni materijal" }, fromEur: 1500 },
+            { name: { en: "Logo", sr: "Logo" }, includes: { en: "2 concepts, 2 rounds of changes, files for web and print", sr: "2 predloga, 2 kruga izmena, fajlovi za web i štampu" } },
+            { name: { en: "Small identity", sr: "Mali identitet" }, includes: { en: "Logo, colours, type and a one-page guide", sr: "Logo, boje, tipografija i uputstvo na jednoj strani" } },
+            { name: { en: "Full identity", sr: "Kompletan identitet" }, includes: { en: "Brand guide, templates and business stationery", sr: "Knjiga standarda, šabloni i poslovni materijal" } },
           ],
-          approved: true,
         },
         audience: ['business', 'individual'],
       },
@@ -1205,9 +1156,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: null,
-          basis: { en: "Quoted after a call, as a package or per item", sr: "Cena po upitu, posle razgovora, kao paket ili po stavci" },
-          approved: false,
+          basis: { en: "Quoted after a call, as a package or per item", sr: "Cena na upit, posle razgovora, kao paket ili po stavci" },
         },
         audience: ['individual'],
       },
@@ -1263,14 +1212,12 @@ export const families: Family[] = [
           sr: ['Snimanje', 'Licencirana muzika i stock snimci, osim ako je dogovoreno'],
         },
         price: {
-          fromEur: 30,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Basic edit", sr: "Osnovna montaža" }, includes: { en: "Cuts and captions from your clips, per video", sr: "Rezovi i titlovi od vaših snimaka, po videu" }, fromEur: 30 },
-            { name: { en: "Standard reel", sr: "Standardni rils" }, includes: { en: "Captions, music, b-roll and motion text, per video", sr: "Titlovi, muzika, dodatni kadrovi i animiran tekst, po videu" }, fromEur: 70 },
-            { name: { en: "Monthly series", sr: "Mesečna serija" }, includes: { en: "10 videos a month in one style", sr: "10 videa mesečno u istom stilu" }, fromEur: 600 },
+            { name: { en: "Basic edit", sr: "Osnovna montaža" }, includes: { en: "Cuts and captions from your clips, per video", sr: "Rezovi i titlovi od vaših snimaka, po videu" } },
+            { name: { en: "Standard reel", sr: "Standardni rils" }, includes: { en: "Captions, music, b-roll and motion text, per video", sr: "Titlovi, muzika, dodatni kadrovi i animiran tekst, po videu" } },
+            { name: { en: "Monthly series", sr: "Mesečna serija" }, includes: { en: "10 videos a month in one style", sr: "10 videa mesečno u istom stilu" } },
           ],
-          approved: true,
         },
         audience: ['business', 'individual'],
       },
@@ -1294,14 +1241,12 @@ export const families: Family[] = [
           sr: ['Snimanje', 'Zahtevnija popravka zvuka (procena posle preslušavanja)'],
         },
         price: {
-          fromEur: 120,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Podcast or interview, one camera", sr: "Podkast ili intervju, jedna kamera" }, includes: { en: "Clean sound, cuts and an intro", sr: "Čist zvuk, rezovi i najava" }, fromEur: 120 },
-            { name: { en: "YouTube video up to 15 min", sr: "YouTube video do 15 min" }, includes: { en: "Pacing, graphics and music", sr: "Ritam, grafike i muzika" }, fromEur: 200 },
-            { name: { en: "Multi-camera or longer formats", sr: "Više kamera ili duži formati" }, includes: { en: "Several cameras, colour grading, longer formats", sr: "Više kamera, korekcija boja, duži formati" }, fromEur: 450 },
+            { name: { en: "Podcast or interview, one camera", sr: "Podkast ili intervju, jedna kamera" }, includes: { en: "Clean sound, cuts and an intro", sr: "Čist zvuk, rezovi i najava" } },
+            { name: { en: "YouTube video up to 15 min", sr: "YouTube video do 15 min" }, includes: { en: "Pacing, graphics and music", sr: "Ritam, grafike i muzika" } },
+            { name: { en: "Multi-camera or longer formats", sr: "Više kamera ili duži formati" }, includes: { en: "Several cameras, colour grading, longer formats", sr: "Više kamera, korekcija boja, duži formati" } },
           ],
-          approved: true,
         },
         audience: ['business', 'individual'],
       },
@@ -1344,9 +1289,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: null,
-          basis: { en: "Quoted after a call: it depends on the number and length of videos", sr: "Cena po upitu, posle razgovora: zavisi od broja i dužine videa" },
-          approved: false,
+          basis: { en: "Quoted after a call: it depends on the number and length of videos", sr: "Cena na upit, posle razgovora: zavisi od broja i dužine videa" },
         },
         audience: ['individual'],
       },
@@ -1387,9 +1330,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: null,
-          basis: { en: "Quoted after a call: it depends on the amount of footage and the film length", sr: "Cena po upitu, posle razgovora: zavisi od količine snimaka i dužine filma" },
-          approved: false,
+          basis: { en: "Quoted after a call: it depends on the amount of footage and the film length", sr: "Cena na upit, posle razgovora: zavisi od količine snimaka i dužine filma" },
         },
         audience: ['individual'],
       },
@@ -1436,14 +1377,12 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: 30,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "AI clip from your photos or product", sr: "AI klip od vaših fotografija ili proizvoda" }, includes: { en: "A short animated clip generated from your images, checked and finished by an editor", sr: "Kratak animiran klip generisan od vaših slika, koji montažer proveri i dovrši" }, fromEur: 30 },
-            { name: { en: "AI explainer or ad with voice-over", sr: "AI objašnjenje ili reklama sa naracijom" }, includes: { en: "Up to 60 seconds: generated scenes, AI voice in your language, music and captions", sr: "Do 60 sekundi: generisane scene, AI glas na vašem jeziku, muzika i titlovi" }, fromEur: 150 },
-            { name: { en: "AI campaign or series", sr: "AI kampanja ili serija" }, includes: { en: "Several videos in one style, versions per platform, translated or dubbed versions", sr: "Više videa u istom stilu, verzije za svaku platformu, prevedene ili sinhronizovane verzije" }, fromEur: 400 },
+            { name: { en: "AI clip from your photos or product", sr: "AI klip od vaših fotografija ili proizvoda" }, includes: { en: "A short animated clip generated from your images, checked and finished by an editor", sr: "Kratak animiran klip generisan od vaših slika, koji montažer proveri i dovrši" } },
+            { name: { en: "AI explainer or ad with voice-over", sr: "AI objašnjenje ili reklama sa naracijom" }, includes: { en: "Up to 60 seconds: generated scenes, AI voice in your language, music and captions", sr: "Do 60 sekundi: generisane scene, AI glas na vašem jeziku, muzika i titlovi" } },
+            { name: { en: "AI campaign or series", sr: "AI kampanja ili serija" }, includes: { en: "Several videos in one style, versions per platform, translated or dubbed versions", sr: "Više videa u istom stilu, verzije za svaku platformu, prevedene ili sinhronizovane verzije" } },
           ],
-          approved: true,
         },
         audience: ['business',  'individual'],
       },
@@ -1467,14 +1406,12 @@ export const families: Family[] = [
           sr: ['Snimanje', 'Animirana grafika izvan jednostavnih natpisa (posebna procena)'],
         },
         price: {
-          fromEur: 200,
           basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Short promo", sr: "Kratak promo" }, includes: { en: "Up to 30 seconds from your footage", sr: "Do 30 sekundi od vašeg materijala" }, fromEur: 200 },
-            { name: { en: "Brand or product video", sr: "Video za brend ili proizvod" }, includes: { en: "Up to 2 minutes with music and motion text", sr: "Do 2 minuta sa muzikom i animiranim tekstom" }, fromEur: 500 },
-            { name: { en: "Campaign set", sr: "Set za kampanju" }, includes: { en: "Main video plus versions for each platform", sr: "Glavni video i verzije za svaku platformu" }, fromEur: 1000 },
+            { name: { en: "Short promo", sr: "Kratak promo" }, includes: { en: "Up to 30 seconds from your footage", sr: "Do 30 sekundi od vašeg materijala" } },
+            { name: { en: "Brand or product video", sr: "Video za brend ili proizvod" }, includes: { en: "Up to 2 minutes with music and motion text", sr: "Do 2 minuta sa muzikom i animiranim tekstom" } },
+            { name: { en: "Campaign set", sr: "Set za kampanju" }, includes: { en: "Main video plus versions for each platform", sr: "Glavni video i verzije za svaku platformu" } },
           ],
-          approved: true,
         },
         audience: ['business'],
       },
@@ -1530,9 +1467,7 @@ export const families: Family[] = [
           sr: ['Rekviziti, stilizovanje i najam prostora', 'Prava korišćenja šira od sajta i društvenih mreža'],
         },
         price: {
-          fromEur: null,
-          basis: { en: 'Quoted after a call, by the number of photos, the location and how they will be used', sr: 'Cena po upitu, posle razgovora, prema broju fotografija, lokaciji i nameni' },
-          approved: false,
+          basis: { en: 'Quoted after a call, by the number of photos, the location and how they will be used', sr: 'Cena na upit, posle razgovora, prema broju fotografija, lokaciji i nameni' },
         },
         audience: ['business'],
       },
@@ -1556,9 +1491,7 @@ export const families: Family[] = [
           sr: ['Put van dogovorenog područja', 'Šminka, stilizovanje i najam studija'],
         },
         price: {
-          fromEur: null,
-          basis: { en: 'Quoted after a call, by the number of photos, the location and how they will be used', sr: 'Cena po upitu, posle razgovora, prema broju fotografija, lokaciji i nameni' },
-          approved: false,
+          basis: { en: 'Quoted after a call, by the number of photos, the location and how they will be used', sr: 'Cena na upit, posle razgovora, prema broju fotografija, lokaciji i nameni' },
         },
         audience: ['business'],
       },
@@ -1582,9 +1515,7 @@ export const families: Family[] = [
           sr: ['Najam studija i šminka', 'Štampane fotografije i albumi'],
         },
         price: {
-          fromEur: null,
-          basis: { en: 'Quoted after a call, by the number of photos, the location and how they will be used', sr: 'Cena po upitu, posle razgovora, prema broju fotografija, lokaciji i nameni' },
-          approved: false,
+          basis: { en: 'Quoted after a call, by the number of photos, the location and how they will be used', sr: 'Cena na upit, posle razgovora, prema broju fotografija, lokaciji i nameni' },
         },
         audience: ['individual'],
       },
@@ -1625,9 +1556,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          fromEur: null,
           basis: { en: "Priced per photo after we see the originals", sr: "Cena po fotografiji, kada vidimo originale" },
-          approved: false,
         },
         audience: ['individual'],
       },
@@ -1651,12 +1580,10 @@ export const families: Family[] = [
           sr: ['Put i dodatni sati', 'Albumi, štampa i drugi fotograf'],
         },
         price: {
-          fromEur: null,
           basis: {
             en: 'Quoted individually after we confirm date, hours and location',
-            sr: 'Cena po upitu, nakon što potvrdimo datum, trajanje i mesto',
+            sr: 'Cena na upit, nakon što potvrdimo datum, trajanje i mesto',
           },
-          approved: false,
         },
         audience: ['business', 'individual'],
       },
