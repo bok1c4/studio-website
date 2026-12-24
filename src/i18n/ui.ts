@@ -46,7 +46,7 @@ const en = {
   price: {
     from: 'From',
     quote: 'Quote on request',
-    net: 'Net amounts in EUR. The final price is always confirmed in a written quote.',
+    net: 'Amounts are in EUR. Kibnet is not registered for VAT, so no VAT is added. The final price is always confirmed in a written quote.',
     tiersH: 'Typical packages',
     tiersP: 'Every project is priced on what it really needs. These are the usual starting points. Tell us what you have in mind and we will tell you where it fits.',
     package: 'Package',
@@ -846,7 +846,7 @@ const sr: typeof en = {
   price: {
     from: 'Od',
     quote: 'Cena po upitu',
-    net: 'Neto iznosi u evrima. Konačna cena se uvek potvrđuje pisanom ponudom.',
+    net: 'Iznosi su u evrima. Kibnet nije u sistemu PDV-a, pa se PDV ne dodaje. Konačna cena se uvek potvrđuje pisanom ponudom.',
     tiersH: 'Okvirni paketi',
     tiersP: 'Svaki projekat se naplaćuje prema onome što mu zaista treba. Ovo su uobičajene polazne cene. Recite nam šta imate na umu, a mi ćemo vam reći gde se to uklapa.',
     package: 'Paket',
