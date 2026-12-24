@@ -49,10 +49,10 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'tools-creative',
     q: { en: 'What tools and gear do you use for design, video and photos?', sr: 'Koje alate i opremu koristite za dizajn, video i fotografiju?' },
     a: {
-      en: 'Design and branding in Adobe Photoshop, Illustrator and Figma; 3D in Blender. Video in Adobe Premiere Pro, After Effects and DaVinci Resolve. Our photographers shoot with their own professional cameras and lighting, and we rent higher-end gear when a shoot needs it.',
-      sr: 'Dizajn i brending u Adobe Photoshop-u, Illustrator-u i Figmi; 3D u Blender-u. Video u Adobe Premiere Pro, After Effects i DaVinci Resolve. Naši fotografi snimaju sopstvenim profesionalnim aparatima i rasvetom, a bolju opremu iznajmljujemo kada snimanje to traži.',
+      en: 'Design and branding in Adobe Photoshop, Illustrator and Figma. Video in Adobe Premiere Pro, After Effects and DaVinci Resolve. Our photographers shoot with their own professional cameras and lighting, and we rent higher-end gear when a shoot needs it.',
+      sr: 'Dizajn i brending u Adobe Photoshop-u, Illustrator-u i Figmi. Video u Adobe Premiere Pro, After Effects i DaVinci Resolve. Naši fotografi snimaju sopstvenim profesionalnim aparatima i rasvetom, a bolju opremu iznajmljujemo kada snimanje to traži.',
     },
-    words: 'alati tools oprema gear equipment adobe photoshop illustrator premiere after effects davinci resolve blender 3d figma aparat aparati kamera kamere camera cameras rasveta lighting iznajmljivanje rent rental objektiv lens softver program',
+    words: 'alati tools oprema gear equipment adobe photoshop illustrator premiere after effects davinci resolve figma aparat aparati kamera kamere camera cameras rasveta lighting iznajmljivanje rent rental objektiv lens softver program',
     link: 'services',
   },
   {
