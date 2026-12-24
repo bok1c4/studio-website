@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Home: the assistant demo video is recorded again in both languages, so it shows the current look of the service, work and booking pages.
 - Footer: shows Kibnet, Serbia, and the registration number and PIB of the business on every page. The contact page no longer has an empty address row. Email and phone are still empty.
 - Legal: the privacy and cookies texts no longer name PayPal as a way to pay us, in line with the decision to take bank transfers and crypto only.
 - Team: the photos of David Nikolić and Nikola Kostić are now 1200x750, enlarged from their 400 px originals, so they stay sharp on the profile pages and on phone screens.
