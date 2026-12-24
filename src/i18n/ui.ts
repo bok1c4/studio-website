@@ -684,6 +684,11 @@ const en = {
       'Forms, demos and file reading are protected by Cloudflare Turnstile (a service of Cloudflare, Inc., USA), which checks that a person is sending the request. For that your browser loads a script from Cloudflare, and Cloudflare receives your IP address and technical details about your browser. Our server also sends your IP address to Cloudflare when it checks the answer.',
       'Our server counts requests per IP address, in memory, for up to an hour, so that one visitor cannot overload the site. The count is not written to disk.',
     ],
+    hostH: 'Where the site runs',
+    host: [
+      'The site and its server run at Railway (a service of Railway Corporation, USA), in its data centre in Amsterdam, the Netherlands. Where this text says "our server", that is where it runs, and what we keep on it is kept there.',
+      'Like any host, Railway handles every request to the site. It sees your IP address and technical details of the request, and records them in its own logs, which it keeps under its own rules.',
+    ],
     callsH: 'Calls and payments',
     calls: [
       'Calls are held on Google Meet. The invitation is sent to the email address you gave us.',
@@ -1491,6 +1496,11 @@ const sr: typeof en = {
     guard: [
       'Formulare, demoe i čitanje fajlova štiti Cloudflare Turnstile (usluga firme Cloudflare, Inc. iz SAD), koji proverava da zahtev šalje čovek. Zato vaš pregledač učitava skriptu sa Cloudflare-a, a Cloudflare dobija vašu IP adresu i tehničke podatke o pregledaču. Naš server takođe šalje vašu IP adresu Cloudflare-u kada proverava odgovor.',
       'Naš server broji zahteve po IP adresi, u memoriji, najduže sat vremena, da jedan posetilac ne bi mogao da preoptereti sajt. Taj broj se ne upisuje na disk.',
+    ],
+    hostH: 'Gde sajt radi',
+    host: [
+      'Sajt i njegov server rade kod Railway-a (usluga firme Railway Corporation iz SAD), u data centru u Amsterdamu, u Holandiji. Kada u ovom tekstu piše „naš server“, on radi tamo, i tamo se čuva ono što na njemu držimo.',
+      'Kao i svaki hosting, Railway obrađuje svaki zahtev ka sajtu. Vidi vašu IP adresu i tehničke podatke o zahtevu i beleži ih u svojim zapisima, koje čuva po svojim pravilima.',
     ],
     callsH: 'Razgovori i plaćanje',
     calls: [
