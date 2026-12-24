@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Contact: the contact page shows an email address (the owner's own for now), the Discord invite and the LinkedIn company page instead of "to be confirmed", and the footer shows the email. The assistant's answer about getting in touch says so, and no longer says that email comes at launch. Phone, Instagram and YouTube are still open.
 - Fix, home page: the four team cards stood four across from 1280 px, each about 270 px wide and over 700 px tall. They are now two by two up to 1600 px. On wider screens they are four across in a row that is let out past the page column, so a card is 360 to 400 px wide.
 - Home page: the demo video is recorded again in both languages from the site without prices, with the same script and scenes. The service page in the software scene now shows "Price on request" where it showed an amount, and the "Draft preview" bar is not in it. Each video is about 2:26 and 7 MB; the poster frames are unchanged, because that moment shows no price.
 - Domain: `www.kibnet.rs` redirects to `kibnet.rs` (a Cloudflare record and one redirect rule, nothing in the code). STATUS.md says how it is set.
