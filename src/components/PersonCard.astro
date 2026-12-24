@@ -10,7 +10,7 @@
  */
 import Plate from './Plate.astro';
 import ExperienceList from './ExperienceList.astro';
-import { linkKinds, personSlug, profilePath, shortNames, type Person } from '../data/people';
+import { badgeOf, linkKinds, personSlug, profilePath, shortNames, type Person } from '../data/people';
 import { families } from '../data/services';
 import { href, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
@@ -46,7 +46,7 @@ const years = person.experienceYears !== null ? `${person.experienceYears}${pers
         <Plate kind={person.plate ?? person.discipline} />
       )
     }
-    {person.founder && <span class="person-badge">{t.founder}</span>}
+    {badgeOf(person, t.founder, lang) && <span class="person-badge">{badgeOf(person, t.founder, lang)}</span>}
     {/* The picture opens the profile too; the name below is the link a keyboard or screen reader uses. */}
     {
       profile && (

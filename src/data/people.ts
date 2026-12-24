@@ -27,6 +27,8 @@ export interface Person {
   plate?: AreaPlate;
   /** Shows the founder badge. */
   founder?: boolean;
+  /** A position in the studio, shown as a badge like the founder's. */
+  title?: Loc;
   /** What they do: service slugs from data/services.ts, most important first. */
   services: string[];
   family: string; // family slug
@@ -145,14 +147,16 @@ export const people: Person[] = [
     // Added at the owner's request, 2026-12-24: art director for design, branding and video, and the lead
     // on photo and video shoots. Links are from the person's own site and LinkedIn profile.
     name: 'David Nikolić',
-    role: { en: 'Art director for design, video and photography', sr: 'Art direktor za dizajn, video i fotografiju' },
+    // Owner, 2026-12-24: he manages design, video and photography, with a team behind him in each.
+    title: { en: 'Creative director', sr: 'Kreativni direktor' },
+    role: { en: 'Photographer and graphic designer', sr: 'Fotograf i grafički dizajner' },
     discipline: 'photo',
     services: ['brand-identity', 'graphic-design', 'short-form', 'long-form', 'product', 'brand-business', 'portraits', 'events-weddings'],
     family: 'design-branding',
     also: ['video-editing', 'photography'],
     focus: {
-      en: 'Leads design, branding, video editing and photography. Organises the teams, the shoots and the work.',
-      sr: 'Vodi dizajn, brending, video montažu i fotografiju. Organizuje timove, snimanja i posao.',
+      en: 'Manages design and branding, video editing and photography. They are three separate services, each with its own team behind David.',
+      sr: 'Vodi dizajn i brending, video montažu i fotografiju. To su tri zasebne usluge, a iza Davida je tim za svaku od njih.',
     },
     contract: 'hourly-or-project',
     billing: ['project', 'session'],
@@ -172,6 +176,9 @@ export const people: Person[] = [
 
 /** Everyone who works in an area: their main area, or one they also cover. */
 export const teamFor = (family: string) => people.filter((p) => p.family === family || p.also?.includes(family));
+
+/** The badge on a person's picture: founder, or their position in the studio. */
+export const badgeOf = (person: Person, founderLabel: string, lang: 'en' | 'sr') => (person.founder ? founderLabel : (person.title?.[lang] ?? null));
 
 /** Every area a person works in, their main one first. */
 export const areasOf = (person: Person) => [person.family, ...(person.also ?? [])];
