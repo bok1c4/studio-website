@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Home, "What we build with": the twelve uneven cards are now one panel. The areas are a list of tabs with the number of tools in each, and one area's tools show at a time in an even grid, so the section keeps one height. Without scripts every area is listed.
 - Pixels: the logo assembles from its pixels on load and turns a quarter on hover; team photos come into focus out of large pixels when they enter the view; changing the theme spreads the new one out from its button; a sent form gets a short burst of pixel confetti (`src/scripts/confetti.ts`).
 - 404 page: now rendered on request, so an unknown address under `/sr/` is answered in Serbian (it was English only, with a language switch that led nowhere). It has a pixel bug that runs from the pointer and can be caught (`src/scripts/bug.ts`).
 - Motion: the hero's illustrations move on their own and shift with the pointer over a grid that lights up around it; picture cards tilt and their drawings act out what they show on hover (the chart draws, the aperture closes, the playhead runs); cards get a light that follows the pointer; buttons, menu links and text links have hover states; sections arrive on scroll; a progress line under the header; a short fade between pages. All of it is off with reduced motion (`src/scripts/motion.ts`, the "motion" section of `global.css`).
