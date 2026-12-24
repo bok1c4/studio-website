@@ -33,11 +33,11 @@ const pending = site.draft && people.some((p) => !p.name || !p.photo);
   <div class="wrap with-nav">
     <SideNav
       label={t.team.title}
-      items={[...areas.map((f) => ({
-        id: `t-${f.slug}`,
-        label: f.name,
-        children: f.members.map((p) => ({ id: teamAnchor(p), label: p.name ?? p.role[lang] })),
-      })), { id: 't-model', label: t.team.modelH, children: [] }]}
+      items={[
+        { id: 't-people', label: t.team.title, children: people.map((p) => ({ id: teamAnchor(p), label: p.name ?? p.role[lang] })) },
+        { id: 't-areas', label: t.team.areas, children: areas.map((f) => ({ id: `t-${f.slug}`, label: f.name })) },
+        { id: 't-model', label: t.team.modelH, children: [] },
+      ]}
     />
     <div class="with-nav-main">
     {
@@ -47,32 +47,37 @@ const pending = site.draft && people.some((p) => !p.name || !p.photo);
         </p>
       )
     }
-    {
-      areas.map((f) => (
-        <section class="team-area" id={`t-${f.slug}`}>
-          <header class="team-area-head">
-            <h2>{f.name}</h2>
-            <p class="muted">{f.short}</p>
-            {
-              f.wide ? (
-                <p class="team-area-links">
-                  {f.covers.map((x) => (
-                    <a class="link" href={href(lang, `services/${x.slug}`)}>{x.name[lang]}</a>
-                  ))}
-                </p>
-              ) : (
-                <a class="link" href={href(lang, `services/${f.slug}`)}>{t.team.service}</a>
-              )
-            }
-          </header>
-          <div class="profiles">
-            {f.members.map((p) => (
-              <PersonCard person={p} lang={lang} id={teamAnchor(p)} />
-            ))}
-          </div>
-        </section>
-      ))
-    }
+    {/* Everyone in one list, in the order of the people file: the founder, the creative director, then the engineers. */}
+    <section class="team-area" id="t-people">
+      <div class="profiles">
+        {people.map((p) => (
+          <PersonCard person={p} lang={lang} id={teamAnchor(p)} />
+        ))}
+      </div>
+    </section>
+    <section class="team-area" id="t-areas">
+      <h2 class="team-areas-h">{t.team.areas}</h2>
+      <div class="team-areas">
+        {
+          areas.map((f) => (
+            <article class="team-area-card" id={`t-${f.slug}`}>
+              <h3>{f.name}</h3>
+              <p class="muted">{f.short}</p>
+              <p class="team-area-who">
+                {f.members.filter((p) => p.name).map((p) => (
+                  <a href={`#${teamAnchor(p)}`}>{p.name}</a>
+                ))}
+              </p>
+              <p class="team-area-links">
+                {f.covers.map((x) => (
+                  <a class="link" href={href(lang, `services/${x.slug}`)}>{x.name[lang]}</a>
+                ))}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
     <section class="section-tight team-model" id="t-model">
       <h2>{t.team.modelH}</h2>
       <div class="prose">
