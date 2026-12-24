@@ -12,6 +12,8 @@ COPY . .
 # only if it is declared here.
 ARG SITE_URL
 ARG RAILWAY_PUBLIC_DOMAIN
+# Visit statistics (.env.example). Without it the pages are built with no statistics script.
+ARG ANALYTICS_TOKEN
 RUN npm run build
 
 FROM node:22-bookworm-slim

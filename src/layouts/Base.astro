@@ -19,6 +19,8 @@ interface Props {
   single?: boolean;
 }
 const { lang, title, description, noindex, single } = Astro.props;
+// Cloudflare Web Analytics site token, fixed when the site is built. Empty = no visit statistics.
+const analyticsToken: string = import.meta.env.ANALYTICS_TOKEN || '';
 const t = ui[lang];
 const other: Lang = lang === 'en' ? 'sr' : 'en';
 const pathname = Astro.url.pathname;
@@ -87,6 +89,18 @@ const assistantData = {
         } catch (e) {}
       })();
     </script>
+    {
+      // Visit statistics, without cookies. Not on private pages, not from the dev server,
+      // and only when the site was built with ANALYTICS_TOKEN (.env.example).
+      import.meta.env.PROD && analyticsToken && !noindex && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+        />
+      )
+    }
   </head>
   <body data-lang={lang} data-other={other}>
     <a class="skip" href="#main">{t.nav.skip}</a>
