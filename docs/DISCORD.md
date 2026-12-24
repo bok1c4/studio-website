@@ -39,23 +39,31 @@ Ništa više. Bot ne treba Administrator, Manage Channels, Manage Roles ni Menti
 
 ## 2. Kanali i uloge
 
-Predlog rasporeda (nazive menjajte po želji):
+Raspored servera „Kibnet Studio“ od 24. 12. 2026:
 
-| Kategorija / kanal | Vrsta | Ko vidi | Ko piše |
+| Kategorija | Kanali | Ko vidi | Ko piše |
 |---|---|---|---|
-| **TIM** (kategorija) | | samo `@Tim` i bot | |
-| `#upiti` | Forum | `@Tim`, bot | bot otvara teme, `@Tim` odgovara |
-| `#tim-chat` | Tekst | `@Tim` | `@Tim` |
-| **ZAJEDNICA** (kategorija) | | svi | |
-| `#pravila`, `#najave` | Tekst | svi | samo `@Tim` |
-| `#forum` | Forum | svi | `@Član` (posle prihvatanja pravila) |
-| `#chat` | Tekst | svi | `@Član` |
+| **INFO** | `#dobrodošli`, `#pravila`, `#najave` | svi | samo `@Tim` |
+| **SRBIJA** | `#chat-sr`, `#pitanja` (forum), „Razgovor“ (glasovni) | svi | svi |
+| **INTERNATIONAL** | `#chat-en`, `#questions` (forum), „Voice“ (glasovni) | svi | svi |
+| **TIM** | `#upiti` (forum), `#tim-chat`, „Sastanak“ (glasovni), `#arhiva-proba` | samo `@Tim` i bot | bot otvara teme u `#upiti`, `@Tim` odgovara |
 
-Uloge:
+SRBIJA je za klijente iz Srbije i razgovor na srpskom, INTERNATIONAL za strane klijente i razgovor na engleskom. INFO je zajednički: dobrodošlica i pravila su objavljeni na oba jezika, u jednoj poruci po kanalu. Obe sekcije vide svi članovi. `#arhiva-proba` je stari `#general`, sa probnim upitima iz vremena pre foruma.
 
-- `@Tim`: svi iz studija i konsultanti koji rade na upitima.
-- `@Član`: ljudi iz zajednice, dobija se posle prihvatanja pravila (Onboarding / Rules Screening u podešavanjima servera).
-- `@Studio bot`: uloga koju bot dobije sam. Ne dajte joj ništa na nivou servera, samo pristup kanalu `#upiti`.
+Uloge, odozgo nadole:
+
+- Uloga bota: dobija je sam. Na nivou servera ima samo **Send Messages**, a ostalo joj daje kategorija TIM.
+- `@Osnivač`: samo oznaka, bez prava.
+- `@Tim`: svi iz studija i konsultanti koji rade na upitima. Vidi kategoriju TIM, piše u INFO, sme da pravi pozivnice, briše poruke i uređuje teme.
+- `@Softver`, `@Dizajn`, `@Video`, `@Foto`: bez prava. Služe da zahtev pinguje ljude koji rade tu oblast (`DISCORD_AREA_ROLE_IDS`).
+
+`@everyone` čita i piše u javnim kanalima, ali ne pravi pozivnice i ne može da pinguje `@everyone`. Za pisanje treba potvrđen imejl na Discord nalogu. Obaveštenja su podrazumevano samo za pominjanja.
+
+Oznake u forumu `#upiti`: po vrsti posta („Zakazivanje“, „Asistent“, „Pitanje“, „Laboratorija“) i po statusu posla („Novo“, „Ponuda poslata“, „U radu“, „Za naplatu“, „Plaćeno“, „Zatvoreno“).
+
+Kako je raspored napravljen: bot je 24. 12. 2026. privremeno dobio **Administrator**, jednokratna skripta je kroz Discord API napravila uloge, kategorije, kanale i oznake, pa mu je pravo odmah skinuto i to je provereno kroz API. Sekcije SRBIJA i INTERNATIONAL vlasnik je napravio ručno. Bot za rad ne treba ništa preko onoga iz odeljka 1.
+
+Novi član tima dobija `@Tim` i ulogu svoje oblasti. Stalna pozivnica za zajednicu još nije napravljena.
 
 Kako da kanal za upite bude privatan:
 
@@ -63,7 +71,7 @@ Kako da kanal za upite bude privatan:
 2. Za `@Tim` uključite **View Channel**, **Send Messages**, **Send Messages in Posts/Threads**.
 3. Za ulogu bota uključite **View Channel**, **Send Messages**, **Send Messages in Posts/Threads**, **Create Posts** (u forumu), **Attach Files**.
 4. Kanal `#upiti` napravite kao **Forum** u toj kategoriji, sa **Sync permissions**.
-5. Po želji u forumu napravite oznake (tags), npr. „Novo“, „U radu“, „Završeno“.
+5. Po želji u forumu napravite oznake (tags). Sajt koristi one iz spiska iznad.
 
 Može i običan tekstualni kanal umesto foruma: tada bot objavi kratak pregled kao poruku i ispod nje otvori nit sa ostatkom.
 
@@ -76,18 +84,22 @@ DISCORD_BOT_TOKEN=...             # token iz koraka 1 (obavezno)
 DISCORD_BRIEFS_CHANNEL_ID=...     # ID kanala #upiti (obavezno)
 DISCORD_BRIEFS_TAG_IDS=...        # ID oznake u forumu, npr. „Novo“; više njih odvojite zarezom (nije obavezno)
 DISCORD_BRIEFS_NOTIFY_ROLE_ID=... # ID uloge @Tim, ako želite obaveštenje za svaki upit (nije obavezno)
+DISCORD_AREA_ROLE_IDS=...         # uloga po oblasti: software-engineering=ID,design-branding=ID,video-editing=ID,photography=ID (nije obavezno)
 DISCORD_UPLOAD_LIMIT_MB=10        # najveći fajl (i zbir fajlova u jednoj poruci) koji bot kači; vidi odeljak 5 (nije obavezno)
 DISCORD_LAB_CHANNEL_ID=...        # poseban kanal za laboratoriju; bez njega ide u #upiti (nije obavezno)
 DISCORD_TAGS_BOOKING=...          # oznaka za zahteve za razgovor (nije obavezno)
 DISCORD_TAGS_ASSISTANT=...        # oznaka za zahteve čiji je opis nastao u asistentu (nije obavezno)
 DISCORD_TAGS_QUESTION=...         # oznaka za pitanja sa kontakt stranice (nije obavezno)
 DISCORD_TAGS_LAB=...              # oznaka za koncepte iz laboratorije (nije obavezno)
+DISCORD_STATUS_TAGS=...           # oznake po statusu: new:ID,offer:ID,working:ID,billing:ID,paid:ID,closed:ID; vidi PAYMENTS.md (nije obavezno)
 
 FILES_SECRET=...                  # nasumičan tekst od bar 32 znaka, za linkove ka velikim fajlovima (vidi odeljak 6)
 FILES_DIR=data/uploads            # gde se čuvaju veliki fajlovi (nije obavezno)
 FILES_MAX_MB=2048                 # najviše prostora za velike fajlove (nije obavezno)
 SITE_URL=https://vas-domen.rs     # adresa sajta za linkove u Discordu (preporučeno)
 ```
+
+Zahtev za razgovor pinguje ulogu svoje oblasti iz `DISCORD_AREA_ROLE_IDS` (`@Softver`, `@Dizajn`, `@Video`, `@Foto`). Post bez oblasti, npr. pitanje sa kontakt stranice, pinguje ulogu iz `DISCORD_BRIEFS_NOTIFY_ROLE_ID` (`@Tim`). Na serveru „Kibnet Studio“ su od 24. 12. 2026. podešeni kanal `#upiti`, obe vrste uloga, četiri oznake po vrsti posta i šest oznaka po statusu, lokalno i na Railway-u. ID-jevi nisu tajna, ali ne idu u git.
 
 Oznake (tags) važe samo u forumu. Na jedan post idu najviše 5 oznaka: one iz `DISCORD_BRIEFS_TAG_IDS` i oznaka za tu vrstu posta. `FILES_SECRET` napravite ovako: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 
@@ -146,4 +158,5 @@ node scripts/test-brief.mjs
 
 ## Kasnije
 
-- Bot koji radi stalno (gateway), npr. da tim iz Discorda pošalje odgovor posetiocu imejlom ili da dodeli ulogu `@Član` posle pravila.
+- Bot koji radi stalno (gateway), npr. da tim iz Discorda pošalje odgovor posetiocu imejlom.
+- Uloga po jeziku, ako svaka sekcija (SRBIJA, INTERNATIONAL) treba da se vidi samo svojim članovima.
