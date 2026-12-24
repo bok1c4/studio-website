@@ -2,7 +2,7 @@
 
 Where the site stands, what is waiting on whom, and the steps to production. Update this file in the same pull request as the change it describes.
 
-Last updated: 2026-12-24. Version: v0.2.0 (Kibnet, payments, guided requests; not deployed).
+Last updated: 2026-12-24. Version: v0.2.0 (Kibnet, payments, guided requests; running on Railway as a draft, not on its own domain).
 
 ## At a glance
 
@@ -11,12 +11,12 @@ Last updated: 2026-12-24. Version: v0.2.0 (Kibnet, payments, guided requests; no
 | Site (EN + SR, light and dark theme, all pages) | Done, draft mode on (yellow "to be confirmed" tags) |
 | Kibnet assistant (knowledge base, guided project description, file reading) | Done, no AI model needed |
 | Project questions in the assistant (public GitHub documents in SQLite, exact links, refresh every 6 hours) | Done; three READMEs approved, no AI model |
-| AI demos and private lab | Done; tested only with fixed examples, never with a real model |
+| AI demos and private lab | Done. No AI model is connected (owner, 24 Dec 2026: no outside AI service on the site), so every demo shows its prepared example and sends the visitor's own description to booking. Open: the prepared examples (`src/demos/samples.ts`) exist only in English, so Serbian pages show them in English. Never tested with a real model |
 | Booking and contact to Discord | Works with the real bot; posts go to `#general` for now; each request names the area's specialist |
 | Large files (signed links, deleted after 30 days) | Done; needs `FILES_SECRET` |
 | Files over 10 MB through Cloudflare R2 (up to 100 MB a file, deleted after 14 days, capped at 8 GB) | Done, with limits that tighten as the bucket fills. The bucket, CORS rule, lifecycle rule and a 1 USD budget alert exist in Cloudflare, and the keys are in the local `.env`. Tried against the real bucket from localhost on 23 Dec 2026: a 12 MB file went from the browser to R2 and came back through the private link. The server needs its own `.env`, and the CORS rule needs the site's address once it is on the domain (docs/FILES.md) |
 | CI (check, build, tests, key scan) | `ci.yml` on every pull request and push to main; required on `main` |
-| Deploy | Ready for Railway (`Dockerfile`, `server.mjs`), not deployed yet. `deploy.yml` for a VPS is written and off |
+| Deploy | Running on Railway since 2026-12-24 at `studio-website-production-f08df07c.up.railway.app`, as a draft and closed to search engines. Variables and the site's own domain are still to do. `deploy.yml` for a VPS is written and off |
 | Legal (privacy, terms, cookies, company details) | Privacy, cookies and terms are working texts that describe what the site does today, not reviewed. The footer shows Kibnet, Serbia, the registration number and PIB; email and phone are missing. Waiting for a lawyer |
 | Payments (payment link per invoice, IPS QR, BTCPay, PayPal) | Done; bank transfer and crypto by the owner's decision of 2026-12-24, so it needs `PAY_RECIPIENT`, `PAY_ACCOUNT_RSD`, `PAY_IBAN`, `PAY_SWIFT`, `PAY_BANK`, and the Discord commands and BTCPay once on the domain; PayPal stays off |
 | Turnstile (bot protection on forms and demos) | Done; off until the Cloudflare keys are set |
@@ -40,7 +40,7 @@ The team page lists Boris Nikolić as founder, with his portfolio, blog, CV and 
 3. Company details for the site (`src/data/site.ts`). Filled in on 2026-12-24 from the business registry's decision of 2025-09-29: registration number and PIB (`registrationNumber`, `taxId`). Owner decision of the same day: the site shows the name Kibnet, not the full registered name, and Serbia, not a street address (`legalEntity` and `address` stay empty). Ask the lawyer whether the law requires the full registered name and seat on the site. Still needed: `email` and `phone`.
 4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`. Optionally one role per area (programeri, dizajneri, montažeri, fotografi) in `DISCORD_AREA_ROLE_IDS`, so each request pings the people who do that work.
 5. `FILES_SECRET` in `.env`, at least 32 random characters.
-6. An AI key (Anthropic or OpenAI) with a monthly spending limit set at the provider.
+6. Nothing to do: no AI key. Decided on 2026-12-24 that the site uses no outside AI service; the assistant answers from the knowledge base and the demos show prepared examples. If a model is connected later (docs/AI-DEMOS.md), the demo notes and the privacy and terms texts change first, because they now say that nothing is sent to an AI service.
 7. Lawyer: review the privacy and cookies texts (written from the code on 2026-12-24), review the terms of use (a working text since 2026-12-24; the clauses on liability, the law and court that apply, and what holds for private persons as consumers are proposals for the lawyer to decide), write the online payments text (crypto) and the SIM wording, and say whether a cookie notice is needed (the site sets no cookies; it uses browser storage for the theme, language and the draft of a request). The privacy text still needs four facts from the owner: which AI service runs the demos, how long requests stay in Discord, who hosts the server and how long its logs are kept, and an address for deletion requests (it points to the contact page for now).
 8. Prices: the founder confirmed every price on the site as a net amount (`approved: true` on all fourteen services with a price; server care and website care on 2026-12-24), and the hourly rate from 35 EUR on the Prices page (2026-12-24). VAT: the owner said on 2026-12-24 that Kibnet, as a flat-rate (paušal) business, is not in the VAT system, so the price note and the assistant's pricing answer say that no VAT is added (`price.net` in `src/i18n/ui.ts`, `pricing` in `src/data/knowledge.ts`); change both if the business enters the VAT system.
    Server care (100 EUR a month), website care (50 EUR a month) and urgent help (by the hour) were added on 2026-12-23. Still needed from the owner: who is on call, the response time the studio can promise, and a phone or chat contact for urgent cases. Until then the site promises no response time and these three services are on no team card.
@@ -56,7 +56,7 @@ Dates are a proposal and skip 1, 2 and 7 January.
 
 | Week | What |
 | --- | --- |
-| 21 to 27 Dec | GitHub organization, name, domain and server, company details, Discord `#upiti`, `FILES_SECRET`, AI key, drafts to the lawyer, first real AI test |
+| 21 to 27 Dec | GitHub organization, name, domain and server, company details, Discord `#upiti`, `FILES_SECRET`, drafts to the lawyer |
 | 28 Dec to 3 Jan | consultants with consent, channel addresses, photos, LinkedIn, Serbian copy review, Turnstile keys from Cloudflare |
 | 4 to 10 Jan | real domain in the code, final legal texts, server set up (below), staging on `staging.` with indexing blocked, full check on phone and desktop |
 | 11 to 17 Jan | `draft: false`, indexing on, privacy and terms links in the Discord Developer Portal, Discord community opened, tag `v1.0.0`, announcement on LinkedIn |

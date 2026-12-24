@@ -256,7 +256,7 @@ const en = {
     again: 'Start over',
     resultH: 'Your concept',
     aiNote: 'Drafted by AI as a starting point. A specialist reviews it before anything is promised.',
-    sampleNote: 'The AI model is not connected yet, so this is a fixed example of what the demo returns.',
+    sampleNote: 'This is a prepared example of what the demo returns, not a concept for your case. Your own description goes to the engineer when you book.',
     deliveryH: 'Who can deliver it',
     mode: { ai_led: 'AI-led, specialist reviews', ai_assisted: 'Specialist-led, AI-assisted', specialist_led: 'Specialist-led' },
     aiCanDo: 'AI tooling can do',
@@ -550,7 +550,7 @@ const en = {
     until: 'valid until',
     invalidH: 'This link is not valid',
     invalidP: 'It may have expired or been typed incompletely. Ask us for a new one, or book a call and we will send it.',
-    sampleNote: 'The AI model is not connected yet on this server, so the lab shows a prepared example.',
+    sampleNote: 'No AI model is connected on this server, so the lab shows a prepared example.',
     privacy: 'What you write here is used only to prepare your concept and the call.',
   },
   links: {
@@ -633,7 +633,7 @@ const en = {
       ] },
       { id: 'ai', h: 'The assistant and AI demos', body: [
         'The assistant answers from texts we wrote and from our public documentation. It helps you find your way around the site. It is not advice on your case.',
-        'Demos on our work pages show examples written by an outside AI service. An example can be wrong or incomplete, so check it before you rely on it. Do not enter personal or confidential data.',
+        'Demos on our work pages show examples we prepared in advance. An example is not made for your case, so do not rely on it as advice. Do not enter personal or confidential data.',
         'A draft made in the assistant or in a demo is a starting point for the call. It is not a finished design, plan or offer.',
       ] },
       { id: 'use', h: 'Fair use', body: [
@@ -675,7 +675,7 @@ const en = {
     ],
     demosH: 'AI demos and the private lab',
     demos: [
-      'When you try a demo on our work pages, the text you type is sent from our server to an outside AI service, which writes the example you see. If you attach a document, our server reads it in memory and returns its text to your browser, and that text is sent too when you run the demo. We do not save the text, the document or the result.',
+      'When you try a demo on our work pages, you see an example we prepared in advance. The text you type stays in your browser and is not sent to our server or to an AI service. If you continue to booking, your description is carried into the booking form, where you can change it before you send it. If you attach a document, our server reads it in memory and returns its text to your browser. We do not save the document or its text.',
       'Do not put personal or confidential data into a demo. It shows how a tool behaves; it is not the place for real work.',
       'A private lab link is one we give you ourselves, usually after a call. What you write there, your answers and the concept the AI makes are saved on our server and posted to our private Discord channel, so the engineer can read them before we talk. They are not deleted automatically. You can ask us to delete them.',
     ],
@@ -1056,7 +1056,7 @@ const sr: typeof en = {
     again: 'Počni ispočetka',
     resultH: 'Vaš koncept',
     aiNote: 'AI je napravio ovaj nacrt kao polaznu tačku. Specijalista ga pregleda pre nego što se bilo šta obeća.',
-    sampleNote: 'AI model još nije povezan, pa je ovo unapred pripremljen primer onoga što demo vraća.',
+    sampleNote: 'Ovo je unapred pripremljen primer onoga što demo vraća, a ne koncept za vaš slučaj. Vaš opis stiže inženjeru kada zakažete razgovor.',
     deliveryH: 'Ko može da isporuči',
     mode: { ai_led: 'Vodi AI, specijalista proverava', ai_assisted: 'Vodi specijalista, uz pomoć AI-ja', specialist_led: 'Vodi specijalista' },
     aiCanDo: 'AI alati mogu da urade',
@@ -1350,7 +1350,7 @@ const sr: typeof en = {
     until: 'važi do',
     invalidH: 'Ovaj link nije važeći',
     invalidP: 'Možda je istekao ili nije kopiran do kraja. Tražite nam novi, ili zakažite razgovor pa ćemo vam ga poslati.',
-    sampleNote: 'AI model još nije povezan na ovom serveru, pa laboratorija prikazuje pripremljen primer.',
+    sampleNote: 'Na ovom serveru nije povezan AI model, pa laboratorija prikazuje pripremljen primer.',
     privacy: 'Ono što ovde napišete koristi se samo za pripremu vašeg koncepta i razgovora.',
   },
   links: {
@@ -1433,7 +1433,7 @@ const sr: typeof en = {
       ] },
       { id: 'ai', h: 'Asistent i AI demoi', body: [
         'Asistent odgovara iz tekstova koje smo mi napisali i iz naše javne dokumentacije. Pomaže vam da se snađete na sajtu. Nije savet za vaš slučaj.',
-        'Demoi na stranama radova prikazuju primere koje piše spoljni AI servis. Primer može da bude pogrešan ili nepotpun, pa ga proverite pre nego što se na njega oslonite. Ne unosite lične ni poverljive podatke.',
+        'Demoi na stranama radova prikazuju primere koje smo unapred pripremili. Primer nije napravljen za vaš slučaj, pa se na njega ne oslanjajte kao na savet. Ne unosite lične ni poverljive podatke.',
         'Nacrt napravljen u asistentu ili u demou je polazna tačka za razgovor. Nije gotov dizajn, plan ni ponuda.',
       ] },
       { id: 'use', h: 'Pošteno korišćenje', body: [
@@ -1475,7 +1475,7 @@ const sr: typeof en = {
     ],
     demosH: 'AI demoi i privatna laboratorija',
     demos: [
-      'Kada probate demo na stranama naših radova, tekst koji upišete naš server šalje spoljnom AI servisu, koji piše primer koji vidite. Ako priložite dokument, naš server ga čita u memoriji i vraća njegov tekst vašem pregledaču, a kada pokrenete demo šalje se i taj tekst. Tekst, dokument i rezultat ne čuvamo.',
+      'Kada probate demo na stranama naših radova, vidite primer koji smo unapred pripremili. Tekst koji upišete ostaje u vašem pregledaču i ne šalje se našem serveru ni AI servisu. Ako nastavite na zakazivanje, vaš opis se prenosi u formular za zakazivanje, gde možete da ga izmenite pre slanja. Ako priložite dokument, naš server ga čita u memoriji i vraća njegov tekst vašem pregledaču. Dokument i njegov tekst ne čuvamo.',
       'U demo ne unosite lične ni poverljive podatke. Demo pokazuje kako alat radi i nije mesto za pravi posao.',
       'Link za privatnu laboratoriju dajemo vam mi, obično posle razgovora. Ono što tamo napišete, vaši odgovori i koncept koji AI napravi čuvaju se na našem serveru i stižu u naš privatni kanal na Discordu, da inženjer može da ih pročita pre razgovora. Ne brišu se automatski. Možete da tražite da ih obrišemo.',
     ],

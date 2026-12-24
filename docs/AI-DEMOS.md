@@ -77,7 +77,8 @@ Zatim pokrenite server sa `DEMO_AI=on npm run dev`. Može i sa `ANTHROPIC_API_KE
 - Ulaz je ograničen: opis ideje do 1.500 znakova, odgovori do 400.
 - Limit je 20 zahteva na sat po posetiocu. Limit se čuva u memoriji servera; ako sajt radi na više servera, treba ga prebaciti u zajedničku bazu (npr. Redis).
 - Ništa se ne čuva na našoj strani. Opis za specijalistu prelazi na stranicu zakazivanja kroz `sessionStorage`, a ne kroz URL.
-- Pre objave: u politiku privatnosti dodati da se tekst demoa šalje AI servisu na obradu, i proveriti uslove obrade podataka (GDPR).
+- Odluka vlasnika (24. 12. 2026): sajt ne koristi spoljni AI servis. Demoi zato prikazuju pripremljene primere, a tekst o privatnosti i uslovi kažu da se ništa ne šalje AI servisu.
+- Ako se model ikada poveže: pre toga u politiku privatnosti i uslove upisati da se tekst demoa šalje AI servisu na obradu, vratiti napomenu uz demo i proveriti uslove obrade podataka (GDPR). To važi i za besplatne modele kod drugih firmi.
 
 ## Troškovi (procena)
 
