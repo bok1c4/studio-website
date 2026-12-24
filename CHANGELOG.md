@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Prices: the "Draft price" tag is gone from the ten services whose prices the founder confirmed (websites, business applications, AI automation, chatbots, UI/UX, graphic design, brand identity, short videos, long-form and promo edits), in both languages, at the amounts now on main. The assistant and the AI demo say that the final price is confirmed in a written quote, and the draft bar no longer speaks of prices. Server care and website care keep the tag: they were added on 23 Dec 2026 with working prices.
 - Home page: the moving strip of technology logos sits in the middle of the page, as wide as the text column, with every logo and name on the same line. Before it ran from edge to edge and logos of different heights sat at different heights.
 - Booking: the form can offer real free times. The server reads busy hours from Google Calendar (read-only, no event names) and leaves them out; software requests read one group of calendars, design, video and photography another. The Discord post says whether the chosen time was free. Off until a key file and calendar IDs are set; without them the form shows example times as before (docs/CALENDAR.md).
 - Footer: a Services column with the four areas and prices, and no more duplicate "All channels" link or the link to the founder's blog. The studio email, phone, address, registration number and tax number appear there once they are filled in.

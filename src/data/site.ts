@@ -24,7 +24,7 @@ export const site = {
   /** Shows the "draft preview" bar and placeholder tags. Set to false only at launch. */
   draft: true,
   /**
-   * Prices come from the working rate card and are NOT approved public offers.
+   * For prices with `approved: false` in services.ts. The confirmed ones always show.
    * true  = show them with a "draft" tag (internal review).
    * false = show "Quote on request" everywhere.
    */
