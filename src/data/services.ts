@@ -82,7 +82,7 @@ export const families: Family[] = [
           en: 'Automation, AI assistants for chat and phone, document processing, private AI and connecting your systems.',
           sr: 'Automatizacija, AI asistenti za čet i telefon, obrada dokumenata, privatni AI i povezivanje sistema.',
         },
-        services: ['ai-automation', 'chatbots', 'document-ai', 'knowledge-assistant', 'personal-ai', 'ai-infrastructure'],
+        services: ['ai-automation', 'chatbots', 'document-ai', 'knowledge-assistant', 'ai-infrastructure', 'personal-ai'],
       },
       {
         id: 'infra',
@@ -99,22 +99,22 @@ export const families: Family[] = [
         slug: 'it-consulting',
         name: { en: 'IT consulting', sr: 'IT konsalting' },
         summary: {
-          en: 'Help with anything around computers, for people and businesses. A slow or broken computer, new equipment, privacy, a task you repeat every day, private AI for a company, or simply a question. An engineer listens, tells you plainly what to do and can do it with you. The first call is free.',
-          sr: 'Pomoć oko svega što ima veze sa računarima, za pojedince i firme. Spor ili pokvaren računar, nova oprema, privatnost, posao koji svakog dana ponavljate, privatni AI za firmu ili samo pitanje. Inženjer vas sasluša, jasno kaže šta treba uraditi i može to da uradi sa vama. Prvi razgovor je besplatan.',
+          en: 'Help with anything around computers, for businesses and people. A slow or broken computer, new equipment, privacy, a task you repeat every day, private AI for a company, or simply a question. An engineer listens, tells you plainly what to do and can do it with you. The first call is free.',
+          sr: 'Pomoć oko svega što ima veze sa računarima, za firme i pojedince. Spor ili pokvaren računar, nova oprema, privatnost, posao koji svakog dana ponavljate, privatni AI za firmu ili samo pitanje. Inženjer vas sasluša, jasno kaže šta treba uraditi i može to da uradi sa vama. Prvi razgovor je besplatan.',
         },
         forWho: {
           en: [
+            'Businesses whose data must not end up with third-party AI services or train someone else’s model',
+            'Businesses and people with a problem or a repetitive workflow they would like to automate',
             'Anyone whose computer, phone or network is slow, broken or confusing',
             'People who want more privacy and control over their phone, messages and accounts',
-            'People and businesses with a problem or a repetitive workflow they would like to automate',
-            'Businesses whose data must not end up with third-party AI services or train someone else’s model',
             'Anyone with a question or an idea about these systems, even a rough one',
           ],
           sr: [
+            'Firme čiji podaci ne smeju da završe kod tuđih AI servisa niti da treniraju tuđi model',
+            'Firme i pojedinci sa problemom ili poslom koji se ponavlja, a voleli bi da ga automatizuju',
             'Svi kojima računar, telefon ili mreža rade sporo, ne rade ili ih zbunjuju',
             'Oni koji žele više privatnosti i kontrole nad telefonom, porukama i nalozima',
-            'Pojedinci i firme sa problemom ili poslom koji se ponavlja, a voleli bi da ga automatizuju',
-            'Firme čiji podaci ne smeju da završe kod tuđih AI servisa niti da treniraju tuđi model',
             'Svi koji imaju pitanje ili ideju u vezi sa ovim sistemima, makar i grubu',
           ],
         },
@@ -248,17 +248,17 @@ export const families: Family[] = [
       {
         slug: "apps",
         name: { en: "Web and mobile apps", sr: "Web i mobilne aplikacije" },
-        summary: { en: "Apps for people and businesses whose needs a mainstream app does not cover: web apps that install on the home screen like a real app (PWA), and native apps for iPhone and Android published on the App Store and Google Play. We add AI features where they help.", sr: "Aplikacije za ljude i firme kojima gotova aplikacija ne odgovara: web aplikacije koje se instaliraju na početni ekran kao prava aplikacija (PWA) i prave aplikacije za iPhone i Android, objavljene na App Store-u i Google Play-u. AI funkcije dodajemo tamo gde pomažu." },
+        summary: { en: "Apps for businesses and people whose needs a mainstream app does not cover: web apps that install on the home screen like a real app (PWA), and native apps for iPhone and Android published on the App Store and Google Play. We add AI features where they help.", sr: "Aplikacije za firme i ljude kojima gotova aplikacija ne odgovara: web aplikacije koje se instaliraju na početni ekran kao prava aplikacija (PWA) i prave aplikacije za iPhone i Android, objavljene na App Store-u i Google Play-u. AI funkcije dodajemo tamo gde pomažu." },
         forWho: {
           en: [
+            "Businesses that need an app for customers or for their team in the field",
             "Personal trainers, coaches and consultants who want their own app for clients, with plans, progress, bookings and payments in one place",
             "Individuals with an idea for an app, from a first version to the stores",
-            "Businesses that need an app for customers or for their team in the field",
           ],
           sr: [
+            "Firme kojima treba aplikacija za kupce ili za tim na terenu",
             "Lični treneri, koučevi i konsultanti koji žele svoju aplikaciju za klijente, sa planovima, napretkom, terminima i naplatom na jednom mestu",
             "Pojedinci sa idejom za aplikaciju, od prve verzije do prodavnica aplikacija",
-            "Firme kojima treba aplikacija za kupce ili za tim na terenu",
           ],
         },
         deliverables: {
@@ -721,13 +721,13 @@ export const families: Family[] = [
         },
         forWho: {
           en: [
-            'Owners of a WordPress site whose plugins have not been updated in months',
             'Businesses whose site is slow, or has been hacked before',
+            'Owners of a WordPress site whose plugins have not been updated in months',
             'Clients whose site we built and who want us to keep looking after it',
           ],
           sr: [
-            'Vlasnici WordPress sajta čiji dodaci mesecima nisu ažurirani',
             'Firme čiji je sajt spor ili je već bio hakovan',
+            'Vlasnici WordPress sajta čiji dodaci mesecima nisu ažurirani',
             'Klijenti kojima smo napravili sajt i žele da nastavimo da brinemo o njemu',
           ],
         },
@@ -1281,8 +1281,8 @@ export const families: Family[] = [
           sr: 'Duže montaže sa čistim zvukom, najavama i ujednačenim ritmom, sa jedne ili više kamera.',
         },
         forWho: {
-          en: ['YouTube channels and podcasts', 'Companies recording interviews, talks or webinars'],
-          sr: ['YouTube kanali i podkasti', 'Firme koje snimaju intervjue, predavanja ili vebinare'],
+          en: ['Companies recording interviews, talks or webinars', 'YouTube channels and podcasts'],
+          sr: ['Firme koje snimaju intervjue, predavanja ili vebinare', 'YouTube kanali i podkasti'],
         },
         deliverables: {
           en: ['Edited episode in the agreed length', 'Audio clean-up', 'Basic titles', 'One revision round'],
@@ -1569,8 +1569,8 @@ export const families: Family[] = [
           sr: 'Opušteno snimanje za portrete koje ćete zaista koristiti: za profil, portfolio ili samo za sebe.',
         },
         forWho: {
-          en: ['Individuals, couples and families', 'Professionals who need a current portrait'],
-          sr: ['Pojedinci, parovi i porodice', 'Profesionalci kojima treba aktuelan portret'],
+          en: ['Professionals who need a current portrait', 'Individuals, couples and families'],
+          sr: ['Profesionalci kojima treba aktuelan portret', 'Pojedinci, parovi i porodice'],
         },
         deliverables: {
           en: ['Session of 45–60 minutes at one location', '8–12 edited images'],
@@ -1678,6 +1678,12 @@ export const families: Family[] = [
     ],
   },
 ];
+
+// Businesses come first (owner, 2026-12-24): in every area, the services a business can order
+// are listed before the ones that are only for individuals. The order inside each set stays as written.
+for (const family of families) {
+  family.services.sort((a, b) => Number(!a.audience.includes('business')) - Number(!b.audience.includes('business')));
+}
 
 export function getFamily(slug: string) {
   return families.find((f) => f.slug === slug);

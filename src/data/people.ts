@@ -99,6 +99,36 @@ export const people: Person[] = [
     billing: ['project', 'hour'],
   },
   {
+    id: 'art-director',
+    // Added at the owner's request, 2026-12-24: art director for design, branding and video, and the lead
+    // on photo and video shoots. Links are from the person's own site and LinkedIn profile.
+    name: 'David Nikolić',
+    // Owner, 2026-12-24: he manages design, video and photography, with a team behind him in each.
+    title: { en: 'Creative director', sr: 'Kreativni direktor' },
+    role: { en: 'Photographer and graphic designer', sr: 'Fotograf i grafički dizajner' },
+    discipline: 'photo',
+    services: ['brand-identity', 'graphic-design', 'short-form', 'long-form', 'product', 'brand-business', 'portraits', 'events-weddings'],
+    family: 'design-branding',
+    also: ['video-editing', 'photography'],
+    focus: {
+      en: 'Manages design and branding, video editing and photography. They are three separate services, each with its own team behind David.',
+      sr: 'Vodi dizajn i brending, video montažu i fotografiju. To su tri zasebne usluge, a iza Davida je tim za svaku od njih.',
+    },
+    contract: 'hourly-or-project',
+    billing: ['project', 'session'],
+    experienceYears: null,
+    bio: null,
+    languages: null,
+    // From his LinkedIn profile (400 px, widened to 8:5); replace with a larger original when he sends one.
+    photo: '/images/team/david-nikolic.webp',
+    links: {
+      portfolio: 'https://www.davidnikolic.rs/',
+      linkedin: 'https://www.linkedin.com/in/david-nikoli%C4%87-25016b286/',
+      instagram: 'https://www.instagram.com/davidnikolic_fotograf/',
+      facebook: 'https://www.facebook.com/david.nikolic.547727',
+    },
+  },
+  {
     ...blank,
     id: 'software-developer-1',
     services: [...engineering, 'online-payments'],
@@ -141,36 +171,6 @@ export const people: Person[] = [
     focus: { en: 'AI assistants that cite their sources, LLM tools and production web systems', sr: 'AI asistenti koji navode izvore, LLM alati i veb-sistemi u produkciji' },
     contract: 'hourly-or-project',
     billing: ['project', 'hour'],
-  },
-  {
-    id: 'art-director',
-    // Added at the owner's request, 2026-12-24: art director for design, branding and video, and the lead
-    // on photo and video shoots. Links are from the person's own site and LinkedIn profile.
-    name: 'David Nikolić',
-    // Owner, 2026-12-24: he manages design, video and photography, with a team behind him in each.
-    title: { en: 'Creative director', sr: 'Kreativni direktor' },
-    role: { en: 'Photographer and graphic designer', sr: 'Fotograf i grafički dizajner' },
-    discipline: 'photo',
-    services: ['brand-identity', 'graphic-design', 'short-form', 'long-form', 'product', 'brand-business', 'portraits', 'events-weddings'],
-    family: 'design-branding',
-    also: ['video-editing', 'photography'],
-    focus: {
-      en: 'Manages design and branding, video editing and photography. They are three separate services, each with its own team behind David.',
-      sr: 'Vodi dizajn i brending, video montažu i fotografiju. To su tri zasebne usluge, a iza Davida je tim za svaku od njih.',
-    },
-    contract: 'hourly-or-project',
-    billing: ['project', 'session'],
-    experienceYears: null,
-    bio: null,
-    languages: null,
-    // From his LinkedIn profile (400 px, widened to 8:5); replace with a larger original when he sends one.
-    photo: '/images/team/david-nikolic.webp',
-    links: {
-      portfolio: 'https://www.davidnikolic.rs/',
-      linkedin: 'https://www.linkedin.com/in/david-nikoli%C4%87-25016b286/',
-      instagram: 'https://www.instagram.com/davidnikolic_fotograf/',
-      facebook: 'https://www.facebook.com/david.nikolic.547727',
-    },
   },
 ];
 
