@@ -14,7 +14,7 @@ export type Contract = 'hourly' | 'project' | 'hourly-or-project';
 export type Billing = 'hour' | 'project' | 'product' | 'session';
 
 /** A person's own pages, in the order they are shown. A plain address is the same in both languages. */
-export const linkKinds = ['portfolio', 'blog', 'cv', 'github', 'linkedin', 'behance', 'instagram', 'youtube'] as const;
+export const linkKinds = ['portfolio', 'blog', 'cv', 'github', 'linkedin', 'behance', 'instagram', 'facebook', 'youtube'] as const;
 export type PersonLinks = Partial<Record<(typeof linkKinds)[number], string | Loc>>;
 
 export interface Person {
@@ -140,10 +140,53 @@ export const people: Person[] = [
     contract: 'hourly-or-project',
     billing: ['project', 'hour'],
   },
+  {
+    id: 'art-director',
+    // Added at the owner's request, 2026-12-24: art director for design, branding and video, and the lead
+    // on photo and video shoots. Links are from the person's own site and LinkedIn profile.
+    name: 'David Nikolić',
+    role: { en: 'Art director for design, video and photography', sr: 'Art direktor za dizajn, video i fotografiju' },
+    discipline: 'photo',
+    services: ['brand-identity', 'graphic-design', 'short-form', 'long-form', 'product', 'brand-business', 'portraits', 'events-weddings'],
+    family: 'design-branding',
+    also: ['video-editing', 'photography'],
+    focus: {
+      en: 'Leads design, branding, video editing and photography. Organises the teams, the shoots and the work.',
+      sr: 'Vodi dizajn, brending, video montažu i fotografiju. Organizuje timove, snimanja i posao.',
+    },
+    contract: 'hourly-or-project',
+    billing: ['project', 'session'],
+    experienceYears: null,
+    bio: null,
+    languages: null,
+    // From his LinkedIn profile (400 px, widened to 8:5); replace with a larger original when he sends one.
+    photo: '/images/team/david-nikolic.webp',
+    links: {
+      portfolio: 'https://www.davidnikolic.rs/',
+      linkedin: 'https://www.linkedin.com/in/david-nikoli%C4%87-25016b286/',
+      instagram: 'https://www.instagram.com/davidnikolic_fotograf/',
+      facebook: 'https://www.facebook.com/david.nikolic.547727',
+    },
+  },
 ];
 
 /** Everyone who works in an area: their main area, or one they also cover. */
 export const teamFor = (family: string) => people.filter((p) => p.family === family || p.also?.includes(family));
+
+/** Every area a person works in, their main one first. */
+export const areasOf = (person: Person) => [person.family, ...(person.also ?? [])];
+
+/** The last part of a person's own page address, from their name: "Boris Nikolić" gives "boris-nikolic". */
+export function personSlug(person: Person) {
+  if (!person.name) return null;
+  const plain = person.name.replace(/đ/g, 'dj').replace(/Đ/g, 'Dj').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return plain.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+/** The path of a person's own page (for href), or null while they have no name. */
+export function profilePath(person: Person) {
+  const slug = personSlug(person);
+  return slug ? `team/${slug}` : null;
+}
 
 /** The id of a person's card on the team page. */
 export function teamAnchor(person: Person) {

@@ -1,0 +1,190 @@
+---
+/**
+ * One person's own page, opened from their card: who they are, where they work,
+ * every service they do with its description, demos to try, and their own links.
+ * It shows only what data/people.ts holds; a fact that is missing is left out.
+ */
+import Base from '../../../layouts/Base.astro';
+import Plate from '../../../components/Plate.astro';
+import WorkArt from '../../../components/WorkArt.astro';
+import PersonCard from '../../../components/PersonCard.astro';
+import ExperienceList from '../../../components/ExperienceList.astro';
+import CallBlock from '../../../components/CallBlock.astro';
+import { href, langs, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { families } from '../../../data/services';
+import { work } from '../../../data/work';
+import { areasOf, linkKinds, people, personSlug, shortNames } from '../../../data/people';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => people.filter((p) => p.name).map((p) => ({ params: { lang, person: personSlug(p)! } })));
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const person = people.find((p) => personSlug(p) === Astro.params.person)!;
+const name = person.name!;
+const areas = areasOf(person).map((slug) => families.find((f) => f.slug === slug)!);
+// The person's services, grouped by area and in the order of people.ts.
+const byArea = areas
+  .map((f) => ({ family: f, services: person.services.flatMap((slug) => f.services.filter((s) => s.slug === slug)) }))
+  .filter((a) => a.services.length > 0);
+const tabs = (person.systems ?? []).flatMap((id) => families.find((f) => f.slug === person.family)?.groups?.filter((g) => g.id === id) ?? []);
+const links = linkKinds.flatMap((kind) => {
+  const value = person.links?.[kind];
+  return value ? [{ label: t.team.links[kind], url: typeof value === 'string' ? value : value[lang] }] : [];
+});
+const demos = work.filter((w) => person.services.includes(w.service)).slice(0, 6);
+const others = people.filter((p) => p !== person && p.name);
+const years = person.experienceYears !== null ? `${person.experienceYears}${person.experiencePlus ? '+' : ''} ${t.team.years}` : null;
+const facts = [
+  { label: t.team.areas, links: areas.map((f) => ({ label: f.name[lang], url: href(lang, `services/${f.slug}`) })) },
+  tabs.length > 0 && { label: t.team.focus, text: tabs.map((g) => g.name[lang]).join(', ') },
+  years && { label: t.team.experience, text: years },
+  person.languages && { label: t.team.languages, text: person.languages.map((l) => t.team.langNames[l as Lang] ?? l).join(', ') },
+  { label: t.team.engagement, text: t.team.contract[person.contract] },
+  { label: t.team.billedLabel, text: person.billing.map((b) => t.team.billing[b]).join(', ') },
+].filter(Boolean) as { label: string; text?: string; links?: { label: string; url: string }[] }[];
+---
+
+<Base lang={lang} title={name} description={`${person.role[lang]}. ${person.focus[lang]}`}>
+  <div class="wrap page-head profile-head">
+    <div class="profile-text">
+      <ol class="crumbs">
+        <li><a href={href(lang, 'team')}>{t.team.title}</a></li>
+        <li aria-current="page">{name}</li>
+      </ol>
+      <h1 class="h1-page">{name}</h1>
+      <p class="profile-role">
+        {person.founder && <span class="person-badge">{t.team.founder}</span>}
+        {person.role[lang]}
+      </p>
+      <p class="lede">{person.focus[lang]}</p>
+      <p class="work-head-actions">
+        <a class="btn btn-primary" href="#call">{t.nav.book}</a>
+        {links[0] && <a class="btn btn-ghost" href={links[0].url} rel="noopener">{links[0].label}</a>}
+      </p>
+      {
+        links.length > 1 && (
+          <ul class="profile-links" aria-label={`${t.team.linksLabel}: ${name}`}>
+            {links.slice(1).map((l) => (
+              <li><a class="link" href={l.url} rel="noopener">{l.label}</a></li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+    <div class="profile-pic person-pic" style={`view-transition-name: person-${personSlug(person)}`}>
+      {
+        person.photo ? (
+          <img src={person.photo} alt={name} width="800" height="500" decoding="async" />
+        ) : (
+          <Plate kind={person.plate ?? person.discipline} />
+        )
+      }
+    </div>
+  </div>
+
+  <section class="work-sec">
+    <div class="wrap">
+      <dl class="profile-facts">
+        {facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>
+              {f.links ? <span class="profile-fact-links">{f.links.map((l) => <a class="link" href={l.url}>{l.label}</a>)}</span> : f.text}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  {
+    person.bio && (
+      <section class="work-sec">
+        <div class="wrap">
+          <h2>{t.team.about}</h2>
+          <p class="profile-bio">{person.bio[lang]}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="work-sec">
+    <div class="wrap">
+      <h2>{t.team.worksOn}</h2>
+      {byArea.map((a) => (
+        <div class="profile-area">
+          {byArea.length > 1 && <h3>{a.family.name[lang]}</h3>}
+          <ul class="profile-services">
+            {a.services.map((s) => (
+              <li>
+                <a class="svc-card" href={href(lang, `services/${a.family.slug}/${s.slug}`)}>
+                  <h4>{(shortNames[s.slug] ?? s.name)[lang]}</h4>
+                  <p>{s.summary[lang]}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {
+    person.work && person.work.length > 0 && (
+      <section class="work-sec">
+        <div class="wrap">
+          <h2>{t.team.experience}</h2>
+          <ExperienceList lang={lang} ids={person.work} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    demos.length > 0 && (
+      <section class="work-sec">
+        <div class="wrap">
+          <div class="head">
+            <div class="head-text">
+              <h2>{t.team.tryH}</h2>
+              <p class="muted">{t.team.tryP}</p>
+            </div>
+            <a class="link" href={href(lang, 'work')}>{t.work.back}</a>
+          </div>
+          <div class="work-grid work-grid-3">
+            {demos.map((w) => (
+              <a class="work-item" href={href(lang, `work/${w.slug}`)}>
+                <WorkArt slug={w.slug} kind={w.discipline} />
+                <h3>{w.title[lang]}</h3>
+                <p>{w.tagline[lang]}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    others.length > 0 && (
+      <section class="work-sec">
+        <div class="wrap">
+          <div class="head">
+            <div class="head-text">
+              <h2>{t.team.others}</h2>
+            </div>
+            <a class="link" href={href(lang, 'team')}>{t.team.back}</a>
+          </div>
+          <div class="profiles">
+            {others.map((p) => <PersonCard person={p} lang={lang} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <div id="call" class="work-anchor"></div>
+  <CallBlock lang={lang} family={person.family} />
+</Base>
