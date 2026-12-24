@@ -1,9 +1,7 @@
 # Configuration of the key scan (gitleaks), used by .github/workflows/ci.yml
 # and .github/workflows/scan.yml. It extends gitleaks's default rules and adds
-# no exceptions of its own: the tests use made-up tokens short enough not to
-# match, and a real key anywhere in the history fails the scan. A value that is
-# public by design is passed by its fingerprint in .gitleaksignore, with the
-# reason next to it.
+# no exceptions: the tests use made-up tokens short enough not to match, and a
+# real key anywhere in the history fails the scan.
 
 title = "studio-website"
 
