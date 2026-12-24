@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Team page: everyone is in one list, with the founder first and the creative director right after. The areas follow below as two cards, each with its people and links to its services.
 - Businesses first: "Who it is for" on IT consulting, Web and mobile apps, Website care, Long-form video and Portraits lists businesses before individuals, and so do the summaries that name both. In every area the services a business can order come before the ones that are only for individuals. David Nikolić is listed right after the founder.
 - Service pages: the page of one service opens with an illustration and buttons to booking and to its demo. "Who it is for" is a set of cards, "What you get" and "Not included" sit side by side, the steps of the job are shown where the service has them, packages are cards instead of a table, and the price box names the people who work on it, with links to their profiles. Related work and the neighbouring services are full-width rows of cards; the long list of every other service in the area is gone.
 - Team: David Nikolić carries a "Creative director" badge on his picture, like the founder's. The texts on the team page and on the design, video and photography pages now say that these are three separate services, each with its own team, and that the director manages all three.
