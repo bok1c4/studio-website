@@ -2779,6 +2779,43 @@ input:checked + .slot {
 .tiers tbody .num {
   font-weight: 600;
 }
+.price-how ul {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 46rem;
+  margin: 0.9rem 0 2rem;
+  padding-left: 1.1rem;
+}
+.price-list {
+  margin-bottom: 2rem;
+}
+.price-list caption {
+  text-align: left;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding-bottom: 0.25rem;
+}
+.price-list tbody th a {
+  color: inherit;
+}
+.price-list .price-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.price-list .price-tier th,
+.price-list .price-tier td {
+  padding-block: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+  border-bottom-style: dashed;
+}
+.price-list .price-tier th {
+  padding-left: 1.5rem;
+}
 @media (max-width: 34rem) {
   .tiers thead {
     display: none;
