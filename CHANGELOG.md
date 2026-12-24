@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Footer: shows Kibnet, Serbia, and the registration number and PIB of the business on every page. The contact page no longer has an empty address row. Email and phone are still empty.
 - Legal: the privacy and cookies texts no longer name PayPal as a way to pay us, in line with the decision to take bank transfers and crypto only.
 - Team: the photos of David Nikolić and Nikola Kostić are now 1200x750, enlarged from their 400 px originals, so they stay sharp on the profile pages and on phone screens.
 - Prices: the note under prices and the assistant's pricing answer now say that Kibnet is not registered for VAT, so no VAT is added (owner, 24 Dec 2026), instead of "net amounts".

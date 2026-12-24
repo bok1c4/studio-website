@@ -198,8 +198,8 @@ const assistantData = {
           /* Company details, shown once the owner fills them in (src/data/site.ts). */
           (site.address || site.registrationNumber || site.taxId) && (
             <ul class="footer-company">
-              {site.legalEntity && <li>{site.legalEntity}</li>}
-              {site.address && <li>{site.address}</li>}
+              <li>{site.legalEntity ?? site.name}</li>
+              <li>{site.address ?? site.country[lang]}</li>
               {site.registrationNumber && <li>{t.footer.regNo}: {site.registrationNumber}</li>}
               {site.taxId && <li>{t.footer.taxId}: {site.taxId}</li>}
             </ul>

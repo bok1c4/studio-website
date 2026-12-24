@@ -123,8 +123,8 @@ const nav = [
           <dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="tag tag-draft">{tbc}</span>}</dd>
           <dt>{t.contact.phone}</dt>
           <dd>{site.phone ?? <span class="tag tag-draft">{tbc}</span>}</dd>
-          <dt>{t.contact.address}</dt>
-          <dd>{site.address ?? <span class="tag tag-draft">{tbc}</span>}</dd>
+          {site.address && <dt>{t.contact.address}</dt>}
+          {site.address && <dd>{site.address}</dd>}
           <dt>{t.contact.location}</dt>
           <dd>{site.country[lang]}</dd>
         </dl>
