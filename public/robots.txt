@@ -1,3 +1,0 @@
-# Draft build: keep out of search engines until launch.
-User-agent: *
-Disallow: /

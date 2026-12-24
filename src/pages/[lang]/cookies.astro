@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { langPaths, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
+import { site } from '../../data/site';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -11,6 +12,41 @@ const t = ui[lang];
 <Base lang={lang} title={t.footer.cookies}>
   <div class="wrap page-head">
     <h1 class="h1-page">{t.footer.cookies}</h1>
-    <p class="notice" style="margin-top:1.5rem;max-width:40rem">{t.legal.pending}</p>
+    {site.draft && <p class="notice legal-note">{t.legal.draft}</p>}
+  </div>
+  <div class="wrap">
+    <div class="legal">
+    <section class="stack">
+      {t.legal.cookiesIntro.map((p) => <p>{p}</p>)}
+    </section>
+    <section class="stack" aria-labelledby="cookies-storage-h">
+      <h2 id="cookies-storage-h">{t.legal.storageH}</h2>
+      <table class="tiers legal-table">
+        <thead>
+          <tr>
+            <th scope="col">{t.legal.storageCols.name}</th>
+            <th scope="col">{t.legal.storageCols.purpose}</th>
+            <th scope="col">{t.legal.storageCols.kept}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            t.legal.storage.map((row) => (
+              <tr>
+                <th scope="row"><code>{row.name}</code></th>
+                <td>{row.purpose}</td>
+                <td>{row.kept}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p>{t.legal.clearing}</p>
+    </section>
+    <section class="stack" aria-labelledby="cookies-others-h">
+      <h2 id="cookies-others-h">{t.legal.othersH}</h2>
+      <p>{t.legal.others}</p>
+    </section>
+    </div>
   </div>
 </Base>
