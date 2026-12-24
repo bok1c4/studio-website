@@ -1,0 +1,332 @@
+// How the site assistant chooses an answer, as pure functions. The browser
+// (src/scripts/site.ts) draws what `decide` returns, and
+// scripts/test-assistant.mjs runs typical questions through it.
+// No AI model: the answer is always an entry of the knowledge base
+// (/<lang>/knowledge.json), a short fixed reply, or "I do not know".
+
+const CYRILLIC = {
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ђ: 'dj', е: 'e', ж: 'z', з: 'z', и: 'i', ј: 'j', к: 'k', л: 'l', љ: 'lj', м: 'm',
+  н: 'n', њ: 'nj', о: 'o', п: 'p', р: 'r', с: 's', т: 't', ћ: 'c', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'c', џ: 'dz', ш: 's',
+};
+
+/** Lower case, Serbian Cyrillic as Latin, no diacritics: "Колико кошта" and "Koliko košta" become the same text. */
+export const norm = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[\u0430-\u045f]/g, (c) => CYRILLIC[c] ?? c)
+    .replace(/đ/g, 'dj')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+const STOP = new Set(
+  'the and for are you your can how what with does have our from that this about want need would will into a an to of in on is do i we my me it be or at by as sta sto kako koji koja koje moze mozete imate nas vas vam nam ali ili kao the li se da je za na od do ne to mi vi ja sa su bi ce smo ste biti treba hocu zelim zelimo tell reci recite kazi kazite please molim bih'.split(
+    ' ',
+  ),
+);
+export const tokenize = (text) =>
+  norm(text)
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 2 && !STOP.has(w));
+
+const same = (a, b) => a === b || (a.length >= 4 && b.length >= 4 && a.slice(0, 5) === b.slice(0, 5));
+
+/**
+ * How well one entry fits the words of a question. Used where a described
+ * project is matched to a service (the guided description).
+ */
+export function score(entry, tokens) {
+  const fields = [
+    [tokenize(entry.words), 3],
+    [tokenize(entry.q), 2],
+    [tokenize(entry.a), 1],
+  ];
+  let total = 0;
+  for (const tok of tokens) {
+    let best = 0;
+    for (const [words, weight] of fields) if (weight > best && words.some((w) => same(tok, w))) best = weight;
+    // An exact word beats a shared prefix ("grafana" over "graf...").
+    if (best && fields.some(([words]) => words.includes(tok))) best += 0.5;
+    total += best;
+  }
+  return total;
+}
+
+/** The project a question names: "Scout", "scouta", "cross shop". */
+export const names = (entry, question) =>
+  Boolean(entry.repository) && new RegExp(`\\b${entry.q.toLowerCase().split('-').join('[\\s-]?')}`).test(norm(question));
+
+/* ------------------------------------------------------------ word matching */
+
+const ENDING = /^(a|u|e|i|o|om|em|ov|ovi|ova|ove|ima|ama|s|es|ing|er|ed)$/;
+
+/** One letter typed wrong, missing, extra, or two swapped. */
+function near(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length === b.length)
+    return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  return short.slice(i) === long.slice(i + 1);
+}
+
+/** 1 the same word, 0.9 the same stem ("sajt", "sajtovi"), 0.8 a typo ("aplikcija"), 0.6 the same start, 0 different words. */
+function match(a, b) {
+  if (a === b) return 1;
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  // "app" and "apps", "pdv" and "pdva": a short word with one ending added.
+  if (short.length === 3) return long.length === 4 && long.startsWith(short) && /[sau]$/.test(long) ? 0.9 : 0;
+  if (short.length < 4) return 0;
+  // The same stem with different endings: "aplikacija" and "aplikacije", but not "restoran" and "restoration".
+  let shared = 0;
+  while (shared < short.length && a[shared] === b[shared]) shared++;
+  if (shared >= 5 && long.length - shared <= 3) return 0.9;
+  // Only the start is the same ("zakazati" and "zakazivanje", but also "restoran" and "restoration"): a weak sign.
+  if (shared >= 5) return 0.6;
+  // A four-letter word with a case or plural ending: "sajt" and "sajtovi", but not "logo" and "logovi" (logs).
+  if (shared === short.length && ENDING.test(long.slice(shared))) return 0.9;
+  if (a.length >= 5 && b.length >= 5 && near(a, b)) return 0.8;
+  return 0;
+}
+
+const fieldsOf = new WeakMap();
+function fields(entry) {
+  let f = fieldsOf.get(entry);
+  if (!f) {
+    f = { words: [...new Set(tokenize(entry.words))], q: [...new Set(tokenize(entry.q))], a: [...new Set(tokenize(entry.a))] };
+    fieldsOf.set(entry, f);
+  }
+  return f;
+}
+const best = (tok, words) => words.reduce((m, w) => Math.max(m, match(tok, w)), 0);
+
+/**
+ * A word that many entries share ("radite", "sajt") says little about which
+ * one is meant; a word only one entry has says a lot. From 0.35 to 1.
+ */
+function rarity(kb, tok) {
+  let df = 0;
+  for (const entry of kb) {
+    const f = fields(entry);
+    if (best(tok, f.words) || best(tok, f.q) || best(tok, f.a)) df++;
+  }
+  if (!df) return 0;
+  const n = kb.length + 1;
+  return Math.min(1, Math.max(0.35, (Math.log(n / (df + 1)) / Math.log(n)) * 1.4));
+}
+
+/** `raw` counts every word alike; `weighted` counts rare words for more; `key` is how telling the best matched word is, `hits` how many words matched the entry's name or search words. */
+function rate(entry, tokens, weights) {
+  const f = fields(entry);
+  let raw = 0;
+  let weighted = 0;
+  let inTitle = 0;
+  let key = 0;
+  let hits = 0;
+  tokens.forEach((tok, i) => {
+    const w = best(tok, f.words);
+    const q = best(tok, f.q);
+    const a = best(tok, f.a);
+    let s = Math.max(3 * w, 3 * q, a);
+    if (!s) return;
+    if (w || q) {
+      key = Math.max(key, weights[i]);
+      hits++;
+    }
+    if (w === 1 || q === 1 || a === 1) s += 0.5;
+    // The word is in the entry's own name, not only in its search words.
+    if (q && w) s += 1;
+    if (q) inTitle++;
+    raw += s;
+    weighted += s * weights[i];
+  });
+  // Between two services that fit, the one whose name is mostly the question wins.
+  const title = f.q.length ? (0.5 * Math.min(inTitle, f.q.length)) / f.q.length : 0;
+  return { raw: raw + (raw ? title : 0), weighted: weighted + (weighted ? title : 0), key, hits };
+}
+
+/* -------------------------------------------------------------- small talk */
+
+const SMALL = [
+  ['thanks', /\b(hvala( vam| ti)?( puno| lepo| mnogo| najlepse)?|zahvaljujem( se)?|fala|thanks( a lot| so much)?|thank you( very much| so much)?|thx|tnx|ty|cheers)\b/g],
+  ['bye', /\b(dovidjenja|do vidjenja|zbogom|prijatno|vidimo se|cujemo se|laku noc|bye( bye)?|goodbye|good bye|see you( later| soon)?|good night|take care)\b/g],
+  ['howareyou', /\b(kako si|kako ste|sta ima|sta radis|sta se radi|how are you( doing)?|how is it going|hows it going|how s it going|whats up|what s up|sup)\b/g],
+  ['hello', /\b(zdravo|pozdrav(i|ljam)?|poz|cao|caos|ciao|hej|hey|hi|hello|helo|hallo|halo|alo|ej|yo|dobar dan|dobro jutro|dobro vece|dobar vece|good (morning|afternoon|evening|day)|greetings|ima li koga|is (anyone|anybody) (there|here)|anyone (there|here))\b/g],
+  ['ok', /\b(ok|okej|okay|vazi|u redu|super|odlicno|sjajno|top|razumem|jasno|great|perfect|cool|nice|got it|understood|all good|to je sve|that is all|thats all|nista vise|nothing else)\b/g],
+];
+// Words that may stand beside a greeting without making it a question.
+const FILLER = /\b(svima|tamo|ljudi|ekipa|ekipo|tim|time|there|everyone|all|team|guys|kibnet|asistent|assistant|bot|vam|ti|puno|lepo|very|much|so|pa|e|a|i)\b/g;
+
+/** "Zdravo", "Hvala puno", "ok": a message with nothing in it to look up. The rest of a longer message is returned for the search. */
+function smallTalk(question) {
+  let text = norm(question).replace(/[^a-z0-9]+/g, ' ').trim();
+  // Nothing to read ("?", an emoji), or someone trying whether it works.
+  if (!text || /^(test|testing|testiram|proba|probam|tes|1 2 3|123)$/.test(text)) return { id: 'hello', rest: '' };
+  if (/^(da|ne|yes|no|yep|yeah|nope|jok|aha|mhm|nista|nothing)$/.test(text)) return { id: 'ok', rest: '' };
+  let id = null;
+  for (const [name, re] of SMALL) {
+    const before = text;
+    text = text.replace(re, ' ');
+    if (text !== before && !id) id = name;
+  }
+  if (!id) return { id: null, rest: question };
+  const left = text.replace(FILLER, ' ').trim();
+  // The rest goes on as the question: "Zdravo, koliko košta sajt?" is about the price of a website.
+  return tokenize(left).length ? { id: null, rest: text.trim() } : { id, rest: '' };
+}
+
+/* ----------------------------------------------------------------- intents */
+
+// "Ko si ti?", "Are you a bot?": about the assistant. "Ko ste vi?" and "Who are you?" are about the studio.
+const SELF =
+  /\b(ko si( ti)?|sta si( ti)?|jesi li (ti )?(bot|robot|covek|osoba|ai|stvaran|ziv)|da li si (ti )?(bot|robot|covek|osoba|ai|stvaran|ziv)|s kim (pricam|razgovaram|se dopisujem)|pricam li sa|da li pricam sa|what are you|are you (a |an )?(bot|robot|human|person|real|ai|machine)|is this (a |an )?(bot|ai|robot|human|person)|am i (talking|speaking|chatting) (to|with)|(da li )?koristi(s|te) (li )?(ai|vestack\w* inteligencij\w*|chatgpt|gpt|claude)|do you use (ai|artificial intelligence|chatgpt|gpt|claude)|(are you|is this|jesi li|da li si) (ti )?(chatgpt|gpt|claude|gemini))\b/;
+// "What do you do?": the list of areas.
+const OFFER =
+  /^(a |i |pa |and |so )?(sta (sve )?(radite|nudite|pravite|mozete|znate|umete)|cime se bavite|koje usluge (nudite|imate|radite)|sta (su|je) (vase|vasa) (usluge|ponuda)|usluge|ponuda|what (do|can) you (do|offer|make|build)|what (services|kind of services) do you (offer|have|provide)|what are your services|services|your services)( sve)?$/;
+// "Can I talk to a person?"
+const HUMAN =
+  /\b(ziv(i|a|og|om)? (osob|covek|agent|operater)|prav(i|a|og|om) (osob|covek)|operater|talk to (a |an )?(person|human|someone|agent)|speak (to|with) (a |an )?(person|human|someone|agent)|real person|human agent|razgovor sa (osobom|covekom|nekim)|da pricam sa (nekim|osobom|covekom)|da razgovaram sa (nekim|osobom|covekom)|pozovite me|call me)\b/;
+const PERSON = /(person|human|someone|osob|covek|coveku)/;
+// "Who is on the team?", "How many of you are there?"
+const TEAM =
+  /^(tim|team|vas tim|your team|the team|ljudi|people)$|\b(ko je u (vasem )?timu|ko cini tim|ko su clanovi|clanovi tima|koliko vas (ima|je)|koliko (ljudi|clanova)|ko (sve )?radi (kod vas|u studiju|u kibnetu)|who is (on|in) (the|your) team|who are the (people|team)|team members|how many (of you|people)|how big is (the|your) team|who works (there|here|at kibnet))\b/;
+// "What do you not do?": the stop words would drop the "not".
+const NOT_OFFERED =
+  /\b(sta ne (radite|nudite|pravite)|sta nije u ponudi|what (do you not|don t you|dont you) (do|offer|make)|what is not (offered|included)|what you (don t|dont|do not) do)\b/;
+// "How do I pay you?": about paying the studio, not about payments in the client's own shop.
+const PAY_US =
+  /\b(kako (se |vam |da |mogu da )*(placa|placam|platim|placamo|platimo)|nacin(i)? placanja|kako (ide|izgleda) (placanje|naplata)|(da li )?primate (li )?(kripto\w*|bitcoin|kartic\w*|paypal|gotovin\w*)|how (do|can|would|should) (i|we) pay( you)?|how to pay|payment (methods?|options?|terms)|do you (accept|take) (crypto\w*|bitcoin|cards?|paypal|cash|card payments?|bank transfers?))\b/;
+// Working hours and weekends: answered only once the studio has said them (an entry with the id "hours").
+const HOURS =
+  /\b(radno vreme|radnog vremena|radnim danima|vikend\w*|praznik\w*|working hours|opening hours|business hours|office hours|weekends?|holidays?|what time (are|do) you|do kad radite|od kad radite|kada radite|kad radite|when are you (open|available))\b/;
+// "What is your email?"
+const CONTACT =
+  /^(kontakt|contact|kontakt podaci|contact details|e ?mail|imejl|mejl|broj telefona|phone number)$|\b(vas|vasa|vase|vasu|your|koji je|koja je|what is|what s|imate li|do you have|dajte mi|daj mi|give me|posaljite mi|send me)\b.{0,24}\b(e ?mail\w*|imejl\w*|mejl\w*|telefon\w*|phone|broj\w*|number|kontakt\w*|contact\w*|adres\w*|address|whatsapp|viber)\b/;
+// "I need X", "Do you make X?": the person is asking for a service.
+const NEED =
+  /\b(treba(ju)? (mi|nam)|potreb(an|na|no|ni|ne) (mi|nam|je|su)|hoc(u|emo)|zelim|zelimo|zeleo bih|zelela bih|trazim|trazimo|zanima (me|nas)|interesuje (me|nas)|napravite|izrad[aiue]|i need|we need|i want|we want|looking for|i would like|we would like|i d like|can you (build|make|create|do|design|set up)|could you (build|make|create|do|design|set up)|do you (build|make|do|offer|design|shoot|edit)|da li (pravite|radite|nudite|snimate|montirate|dizajnirate)|radite li|pravite li|nudite li|mozete li (da )?(mi |nam )?(napravit|uradit|izradit|podesit|dizajnirat|snimit))/;
+const PRICE = /^(price|prices|pricing|cost|costs|much|cen[aeiu]?|cenu|cenama|kosta|kostaju|koliko|kolko|kosti|cenovnik)$/;
+const HOW_LONG = /\b(traje|traju|trajanje|dugo|long|duration)\b/;
+
+const ANSWER = 3;
+// A service fits a request when one of its words does, a stem included ("logoa", "logo").
+const FIT = 2.7;
+const SUGGEST = 1.4;
+
+/** The entry whose own question is the same as the one asked, small words included ("Šta ne radite?"). */
+function titled(kb, text) {
+  const asked = [...new Set(text.split(' ').filter(Boolean))];
+  if (asked.length < 2) return null;
+  let top = null;
+  let topScore = 0;
+  for (const entry of kb) {
+    const title = [...new Set(norm(entry.q).split(/[^a-z0-9]+/).filter(Boolean))];
+    if (title.length < 2) continue;
+    const shared = asked.filter((w) => title.some((t) => match(w, t) >= 0.9)).length;
+    const score = shared / (asked.length + title.length - shared);
+    if (score > topScore) [top, topScore] = [entry, score];
+  }
+  return topScore >= 0.75 ? top : null;
+}
+
+/**
+ * What the assistant does with one message. It never returns text of its own:
+ * only which fixed reply, which entry or which entries to offer.
+ *
+ * @returns
+ *   { kind: 'small', id }            a greeting, thanks, goodbye, "how are you", "ok"
+ *   { kind: 'offer' } | { kind: 'human' }
+ *   { kind: 'entry', entry, related }
+ *   { kind: 'project', entry }       a public project: quote its documentation
+ *   { kind: 'unsure', entries, docs } not sure: offer the closest entries; `docs` says
+ *                                     whether the public documentation is worth a search first
+ */
+export function decide(kb, question) {
+  const small = smallTalk(question);
+  if (small.id) return { kind: 'small', id: small.id };
+  const asked = small.rest;
+  const text = norm(asked).replace(/[^a-z0-9]+/g, ' ').trim();
+  const find = (id) => kb.find((e) => e.id === id);
+
+  const named = kb.find((e) => names(e, question));
+  if (named) return { kind: 'project', entry: named };
+
+  if (SELF.test(text)) {
+    const self = find('this-assistant');
+    if (self) return { kind: 'entry', entry: self, related: [] };
+  }
+  if (OFFER.test(text)) return { kind: 'offer' };
+  if (HUMAN.test(text)) return { kind: 'human' };
+  for (const [re, id] of [[NOT_OFFERED, 'not-offered'], [TEAM, 'team'], [PAY_US, 'paying-us'], [CONTACT, 'contact']]) {
+    const entry = re.test(text) && find(id);
+    if (entry) return { kind: 'entry', entry, related: [] };
+  }
+  if (HOURS.test(text)) {
+    const hours = find('hours');
+    return hours ? { kind: 'entry', entry: hours, related: [] } : { kind: 'unsure', entries: [], docs: false };
+  }
+  // The question is, word for word, one the knowledge base already has.
+  const exact = titled(kb, text);
+  if (exact) return exact.repository ? { kind: 'project', entry: exact } : { kind: 'entry', entry: exact, related: [] };
+
+  const tokens = tokenize(asked);
+  const pick = (list, words) => {
+    const weights = words.map((tok) => rarity(kb, tok));
+    return list
+      .map((entry) => ({ entry, ...rate(entry, words, weights) }))
+      .filter((r) => r.raw > 0)
+      .sort((a, b) => b.weighted - a.weighted || b.raw - a.raw);
+  };
+  const services = kb.filter((e) => e.kind === 'service');
+
+  // "How much is X?" — answer with service X and its price, not the general pricing note.
+  const subject = tokens.filter((tok) => !PRICE.test(tok));
+  if (!HOW_LONG.test(text) && subject.length < tokens.length && subject.length) {
+    const [top] = pick(services, subject).sort((a, b) => b.raw - a.raw || b.weighted - a.weighted);
+    if (top && top.raw >= FIT) return { kind: 'entry', entry: top.entry, related: [] };
+  }
+
+  // "Radite li Odoo?": the words of the request itself ("radite li", "do you make") are not what is asked for.
+  const needs = NEED.test(text);
+  const wanted = needs ? tokenize(text.replace(new RegExp(NEED.source, 'g'), ' ')) : [];
+  const words = wanted.length ? wanted : tokens;
+  const ranked = pick(kb, words);
+  const sure = ranked.filter((r) => r.weighted >= ANSWER);
+  const related = (top, rest) =>
+    rest
+      .filter((r) => r.weighted >= top.weighted * 0.6 && r.entry.url && r.entry.url !== top.entry.url)
+      .slice(0, 3)
+      .map((r) => r.entry);
+
+  // "I need a website for a restaurant": the service, before a general answer that also says "website".
+  if (needs) {
+    const fit = wanted.length ? pick(services, wanted).filter((r) => r.raw >= FIT) : [];
+    const top = fit[0];
+    if (top && (!sure.length || top.weighted >= sure[0].weighted * 0.8))
+      return { kind: 'entry', entry: top.entry, related: related(top, fit.slice(1)) };
+  }
+
+  const offer = (list) => {
+    const seen = new Set();
+    return list
+      .filter((r) => !r.entry.repository && !seen.has(r.entry.q) && seen.add(r.entry.q))
+      .slice(0, 3)
+      .map((r) => r.entry);
+  };
+  // One bare word that fits several entries about equally ("telefon", "sajt"): ask which is meant.
+  if (words.length === 1 && sure.length > 1 && !sure[0].entry.repository) {
+    const close = sure.filter((r) => r.weighted >= sure[0].weighted * 0.85);
+    if (close.length > 1) return { kind: 'unsure', entries: offer(close), docs: false };
+  }
+  if (sure.length) {
+    const [top, ...rest] = sure;
+    if (top.entry.repository) return { kind: 'project', entry: top.entry };
+    return { kind: 'entry', entry: top.entry, related: related(top, rest) };
+  }
+  if (PERSON.test(text)) return { kind: 'human' };
+
+  // Worth offering: it matched a telling word, or most of the question.
+  const entries = offer(ranked.filter((r) => r.weighted >= SUGGEST && (r.key >= 0.5 || r.hits * 2 > words.length)));
+  // One word that fits nothing ("test") is not a question about a project's documentation.
+  return { kind: 'unsure', entries, docs: tokens.length >= 2 };
+}

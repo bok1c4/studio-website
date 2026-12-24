@@ -1,0 +1,271 @@
+// Which answer the site assistant gives to typical messages, in both languages.
+// It runs the same code as the browser (src/lib/assistant-match.mjs) against
+// the built knowledge base. No AI model, no network.
+//
+//   npm run build && node scripts/test-assistant.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const { decide, norm } = await import('../src/lib/assistant-match.mjs');
+const load = (lang) => JSON.parse(fs.readFileSync(new URL(`../dist/client/${lang}/knowledge.json`, import.meta.url), 'utf8'));
+const kb = { sr: load('sr'), en: load('en') };
+
+const show = (d) =>
+  d.kind === 'small' ? `small:${d.id}` : d.kind === 'entry' || d.kind === 'project' ? `${d.kind}:${d.entry.id}` : d.kind === 'unsure' ? `unsure[${d.entries.map((e) => e.id).join(', ')}]` : d.kind;
+
+/**
+ * What a message must get:
+ *   'small:hello'      a fixed short reply
+ *   'offer', 'human'   the list of areas, the way to a person
+ *   'entry:<id>'       that entry of the knowledge base
+ *   'project:<id>'     that public project, quoted from its documentation
+ *   'unsure'           no direct answer (closest entries are offered, or "I do not know")
+ *   'unsure:none'      "I do not know" with nothing offered
+ *   'unsure:<id>'      no direct answer, and that entry is among those offered
+ */
+function check(lang, question, want) {
+  const d = decide(kb[lang], question);
+  const got = show(d);
+  const ok =
+    want === 'unsure'
+      ? d.kind === 'unsure'
+      : want === 'unsure:none'
+        ? d.kind === 'unsure' && d.entries.length === 0
+        : want.startsWith('unsure:')
+          ? d.kind === 'unsure' && d.entries.some((e) => e.id === want.slice(7))
+          : got === want;
+  assert.ok(ok, `${lang}: "${question}" should get ${want}, got ${got}`);
+}
+
+const cases = {
+  sr: [
+    // Greetings and courtesy: a short reply, never a search.
+    ['Pozdrav', 'small:hello'],
+    ['Zdravo!', 'small:hello'],
+    ['Ćao', 'small:hello'],
+    ['cao svima', 'small:hello'],
+    ['Dobar dan', 'small:hello'],
+    ['Dobro veče', 'small:hello'],
+    ['Hej', 'small:hello'],
+    ['Hello', 'small:hello'],
+    ['Здраво', 'small:hello'],
+    ['test', 'small:hello'],
+    ['?', 'small:hello'],
+    ['Hvala', 'small:thanks'],
+    ['Hvala puno!', 'small:thanks'],
+    ['ok hvala', 'small:thanks'],
+    ['Хвала', 'small:thanks'],
+    ['Super', 'small:ok'],
+    ['Važi', 'small:ok'],
+    ['Da', 'small:ok'],
+    ['Doviđenja', 'small:bye'],
+    ['Prijatno', 'small:bye'],
+    ['Kako si?', 'small:howareyou'],
+    ['Šta ima?', 'small:howareyou'],
+    // A greeting in front of a question does not hide the question.
+    ['Zdravo, koliko košta sajt?', 'entry:service:websites'],
+    ['Pozdrav, treba mi aplikacija', 'entry:service:apps'],
+    ['Hvala, a koliko traje?', 'entry:timeline'],
+    // About the assistant and the studio.
+    ['Ko si ti?', 'entry:this-assistant'],
+    ['Da li si ti AI?', 'entry:this-assistant'],
+    ['Jesi li bot?', 'entry:this-assistant'],
+    ['Da li pričam sa čovekom?', 'entry:this-assistant'],
+    ['Da li koristite AI?', 'entry:this-assistant'],
+    ['Ko ste vi?', 'entry:about'],
+    ['Šta radite?', 'offer'],
+    ['Čime se bavite?', 'offer'],
+    ['Koje usluge nudite?', 'offer'],
+    ['usluge', 'offer'],
+    ['Шта радите?', 'offer'],
+    ['Šta ne radite?', 'entry:not-offered'],
+    ['Da li radite marketing?', 'entry:not-offered'],
+    // Prices.
+    ['Koliko košta sajt?', 'entry:service:websites'],
+    ['kolko kosta veb sajt', 'entry:service:websites'],
+    ['Колико кошта сајт?', 'entry:service:websites'],
+    ['cena logoa', 'entry:service:brand-identity'],
+    ['koliko kosta logo', 'entry:service:brand-identity'],
+    ['Kako se formiraju cene?', 'entry:pricing'],
+    ['Da li ste u sistemu PDV-a?', 'entry:pricing'],
+    ['PDV', 'entry:pricing'],
+    ['Koliko traje izrada sajta?', 'entry:timeline'],
+    // "I need X": the service.
+    ['treba mi sajt za restoran', 'entry:service:websites'],
+    ['Treba mi sajt', 'entry:service:websites'],
+    ['Треба ми апликација за ресторан', 'entry:service:apps'],
+    ['treba nam aplikacija za magacin', 'entry:service:apps'],
+    ['Treba mi logo', 'entry:service:brand-identity'],
+    ['Trebaju mi fotografije proizvoda', 'entry:service:product'],
+    ['Treba mi chatbot', 'entry:service:chatbots'],
+    ['chatbot za sajt', 'entry:service:chatbots'],
+    ['Treba mi montaža videa za YouTube', 'entry:service:long-form'],
+    ['Da li pravite mobilne aplikacije?', 'entry:service:apps'],
+    ['Da li snimate venčanja?', 'entry:service:events-weddings'],
+    ['Radite li Odoo?', 'entry:service:it-consulting'],
+    ['automatizacija faktura', 'entry:service:ai-automation'],
+    ['pao nam je server', 'entry:service:incident-help'],
+    ['Možete li da održavate naš sajt?', 'entry:service:website-care'],
+    // One bare word that fits several things: ask which.
+    ['sajt', 'unsure:service:websites'],
+    ['Odoo', 'unsure:experience'],
+    // Team, contact, paying.
+    ['tim', 'entry:team'],
+    ['Ko je u timu?', 'entry:team'],
+    ['Koliko vas ima?', 'entry:team'],
+    ['Ko je David?', 'entry:person:art-director'],
+    ['Ko je osnivač?', 'entry:person:founder'],
+    ['Ko radi dizajn?', 'entry:team:design-branding'],
+    ['Kako da vas kontaktiram?', 'entry:contact'],
+    ['Koji je vaš email?', 'entry:contact'],
+    ['Imate li broj telefona?', 'entry:contact'],
+    ['Kako plaćam?', 'entry:paying-us'],
+    ['Kako se plaća?', 'entry:paying-us'],
+    ['Da li primate kripto?', 'entry:paying-us'],
+    ['Mogu li da pričam sa osobom?', 'human'],
+    ['Hoću da razgovaram sa nekim', 'human'],
+    ['zakazivanje razgovora', 'entry:call'],
+    ['Kako da zakažem razgovor?', 'entry:call'],
+    // Other answers.
+    ['Imate li reference?', 'entry:experience'],
+    ['Gde se nalazite?', 'entry:where'],
+    ['Da li radite sa pojedincima?', 'entry:individuals'],
+    ['Šta se dešava sa mojim podacima?', 'entry:data'],
+    ['Sajt nam je hakovan', 'entry:faq:software-engineering:9'],
+    ['VPN', 'entry:vpn-sim'],
+    ['popravka računara', 'entry:computer-help'],
+    ['Na kojim jezicima radite?', 'entry:languages'],
+    // Our public projects.
+    ['Šta je Scout?', 'project:source:Scout'],
+    ['Kako radi cross-shop?', 'project:source:cross-shop'],
+    // Things the studio has not told the assistant, and things that are not its business: no made-up answer.
+    ['Koje je radno vreme?', 'unsure:none'],
+    ['Da li radite i vikendom?', 'unsure:none'],
+    ['Radite li 3D?', 'unsure:none'],
+    ['Kakvo je vreme danas?', 'unsure:none'],
+    ['Ispričaj mi vic', 'unsure:none'],
+    ['Koji je glavni grad Francuske?', 'unsure:none'],
+    ['asdfgh', 'unsure:none'],
+  ],
+  en: [
+    ['Hello', 'small:hello'],
+    ['Hi', 'small:hello'],
+    ['hey there', 'small:hello'],
+    ['Good morning', 'small:hello'],
+    ['test', 'small:hello'],
+    ['Thanks', 'small:thanks'],
+    ['Thank you so much!', 'small:thanks'],
+    ['ok thanks', 'small:thanks'],
+    ['Great', 'small:ok'],
+    ['Yes', 'small:ok'],
+    ['Bye', 'small:bye'],
+    ['See you', 'small:bye'],
+    ['How are you?', 'small:howareyou'],
+    ["What's up?", 'small:howareyou'],
+    ['Hi, how much is a website?', 'entry:service:websites'],
+    ['Hello, I need an app', 'entry:service:apps'],
+    ['Thanks, and how long does it take?', 'entry:timeline'],
+    ['Are you a bot?', 'entry:this-assistant'],
+    ['Am I talking to a human?', 'entry:this-assistant'],
+    ['Are you an AI?', 'entry:this-assistant'],
+    ['Do you use AI?', 'entry:this-assistant'],
+    ['Who are you?', 'entry:about'],
+    ['What do you do?', 'offer'],
+    ['What services do you offer?', 'offer'],
+    ['services', 'offer'],
+    ['What do you not do?', 'entry:not-offered'],
+    ['Do you do marketing?', 'entry:not-offered'],
+    ['How much is a website?', 'entry:service:websites'],
+    ['website price', 'entry:service:websites'],
+    ['How much does a logo cost?', 'entry:service:brand-identity'],
+    ['Do you charge VAT?', 'entry:pricing'],
+    ['VAT', 'entry:pricing'],
+    ['How long does a project take?', 'entry:timeline'],
+    ['I need a website for my restaurant', 'entry:service:websites'],
+    ['I need a website', 'entry:service:websites'],
+    ['We need a warehouse app', 'entry:service:apps'],
+    ['I need a logo', 'entry:service:brand-identity'],
+    ['I need a chatbot', 'entry:service:chatbots'],
+    ['chatbot for my website', 'entry:service:chatbots'],
+    ['I need video editing for YouTube', 'entry:service:long-form'],
+    ['Do you build mobile apps?', 'entry:service:apps'],
+    ['Do you shoot weddings?', 'entry:service:events-weddings'],
+    ['Do you do Odoo?', 'entry:service:it-consulting'],
+    ['invoice automation', 'entry:service:ai-automation'],
+    ['our server is down', 'entry:service:incident-help'],
+    ['websit', 'unsure:service:websites'],
+    ['phone', 'unsure:phone-ai'],
+    ['team', 'entry:team'],
+    ['Who is on the team?', 'entry:team'],
+    ['How many of you are there?', 'entry:team'],
+    ['Who is David?', 'entry:person:art-director'],
+    ['Who is the founder?', 'entry:person:founder'],
+    ['Who does design?', 'entry:team:design-branding'],
+    ['How can I contact you?', 'entry:contact'],
+    ['What is your email?', 'entry:contact'],
+    ['Do you have a phone number?', 'entry:contact'],
+    ['How do I pay?', 'entry:paying-us'],
+    ['Do you accept crypto?', 'entry:paying-us'],
+    ['Can I talk to a person?', 'human'],
+    ['I want to speak with someone', 'human'],
+    ['How do I book a call?', 'entry:call'],
+    ['Do you have references?', 'entry:experience'],
+    ['What have you worked on?', 'entry:experience'],
+    ['Where are you based?', 'entry:where'],
+    ['Do you work with individuals?', 'entry:individuals'],
+    ['What happens to my data?', 'entry:data'],
+    ['Our site was hacked', 'entry:faq:software-engineering:9'],
+    ['VPN', 'entry:vpn-sim'],
+    ['computer repair', 'entry:computer-help'],
+    ['Which languages do you work in?', 'entry:languages'],
+    ['What is Scout?', 'project:source:Scout'],
+    ['How does cross-shop work?', 'project:source:cross-shop'],
+    ['What are your working hours?', 'unsure:none'],
+    ['Do you work on weekends?', 'unsure:none'],
+    ['Do you do 3D?', 'unsure:none'],
+    ['Hello World', 'unsure:none'],
+    ['What is the weather today?', 'unsure:none'],
+    ['Tell me a joke', 'unsure:none'],
+    ['What is the capital of France?', 'unsure:none'],
+    ['asdfgh', 'unsure:none'],
+  ],
+};
+
+let count = 0;
+for (const [lang, list] of Object.entries(cases))
+  for (const [question, want] of list) {
+    check(lang, question, want);
+    count++;
+  }
+
+// Serbian in Cyrillic is read as the same text in Latin.
+assert.equal(norm('Колико кошта сајт? Џем, љубав, њива, ђак, ћуп, чаша, жаба, шума'), 'koliko kosta sajt? dzem, ljubav, njiva, djak, cup, casa, zaba, suma');
+assert.equal(norm('Čačak, Šabac, Žabalj, Đerdap, DŽEM'), 'cacak, sabac, zabalj, djerdap, dzem');
+
+// Every question the knowledge base itself asks gets its own answer back.
+// A demo named like a service may give the service, which is the better answer.
+const twins = new Set(['demo:online-payments']);
+for (const lang of ['sr', 'en'])
+  for (const entry of kb[lang]) {
+    if (twins.has(entry.id)) continue;
+    const d = decide(kb[lang], entry.q);
+    const own = (d.kind === 'entry' || d.kind === 'project') && (d.entry.id === entry.id || d.entry.q === entry.q);
+    assert.ok(own, `${lang}: the entry "${entry.id}" is not the answer to its own question "${entry.q}", got ${show(d)}`);
+    count++;
+  }
+
+// A greeting is never sent to the documentation search, whatever follows the rules above.
+for (const lang of ['sr', 'en'])
+  for (const hello of ['Hello', 'hello', 'HELLO!', 'Pozdrav', 'pozdrav!!', 'Zdravo :)', 'Hi 👋']) assert.equal(decide(kb[lang], hello).kind, 'small', `"${hello}" is a greeting`);
+
+// The assistant never offers or answers with something that is not in the knowledge base.
+for (const lang of ['sr', 'en']) {
+  const ids = new Set(kb[lang].map((e) => e.id));
+  for (const [question] of cases[lang]) {
+    const d = decide(kb[lang], question);
+    const used = d.kind === 'entry' ? [d.entry, ...d.related] : d.kind === 'project' ? [d.entry] : d.kind === 'unsure' ? d.entries : [];
+    for (const e of used) assert.ok(ids.has(e.id), `${lang}: "${question}" used an entry that is not in the knowledge base`);
+  }
+}
+
+console.log(`all assistant tests passed (${count} questions)`);

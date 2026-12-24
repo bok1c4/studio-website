@@ -82,7 +82,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'A video call of up to an hour on Google Meet with the specialist for your project, to understand what you need and whether we are the right fit. It is free, you are not committing to anything, and you are welcome even if you just want to get to know us. The Meet link comes by email.',
       sr: 'Video razgovor do sat vremena preko Google Meet-a sa specijalistom za vaš projekat, da razumemo šta vam treba i da li smo pravi izbor. Besplatan je, ničim vas ne obavezuje, i dobrodošli ste i ako samo želite da nas upoznate. Link za Meet stiže imejlom.',
     },
-    words: 'call razgovor poziv free besplatno besplatan meeting sastanak consultation konsultacija book zakazati termin video zoom google meet traje trajanje dugo long duration sat hour upoznamo know',
+    words: 'call razgovor poziv free besplatno besplatan meeting sastanak consultation konsultacija book booking schedule zakazati zakazivanje zakazem termin video zoom google meet traje trajanje dugo long duration sat hour upoznamo know',
     link: 'book',
   },
   {
@@ -92,7 +92,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'Repeatable services have a “from” price in EUR. We are not registered for VAT, so no VAT is added. Bigger or less predictable work (apps, AI assistants, integrations) gets a quote after a call. Every price is confirmed in a written quote.',
       sr: 'Usluge koje se ponavljaju imaju cenu „od“ u evrima. Nismo u sistemu PDV-a, pa se PDV ne dodaje. Za veće ili manje predvidive poslove (aplikacije, AI asistente, integracije) šaljemo ponudu posle razgovora. Svaka cena se potvrđuje u pisanoj ponudi.',
     },
-    words: 'price cena cene pricing cost kosta koliko how much quote ponuda budget budzet eur evro vat pdv',
+    words: 'price cena cene pricing cost kosta koliko how much quote ponuda budget budzet eur evro vat pdv charge charged',
     link: 'services',
   },
   {
@@ -319,7 +319,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'At launch we do not offer marketing or ad management, and for video we edit footage you supply rather than filming it. If you need something outside our services, we say so on the call.',
       sr: 'Na početku ne nudimo marketing ni vođenje oglasa, a kod videa montiramo materijal koji pošaljete, ne snimamo. Ako vam treba nešto van naših usluga, reći ćemo vam to na razgovoru.',
     },
-    words: 'marketing ads oglasi seo social drustvene mreze filming snimanje film shoot video camera kamera dont ne radite',
+    words: 'marketing ads oglasi seo social drustvene mreze filming snimanje film shoot video camera kamera',
   },
   {
     id: 'demos',
@@ -338,8 +338,19 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'I search the studio’s own knowledge base (services, prices, team and the answers on this site) and reply only from it. No paid AI model is involved. We can build the same kind of assistant for your business, using your own information.',
       sr: 'Pretražujem bazu znanja studija (usluge, cene, tim i odgovore sa ovog sajta) i odgovaram samo iz nje. Ne koristim plaćeni AI model. Isti takav asistent možemo da napravimo i za vaš posao, od vaših informacija.',
     },
-    words: 'assistant asistent bot chatbot how kako works radi you ti ai model knowledge znanje',
+    words: 'assistant asistent bot how kako works radi you ti ai model knowledge znanje',
     link: 'services/software-engineering/chatbots',
+  },
+  {
+    // The owner's decision of 24 Dec 2026 (docs/PAYMENTS.md): bank transfer and crypto.
+    id: 'paying-us',
+    q: { en: 'How do I pay you?', sr: 'Kako se plaća?' },
+    a: {
+      en: 'We send an invoice with a payment link. You pay by bank transfer to the company account, in dinars or from abroad, or in crypto. We are not in the VAT system, so no VAT is added.',
+      sr: 'Šaljemo fakturu sa linkom za plaćanje. Plaća se uplatom na račun firme, u dinarima ili iz inostranstva, ili kriptovalutama. Nismo u sistemu PDV-a, pa se PDV ne dodaje.',
+    },
+    words: 'pay paying placam platim platiti uplata uplatiti racun transfer wire bank banka faktura invoice nacin placanja payment method methods',
+    link: 'prices',
   },
   {
     id: 'contact',
