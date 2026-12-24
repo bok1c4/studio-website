@@ -13,6 +13,7 @@ import { env } from '../../lib/env';
 import { confirmUpload, r2Config, R2_KEEP_DAYS, type Confirmed } from '../../lib/r2';
 import { families } from '../../data/services';
 import { langs } from '../../i18n';
+import { slotCheck } from '../../lib/calendar';
 
 // Receives what visitors send from the site and posts it to the studio's
 // private Discord channel:
@@ -162,7 +163,15 @@ const TOPICS = bookTopics('sr');
 const email = (e: string) => plain(oneLine(e)).replace(/@​/g, '@');
 const serviceName = (slug: string) => families.find((f) => f.slug === slug)?.name.sr;
 
-function bookingPost(b: Booking, files: Sent[], large: Large[] = []): Post {
+/** What the team reads next to the chosen time: whether the calendar had it free when the request was sent. */
+const SLOT_NOTE: Record<Awaited<ReturnType<typeof slotCheck>>, string> = {
+  off: 'Kalendar još nije povezan, termin treba potvrditi imejlom.',
+  free: 'U kalendaru je taj termin bio slobodan u trenutku slanja. Treba ga potvrditi imejlom.',
+  busy: 'PAŽNJA: u kalendaru je taj termin zauzet. Predložite drugi imejlom.',
+  unknown: 'Kalendar nije mogao da se pročita, proverite termin ručno pre potvrde.',
+};
+
+function bookingPost(b: Booking, files: Sent[], large: Large[] = [], slot: keyof typeof SLOT_NOTE = 'off'): Post {
   const service = serviceName(b.service) ?? 'nije siguran/sigurna, treba pomoć oko izbora';
   const fromAssistant = b.source === 'assistant';
   const summary = [
@@ -174,7 +183,7 @@ function bookingPost(b: Booking, files: Sent[], large: Large[] = []): Post {
     row('Usluga', plain(service)),
     row('Tema', Object.hasOwn(TOPICS, b.topic) ? plain(TOPICS[b.topic].label) : ''),
     row('Specijalista', b.service ? roleFor(ui.sr.assistant.roles, b.service).who : ''),
-    row('Željeni termin', b.slot ? `${when(b.slot)} (po beogradskom vremenu; posetilac je u zoni ${plain(oneLine(b.tz, 64)) || 'nepoznato'}). Kalendar još nije povezan, termin treba potvrditi imejlom.` : ''),
+    row('Željeni termin', b.slot ? `${when(b.slot)} (po beogradskom vremenu; posetilac je u zoni ${plain(oneLine(b.tz, 64)) || 'nepoznato'}). ${SLOT_NOTE[slot]}` : ''),
     row('Jezik razgovora', b.language === 'sr' ? 'srpski' : 'engleski'),
     row('Jezik sajta', b.page === 'sr' ? 'srpski' : 'engleski'),
     row('Opis napisan u', SOURCE[b.source]),
@@ -352,7 +361,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       console.error('brief: files could not be prepared', err instanceof Error ? err.message : '');
       return json(500, { error: 'server' });
     }
-    post = bookingPost(parsed.data, sent, large);
+    post = bookingPost(parsed.data, sent, large, parsed.data.slot ? await slotCheck(parsed.data.service, parsed.data.slot) : 'off');
   }
 
   try {

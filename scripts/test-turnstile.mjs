@@ -18,7 +18,7 @@ Object.assign(process.env, {
 });
 // Placeholders, so real values from a local .env are never picked up: an
 // invalid channel ID switches Discord off, and the model key is a fake one.
-Object.assign(process.env, { DISCORD_BOT_TOKEN: 'off', DISCORD_BRIEFS_CHANNEL_ID: 'off', OPENAI_API_KEY: 'test-not-real', DEMO_AI: 'auto' });
+Object.assign(process.env, { DISCORD_BOT_TOKEN: 'off', DISCORD_BRIEFS_CHANNEL_ID: 'off', OPENAI_API_KEY: 'test-not-real', DEMO_AI: 'auto', GOOGLE_CALENDAR_KEY_FILE: 'off' });
 
 const realFetch = globalThis.fetch;
 const checks = [];

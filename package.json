@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "lab-link": "node scripts/lab-link.mjs",
     "check": "tsc --noEmit -p .",
-    "test": "npm run build && node scripts/test-brief.mjs && node scripts/test-upload.mjs && node scripts/test-pay.mjs && node scripts/test-turnstile.mjs && node scripts/test-sources.mjs",
+    "test": "npm run build && node scripts/test-brief.mjs && node scripts/test-upload.mjs && node scripts/test-pay.mjs && node scripts/test-turnstile.mjs && node scripts/test-sources.mjs && node scripts/test-calendar.mjs",
     "pay-link": "node scripts/pay-link.mjs",
     "discord-commands": "node scripts/discord-commands.mjs",
     "clean-uploads": "node scripts/clean-uploads.mjs",

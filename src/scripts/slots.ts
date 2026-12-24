@@ -1,89 +1,34 @@
 /**
  * Time-slot picker for "Book a call".
  *
- * The calendar is not connected yet, so `getAvailability()` returns EXAMPLE
- * slots: working days at 10:00, 13:00 and 17:00 Belgrade time, shown in the
- * visitor's own time zone. When a booking provider is connected, replace
- * `getAvailability()` with a call to it and keep the rest.
- *
- * Preparation time: the first slot is two days after the day the visitor
- * opens the site (`LEAD_DAYS`), so the specialist can read what was sent and
- * come to the call with a draft.
+ * The times come from GET /api/slots/, which leaves out the hours when the
+ * consultant for that area is busy in Google Calendar (src/lib/calendar.ts).
+ * Without a connected calendar, or when the server cannot be reached, the
+ * plain grid is shown (src/lib/slot-grid.ts) and the note above the times says
+ * what they are. Times are shown in the visitor's own time zone.
  */
+import { gridDays, LEAD_DAYS, type SlotState } from '../lib/slot-grid';
+
+export { LEAD_DAYS, type SlotState };
 
 export interface Slot {
   start: Date;
 }
 
-const STUDIO_TZ = 'Europe/Belgrade';
-const HOURS = [10, 13, 17];
-const DAYS = 5;
+const STATES: SlotState[] = ['live', 'example', 'unchecked', 'full'];
 
-/**
- * Serbian public holidays on which the studio does not take calls
- * (non-working days by law; Orthodox Easter dates per year).
- * Extend every year, or let the booking provider's calendar handle it.
- */
-const HOLIDAYS = new Set([
-  '2026-12-31', // not a holiday, but no calls on New Year's Eve
-  '2027-01-01', '2027-01-02', '2027-01-07',
-  '2027-02-15', '2027-02-16',
-  '2027-04-30', '2027-05-01', '2027-05-02', '2027-05-03',
-  '2027-11-11',
-  '2028-01-01', '2028-01-02', '2028-01-07',
-]);
-
-/**
- * Calendar days between the day the visitor opens the site and the first
- * bookable day: two days for the specialist to read what was sent, review files
- * and prepare a draft for the call.
- */
-export const LEAD_DAYS = 2;
-
-/** Date in Belgrade as YYYY-MM-DD. */
-function belgradeDay(date: Date) {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: STUDIO_TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
-}
-
-/** A calendar day in Belgrade, as a UTC midnight, so stepping by days ignores the visitor's time zone. */
-type Day = Date;
-const dayKey = (d: Day) => d.toISOString().slice(0, 10);
-function isWorkingDay(day: Day) {
-  const weekday = day.getUTCDay();
-  return weekday !== 0 && weekday !== 6 && !HOLIDAYS.has(dayKey(day));
-}
-
-/** UTC instant of a wall-clock time in a given time zone. */
-function zonedTime(y: number, m: number, d: number, h: number, tz: string) {
-  const guess = Date.UTC(y, m, d, h);
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: tz,
-    hourCycle: 'h23',
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: 'numeric',
-  }).formatToParts(new Date(guess));
-  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
-  const asUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'));
-  return new Date(guess - (asUtc - guess));
-}
-
-export async function getAvailability(_family: string): Promise<{ example: boolean; days: Slot[][] }> {
-  const days: Slot[][] = [];
-  // The first day is two days from today, as it is in Belgrade wherever the
-  // visitor is; weekends and holidays are skipped from there.
-  const [y, m, d] = belgradeDay(new Date()).split('-').map(Number);
-  const cursor: Day = new Date(Date.UTC(y, m - 1, d + LEAD_DAYS));
-  const step = () => cursor.setUTCDate(cursor.getUTCDate() + 1);
-  while (days.length < DAYS) {
-    if (isWorkingDay(cursor)) {
-      days.push(HOURS.map((h) => ({ start: zonedTime(cursor.getUTCFullYear(), cursor.getUTCMonth(), cursor.getUTCDate(), h, STUDIO_TZ) })));
+export async function getAvailability(family: string): Promise<{ state: SlotState; days: Slot[][] }> {
+  try {
+    const res = await fetch(`/api/slots/?area=${encodeURIComponent(family)}`, { headers: { accept: 'application/json' } });
+    if (res.ok) {
+      const data = (await res.json()) as { state?: SlotState; days?: string[][] };
+      const days = (data.days ?? []).map((day) => day.map((iso) => ({ start: new Date(iso) })).filter((slot) => !Number.isNaN(slot.start.getTime()))).filter((day) => day.length > 0);
+      if (days.length > 0 && data.state && STATES.includes(data.state)) return { state: data.state, days };
     }
-    step();
+  } catch {
+    // Offline or the server is down: fall through to the plain grid.
   }
-  return { example: true, days };
+  return { state: 'example', days: gridDays(new Date()).map((day) => day.map((start) => ({ start }))) };
 }
 
 export function visitorTimeZone() {
@@ -96,14 +41,19 @@ export function formatSlot(slot: Slot, locale: string) {
 
 /**
  * Renders day columns with time buttons into `root` (a radio group).
- * Calls `onPick` with the chosen slot.
+ * Calls `onPick` with the chosen slot and returns what the times are.
  */
 export async function renderSlots(
   root: HTMLElement,
-  opts: { family: string; locale: string; name: string },
+  opts: { family: string; locale: string; name: string; note?: HTMLElement | null },
   onPick: (slot: Slot) => void,
-) {
-  const { days } = await getAvailability(opts.family);
+): Promise<SlotState> {
+  const { state, days } = await getAvailability(opts.family);
+  // The note above the times carries one text per state (data-live, data-example, ...).
+  const text = opts.note?.dataset[state];
+  if (opts.note && text) opts.note.textContent = text;
+  // Free times are good news, not a warning.
+  opts.note?.classList.toggle('notice-live', state === 'live');
   const dayFmt = new Intl.DateTimeFormat(opts.locale, { weekday: 'short', day: 'numeric', month: 'short' });
   const timeFmt = new Intl.DateTimeFormat(opts.locale, { hour: '2-digit', minute: '2-digit' });
   root.replaceChildren();
@@ -132,4 +82,5 @@ export async function renderSlots(
     });
     root.append(col);
   });
+  return state;
 }

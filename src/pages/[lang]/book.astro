@@ -4,7 +4,6 @@ import Base from '../../layouts/Base.astro';
 import { langPaths, langName, langs, href, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
 import { families } from '../../data/services';
-import { site } from '../../data/site';
 import { bookTopics, topicFamily } from '../../data/bookTopics';
 
 export const getStaticPaths = langPaths;
@@ -141,7 +140,7 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
         </legend>
         <div class="stack" style="--gap:1.25rem">
           <p class="muted">{t.book.tz}: <strong data-tz></strong></p>
-          {!site.integrations.booking && <p class="notice">{t.call.example}</p>}
+          <p class="notice" data-slot-note data-live={t.call.live} data-example={t.call.example} data-unchecked={t.call.unchecked} data-full={t.call.full}>{t.call.example}</p>
           <p class="prep-note">{t.call.prep}</p>
           <div class="slots" data-book-slots role="group" aria-label={t.call.pick}></div>
           <p class="call-selected" data-book-selected hidden aria-live="polite"></p>
@@ -150,7 +149,7 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
             <dl class="summary" data-summary></dl>
           </div>
           <p class="muted small" data-send-note>{t.book.sendNote} <a href={`${href(lang, 'privacy')}#briefs`}>{t.book.privacyLink}</a></p>
-          <p class="notice" data-sent hidden role="status" tabindex="-1">{t.book.sent}</p>
+          <p class="notice" data-sent data-live={t.book.sentLive} data-pending={t.book.sentPending} hidden role="status" tabindex="-1">{t.book.sent}</p>
         </div>
       </fieldset>
 
@@ -189,14 +188,15 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
 </Base>
 
 <script>
-  import { renderSlots, formatSlot, type Slot } from '../../scripts/slots';
+  import { renderSlots, formatSlot, type Slot, type SlotState } from '../../scripts/slots';
   import { attachLengthCheck, MIN_GUIDED } from '../../scripts/brief-length';
   import { takeFiles } from '../../scripts/handoff';
   import { humanToken } from '../../scripts/turnstile';
   import { splitFiles, uploadLarge } from '../../scripts/large-files';
   // Booking flow. Without JavaScript all four steps are shown at once.
   // The request goes to /api/brief/, which posts it to the studio's private
-  // Discord channel. The calendar is not connected yet: the chosen time is a wish.
+  // Discord channel. Times come from /api/slots/ for the chosen area; a person
+  // still confirms the time by email.
   const form = document.querySelector<HTMLFormElement>('[data-book]');
   if (form) {
     const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
@@ -210,14 +210,27 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
     const locale = document.documentElement.lang.startsWith('sr') ? 'sr-Latn-RS' : 'en-GB';
     const selectedOut = form.querySelector<HTMLElement>('[data-book-selected]')!;
     const slotsRoot = form.querySelector<HTMLElement>('[data-book-slots]');
-    if (slotsRoot)
-      renderSlots(slotsRoot, { family: 'any', locale, name: 'slot' }, (slot) => {
+    const slotNote = form.querySelector<HTMLElement>('[data-slot-note]');
+    // Each area has its own calendar, so the times are loaded for the chosen
+    // area when the last step opens, and again if the area was changed.
+    let shownFor: string | null = null;
+    let slotState: SlotState = 'example';
+    async function loadSlots() {
+      if (!slotsRoot) return;
+      const picked = form!.querySelector<HTMLInputElement>('input[name="service"]:checked')?.value;
+      const area = picked && picked !== 'unsure' ? picked : 'any';
+      if (area === shownFor) return;
+      shownFor = area;
+      chosen = null;
+      selectedOut.hidden = true;
+      slotState = await renderSlots(slotsRoot, { family: area, locale, name: 'slot', note: slotNote }, (slot) => {
         chosen = slot;
         error.hidden = true;
         selectedOut.hidden = false;
         selectedOut.textContent = formatSlot(slot, locale);
         fillSummary();
       });
+    }
 
     if (tz) tz.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' ');
 
@@ -370,7 +383,10 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
       next.hidden = index === steps.length - 1;
       submit.hidden = index !== steps.length - 1;
       error.hidden = true;
-      if (index === steps.length - 1) fillSummary();
+      if (index === steps.length - 1) {
+        loadSlots();
+        fillSummary();
+      }
       if (focus) {
         const legend = steps[index].querySelector<HTMLElement>('legend');
         legend?.setAttribute('tabindex', '-1');
@@ -450,6 +466,9 @@ const topicData = Object.fromEntries(Object.entries(topicMap).map(([k, v]) => [k
         // Sent: the form is done, only the summary and the confirmation stay.
         form!.querySelectorAll<HTMLElement>('.form-actions, [data-book-slots], [data-send-note], [data-prep-note]').forEach((n) => (n.hidden = true));
         const sent = form!.querySelector<HTMLElement>('[data-sent]')!;
+        // What the confirmation promises depends on what the times were.
+        if (slotState === 'live') sent.textContent = sent.dataset.live!;
+        else if (slotState !== 'example') sent.textContent = sent.dataset.pending!;
         sent.hidden = false;
         sent.focus();
         return;

@@ -17,6 +17,8 @@ Object.assign(process.env, {
   HOST: '127.0.0.1',
   PORT,
   DISCORD_BOT_TOKEN: 'test-token-not-real',
+  // No calendar here: a path that does not exist keeps a local .env from switching it on.
+  GOOGLE_CALENDAR_KEY_FILE: 'off',
   DISCORD_BRIEFS_CHANNEL_ID: FORUM,
   FILES_SECRET: crypto.randomBytes(32).toString('hex'),
   FILES_DIR: '/nonexistent-not-used',
