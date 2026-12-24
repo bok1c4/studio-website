@@ -631,7 +631,8 @@ export function mountDemo(root: HTMLElement) {
     send.addEventListener('click', () => {
       // The brief travels in session storage, not in the URL.
       try {
-        sessionStorage.setItem('demo-brief', `${d.title}\n\n${d.handoff.brief}\n\n${t.openQ}:\n- ${d.handoff.openQuestions.join('\n- ')}`);
+        // A prepared example is about someone else's case, so the visitor's own words go to booking.
+        sessionStorage.setItem('demo-brief', sample ? brief : `${d.title}\n\n${d.handoff.brief}\n\n${t.openQ}:\n- ${d.handoff.openQuestions.join('\n- ')}`);
         sessionStorage.setItem('brief-source', 'demo');
       } catch {
         /* storage unavailable: the booking form simply starts empty */

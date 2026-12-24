@@ -53,7 +53,7 @@ Radi ga vlasnik naloga. Ključeve upisujete sami u `.env` na serveru; ne šalju 
 
 **Još nije isprobano sa pravim R2 nalogom.** Testovi (`scripts/test-upload.mjs`) rade sa lažnim skladištem, a potpis adresa je proveren prema primeru iz S3 dokumentacije. Prva proba sa pravim nalogom treba da potvrdi dve stvari: da R2 prihvata adresu u kojoj je potpisana veličina fajla (`content-length`), i da CORS pravilo iz koraka 3 propušta slanje iz pregledača.
 
-Stanje naloga 23. 12. 2026: skladište `kibnet-briefs` postoji (privatno, lokacija Eastern Europe), CORS pravilo dozvoljava `PUT` sa `http://localhost:4321`, pravilo `delete-after-14-days` je uključeno, a u naplati je podešeno upozorenje imejlom na 1 USD (Billing, Budget Alert). Kada sajt ode na domen, u CORS pravilo dodajte i njegovu adresu. API token još nije napravljen.
+Stanje naloga 23. 12. 2026: skladište `kibnet-briefs` postoji (privatno, lokacija Eastern Europe), CORS pravilo dozvoljava `PUT` sa `http://localhost:4321` i, od 24. 12. 2026, sa Railway adrese sajta, pravilo `delete-after-14-days` je uključeno, a u naplati je podešeno upozorenje imejlom na 1 USD (Billing, Budget Alert). Kada sajt ode na domen, u CORS pravilo dodajte i njegovu adresu. API token još nije napravljen.
 
 ## 4. Kako radi
 
