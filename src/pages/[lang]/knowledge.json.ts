@@ -87,7 +87,8 @@ export const GET: APIRoute = ({ params }) => {
       url: href(lang, `work/${w.slug}`),
     })),
     ...families.map((f) => {
-      const roles = [...new Set(teamFor(f.slug).map((p) => p.role[lang]))];
+      const named = [...new Set(teamFor(f.slug).map((p) => p.role[lang]))];
+      const roles = named.length > 0 ? named : [f.deliveredBy[lang]];
       return {
         id: `team:${f.slug}`,
         kind: 'team' as const,

@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Team: the six cards without a name (designers, video editors, AI video creator, photographer) are removed; the team shows named people only (founder decision, 24 Dec 2026). The team page's lead says the other specialists are named once they approve a public profile.
 - New page, Prices, in the main menu: every service with its starting price, what the price assumes and its packages, one table per area, built from `src/data/services.ts`. It states the hourly rate for software and AI work as from 35 EUR, flexible by the job (founder decision, 24 Dec 2026).
 - Team: the two software engineering cards without a name ("AI and automation developer" and "Senior software engineer", 20+ years) are removed. They were placeholders (founder decision, 24 Dec 2026). The engineers who join for larger projects are described in "How the team works".
 - Service area pages: "Who works on this" shows the engineers who do the work, with photo and name, each linked to their card on the team page, in place of a row of identical job titles. Who appears on a tab follows from the services on their card. Beside them: the team works together, and more engineers from the wider network join for a large project or when something gets stuck (founder decision, 24 Dec 2026). The team page says the same under "How the team works".
