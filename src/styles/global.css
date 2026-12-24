@@ -1405,7 +1405,8 @@ fieldset {
   font-size: 0.875rem;
   color: var(--muted);
 }
-.footer-company li + li {
+/* .footer in front: the later `.footer li + li` rule has the same weight and would win. */
+.footer .footer-company li + li {
   margin-top: 0;
 }
 .footer-company + .footer-base {

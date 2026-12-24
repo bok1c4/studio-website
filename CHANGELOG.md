@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Footer: "Kibnet" in the company row sat a few pixels above "Serbia" and the registration numbers. They are on one line now.
 - Docs: the Discord guide describes the server as it is since 24 Dec 2026: "Kibnet Studio", a shared INFO category, a section for Serbian clients and one for clients abroad, the private team category with the `#upiti` forum, the roles and the forum tags. It also lists `DISCORD_AREA_ROLE_IDS` and `DISCORD_STATUS_TAGS`.
 - Demos: the site uses no outside AI service (owner, 24 Dec 2026). The note under a prepared example, the terms and the privacy text now say that the example is prepared in advance and that the text a visitor types is not sent to an AI service. "Send brief" after a prepared example now carries the visitor's own description to booking, not the text of the example.
 - Deploy: the site can run on Railway. A `Dockerfile` builds it, and `server.mjs` (`npm start`) runs it with compression, the security headers and the visitor's address from the proxy, which nginx does on a VPS. `SITE_URL` at build time sets the site's address. Steps are in STATUS.md.
