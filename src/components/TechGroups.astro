@@ -1,5 +1,8 @@
 ---
-/** Technologies grouped by area, each group with its icon. */
+/**
+ * Technologies by area: the areas are a list of tabs, and one area's tools show at a time
+ * in an even grid. Without scripts every area is listed, one under the other.
+ */
 import Logo from './Logo.astro';
 import GroupIcon from './GroupIcon.astro';
 import { tech, groupOrder } from '../data/tech';
@@ -9,29 +12,75 @@ interface Props {
   lang: Lang;
 }
 const t = ui[Astro.props.lang].tech;
+const groups = groupOrder.map((id) => ({
+  id,
+  name: t.groups[id],
+  tools: Object.entries(tech)
+    .filter(([, x]) => x.group === id)
+    .map(([tool]) => tool),
+}));
 ---
 
-<div class="tech-groups">
-  {
-    groupOrder.map((g) => (
-      <div class={`tech-group tech-${g}`}>
-        <h3>
-          <span class="tech-group-icon">
-            <GroupIcon group={g} />
+<div class="tech-x" data-tech>
+  <div class="tech-x-list" role="tablist" aria-label={t.h}>
+    {
+      groups.map((g, i) => (
+        <button class="tech-x-tab" type="button" role="tab" id={`tech-tab-${g.id}`} aria-controls={`tech-panel-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          <span class="tech-x-icon">
+            <GroupIcon group={g.id} size={18} />
           </span>
-          {t.groups[g]}
-        </h3>
-        <ul>
-          {Object.entries(tech)
-            .filter(([, x]) => x.group === g)
-            .map(([id]) => (
-              <li>
-                <Logo id={id} size={20} label />
+          <span class="tech-x-name">{g.name}</span>
+          <span class="tech-x-count">{g.tools.length}</span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="tech-x-panels">
+    {
+      groups.map((g) => (
+        <div class="tech-x-panel" role="tabpanel" id={`tech-panel-${g.id}`} aria-labelledby={`tech-tab-${g.id}`}>
+          <h3>{g.name}</h3>
+          <ul>
+            {g.tools.map((tool, k) => (
+              <li style={`--k:${Math.min(k, 24)}`}>
+                <Logo id={tool} size={20} label />
               </li>
             ))}
-        </ul>
-      </div>
-    ))
-  }
+          </ul>
+        </div>
+      ))
+    }
+  </div>
 </div>
 <p class="hint tech-note">{t.note}</p>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-tech]')) {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...box.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const show = (i: number, focus = false) => {
+      tabs.forEach((tab, k) => {
+        tab.setAttribute('aria-selected', String(k === i));
+        tab.tabIndex = k === i ? 0 : -1;
+        panels[k].hidden = k !== i;
+      });
+      if (!focus) return;
+      tabs[i].focus({ preventScroll: true });
+      // On a phone the tabs are one row that scrolls sideways: keep the chosen one in view.
+      const list = tabs[i].parentElement!;
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tabs[i].offsetLeft - 16, behavior: 'smooth' });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(i));
+      tab.addEventListener('keydown', (event) => {
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+        const to = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : step ? (i + step + tabs.length) % tabs.length : -1;
+        if (to < 0) return;
+        event.preventDefault();
+        show(to, true);
+      });
+    });
+    box.classList.add('is-live');
+    show(0);
+  }
+</script>
