@@ -29,12 +29,31 @@ function syncThemeLabel() {
   themeBtn.setAttribute('aria-label', (dark ? themeBtn.dataset.toLight : themeBtn.dataset.toDark) ?? '');
   themeBtn.setAttribute('aria-pressed', String(dark));
 }
-themeBtn?.addEventListener('click', () => {
+function flipTheme() {
   const dark = root.dataset.theme !== 'dark';
   if (dark) root.dataset.theme = 'dark';
   else delete root.dataset.theme;
   store.set('theme', dark ? 'dark' : 'light');
   syncThemeLabel();
+}
+themeBtn?.addEventListener('click', () => {
+  // The new theme spreads out from the button. Without support, or with reduced motion, it just switches.
+  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return flipTheme();
+  const box = themeBtn.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  root.dataset.wave = '';
+  const change = document.startViewTransition(flipTheme);
+  change.ready
+    .then(() =>
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+        { duration: 600, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+      ),
+    )
+    .catch(() => {});
+  change.finished.finally(() => delete root.dataset.wave);
 });
 syncThemeLabel();
 

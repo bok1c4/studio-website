@@ -1,14 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ui } from '../i18n/ui';
-const t = ui.en;
+
+// Rendered on request, so an unknown address under /sr/ gets the Serbian page.
+export const prerender = false;
+const lang = /^\/sr(\/|$)/.test(Astro.url.pathname) ? 'sr' : 'en';
+const other = lang === 'en' ? 'sr' : 'en';
+const t = ui[lang];
+const P = 'var(--accent)';
+const I = 'var(--ink)';
+const D = 'var(--accent-2)';
+/* The bug, one letter per pixel: a = antenna, h = head, b = body, d = dot, s = the line between the wings. */
+const art = ['...a...a...', '....a.a....', '....hhh....', '...bbsbb...', '..bbbsbbb..', '..bdbsbdb..', '..bbbsbbb..', '..bbdsdbb..', '..bbbsbbb..', '...bbsbb...', '....b.b....'];
+const fill: Record<string, string> = { a: I, h: I, b: P, d: D };
+const pixels = art.flatMap((row, y) => [...row].flatMap((c, x) => (fill[c] ? [{ x, y, fill: fill[c] }] : [])));
+const legsA = [[0, 3], [10, 3], [1, 4], [9, 4], [0, 6], [1, 6], [9, 6], [10, 6], [1, 8], [9, 8], [0, 9], [10, 9]];
+const legsB = [[1, 3], [9, 3], [0, 4], [10, 4], [1, 6], [9, 6], [0, 7], [10, 7], [0, 8], [10, 8], [1, 9], [9, 9]];
 ---
 
-<Base lang="en" title={t.notFound.title}>
-  <div class="wrap page-head">
+<Base lang={lang} title={t.notFound.title} noindex single>
+  <div class="wrap page-head nf">
+    <p class="nf-code" data-bug-code aria-hidden="true">404</p>
     <h1 class="h1-page">{t.notFound.title}</h1>
     <p class="lede">{t.notFound.p}</p>
-    <p style="margin-top:2rem"><a class="btn btn-primary" href="/en/">{t.notFound.home}</a></p>
-    <p style="margin-top:1rem" lang="sr-Latn"><a class="link" href="/sr/">{ui.sr.notFound.home}</a></p>
+    <p class="nf-hint" data-bug-hint hidden>{t.notFound.bugHint}</p>
+    <p class="notice nf-fixed" data-bug-fixed hidden role="status" tabindex="-1">{t.notFound.bugFixed}</p>
+    <p class="nf-home"><a class="btn btn-primary" href={`/${lang}/`}>{t.notFound.home}</a></p>
+    <p class="nf-other" lang={other === 'sr' ? 'sr-Latn' : 'en'}><a class="link" href={`/${other}/`}>{ui[other].notFound.home}</a></p>
+    <button class="bug" type="button" data-bug hidden aria-label={t.notFound.bugLabel}>
+      <svg viewBox="0 0 11 11" width="44" height="44" shape-rendering="crispEdges" aria-hidden="true">
+        <g class="bug-legs-a" fill={I}>{legsA.map(([x, y]) => <rect x={x} y={y} width="1" height="1" />)}</g>
+        <g class="bug-legs-b" fill={I}>{legsB.map(([x, y]) => <rect x={x} y={y} width="1" height="1" />)}</g>
+        {pixels.map((p) => <rect x={p.x} y={p.y} width="1" height="1" fill={p.fill} />)}
+      </svg>
+    </button>
   </div>
+  <script>
+    import '../scripts/bug.ts';
+  </script>
 </Base>
