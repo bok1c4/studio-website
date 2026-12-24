@@ -47,6 +47,8 @@ jobs:
       - run: node scripts/test-upload.mjs
       # The assistant's copy of public documents, against a fake GitHub.
       - run: node scripts/test-sources.mjs
+      # The entry Railway runs: compression, security headers, the visitor's address.
+      - run: node scripts/test-server.mjs
 
   keys:
     runs-on: ubuntu-latest

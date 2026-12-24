@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Deploy: the site can run on Railway. A `Dockerfile` builds it, and `server.mjs` (`npm start`) runs it with compression, the security headers and the visitor's address from the proxy, which nginx does on a VPS. `SITE_URL` at build time sets the site's address. Steps are in STATUS.md.
 - Home: the assistant demo video is recorded again in both languages, so it shows the current look of the service, work and booking pages.
 - Footer: shows Kibnet, Serbia, and the registration number and PIB of the business on every page. The contact page no longer has an empty address row. Email and phone are still empty.
 - Legal: the privacy and cookies texts no longer name PayPal as a way to pay us, in line with the decision to take bank transfers and crypto only.

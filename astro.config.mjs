@@ -27,7 +27,12 @@ function oldAreaRedirects() {
 // The site's address, for canonical links, the sitemap and share images
 // (src/data/site.ts reads it from here). TODO before launch: buy kibnet.io and
 // kibnet.rs; kibnet.rs redirects here (STATUS.md, nginx).
-const SITE = 'https://kibnet.io';
+// SITE_URL at build time replaces it, so a host such as Railway sets the
+// address in one place, the same variable the server reads for its links.
+const SITE = process.env.SITE_URL || 'https://kibnet.io';
+// The address Railway gives a service (name.up.railway.app). It is known at
+// build time, and the site answers to it before its own domain is attached.
+const RAILWAY_HOST = process.env.RAILWAY_PUBLIC_DOMAIN;
 
 export default defineConfig({
   site: SITE,
@@ -39,6 +44,7 @@ export default defineConfig({
     allowedDomains: [
       { hostname: new URL(SITE).hostname, protocol: 'https' },
       { hostname: `www.${new URL(SITE).hostname}`, protocol: 'https' },
+      ...(RAILWAY_HOST ? [{ hostname: RAILWAY_HOST, protocol: 'https' }] : []),
       { hostname: 'localhost' },
       { hostname: '127.0.0.1' },
     ],
