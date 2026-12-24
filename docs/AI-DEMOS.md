@@ -49,7 +49,7 @@ Browser crta rezultat DOM pozivima (nikad kao HTML)
 | `src/demos/prompt.ts` | System prompt i poruka za svaki zahtev |
 | `src/pages/api/demo.ts` | Serverski endpoint koji poziva Claude |
 | `src/demos/client.ts` | Tok u pregledaču i crtanje rezultata |
-| `src/demos/samples.ts` | Fiksni primeri dok AI nije povezan |
+| `src/demos/samples.ts`, `src/demos/samples-sr.ts` | Pripremljeni primeri i pitanja dok AI nije povezan, na engleskom i na srpskom. Strana prikazuje primer na svom jeziku, a primer koji fali u jednom jeziku obara `npm run check` |
 | `src/components/Demo.astro` | Forma demoa na stranici |
 | `src/data/work.ts` | Stavke, primeri ideja i galerije |
 

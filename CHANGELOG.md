@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Demos: the prepared examples and their questions exist in Serbian too (`src/demos/samples-sr.ts`), so a Serbian work page or lab page shows the example in Serbian instead of English. Both languages have the same shape, and an example or field missing in one fails `npm run check`.
 - Team: Nikola Kostić and Pavle Josić have a "Consultant" badge on their picture, like the founder's and the creative director's (owner, 24 Dec 2026).
 - Footer: "Kibnet" in the company row sat a few pixels above "Serbia" and the registration numbers. They are on one line now.
 - Docs: the Discord guide describes the server as it is since 24 Dec 2026: "Kibnet Studio", a shared INFO category, a section for Serbian clients and one for clients abroad, the private team category with the `#upiti` forum, the roles and the forum tags. It also lists `DISCORD_AREA_ROLE_IDS` and `DISCORD_STATUS_TAGS`.

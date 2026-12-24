@@ -1,10 +1,24 @@
+import type { Lang } from '../i18n';
 import type { DemoKind, Questions, Result } from './schemas';
+import { sr } from './samples-sr';
 
 /**
- * Hand-written example outputs, shown only when the AI model is not connected,
- * so the demo pages can be reviewed. The interface labels them as examples.
+ * Hand-written example outputs, shown when no AI model is connected. The
+ * interface labels them as examples. English is in this file and Serbian in
+ * samples-sr.ts; both are a SampleSet, so an example or a field that is
+ * missing in one language fails `npm run check`.
  */
-export const sampleQuestions: Questions = {
+
+/** Work items that have their own example instead of the one for their demo kind. */
+type SampleSlug = 'long-form-series' | 'ai-video' | 'chat-assistant' | 'knowledge-assistant' | 'private-ai' | 'document-processing';
+
+export interface SampleSet {
+  questions: Questions;
+  byKind: { [K in DemoKind]: Result<K> };
+  bySlug: Record<SampleSlug, Result>;
+}
+
+const sampleQuestions: Questions = {
   understood: 'Example: this is what the assistant does first. It restates your idea and asks what it still needs.',
   questions: [
     { id: 'audience', question: 'Who will use it most?', options: ['My team', 'My customers', 'Both'] },
@@ -30,7 +44,7 @@ const handoff = {
 };
 
 /** Examples for work items that share a demo kind with another item. */
-export const samplesBySlug: Record<string, Result> = {
+const samplesBySlug: SampleSet['bySlug'] = {
   'long-form-series': {
     title: 'Example: a 30-minute podcast episode with two hosts',
     summary: 'A clear structure with chapters, so viewers can jump to what interests them and the clips for social media are easy to cut.',
@@ -201,7 +215,7 @@ function aiLedChat() {
   };
 }
 
-export const samples: { [K in DemoKind]: Result<K> } = {
+const samples: SampleSet['byKind'] = {
   blueprint: {
     title: 'Example: an app for a personal trainer and their clients',
     summary: 'Clients see their training and meal plan, book sessions and pay; the trainer manages everyone from one place, and AI plus an optimiser build plans that fit each client’s time and protein targets in seconds.',
@@ -523,3 +537,19 @@ export const samples: { [K in DemoKind]: Result<K> } = {
     pricingNote: 'Catalogue work is easiest to price per product; styled shots are planned separately.',
   },
 };
+
+const sampleSets: Record<Lang, SampleSet> = {
+  en: { questions: sampleQuestions, byKind: samples, bySlug: samplesBySlug },
+  sr,
+};
+
+/** The prepared example for a work page, in the page's language. */
+export function sampleFor(lang: Lang, kind: DemoKind, slug: string): Result {
+  const set = sampleSets[lang];
+  return (set.bySlug as Record<string, Result | undefined>)[slug] ?? set.byKind[kind];
+}
+
+/** The prepared follow-up questions, in the page's language. */
+export function sampleQuestionsFor(lang: Lang): Questions {
+  return sampleSets[lang].questions;
+}
