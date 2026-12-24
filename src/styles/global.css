@@ -5768,14 +5768,16 @@ html[data-wave] .header {
   flex-wrap: wrap;
   gap: 0.3rem 1rem;
 }
-/* Home page with four people: four across on a wide screen, two by two below that, never three and one.
+/* Home page with four people: two by two, never three and one. Four across only on a very wide screen,
+   where the row is let out past the page column (up to 104rem) so a card is not narrow and tall.
    Both rules stop above the phone width, where .crew is one row to swipe through. */
-@media (min-width: 80.01rem) {
+@media (min-width: 100.01rem) {
   .crew:has(> li:nth-child(4):last-child) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-inline: calc((100% - min(100vw - 2 * var(--gutter) - 1rem, 104rem)) / 2);
   }
 }
-@media (min-width: 40.01rem) and (max-width: 80rem) {
+@media (min-width: 40.01rem) and (max-width: 100rem) {
   .crew:has(> li:nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Fix, home page: the four team cards stood four across from 1280 px, each about 270 px wide and over 700 px tall. They are now two by two up to 1600 px. On wider screens they are four across in a row that is let out past the page column, so a card is 360 to 400 px wide.
 - Home page: the demo video is recorded again in both languages from the site without prices, with the same script and scenes. The service page in the software scene now shows "Price on request" where it showed an amount, and the "Draft preview" bar is not in it. Each video is about 2:26 and 7 MB; the poster frames are unchanged, because that moment shows no price.
 - Domain: `www.kibnet.rs` redirects to `kibnet.rs` (a Cloudflare record and one redirect rule, nothing in the code). STATUS.md says how it is set.
 - Open to search engines (owner decision, 24 Dec 2026): the "Draft preview" bar is gone from every page, pages no longer say `noindex`, and `robots.txt` allows everything but `/api/` and names the sitemap. The lab, the links page, payment pages and file links stay out of search, as before. The sitemap no longer lists the links page and the root address, which say `noindex`. The bar and the block now follow their own switch, `preview` in `src/data/site.ts`; `draft` stays on, so what is still unconfirmed keeps its "To be confirmed" tag and the privacy, cookies and terms pages still say they are working texts without legal review.
