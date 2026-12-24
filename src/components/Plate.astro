@@ -32,8 +32,10 @@ const { kind, wide = false, slot = false, label } = Astro.props;
           <rect x="44" y="124" width="48" height="7" rx="3.5" />
           <rect x="44" y="144" width="34" height="7" rx="3.5" />
         </g>
-        <rect x="44" y="84" width="52" height="7" rx="3.5" fill="var(--p-accent)" />
+        <rect class="pl-blink" x="44" y="84" width="52" height="7" rx="3.5" fill="var(--p-accent)" />
         <polyline
+          class="pl-draw"
+          pathLength="1"
           points="130,170 162,150 190,160 222,118 252,134 284,96 318,110 352,84"
           fill="none"
           stroke="var(--p-accent)"
@@ -42,11 +44,12 @@ const { kind, wide = false, slot = false, label } = Astro.props;
           stroke-linecap="round"
         />
         <polygon
+          class="pl-area"
           points="130,170 162,150 190,160 222,118 252,134 284,96 318,110 352,84 352,186 130,186"
           fill="var(--p-accent)"
           opacity="0.14"
         />
-        <g fill="var(--p-ink)" opacity="0.85">
+        <g class="pl-bars" fill="var(--p-ink)" opacity="0.85">
           <rect x="130" y="206" width="14" height="44" rx="2" />
           <rect x="152" y="222" width="14" height="28" rx="2" />
           <rect x="174" y="214" width="14" height="36" rx="2" />
@@ -77,7 +80,7 @@ const { kind, wide = false, slot = false, label } = Astro.props;
         <path d="M300 54l58 24v46c0 40-26 70-58 84-32-14-58-44-58-84V78z" fill="var(--p-panel)" stroke="var(--p-accent)" stroke-width="3" stroke-linejoin="round" />
         <rect x="282" y="118" width="36" height="30" rx="4" fill="var(--p-accent)" />
         <path d="M289 118v-10a11 11 0 0122 0v10" fill="none" stroke="var(--p-accent)" stroke-width="4" />
-        <polyline points="40,262 90,262 104,240 120,276 136,250 152,262 360,262" fill="none" stroke="var(--p-accent)" stroke-width="2.5" stroke-linejoin="round" opacity="0.8" />
+        <polyline class="pl-draw" pathLength="1" points="40,262 90,262 104,240 120,276 136,250 152,262 360,262" fill="none" stroke="var(--p-accent)" stroke-width="2.5" stroke-linejoin="round" opacity="0.8" />
       </svg>
     )
   }
@@ -128,11 +131,11 @@ const { kind, wide = false, slot = false, label } = Astro.props;
           <rect x="62" y="216" width="28" height="5" rx="2.5" />
           <rect x="62" y="226" width="38" height="5" rx="2.5" />
         </g>
-        <path d="M296 224 h6 l4 -8 l6 16 l6 -14 l5 10 l5 -6 h6" fill="none" stroke="var(--p-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="pl-draw" pathLength="1" d="M296 224 h6 l4 -8 l6 16 l6 -14 l5 10 l5 -6 h6" fill="none" stroke="var(--p-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M190 50 h20 M190 58 h12" stroke="var(--p-accent)" stroke-width="3" stroke-linecap="round" />
-        <circle cx="200" cy="150" r="46" fill="var(--p-accent)" opacity="0.16" />
+        <circle class="pl-halo" cx="200" cy="150" r="46" fill="var(--p-accent)" opacity="0.16" />
         <circle cx="200" cy="150" r="30" fill="var(--p-accent)" />
-        <g fill="var(--p-bg)">
+        <g class="pl-dots" fill="var(--p-bg)">
           <circle cx="190" cy="150" r="4" />
           <circle cx="200" cy="150" r="4" />
           <circle cx="210" cy="150" r="4" />
@@ -160,8 +163,8 @@ const { kind, wide = false, slot = false, label } = Astro.props;
         <rect x="50" y="238" width="64" height="6" rx="3" fill="var(--p-bg)" opacity="0.3" />
         <rect x="244" y="34" width="126" height="108" rx="8" fill="var(--p-panel)" />
         <circle cx="291" cy="88" r="30" fill="none" stroke="var(--p-ink)" stroke-width="3" />
-        <circle cx="323" cy="88" r="30" fill="var(--p-accent)" opacity="0.9" />
-        <g>
+        <circle class="pl-slide" cx="323" cy="88" r="30" fill="var(--p-accent)" opacity="0.9" />
+        <g class="pl-bars">
           <rect x="244" y="158" width="36" height="108" rx="6" fill="var(--p-accent)" />
           <rect x="289" y="158" width="36" height="108" rx="6" fill="var(--p-ink)" />
           <rect x="334" y="158" width="36" height="108" rx="6" fill="var(--p-panel)" stroke="var(--p-line)" />
@@ -174,10 +177,10 @@ const { kind, wide = false, slot = false, label } = Astro.props;
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="400" height="300" fill="var(--p-bg)" />
         <rect x="30" y="28" width="340" height="150" rx="8" fill="var(--p-panel)" />
-        <circle cx="262" cy="96" r="30" fill="var(--p-ink)" opacity="0.92" />
+        <circle class="pl-sun" cx="262" cy="96" r="30" fill="var(--p-ink)" opacity="0.92" />
         <path d="M30 138 Q110 96 190 132 T370 120 V170 Q370 178 362 178 H38 Q30 178 30 170 Z" fill="var(--p-bg)" opacity="0.75" />
         <path d="M30 156 Q130 128 220 152 T370 146 V170 Q370 178 362 178 H38 Q30 178 30 170 Z" fill="var(--p-bg)" />
-        <g fill="var(--p-ink)">
+        <g class="pl-play" fill="var(--p-ink)">
           <circle cx="200" cy="103" r="19" opacity="0.16" />
           <path d="M194 93 L210 103 L194 113 Z" />
         </g>
@@ -196,8 +199,10 @@ const { kind, wide = false, slot = false, label } = Astro.props;
             stroke-linejoin="round"
           />
         </g>
-        <line x1="212" y1="190" x2="212" y2="276" stroke="var(--p-ink)" stroke-width="2" />
-        <path d="M205 186 h14 l-7 9 z" fill="var(--p-ink)" />
+        <g class="pl-head">
+          <line x1="212" y1="190" x2="212" y2="276" stroke="var(--p-ink)" stroke-width="2" />
+          <path d="M205 186 h14 l-7 9 z" fill="var(--p-ink)" />
+        </g>
       </svg>
     )
   }
@@ -207,15 +212,15 @@ const { kind, wide = false, slot = false, label } = Astro.props;
         <rect width="400" height="300" fill="var(--p-bg)" />
         <circle cx="200" cy="142" r="92" fill="var(--p-panel)" />
         <circle cx="200" cy="142" r="64" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="2" />
-        <g fill="none" stroke="var(--p-line)" stroke-width="2">
+        <g class="pl-iris" fill="none" stroke="var(--p-line)" stroke-width="2">
           <path d="M200 78 L246 124" />
           <path d="M264 142 L246 204" />
           <path d="M200 206 L138 188" />
           <path d="M136 142 L154 80" />
         </g>
-        <circle cx="200" cy="142" r="30" fill="var(--p-accent)" opacity="0.9" />
+        <circle class="pl-focus" cx="200" cy="142" r="30" fill="var(--p-accent)" opacity="0.9" />
         <circle cx="189" cy="131" r="8" fill="var(--p-ink)" opacity="0.85" />
-        <g fill="none" stroke="var(--p-ink)" stroke-width="3" stroke-linecap="round">
+        <g class="pl-frame" fill="none" stroke="var(--p-ink)" stroke-width="3" stroke-linecap="round">
           <path d="M36 62 V36 H62" />
           <path d="M338 36 H364 V62" />
           <path d="M364 222 V248 H338" />

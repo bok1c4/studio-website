@@ -694,6 +694,9 @@ const en = {
     title: 'Page not found',
     p: 'The page you are looking for does not exist or has moved.',
     home: 'Go to the homepage',
+    bugHint: 'There is a bug on this page. Catch it.',
+    bugLabel: 'Catch the bug',
+    bugFixed: 'Bug fixed. Go back to the homepage.',
   },
 };
 
@@ -1386,6 +1389,9 @@ const sr: typeof en = {
     title: 'Stranica nije pronađena',
     p: 'Stranica koju tražite ne postoji ili je premeštena.',
     home: 'Na početnu stranu',
+    bugHint: 'Na ovoj strani je bag. Uhvatite ga.',
+    bugLabel: 'Uhvatite bag',
+    bugFixed: 'Bag rešen. Vratite se na početnu stranu.',
   },
 };
 

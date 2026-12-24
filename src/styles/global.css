@@ -4741,3 +4741,565 @@ html {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* ------------------------------------------------------------------ motion
+   Hover, pointer and scroll effects. Everything here is an extra: the page
+   reads the same without it, and none of it runs with reduced motion. */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.2s ease;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.32) 50%, transparent 65%);
+  translate: -120% 0;
+  pointer-events: none;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:hover::after {
+  translate: 120% 0;
+  transition: translate 0.6s ease;
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-primary:hover {
+  box-shadow: 0 12px 28px -14px var(--accent);
+}
+
+.nav a {
+  position: relative;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nav a:hover,
+.nav a[aria-current='page'] {
+  border-bottom-color: transparent;
+}
+.nav a:hover::after,
+.nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+.link {
+  transition: color 0.2s ease, text-underline-offset 0.2s ease;
+}
+.link:hover {
+  text-underline-offset: 0.5em;
+}
+
+/* Cards: a light that follows the pointer, and a small lift. */
+.svc-card,
+.person-card,
+.svc-panel-team {
+  position: relative;
+  transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease;
+}
+.svc-card::after,
+.person-card::after,
+.svc-panel-team::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(16rem circle at var(--sx, 50%) var(--sy, 0%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.svc-card:hover,
+.person-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+  box-shadow: 0 22px 44px -30px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.svc-card:hover::after,
+.person-card:hover::after,
+.svc-panel-team:hover::after {
+  opacity: 1;
+}
+.person-pic img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.person-card:hover .person-pic img {
+  transform: scale(1.04);
+}
+.crew-person img {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.crew-person:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Picture cards: the picture tilts toward the pointer. */
+.tile .plate,
+.work-item .plate {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+a.tile:hover .plate,
+a.work-item:hover .plate {
+  transform: perspective(48rem) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translateY(-6px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-accent) 55%, transparent), 0 28px 50px -30px var(--p-accent);
+}
+.tile h3,
+.work-item h3 {
+  transition: color 0.2s ease;
+}
+.tile-logos svg,
+.tile-logos img {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1.4);
+}
+a.tile:hover .tile-logos > * {
+  transform: translateY(-3px);
+}
+a.tile:hover .tile-logos > :nth-child(2) { transition-delay: 0.04s; }
+a.tile:hover .tile-logos > :nth-child(3) { transition-delay: 0.08s; }
+a.tile:hover .tile-logos > :nth-child(4) { transition-delay: 0.12s; }
+a.tile:hover .tile-logos > :nth-child(5) { transition-delay: 0.16s; }
+a.tile:hover .tile-logos > :nth-child(6) { transition-delay: 0.2s; }
+
+/* The hero's work surface: a grid that shows around the pointer. */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero::before {
+  background: radial-gradient(34rem circle at var(--gx, 72%) var(--gy, 38%), color-mix(in srgb, var(--accent) 15%, transparent), transparent 62%);
+}
+.hero::after {
+  background-image: linear-gradient(color-mix(in srgb, var(--accent-2) 26%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent-2) 26%, transparent) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  -webkit-mask-image: radial-gradient(22rem circle at var(--gx, 72%) var(--gy, 38%), #000, transparent 72%);
+  mask-image: radial-gradient(22rem circle at var(--gx, 72%) var(--gy, 38%), #000, transparent 72%);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Moving between pages. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 0.16s ease both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .header {
+    view-transition-name: site-header;
+  }
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  /* How far down the page you are. */
+  @supports (animation-timeline: scroll()) {
+    .header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform-origin: left;
+      animation: page-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes page-progress {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+
+  /* Hero: the copy rises in, the plates follow the pointer and stay alive. */
+  .hero-copy > * {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-copy > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-copy > :nth-child(3) { animation-delay: 0.18s; }
+  .hero-copy > :nth-child(4) { animation-delay: 0.28s; }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+  .collage .plate {
+    translate: calc(var(--mx, 0) * var(--d, 0) * 1px) calc(var(--my, 0) * var(--d, 0) * 1px);
+    transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .collage .plate:nth-child(1) { --d: 12; }
+  .collage .plate:nth-child(2) { --d: -16; }
+  .collage .plate:nth-child(3) { --d: 22; }
+  .collage .plate:nth-child(4) { --d: -9; }
+  .hero-badges li {
+    animation: badge-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1.2) both, drift 7s ease-in-out infinite;
+    animation-delay: calc(0.35s + var(--i) * 0.09s), calc(var(--i) * -1.1s);
+  }
+  @keyframes drift {
+    50% {
+      translate: 0 -9px;
+    }
+  }
+
+  /* Parts of the illustrations. */
+  .pl-draw {
+    stroke-dasharray: 1;
+  }
+  .pl-bars rect,
+  .pl-focus,
+  .pl-frame,
+  .pl-halo,
+  .pl-play,
+  .pl-slide,
+  .pl-sun,
+  .pl-head,
+  .pl-dots circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .pl-bars rect {
+    transform-origin: 50% 100%;
+  }
+  .pl-iris {
+    transform-origin: 200px 142px;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .pl-head {
+    transition-duration: 1.4s;
+    transition-timing-function: linear;
+  }
+  /* On hover: each picture does the thing it shows. */
+  a:hover .pl-draw {
+    animation: pl-draw 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  a:hover .pl-area {
+    animation: pl-fade 1.2s ease both;
+  }
+  a:hover .pl-bars rect {
+    animation: pl-grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1.3) both;
+  }
+  a:hover .pl-bars rect:nth-child(2) { animation-delay: 0.07s; }
+  a:hover .pl-bars rect:nth-child(3) { animation-delay: 0.14s; }
+  a:hover .pl-bars rect:nth-child(4) { animation-delay: 0.21s; }
+  a:hover .pl-iris {
+    transform: rotate(48deg);
+  }
+  a:hover .pl-focus {
+    transform: scale(0.8);
+  }
+  a:hover .pl-frame {
+    transform: scale(0.93);
+  }
+  a:hover .pl-head {
+    transform: translateX(120px);
+  }
+  a:hover .pl-play {
+    transform: scale(1.18);
+  }
+  a:hover .pl-sun {
+    transform: translateY(-8px);
+  }
+  a:hover .pl-slide {
+    transform: translateX(-16px);
+  }
+  a:hover .pl-halo {
+    animation: pl-pulse 1.4s ease-in-out infinite;
+  }
+  a:hover .pl-dots circle {
+    animation: pl-dot 0.9s ease-in-out infinite;
+  }
+  a:hover .pl-dots circle:nth-child(2) { animation-delay: 0.12s; }
+  a:hover .pl-dots circle:nth-child(3) { animation-delay: 0.24s; }
+  /* In the hero they keep working quietly on their own. */
+  .collage .pl-draw {
+    animation: pl-draw-loop 8s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
+  }
+  .collage .pl-bars rect {
+    animation: pl-breathe 5s ease-in-out infinite;
+  }
+  .collage .pl-bars rect:nth-child(2) { animation-delay: -1.2s; }
+  .collage .pl-bars rect:nth-child(3) { animation-delay: -2.4s; }
+  .collage .pl-bars rect:nth-child(4) { animation-delay: -3.6s; }
+  .collage .pl-iris {
+    animation: pl-iris 9s ease-in-out infinite;
+  }
+  .collage .pl-focus {
+    animation: pl-focus 9s ease-in-out infinite;
+  }
+  .collage .pl-head {
+    animation: pl-scrub 10s linear infinite;
+  }
+  .collage .pl-play {
+    animation: pl-pulse 2.6s ease-in-out infinite;
+  }
+  .collage .pl-slide {
+    animation: pl-slide 7s ease-in-out infinite;
+  }
+  .collage .pl-blink {
+    animation: pl-blink 3s steps(2, jump-none) infinite;
+  }
+  @keyframes pl-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pl-draw-loop {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    22%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pl-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pl-grow {
+    from {
+      transform: scaleY(0.2);
+    }
+  }
+  @keyframes pl-breathe {
+    50% {
+      transform: scaleY(0.72);
+    }
+  }
+  @keyframes pl-iris {
+    45%,
+    60% {
+      transform: rotate(48deg);
+    }
+  }
+  @keyframes pl-focus {
+    45%,
+    60% {
+      transform: scale(0.8);
+    }
+  }
+  @keyframes pl-scrub {
+    0% {
+      transform: translateX(-150px);
+    }
+    100% {
+      transform: translateX(140px);
+    }
+  }
+  @keyframes pl-pulse {
+    50% {
+      transform: scale(1.16);
+    }
+  }
+  @keyframes pl-slide {
+    50% {
+      transform: translateX(-18px);
+    }
+  }
+  @keyframes pl-dot {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes pl-blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  /* Sections arrive as you scroll to them (the class is added by scripts/motion.ts). */
+  .rv {
+    opacity: 0;
+    translate: 0 26px;
+    transition: opacity 0.7s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--rv-i, 0) * 70ms);
+  }
+  .rv.in {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The theme spreads out from its button (scripts/site.ts draws the circle). */
+html[data-wave]::view-transition-old(root),
+html[data-wave]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-wave] .header {
+  view-transition-name: none;
+}
+
+/* Pixels: the logo, photos coming into focus, confetti. */
+.brand-mark {
+  transition: transform 0.4s steps(4);
+}
+.brand:hover .brand-mark {
+  transform: rotate(90deg);
+}
+.px-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The logo's pixels move out from the middle, then the lines join them. */
+  .header .brand-mark {
+    animation: mark-lines 0.4s steps(4) 0.35s both;
+  }
+  .header .brand-mark::before {
+    animation: mark-x 0.4s steps(4) both;
+  }
+  .header .brand-mark::after {
+    animation: mark-y 0.4s steps(4) 0.1s both;
+  }
+  @keyframes mark-x {
+    from {
+      transform: translateX(calc(0.75rem - 3.5px));
+      box-shadow: 0 0 0 var(--accent);
+    }
+  }
+  @keyframes mark-y {
+    from {
+      transform: translateY(calc(0.75rem - 3.5px));
+      box-shadow: 0 0 0 var(--accent);
+    }
+  }
+  @keyframes mark-lines {
+    from {
+      background-size: 0 2px, 2px 0;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------- 404 */
+.nf-code {
+  font-family: var(--pixel);
+  font-size: clamp(3rem, 13vw, 7rem);
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0.07em 0.07em 0 var(--accent-2);
+  margin-bottom: 2rem;
+  width: fit-content;
+  transition: color 0.3s steps(3), text-shadow 0.3s steps(3);
+}
+.nf-code.fixed {
+  color: var(--accent-2);
+  text-shadow: 0.07em 0.07em 0 var(--accent);
+}
+.nf-hint {
+  margin-top: 1.5rem;
+  font-family: var(--pixel);
+  font-size: 0.7rem;
+  line-height: 1.8;
+  color: var(--accent-2);
+}
+.nf-fixed {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+}
+.nf-home {
+  margin-top: 2rem;
+}
+.nf-other {
+  margin-top: 1rem;
+}
+.bug {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.4s linear;
+}
+.bug svg {
+  display: block;
+  transition: transform 0.14s ease;
+}
+.bug:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+}
+.bug-legs-b {
+  opacity: 0;
+}
+.bug.run .bug-legs-a {
+  animation: bug-step-a 0.16s steps(1) infinite;
+}
+.bug.run .bug-legs-b {
+  animation: bug-step-b 0.16s steps(1) infinite;
+}
+.bug.caught svg {
+  animation: bug-pop 0.3s steps(4) both;
+}
+@keyframes bug-step-a {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes bug-step-b {
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes bug-pop {
+  40% {
+    scale: 1.5;
+  }
+  to {
+    scale: 0;
+  }
+}
