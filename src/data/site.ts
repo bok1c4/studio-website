@@ -23,8 +23,10 @@ export const site = {
   registrationNumber: '68248175' as string | null,
   taxId: '115289215' as string | null,
 
-  /** Shows the "draft preview" bar and placeholder tags. Set to false only at launch. */
+  /** Shows the placeholder tags and the "working text" notes on what is still unconfirmed. Set to false only at launch. */
   draft: true,
+  /** A closed preview: shows the "draft preview" bar and keeps search engines out. Off since 24 Dec 2026 (owner). */
+  preview: false,
   // Prices: always on request (owner, 24 Dec 2026). The site names no amount, so there is no price switch here.
 
   /** Integrations. None are connected yet — the UI says so instead of pretending. */

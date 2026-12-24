@@ -73,7 +73,7 @@ const assistantData = {
     <meta property="og:image:alt" content={`${site.name}: ${site.descriptor[lang]}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'sr_RS'} />
-    {(site.draft || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {(site.preview || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#fbf6ff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#140a24" media="(prefers-color-scheme: dark)" />
@@ -90,7 +90,7 @@ const assistantData = {
   </head>
   <body data-lang={lang} data-other={other}>
     <a class="skip" href="#main">{t.nav.skip}</a>
-    {site.draft && <aside class="draftbar" aria-label={t.draft.label}>{t.draft.bar}</aside>}
+    {site.preview && <aside class="draftbar" aria-label={t.draft.label}>{t.draft.bar}</aside>}
 
     <header class="header" data-header>
       <div class="wrap header-row">

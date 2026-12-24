@@ -58,8 +58,10 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', sr: 'sr-Latn-RS' } },
-      // The private lab is only reachable through links the studio sends.
-      filter: (page) => !page.includes('/lab/'),
+      // Pages that say noindex stay out of the sitemap: the private lab (only
+      // reachable through links the studio sends), the links page and the
+      // root address, which only forwards to a language.
+      filter: (page) => !page.includes('/lab/') && !page.includes('/links/') && new URL(page).pathname !== '/',
     }),
   ],
 });
