@@ -5700,3 +5700,143 @@ html[data-wave] .header {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ------------------------------------------------------------ one service page */
+.svc-detail {
+  padding-bottom: calc(var(--section) * 0.6);
+}
+/* Who it is for: one card per kind of client. The square is the logo's pixel. */
+.fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fit li {
+  position: relative;
+  padding: 3rem 1.1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-plate);
+  line-height: 1.45;
+}
+.fit li::before {
+  content: '';
+  position: absolute;
+  left: 1.1rem;
+  top: 1.1rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--accent);
+  box-shadow: 0.6rem 0.6rem 0 var(--accent-2);
+}
+/* What you get and what you do not, side by side. */
+.scope {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+.scope-col {
+  padding: 1.35rem 1.35rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-plate);
+}
+.scope-in {
+  border-top: 2px solid var(--accent);
+}
+.detail-main .scope-col h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.scope-col .checks li:first-child {
+  border-top: 0;
+}
+.scope-col .checks li:last-child {
+  border-bottom: 0;
+}
+.scope-col:not(.scope-in) {
+  color: var(--muted);
+}
+.scope-col:not(.scope-in) h2 {
+  color: var(--ink);
+}
+/* Packages as cards: the name, what it covers, and the starting price at the bottom. */
+.tier-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tier-cards li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 1.2rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-plate);
+}
+.tier-cards h3 {
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+.tier-cards p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.tier-cards .tier-from {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.tier-from small {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.tier-cards + .note {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+/* The article that goes with the service: a quiet strip with one link. */
+.svc-read {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.1rem 1.35rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-plate);
+}
+.detail-main .svc-read h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.pricebox-crew {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.detail-main .flow {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+@media (max-width: 40rem) {
+  .scope {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
