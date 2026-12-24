@@ -6,6 +6,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 - Footer: shows Kibnet, Serbia, and the registration number and PIB of the business on every page. The contact page no longer has an empty address row. Email and phone are still empty.
 - Legal: the privacy and cookies texts no longer name PayPal as a way to pay us, in line with the decision to take bank transfers and crypto only.
+- Team: the photos of David Nikolić and Nikola Kostić are now 1200x750, enlarged from their 400 px originals, so they stay sharp on the profile pages and on phone screens.
 - Prices: the note under prices and the assistant's pricing answer now say that Kibnet is not registered for VAT, so no VAT is added (owner, 24 Dec 2026), instead of "net amounts".
 - Legal: the terms of use page has a working text in both languages, written from what the site does (information and starting prices, requests and calls, the assistant and AI demos, fair use, payment, content, other services, liability, changes and the law that applies). It carries the working-text notice and waits for legal review.
 - Docs: docs/PAYMENTS.md compares what each way of getting paid costs (bank transfer, SEPA, cards, PayPal, Payoneer, crypto), with sources and what was not confirmed, and records the owner's decision of 2026-12-24 to take payment by bank transfer (dinar and foreign currency account) and in crypto; cards are not added and PayPal stays switched off.
