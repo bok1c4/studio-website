@@ -25,11 +25,11 @@ function oldAreaRedirects() {
 }
 
 // The site's address, for canonical links, the sitemap and share images
-// (src/data/site.ts reads it from here). TODO before launch: buy kibnet.io and
-// kibnet.rs; kibnet.rs redirects here (STATUS.md, nginx).
+// (src/data/site.ts reads it from here). kibnet.rs is the studio's domain,
+// registered on 2026-12-24 (STATUS.md).
 // SITE_URL at build time replaces it, so a host such as Railway sets the
 // address in one place, the same variable the server reads for its links.
-const SITE = process.env.SITE_URL || 'https://kibnet.io';
+const SITE = process.env.SITE_URL || 'https://kibnet.rs';
 // The address Railway gives a service (name.up.railway.app). It is known at
 // build time, and the site answers to it before its own domain is attached.
 const RAILWAY_HOST = process.env.RAILWAY_PUBLIC_DOMAIN;

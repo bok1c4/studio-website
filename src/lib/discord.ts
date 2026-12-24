@@ -128,7 +128,7 @@ export async function call(cfg: DiscordConfig, step: string, method: string, pat
       method,
       headers: {
         authorization: `Bot ${cfg.token}`,
-        'user-agent': 'DiscordBot (https://kibnet.io, 1.0)',
+        'user-agent': 'DiscordBot (https://kibnet.rs, 1.0)',
         ...(body && !(body instanceof FormData) ? { 'content-type': 'application/json' } : {}),
       },
       body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined,

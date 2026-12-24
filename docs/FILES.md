@@ -51,9 +51,9 @@ Radi ga vlasnik naloga. Ključeve upisujete sami u `.env` na serveru; ne šalju 
 
 7. Restartujte server i pošaljite probni zahtev sa fajlom većim od 10 MB.
 
-**Još nije isprobano sa pravim R2 nalogom.** Testovi (`scripts/test-upload.mjs`) rade sa lažnim skladištem, a potpis adresa je proveren prema primeru iz S3 dokumentacije. Prva proba sa pravim nalogom treba da potvrdi dve stvari: da R2 prihvata adresu u kojoj je potpisana veličina fajla (`content-length`), i da CORS pravilo iz koraka 3 propušta slanje iz pregledača.
+**Isprobano sa pravim R2 nalogom 23. 12. 2026, sa localhosta:** fajl od 12 MB je otišao iz pregledača u R2 i vratio se kroz privatni link. Time je potvrđeno da R2 prihvata adresu u kojoj je potpisana veličina fajla (`content-length`) i da CORS pravilo iz koraka 3 propušta slanje iz pregledača. Testovi (`scripts/test-upload.mjs`) i dalje rade sa lažnim skladištem.
 
-Stanje naloga 23. 12. 2026: skladište `kibnet-briefs` postoji (privatno, lokacija Eastern Europe), CORS pravilo dozvoljava `PUT` sa `http://localhost:4321` i, od 24. 12. 2026, sa Railway adrese sajta, pravilo `delete-after-14-days` je uključeno, a u naplati je podešeno upozorenje imejlom na 1 USD (Billing, Budget Alert). Kada sajt ode na domen, u CORS pravilo dodajte i njegovu adresu. API token još nije napravljen.
+Stanje naloga 23. 12. 2026: skladište `kibnet-briefs` postoji (privatno, lokacija Eastern Europe), CORS pravilo dozvoljava `PUT` sa `http://localhost:4321` i, od 24. 12. 2026, sa Railway adrese sajta i sa `https://kibnet.rs`, pravilo `delete-after-14-days` je uključeno, a u naplati je podešeno upozorenje imejlom na 1 USD (Billing, Budget Alert). API token postoji: četiri `R2_*` podešavanja i `FILES_SECRET` su u lokalnom `.env` i, od 24. 12. 2026, u promenljivama na Railway-u. Sa Railway adrese je proveren samo CORS (probni zahtev pregledača vraća 204), ne i celo slanje fajla.
 
 ## 4. Kako radi
 
