@@ -17,6 +17,9 @@ export const site = {
   phone: null as string | null,
   address: null as string | null,
   legalEntity: null as string | null,
+  // Company registration number (matični broj) and tax number (PIB). Shown in the footer once set.
+  registrationNumber: null as string | null,
+  taxId: null as string | null,
 
   /** Shows the "draft preview" bar and placeholder tags. Set to false only at launch. */
   draft: true,
