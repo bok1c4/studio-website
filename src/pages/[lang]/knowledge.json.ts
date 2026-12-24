@@ -8,7 +8,7 @@ import type { APIRoute } from 'astro';
 import { href, langs, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
 import { families } from '../../data/services';
-import { people, teamFor } from '../../data/people';
+import { badgeOf, people, profilePath, teamFor } from '../../data/people';
 import { work } from '../../data/work';
 import { knowledge } from '../../data/knowledge';
 import { portfolioUrl } from '../../data/founder';
@@ -98,6 +98,36 @@ export const GET: APIRoute = ({ params }) => {
         url: href(lang, 'team'),
       };
     }),
+    // "Who is on the team?" and "Who is David?": only people with a public profile, as the team page shows them.
+    ...(() => {
+      const named = people.filter((p) => p.name);
+      // "Founder" and the role; a badge the role already says ("Consultant") is not repeated.
+      const lower = (x: string) => (x[1] && x[1] !== x[1].toUpperCase() ? x[0].toLowerCase() + x.slice(1) : x);
+      const badge = (p: (typeof people)[number]) => {
+        const b = badgeOf(p, t.team.founder, lang);
+        return b && !p.role[lang].toLowerCase().includes(b.toLowerCase()) ? b : null;
+      };
+      const line = (p: (typeof people)[number]) => [badge(p), p.role[lang]].filter((x): x is string => Boolean(x)).map(lower).join(', ');
+      if (!named.length) return [];
+      return [
+        {
+          id: 'team',
+          kind: 'team' as const,
+          q: t.assistant.teamQ,
+          a: `${named.map((p) => `${p.name} (${line(p)})`).join('; ')}. ${t.assistant.teamModel}`,
+          words: 'team tim members clanovi people ljudi staff zaposleni',
+          url: href(lang, 'team'),
+        },
+        ...named.map((p) => ({
+          id: `person:${p.id}`,
+          kind: 'team' as const,
+          q: p.name!,
+          a: `${badge(p) ? `${badge(p)}. ` : ''}${p.role[lang]}. ${p.focus[lang]}${/[.!?]$/.test(p.focus[lang]) ? '' : '.'}`,
+          words: `${p.name} who ko ${p.role.en} ${p.role.sr} ${p.title ? `${p.title.en} ${p.title.sr}` : ''} ${p.founder ? 'founder osnivac owner vlasnik' : ''}`,
+          url: href(lang, profilePath(p) ?? 'team'),
+        })),
+      ];
+    })(),
     ...approvedSources.map((s) => ({
       id: `source:${s.name}`,
       kind: 'source' as const,

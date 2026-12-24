@@ -2,6 +2,7 @@
 import { createBrief, type AreaText } from './assistant-brief';
 import { setupAssistantSize } from './assistant-size';
 import { intake } from '../data/intake';
+import { decide, names, norm, score, tokenize, type KEntry } from '../lib/assistant-match.mjs';
 
 const root = document.documentElement;
 const store = {
@@ -107,17 +108,8 @@ void other;
    from src/data/) and, for our public projects, from their documentation
    (/api/sources/). The entries are searched in the browser and the documents
    on our server — no AI model, no cost — and it never invents prices, people
-   or bookings. */
-interface KEntry {
-  id: string;
-  kind: 'answer' | 'service' | 'faq' | 'demo' | 'team' | 'source';
-  q: string;
-  a: string;
-  words: string;
-  url?: string;
-  price?: string;
-  repository?: string;
-}
+   or bookings. Which answer a message gets is decided in
+   src/lib/assistant-match.mjs, which scripts/test-assistant.mjs tests. */
 interface AData {
   t: Record<string, string>;
   book: { url: string; label: string };
@@ -160,13 +152,6 @@ document.querySelectorAll('[data-open-assistant]').forEach((el) =>
     openAssistant();
   }),
 );
-
-const norm = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/đ/g, 'dj')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
 
 function link(url: string, label: string) {
   const a = document.createElement('a');
@@ -212,29 +197,6 @@ async function loadKnowledge() {
   return entries;
 }
 
-const STOP = new Set(
-  'the and for are you your can how what with does have our from that this about want need would will into a an to of in on is do i we my me it be or at by as sta sto kako koji koja koje moze mozete imate nas vas vam nam ali ili kao the li se da je za na od do ne to mi vi ja sa su bi ce smo ste biti treba hocu zelim zelimo'.split(' '),
-);
-const tokenize = (text: string) => norm(text).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOP.has(w));
-const same = (a: string, b: string) => a === b || (a.length >= 4 && b.length >= 4 && a.slice(0, 5) === b.slice(0, 5));
-
-function score(entry: KEntry, tokens: string[]) {
-  const fields: [string[], number][] = [
-    [tokenize(entry.words), 3],
-    [tokenize(entry.q), 2],
-    [tokenize(entry.a), 1],
-  ];
-  let total = 0;
-  for (const tok of tokens) {
-    let best = 0;
-    for (const [words, weight] of fields) if (weight > best && words.some((w) => same(tok, w))) best = weight;
-    // An exact word beats a shared prefix ("grafana" over "graf...").
-    if (best && fields.some(([words]) => words.includes(tok))) best += 0.5;
-    total += best;
-  }
-  return total;
-}
-
 function reply(entry: KEntry, related: KEntry[]) {
   const t = data!.t;
   const extra = document.createElement('div');
@@ -261,10 +223,6 @@ function reply(entry: KEntry, related: KEntry[]) {
   }
   say(entry.kind === 'service' ? `${entry.q}: ${entry.a}` : entry.a, extra);
 }
-
-/** The project a question names: "Scout", "scouta", "cross shop". */
-const names = (entry: KEntry, question: string) =>
-  Boolean(entry.repository) && new RegExp(`\\b${entry.q.toLowerCase().split('-').join('[\\s-]?')}`).test(norm(question));
 
 interface Passage {
   repository: string;
@@ -335,38 +293,42 @@ async function answer(kind: string, question = '') {
     return entry ? reply(entry, []) : say(t.unknown, bookLink());
   }
 
-  const named = kb.find((e) => names(e, question));
-  if (named) return void (await quote(question, named));
+  const d = decide(kb, question);
+  if (d.kind === 'small') {
+    const text = { hello: t.hi, howareyou: t.howAreYou, thanks: t.thanks, bye: t.bye, ok: t.ok }[d.id];
+    return say(text, d.id === 'thanks' || d.id === 'bye' ? bookLink() : undefined);
+  }
+  if (d.kind === 'offer' || d.kind === 'human') return answer(d.kind);
+  if (d.kind === 'project') return void (await quote(question, d.entry));
+  if (d.kind === 'entry') return reply(d.entry, d.related);
+  // Not sure: a passage from the public documentation if one fits, then the closest entries, then a person.
+  if (d.docs && (await quote(question))) return;
+  if (!d.entries.length) return say(t.unknown, bookLink());
+  didYouMean(d.entries);
+}
 
-  const tokens = tokenize(question);
-  // "How much is X?" — answer with service X and its price, not the general pricing note.
-  const priceWords = /^(price|prices|pricing|cost|costs|much|cen[aeiu]?|cenu|kosta|kostaju|koliko|kosti)$/;
-  const subject = tokens.filter((tok) => !priceWords.test(tok));
-  // "How long" is not a price question.
-  const howLong = /\b(traje|traju|trajanje|dugo|long|duration)\b/.test(norm(question));
-  if (!howLong && subject.length < tokens.length && subject.length) {
-    const best = kb
-      .filter((e) => e.kind === 'service')
-      .map((entry) => ({ entry, score: score(entry, subject) }))
-      .sort((a, b) => b.score - a.score)[0];
-    if (best && best.score >= 3) return reply(best.entry, []);
+/** "Did you mean…": the closest entries as buttons, and the way to a person. */
+function didYouMean(options: KEntry[]) {
+  const t = data!.t;
+  const extra = document.createElement('div');
+  const row = document.createElement('div');
+  row.className = 'brief-actions';
+  for (const entry of options) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = entry.q;
+    b.addEventListener('click', () => {
+      say(entry.q, undefined, true);
+      reply(entry, []);
+    });
+    row.append(b);
   }
-  const ranked = kb
-    .map((entry) => ({ entry, score: score(entry, tokens) }))
-    .filter((r) => r.score >= 3)
-    .sort((a, b) => b.score - a.score);
-  if (!ranked.length) {
-    if (/(person|human|someone|osob|covek|coveku)/.test(norm(question))) return answer('human');
-    if (tokens.length && (await quote(question))) return;
-    return say(t.unknown, bookLink());
-  }
-  const [top, ...rest] = ranked;
-  if (top.entry.repository) return void (await quote(question, top.entry));
-  const related = rest
-    .filter((r) => r.score >= top.score * 0.6 && r.entry.url && r.entry.url !== top.entry.url)
-    .slice(0, 3)
-    .map((r) => r.entry);
-  reply(top.entry, related);
+  const p = document.createElement('p');
+  p.className = 'msg-related';
+  p.append(t.orCall, bookLink());
+  extra.append(row, p);
+  say(t.didYouMean, extra);
 }
 
 /* ---------------------------------------------------- guided description */
