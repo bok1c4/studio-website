@@ -244,3 +244,8 @@ export const people: Person[] = [
 
 /** Everyone who works in an area: their main area, or one they also cover. */
 export const teamFor = (family: string) => people.filter((p) => p.family === family || p.also?.includes(family));
+
+/** The id of a person's card on the team page. */
+export function teamAnchor(person: Person) {
+  return `t-${person.family}-${people.filter((p) => p.family === person.family).indexOf(person)}`;
+}
