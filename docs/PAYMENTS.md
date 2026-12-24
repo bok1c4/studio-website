@@ -30,9 +30,9 @@ Bez Discorda isto radi skripta: `npm run pay-link -- --number 2026-014 --amount 
 | Kripto (BTCPay) | uvek kada je podešeno | `BTCPAY_*` |
 | PayPal | iznos u EUR | `PAY_PAYPAL_ME` |
 
-Koristimo samo prva dva načina: uplatu u dinarima i uplatu iz inostranstva
-(odluka vlasnika, 24. decembar 2026). Kripto i PayPal ostaju isključeni dok
-su `BTCPAY_*` i `PAY_PAYPAL_ME` prazni; stranica ih tada ne prikazuje.
+Koristimo uplatu na račun, u dinarima i iz inostranstva, i kripto (odluka
+vlasnika, 24. decembar 2026). PayPal ostaje isključen dok je
+`PAY_PAYPAL_ME` prazan; stranica ga tada ne prikazuje.
 
 Gotovinu ne primamo; i fizička lica plaćaju na račun. Iznos, svrha i poziv na broj (model 00 +
 broj fakture) su već u QR kodu. Šifru plaćanja (podrazumevano 221) potvrdite
@@ -59,10 +59,10 @@ procesora. Primer je računat na fakturu od 2.000 €.
 | PayPal | oko 3,4 % + fiksni iznos | oko 68 € | plus konverzija i povlačenje na račun |
 | Paddle, Lemon Squeezy, Polar | 5 % + 0,50 USD | oko 100 € | prave se za softver i digitalne proizvode |
 
-Odluka vlasnika (24. decembar 2026): naplaćujemo na jedan način, uplatom na
-račun firme. Oba računa su u Raiffeisen banci: dinarski za klijente iz
-Srbije, devizni za klijente iz inostranstva. Kartice, PayPal i kripto ne
-koristimo.
+Odluka vlasnika (24. decembar 2026): naplaćujemo uplatom na račun firme, a
+klijent može da plati i kriptovalutom, preko našeg BTCPay servera. Oba
+računa su u Raiffeisen banci: dinarski za klijente iz Srbije, devizni za
+klijente iz inostranstva. Kartice i PayPal ne koristimo.
 
 Prva dva reda tabele su iz tarife Raiffeisen banke za preduzetnike sa
 godišnjim prihodom do 5.000.000 EUR, sa datumom 5. maj 2026:
@@ -84,9 +84,11 @@ U praksi:
 - Banka traži osnov za priliv iz inostranstva, pa faktura ili ugovor treba
   da budu spremni.
 - Uplata na račun se ne potvrđuje sama. Kada novac legne, fakturu označite
-  komandom `/placeno`.
+  komandom `/placeno`. Kripto uplata se potvrđuje sama.
+- Kripto ne nosi procenat obrađivaču, ali BTCPay server treba da radi i da
+  se održava, a kako se te uplate vode u knjigama potvrđuje knjigovođa.
 
-Zašto ne kartice i ostalo:
+Zašto ne kartice i PayPal:
 
 - Fakture su velike. Na 2.000 € kartica odnosi 30 do 60 €, a uplata na račun
   ništa. Firme ionako plaćaju po fakturi.
@@ -143,9 +145,6 @@ Izvori:
 
 ## BTCPay Server (kripto)
 
-Ne koristimo za sada (odluka od 24. decembra 2026). Uputstvo ostaje ako se
-odluka promeni.
-
 Sopstveni BTCPay Server, sa novčanikom koji je samo vaš: novac ide direktno
 vama, sajt nikad ne drži ni novac ni ključeve.
 
@@ -157,7 +156,7 @@ vama, sajt nikad ne drži ni novac ni ključeve.
 
 ## Za knjigovođu
 
-Kibnet je paušalac. Svaka naplata ide uz fakturu i uplatom na račun firme,
-pa fiskalni račun nije potreban; gotovinu, kripto i PayPal ne primamo. Pre
-prve naplate potvrdite još: SEF za klijente iz javnog sektora i šifru
-plaćanja za IPS QR.
+Kibnet je paušalac. Svaka naplata ide uz fakturu i uplatom na račun firme
+ili kriptom, pa fiskalni račun nije potreban; gotovinu i PayPal ne primamo.
+Pre prve naplate potvrdite još: SEF za klijente iz javnog sektora, kako se
+kripto uplate upisuju u KPO knjigu, i šifru plaćanja za IPS QR.
