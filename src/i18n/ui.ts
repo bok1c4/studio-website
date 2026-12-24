@@ -13,6 +13,7 @@ const en = {
   nav: {
     services: 'Services',
     work: 'Our work',
+    prices: 'Prices',
     team: 'Team',
     about: 'About',
     contact: 'Contact',
@@ -30,6 +31,17 @@ const en = {
     placeholder: 'Placeholder',
     draftPrice: 'Draft price',
     tbc: 'To be confirmed',
+  },
+  prices: {
+    title: 'Prices',
+    lede: 'Starting prices for every service, in one place. Open a service to see what is included.',
+    howH: 'How we price',
+    howRate: 'Software and AI work is priced from the hours it takes. Our rate starts at 35 EUR an hour and is flexible: it depends on the job, its size and how long we work together.',
+    howFrom: '"From" is the smallest sensible version of the job. Tell us what you need and we tell you where it fits.',
+    howQuote: '"Quote on request" means the job varies too much to name a number before we talk. The first call is free.',
+    service: 'Service',
+    assumes: 'What the price assumes',
+    price: 'Price',
   },
   price: {
     from: 'From',
@@ -693,6 +705,7 @@ const sr: typeof en = {
   nav: {
     services: 'Usluge',
     work: 'Radovi',
+    prices: 'Cene',
     team: 'Tim',
     about: 'O nama',
     contact: 'Kontakt',
@@ -710,6 +723,17 @@ const sr: typeof en = {
     placeholder: 'Privremeno',
     draftPrice: 'Radna cena',
     tbc: 'Čeka potvrdu',
+  },
+  prices: {
+    title: 'Cene',
+    lede: 'Početne cene za sve usluge, na jednom mestu. Otvorite uslugu da vidite šta je uključeno.',
+    howH: 'Kako određujemo cenu',
+    howRate: 'Softver i AI naplaćujemo prema satima rada. Satnica je od 35 € i fleksibilna je: zavisi od posla, njegovog obima i toga koliko dugo sarađujemo.',
+    howFrom: '„Od“ je najmanja smislena verzija posla. Recite nam šta vam treba i reći ćemo vam gde se uklapa.',
+    howQuote: '„Cena po upitu“ znači da se posao previše razlikuje da bismo naveli broj pre razgovora. Prvi razgovor je besplatan.',
+    service: 'Usluga',
+    assumes: 'Šta cena podrazumeva',
+    price: 'Cena',
   },
   price: {
     from: 'Od',

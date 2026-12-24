@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookBand from '../../components/BookBand.astro';
+import PriceLine from '../../components/PriceLine.astro';
+import SideNav from '../../components/SideNav.astro';
+import { href, langPaths, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import { families } from '../../data/services';
+import { site } from '../../data/site';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const shown = (approved: boolean) => approved || site.showDraftPrices;
+// One table per area. Software engineering is split by its tabs, so the list stays readable.
+const areas = families.map((f) => ({
+  ...f,
+  parts: (f.groups ?? [{ id: f.slug, name: null, services: f.services.map((s) => s.slug) }]).map((g) => ({
+    id: g.id,
+    name: g.name,
+    items: g.services.map((slug) => f.services.find((s) => s.slug === slug)!).filter(Boolean),
+  })),
+}));
+---
+
+<Base lang={lang} title={t.prices.title} description={t.prices.lede}>
+  <div class="wrap page-head">
+    <h1 class="h1-page">{t.prices.title}</h1>
+    <p class="lede">{t.prices.lede}</p>
+  </div>
+
+  <div class="wrap with-nav">
+    <SideNav
+      label={t.prices.title}
+      items={[
+        { id: 'p-how', label: t.prices.howH, children: [] },
+        ...areas.map((f) => ({ id: `p-${f.slug}`, label: f.name[lang], children: [] })),
+      ]}
+    />
+    <div class="with-nav-main">
+      <section class="price-how" id="p-how">
+        <h2>{t.prices.howH}</h2>
+        <ul>
+          <li>
+            {t.prices.howRate} {site.draft && <span class="tag tag-draft">{t.draft.draftPrice}</span>}
+          </li>
+          <li>{t.prices.howFrom}</li>
+          <li>{t.prices.howQuote}</li>
+          <li>{t.price.net}</li>
+        </ul>
+      </section>
+      {
+        areas.map((f) => (
+          <section class="team-area" id={`p-${f.slug}`}>
+            <header class="team-area-head">
+              <h2>{f.name[lang]}</h2>
+              <p class="muted">{f.short[lang]}</p>
+              <a class="link" href={href(lang, `services/${f.slug}`)}>
+                {t.team.service}
+              </a>
+            </header>
+            {f.parts.map((part) => (
+              <table class="tiers price-list">
+                {part.name && <caption>{part.name[lang]}</caption>}
+                <thead>
+                  <tr>
+                    <th scope="col">{t.prices.service}</th>
+                    <th scope="col">{t.prices.assumes}</th>
+                    <th scope="col" class="num">
+                      {t.prices.price}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {part.items.map((s) => (
+                    <>
+                      <tr>
+                        <th scope="row">
+                          <a href={href(lang, `services/${f.slug}/${s.slug}`)}>{s.name[lang]}</a>
+                        </th>
+                        <td>{s.price.basis[lang]}</td>
+                        <td class="num">
+                          <PriceLine price={s.price} lang={lang} />
+                        </td>
+                      </tr>
+                      {shown(s.price.approved) &&
+                        s.price.tiers?.map((tier) => (
+                          <tr class="price-tier">
+                            <th scope="row">{tier.name[lang]}</th>
+                            <td>{tier.includes[lang]}</td>
+                            <td class="num">€{tier.fromEur.toLocaleString('en-US')}</td>
+                          </tr>
+                        ))}
+                    </>
+                  ))}
+                </tbody>
+              </table>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <BookBand lang={lang} />
+</Base>
