@@ -118,7 +118,6 @@ export const tech: Record<string, Tech> = {
   figma: { name: 'Figma', icon: 'figma', group: 'design' },
   photoshop: { name: 'Adobe Photoshop', group: 'design' },
   illustrator: { name: 'Adobe Illustrator', group: 'design' },
-  blender: { name: 'Blender (3D)', icon: 'blender', group: 'design' },
 
   davinci: { name: 'DaVinci Resolve', icon: 'davinciresolve', group: 'video' },
   premiere: { name: 'Adobe Premiere Pro', group: 'video' },
@@ -275,8 +274,8 @@ export const toolsByService: Record<string, string[]> = {
   'long-form': ['davinci', 'premiere', 'ffmpeg'],
   'creator-launch': ['davinci', 'figma', 'premiere'],
   'memory-film': ['davinci', 'premiere'],
-  'ai-video': ['elevenlabs', 'davinci', 'blender', 'openai', 'gemini', 'aftereffects'],
-  'promo-edits': ['davinci', 'blender', 'premiere', 'aftereffects'],
+  'ai-video': ['elevenlabs', 'davinci', 'openai', 'gemini', 'aftereffects'],
+  'promo-edits': ['davinci', 'premiere', 'aftereffects'],
   'photo-restoration': ['photoshop'],
   product: ['camera', 'rental', 'photoshop'],
   'brand-business': ['camera', 'rental', 'photoshop'],
@@ -287,8 +286,8 @@ export const toolsByService: Record<string, string[]> = {
 /** Logos on each area's tile on the home page. */
 export const toolsByFamily: Record<string, string[]> = {
   'software-engineering': ['python', 'nextjs', 'anthropic', 'mcp', 'docker', 'kubernetes'],
-  'design-branding': ['figma', 'blender', 'webflow'],
-  'video-editing': ['davinci', 'blender', 'elevenlabs', 'ffmpeg'],
+  'design-branding': ['figma', 'webflow'],
+  'video-editing': ['davinci', 'elevenlabs', 'ffmpeg'],
   photography: [],
 };
 
