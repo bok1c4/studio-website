@@ -25,7 +25,7 @@ Object.assign(process.env, {
   LAB_USAGE_FILE: path.join(tmp, 'lab-usage.json'),
 });
 // Placeholders, so real values from a local .env are never picked up.
-Object.assign(process.env, { DISCORD_BOT_TOKEN: 'off', DISCORD_BRIEFS_CHANNEL_ID: 'off', DEMO_AI: 'off', GOOGLE_CALENDAR_KEY_FILE: 'off', TURNSTILE_SITE_KEY: '', TURNSTILE_SECRET_KEY: '' });
+Object.assign(process.env, { DISCORD_BOT_TOKEN: 'off', DISCORD_BRIEFS_CHANNEL_ID: 'off', DEMO_AI: 'off', GOOGLE_CALENDAR_KEY_FILE: 'off', GOOGLE_CALENDAR_KEY_JSON: '', TURNSTILE_SITE_KEY: '', TURNSTILE_SECRET_KEY: '' });
 
 // Nothing in this test may leave the machine.
 const realFetch = globalThis.fetch;

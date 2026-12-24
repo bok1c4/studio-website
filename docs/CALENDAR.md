@@ -68,7 +68,7 @@ CALENDAR_SOFTWARE_IDS=<ID kalendara za softver>
 CALENDAR_CREATIVE_IDS=<ID kalendara za dizajn, video i fotografiju>
 ```
 
-Na Railway-u nema `/srv`: ključ se kopira na volume (`railway ssh`), a promenljiva je `GOOGLE_CALENDAR_KEY_FILE=/app/data/google-calendar.json` (STATUS.md, „Railway“).
+Na Railway-u nema `/srv`, pa ključ ide u promenljivu: u Variables dodajte `GOOGLE_CALENDAR_KEY_JSON` i u polje za vrednost nalepite ceo sadržaj JSON fajla, od prve do poslednje vitičaste zagrade. Vrednost može biti i taj sadržaj u base64 (`base64 -w0 kljuc.json`). Ako je ova promenljiva postavljena, `GOOGLE_CALENDAR_KEY_FILE` se ne čita. Fajl sa ključem posle toga obrišite sa računara ili ga čuvajte u menadžeru lozinki.
 
 Posle izmene restartujte servis. Lokalno važi isto, sa putanjom do fajla na vašem računaru i u lokalnom `.env`; fajl sa ključem držite van foldera sajta.
 
@@ -78,7 +78,7 @@ Posle izmene restartujte servis. Lokalno važi isto, sa putanjom do fajla na va�
 curl -s "https://<domen>/api/slots/?area=software-engineering"
 ```
 
-`"state":"live"` znači da je kalendar pročitan. `"unchecked"` znači da Google nije odgovorio ili da kalendar nije podeljen sa servisnim nalogom; razlog je u logu servisa, u redu koji počinje sa `calendar:`. `"example"` znači da ključ ili ID kalendara nisu upisani, ili da fajl sa ključem ne može da se pročita.
+`"state":"live"` znači da je kalendar pročitan. `"unchecked"` znači da Google nije odgovorio ili da kalendar nije podeljen sa servisnim nalogom; razlog je u logu servisa, u redu koji počinje sa `calendar:`. `"example"` znači da ključ ili ID kalendara nisu upisani, ili da ključ ne može da se pročita (u logu servisa stoji red koji počinje sa `calendar:` i kaže da li fali fajl ili polje u ključu).
 
 Zatim u svom kalendaru upišite događaj u jedan od ponuđenih termina i posle pet minuta proverite da je nestao iz formulara. Odgovor Google-a se ponovo koristi pet minuta (`CALENDAR_CACHE_SECONDS`).
 
