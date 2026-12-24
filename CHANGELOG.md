@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Work pages: the page of one piece of work now opens with its illustration and two buttons (to the demo or brief, and to booking), shows the steps as numbered cards side by side instead of a plain list, lists the tools used for that service, and ends with other work from the same area.
 - Privacy: three new sections written from the code (AI demos and the private lab, protection against abuse, calls and payments), the list of what a booking request carries is complete, and the page says where to ask for deletion. Marked as a working text until legal review.
 - Cookies: the page now has a text. The site sets no cookies; it lists what is kept in the browser's storage, what for and for how long.
 - `robots.txt` is built from `site.draft` instead of being a fixed file, and names the sitemap once the site is live.

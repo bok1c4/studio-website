@@ -147,6 +147,8 @@ const en = {
     service: 'Related service',
     gallery: 'Media gallery',
     back: 'All work',
+    describe: 'Describe your idea',
+    more: 'More from this area',
   },
   demo: {
     h: 'Describe your idea',
@@ -874,6 +876,8 @@ const sr: typeof en = {
     service: 'Povezana usluga',
     gallery: 'Galerija',
     back: 'Svi radovi',
+    describe: 'Opišite svoju ideju',
+    more: 'Još iz ove oblasti',
   },
   demo: {
     h: 'Opišite svoju ideju',

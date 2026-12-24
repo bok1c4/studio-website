@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Plate from '../../../components/Plate.astro';
+import WorkArt from '../../../components/WorkArt.astro';
+import Logo from '../../../components/Logo.astro';
 import Demo from '../../../components/Demo.astro';
 import Brief from '../../../components/Brief.astro';
 import { briefFor } from '../../../data/briefs';
@@ -12,6 +14,7 @@ import { families } from '../../../data/services';
 import { work } from '../../../data/work';
 import { people } from '../../../data/people';
 import { howFor } from '../../../data/how';
+import { toolsByService } from '../../../data/tech';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => work.map((w) => ({ params: { lang, slug: w.slug } })));
@@ -23,21 +26,33 @@ const family = families.find((f) => f.slug === item.family)!;
 const service = family.services.find((s) => s.slug === item.service)!;
 const brief = Boolean(briefFor[item.slug]);
 const how = howFor[item.slug];
+const tools = toolsByService[service.slug] ?? [];
+const more = work.filter((w) => w.family === item.family && w.slug !== item.slug).slice(0, 3);
 // A photography page links the photographer's own portfolio once they have approved one.
 const folio = item.gallery ? people.find((p) => p.id === 'photographer')?.links?.portfolio : undefined;
 const folioHref = typeof folio === 'string' ? folio : folio?.[lang];
 ---
 
 <Base lang={lang} title={item.title[lang]} description={item.intro[lang]}>
-  <div class="wrap page-head">
-    <ol class="crumbs">
-      <li><a href={href(lang, 'work')}>{t.work.title}</a></li>
-      <li aria-current="page">{item.title[lang]}</li>
-    </ol>
-    <h1 class="h1-page">{item.title[lang]}</h1>
-    <p class="lede">{item.intro[lang]}</p>
+  <div class="wrap page-head work-head">
+    <div class="work-head-text">
+      <ol class="crumbs">
+        <li><a href={href(lang, 'work')}>{t.work.title}</a></li>
+        <li aria-current="page">{item.title[lang]}</li>
+      </ol>
+      <h1 class="h1-page">{item.title[lang]}</h1>
+      <p class="lede">{item.intro[lang]}</p>
+      <p class="work-head-actions">
+        <a class="btn btn-primary" href="#try">{brief ? t.work.describe : t.work.tryIt}</a>
+        <a class="btn btn-ghost" href="#call">{t.nav.book}</a>
+      </p>
+    </div>
+    <div class="work-head-art" aria-hidden="true">
+      <WorkArt slug={item.slug} kind={item.discipline} />
+    </div>
   </div>
 
+  <div id="try" class="work-anchor"></div>
   {
     brief ? (
       <div class="wrap section-tight" id="planner">
@@ -64,17 +79,37 @@ const folioHref = typeof folio === 'string' ? folio : folio?.[lang];
 
   {
     how && (
-      <section class="wrap section-tight how-work">
-        <h2>{how.title[lang]}</h2>
-        <ol class="steps">
-          {how.steps.map((s) => (
-            <li>
-              <h3>{s.t[lang]}</h3>
-              <p>{s.d[lang]}</p>
-            </li>
-          ))}
-        </ol>
-        <p class="muted small">{t.work.howNote}</p>
+      <section class="work-sec how-work">
+        <div class="wrap">
+          <h2>{how.title[lang]}</h2>
+          <ol class="flow">
+            {how.steps.map((s) => (
+              <li>
+                <h3>{s.t[lang]}</h3>
+                <p>{s.d[lang]}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="muted small">{t.work.howNote}</p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    tools.length > 0 && (
+      <section class="work-sec">
+        <div class="wrap">
+          <h2>{t.tech.serviceH}</h2>
+          <ul class="tool-row">
+            {tools.map((id) => (
+              <li>
+                <Logo id={id} size={22} label />
+              </li>
+            ))}
+          </ul>
+          <p class="hint">{t.tech.note}</p>
+        </div>
       </section>
     )
   }
@@ -105,5 +140,30 @@ const folioHref = typeof folio === 'string' ? folio : folio?.[lang];
   }
 
 
+  {
+    more.length > 0 && (
+      <section class="work-sec">
+        <div class="wrap">
+          <div class="head">
+            <div class="head-text">
+              <h2>{t.work.more}</h2>
+            </div>
+            <a class="link" href={href(lang, 'work')}>{t.work.back}</a>
+          </div>
+          <div class="work-grid work-grid-3">
+            {more.map((w) => (
+              <a class="work-item" href={href(lang, `work/${w.slug}`)}>
+                <WorkArt slug={w.slug} kind={w.discipline} />
+                <h3>{w.title[lang]}</h3>
+                <p>{w.tagline[lang]}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <div id="call" class="work-anchor"></div>
   <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} service={service.slug} onPlanner={brief} />
 </Base>
