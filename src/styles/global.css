@@ -1485,6 +1485,14 @@ fieldset {
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
+/* On a phone the suggestion spans the screen and sits above the assistant button instead of under it. */
+@media (max-width: 40rem) {
+  .suggest {
+    right: 1rem;
+    bottom: 4.75rem;
+    max-width: none;
+  }
+}
 
 /* ------------------------------------------------------------- assistant */
 .assistant-toggle {
@@ -4006,6 +4014,10 @@ html {
   html {
     scroll-padding-top: calc(var(--header-h, 4.5rem) + 3.75rem);
   }
+  /* The first block of the page does not touch the bar of section links above it. */
+  .with-nav > .with-nav-main > :first-child {
+    margin-top: 1.25rem;
+  }
   .with-nav {
     display: block;
   }
@@ -5756,9 +5768,12 @@ html[data-wave] .header {
   flex-wrap: wrap;
   gap: 0.3rem 1rem;
 }
-/* Home page with four people: four across on a wide screen, two by two below that, never three and one. */
-.crew:has(> li:nth-child(4):last-child) {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Home page with four people: four across on a wide screen, two by two below that, never three and one.
+   Both rules stop above the phone width, where .crew is one row to swipe through. */
+@media (min-width: 80.01rem) {
+  .crew:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 @media (min-width: 40.01rem) and (max-width: 80rem) {
   .crew:has(> li:nth-child(4):last-child) {
