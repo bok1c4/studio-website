@@ -6,13 +6,21 @@ import BookBand from '../../components/BookBand.astro';
 import { href, langPaths, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
 import { families } from '../../data/services';
-import { people, teamAnchor } from '../../data/people';
+import { areasOf, people, teamAnchor } from '../../data/people';
 import SideNav from '../../components/SideNav.astro';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
-const areas = families.filter((f) => people.some((p) => p.family === f.slug));
+const areas = families
+  .filter((f) => people.some((p) => p.family === f.slug))
+  .map((f) => {
+    const members = people.filter((p) => p.family === f.slug);
+    // Everything the people in this section cover, in the order of the services menu.
+    const covers = families.filter((x) => members.some((p) => areasOf(p).includes(x.slug)));
+    const wide = covers.length > 1;
+    return { slug: f.slug, members, covers, wide, name: wide ? t.team.creativeArea : f.name[lang], short: wide ? t.team.creativeShort : f.short[lang] };
+  });
 const pending = site.draft && people.some((p) => !p.name || !p.photo);
 ---
 
@@ -27,8 +35,8 @@ const pending = site.draft && people.some((p) => !p.name || !p.photo);
       label={t.team.title}
       items={[...areas.map((f) => ({
         id: `t-${f.slug}`,
-        label: f.name[lang],
-        children: people.filter((p) => p.family === f.slug).map((p) => ({ id: teamAnchor(p), label: p.name ?? p.role[lang] })),
+        label: f.name,
+        children: f.members.map((p) => ({ id: teamAnchor(p), label: p.name ?? p.role[lang] })),
       })), { id: 't-model', label: t.team.modelH, children: [] }]}
     />
     <div class="with-nav-main">
@@ -43,16 +51,24 @@ const pending = site.draft && people.some((p) => !p.name || !p.photo);
       areas.map((f) => (
         <section class="team-area" id={`t-${f.slug}`}>
           <header class="team-area-head">
-            <h2>{f.name[lang]}</h2>
-            <p class="muted">{f.short[lang]}</p>
-            <a class="link" href={href(lang, `services/${f.slug}`)}>{t.team.service}</a>
+            <h2>{f.name}</h2>
+            <p class="muted">{f.short}</p>
+            {
+              f.wide ? (
+                <p class="team-area-links">
+                  {f.covers.map((x) => (
+                    <a class="link" href={href(lang, `services/${x.slug}`)}>{x.name[lang]}</a>
+                  ))}
+                </p>
+              ) : (
+                <a class="link" href={href(lang, `services/${f.slug}`)}>{t.team.service}</a>
+              )
+            }
           </header>
           <div class="profiles">
-            {people
-              .filter((p) => p.family === f.slug)
-              .map((p) => (
-                <PersonCard person={p} lang={lang} id={teamAnchor(p)} />
-              ))}
+            {f.members.map((p) => (
+              <PersonCard person={p} lang={lang} id={teamAnchor(p)} />
+            ))}
           </div>
         </section>
       ))

@@ -9,7 +9,7 @@ import CallBlock from '../../../../components/CallBlock.astro';
 import { href, langs, type Lang } from '../../../../i18n';
 import { ui } from '../../../../i18n/ui';
 import { families } from '../../../../data/services';
-import { people, teamAnchor, teamFor } from '../../../../data/people';
+import { people, profilePath, teamAnchor, teamFor } from '../../../../data/people';
 import { work } from '../../../../data/work';
 
 export function getStaticPaths() {
@@ -26,7 +26,9 @@ const tabs = family.groups?.map((g) => ({
   items: g.services.map((slug) => family.services.find((s) => s.slug === slug)!).filter(Boolean),
 }));
 // The engineers who do the work, by name. Everyone named works across all the tabs, so they are shown once.
-const crew = team.filter((p) => p.family === family.slug && p.name);
+// Everyone named who works in this area, their main one or not.
+const crew = teamFor(family.slug).filter((p) => p.name);
+const creative = family.slug !== 'software-engineering';
 ---
 
 <Base lang={lang} title={family.name[lang]} description={family.short[lang]}>
@@ -54,7 +56,7 @@ const crew = team.filter((p) => p.family === family.slug && p.name);
             <ul class="crew-list">
               {crew.map((p) => (
                 <li>
-                  <a class="crew-person" href={`${href(lang, 'team')}#${teamAnchor(p)}`}>
+                  <a class="crew-person" href={profilePath(p) ? href(lang, profilePath(p)!) : `${href(lang, 'team')}#${teamAnchor(p)}`}>
                     {p.photo && <img src={p.photo} alt="" width="80" height="50" loading="lazy" decoding="async" />}
                     <span>
                       <strong>{p.name}</strong>
@@ -66,8 +68,8 @@ const crew = team.filter((p) => p.family === family.slug && p.name);
             </ul>
           </div>
           <div class="crew-bench">
-            <p>{t.services.together}</p>
-            <p>{t.services.bench}</p>
+            <p>{creative ? t.services.togetherCreative : t.services.together}</p>
+            <p>{creative ? t.services.benchCreative : t.services.bench}</p>
           </div>
         </div>
       )

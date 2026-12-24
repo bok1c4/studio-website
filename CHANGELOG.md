@@ -4,7 +4,10 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Team: every named person has a page of their own, opened from the photo, the name or "Profile" on their card (for example `/en/team/boris-nikolic/`). It shows their role and focus, areas, how they are engaged and charged, each service they work on with its description, demos to try, their links and the rest of the team. A fact that is not in `people.ts` (bio, years, languages) is left out. The names under "Who works on this" open the profile too.
+- Team: David Nikolić's section is now "Design, video and photography" with links to all three areas, and his title is art director for design, video and photography.
 - Work pages: the page of one piece of work now opens with its illustration and two buttons (to the demo or brief, and to booking), shows the steps as numbered cards side by side instead of a plain list, lists the tools used for that service, and ends with other work from the same area.
+- Team: David Nikolić added as art director for design, branding and video and the lead on photo and video shoots, with his portfolio, LinkedIn, Instagram and Facebook (a new link kind). He is listed under "Who works on this" on the design, video and photography pages, with a text of its own for those areas, and photography work pages link to his portfolio. His photo is the one from his LinkedIn profile, widened to the card's shape.
 - Privacy: three new sections written from the code (AI demos and the private lab, protection against abuse, calls and payments), the list of what a booking request carries is complete, and the page says where to ask for deletion. Marked as a working text until legal review.
 - Cookies: the page now has a text. The site sets no cookies; it lists what is kept in the browser's storage, what for and for how long.
 - `robots.txt` is built from `site.draft` instead of being a fixed file, and names the sitemap once the site is live.

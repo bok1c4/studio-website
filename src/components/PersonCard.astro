@@ -10,7 +10,7 @@
  */
 import Plate from './Plate.astro';
 import ExperienceList from './ExperienceList.astro';
-import { linkKinds, shortNames, type Person } from '../data/people';
+import { linkKinds, personSlug, profilePath, shortNames, type Person } from '../data/people';
 import { families } from '../data/services';
 import { href, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
@@ -32,11 +32,13 @@ const own = linkKinds.flatMap((kind) => {
   return value ? [{ label: t.links[kind], url: typeof value === 'string' ? value : value[lang] }] : [];
 });
 const links = own.length > 0 ? own : [{ label: ui[lang].nav.book, url: `${href(lang, 'book')}?service=${person.family}` }];
+const path = profilePath(person);
+const profile = path ? href(lang, path) : null;
 const years = person.experienceYears !== null ? `${person.experienceYears}${person.experiencePlus ? '+' : ''} ${t.years}` : null;
 ---
 
 <article class="person-card" id={id}>
-  <div class="person-pic">
+  <div class="person-pic" style={profile ? `view-transition-name: person-${personSlug(person)}` : undefined}>
     {
       person.photo ? (
         <img src={person.photo} alt="" width="400" height="250" loading="lazy" decoding="async" />
@@ -45,9 +47,17 @@ const years = person.experienceYears !== null ? `${person.experienceYears}${pers
       )
     }
     {person.founder && <span class="person-badge">{t.founder}</span>}
+    {/* The picture opens the profile too; the name below is the link a keyboard or screen reader uses. */}
+    {
+      profile && (
+        <a class="person-open" href={profile} tabindex="-1" aria-hidden="true">
+          <span>{t.open}</span>
+        </a>
+      )
+    }
   </div>
   <div class="person-id">
-    <h3>{person.name ?? person.role[lang]}</h3>
+    <h3>{profile ? <a href={profile}>{person.name}</a> : (person.name ?? person.role[lang])}</h3>
     <p class="person-role">{[person.name && person.role[lang], years].filter(Boolean).join(', ') || families.find((f) => f.slug === person.family)?.name[lang]}</p>
   </div>
   <div class="person-does">
@@ -57,6 +67,7 @@ const years = person.experienceYears !== null ? `${person.experienceYears}${pers
     {person.work && person.work.length > 0 && <ExperienceList lang={lang} ids={person.work} />}
   </div>
   <ul class="person-links" aria-label={`${t.linksLabel}: ${person.name ?? person.role[lang]}`}>
+    {profile && <li><a class="person-more" href={profile}>{t.profile}</a></li>}
     {links.map((l) => <li><a class="link" href={l.url} rel="noopener">{l.label}</a></li>)}
   </ul>
 </article>

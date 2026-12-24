@@ -29,7 +29,7 @@ const how = howFor[item.slug];
 const tools = toolsByService[service.slug] ?? [];
 const more = work.filter((w) => w.family === item.family && w.slug !== item.slug).slice(0, 3);
 // A photography page links the photographer's own portfolio once they have approved one.
-const folio = item.gallery ? people.find((p) => p.id === 'photographer')?.links?.portfolio : undefined;
+const folio = item.gallery ? people.find((p) => p.id === 'art-director')?.links?.portfolio : undefined;
 const folioHref = typeof folio === 'string' ? folio : folio?.[lang];
 ---
 
