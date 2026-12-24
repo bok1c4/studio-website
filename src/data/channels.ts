@@ -47,7 +47,7 @@ export const channels: Channel[] = [
     id: 'discord',
     group: 'community',
     name: 'Discord',
-    address: null, // TODO: invite link
+    address: 'https://discord.gg/WHfExSc5Q9', // never expires, no use limit, lands in #dobrodošli
     note: { en: 'Our community and forum: questions, help and project updates. Join whenever you like.', sr: 'Naša zajednica i forum: pitanja, pomoć i novosti o projektima. Pridružite se kad god želite.' },
   },
   {
@@ -68,7 +68,7 @@ export const channels: Channel[] = [
     id: 'linkedin',
     group: 'follow',
     name: 'LinkedIn',
-    address: null, // TODO
+    address: 'https://www.linkedin.com/company/kibnet/',
     note: { en: 'For businesses and partners', sr: 'Za firme i partnere' },
   },
 ];

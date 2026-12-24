@@ -12,8 +12,9 @@ export const site = {
   url: import.meta.env.SITE,
   // Confirmed: the company is physically based in Serbia. City / address not confirmed.
   country: { en: 'Serbia', sr: 'Srbija' } as Loc,
-  // TODO: email and phone. null = shown as "to be confirmed".
-  email: null as string | null,
+  // Email: the owner's own address for now (owner, 24 Dec 2026); the studio address replaces it once it exists.
+  // TODO: phone. null = shown as "to be confirmed".
+  email: 'borisnikolic2302@gmail.com' as string | null,
   phone: null as string | null,
   // Owner decision 2026-12-24: no street address on the site, only the country. null = the footer shows `country`.
   address: null as string | null,
