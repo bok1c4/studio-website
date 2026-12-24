@@ -32,7 +32,9 @@ Bez Discorda isto radi skripta: `npm run pay-link -- --number 2026-014 --amount 
 
 Koristimo uplatu na račun, u dinarima i iz inostranstva, i kripto (odluka
 vlasnika, 24. decembar 2026). PayPal ostaje isključen dok je
-`PAY_PAYPAL_ME` prazan; stranica ga tada ne prikazuje.
+`PAY_PAYPAL_ME` prazan; stranica ga tada ne prikazuje. Ako ga uključite,
+vratite PayPal u tekstove o privatnosti i kolačićima (`legal.calls` i
+`legal.others` u `src/i18n/ui.ts`).
 
 Gotovinu ne primamo; i fizička lica plaćaju na račun. Iznos, svrha i poziv na broj (model 00 +
 broj fakture) su već u QR kodu. Šifru plaćanja (podrazumevano 221) potvrdite

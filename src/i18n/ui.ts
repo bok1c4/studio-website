@@ -687,7 +687,7 @@ const en = {
     callsH: 'Calls and payments',
     calls: [
       'Calls are held on Google Meet. The invitation is sent to the email address you gave us.',
-      'When a job is done we may send you a payment link. Its page shows only the invoice number, the amount, the currency, the purpose and whether a company or a private person is paying. It holds no card or account details of yours. A payment by PayPal is made on PayPal, a bank transfer in your own bank, and a crypto payment through BTCPay Server.',
+      'When a job is done we may send you a payment link. Its page shows only the invoice number, the amount, the currency, the purpose and whether a company or a private person is paying. It holds no card or account details of yours. A bank transfer is made in your own bank, and a crypto payment through BTCPay Server.',
     ],
     cookiesIntro: [
       'This site sets no cookies. It has no analytics, no advertising and no content embedded from other sites. Fonts and video come from our own server.',
@@ -701,7 +701,7 @@ const en = {
       { name: 'studio-handoff', purpose: 'Files you attached in the assistant, on their way to the booking form.', kept: 'Removed as soon as the booking form opens.' },
     ],
     othersH: 'Other services',
-    others: 'The check that a person is sending a form is loaded from Cloudflare (Turnstile) and runs under Cloudflare\'s own rules. PayPal and the BTCPay payment page, if you pay through them, are separate sites with their own rules.',
+    others: 'The check that a person is sending a form is loaded from Cloudflare (Turnstile) and runs under Cloudflare\'s own rules. The BTCPay payment page, if you pay in crypto, is a separate site with its own rules.',
     clearing: 'You can delete all of this at any time in your browser\'s settings, under site data. The site works without it; you only lose the saved choices.',
   },
   suggest: {
@@ -1487,7 +1487,7 @@ const sr: typeof en = {
     callsH: 'Razgovori i plaćanje',
     calls: [
       'Razgovori su preko Google Meet-a. Pozivnica stiže na imejl adresu koju ste nam dali.',
-      'Kada je posao gotov, možemo da vam pošaljemo link za plaćanje. Ta strana prikazuje samo broj fakture, iznos, valutu, svrhu i da li plaća firma ili fizičko lice. Ne čuva podatke o vašoj kartici ni računu. Plaćanje PayPal-om obavlja se na PayPal-u, uplata na račun u vašoj banci, a plaćanje kriptom preko BTCPay Servera.',
+      'Kada je posao gotov, možemo da vam pošaljemo link za plaćanje. Ta strana prikazuje samo broj fakture, iznos, valutu, svrhu i da li plaća firma ili fizičko lice. Ne čuva podatke o vašoj kartici ni računu. Uplata na račun ide preko vaše banke, a plaćanje kriptom preko BTCPay Servera.',
     ],
     cookiesIntro: [
       'Ovaj sajt ne postavlja kolačiće. Nema analitiku, reklame ni sadržaj ugrađen sa drugih sajtova. Fontovi i video stižu sa našeg servera.',
@@ -1501,7 +1501,7 @@ const sr: typeof en = {
       { name: 'studio-handoff', purpose: 'Fajlovi koje ste priložili u asistentu, na putu do formulara za zakazivanje.', kept: 'Brišu se čim se formular za zakazivanje otvori.' },
     ],
     othersH: 'Drugi servisi',
-    others: 'Provera da formular šalje čovek učitava se sa Cloudflare-a (Turnstile) i radi po pravilima Cloudflare-a. PayPal i BTCPay strana za plaćanje, ako plaćate preko njih, zasebni su sajtovi sa svojim pravilima.',
+    others: 'Provera da formular šalje čovek učitava se sa Cloudflare-a (Turnstile) i radi po pravilima Cloudflare-a. BTCPay strana za plaćanje, ako plaćate kriptom, zaseban je sajt sa svojim pravilima.',
     clearing: 'Sve ovo možete da obrišete kad god želite u podešavanjima pregledača, pod podacima sajta. Sajt radi i bez toga; gubite samo sačuvane izbore.',
   },
   suggest: {
