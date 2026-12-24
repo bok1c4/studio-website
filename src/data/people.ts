@@ -104,6 +104,7 @@ export const people: Person[] = [
     // on photo and video shoots. Links are from the person's own site and LinkedIn profile.
     name: 'David Nikolić',
     // Owner, 2026-12-24: he manages design, video and photography, with a team behind him in each.
+    // Consent to a public profile: given to the owner in person, as the owner said on 2026-12-24.
     title: { en: 'Creative director', sr: 'Kreativni direktor' },
     role: { en: 'Photographer and graphic designer', sr: 'Fotograf i grafički dizajner' },
     discipline: 'photo',
