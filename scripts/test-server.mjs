@@ -112,7 +112,7 @@ await test('a part of the video can still be asked for', async () => {
 
 const post = (ip, extra = {}) =>
   request('POST', '/api/sources/', {
-    headers: { 'content-type': 'application/json', host: 'kibnet.io', origin: 'https://kibnet.io', 'x-forwarded-proto': 'https', 'x-real-ip': ip, ...extra },
+    headers: { 'content-type': 'application/json', host: 'kibnet.rs', origin: 'https://kibnet.rs', 'x-forwarded-proto': 'https', 'x-real-ip': ip, ...extra },
     body: '{}',
   });
 
