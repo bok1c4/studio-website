@@ -127,6 +127,7 @@ const en = {
     who: 'Who does the work',
     bookThis: 'Book a call about this',
     otherIn: 'Also in',
+    allIn: 'All services in this area',
   },
   work: {
     title: 'Our work',
@@ -872,6 +873,7 @@ const sr: typeof en = {
     who: 'Ko radi posao',
     bookThis: 'Zakažite razgovor o ovome',
     otherIn: 'Još u grupi',
+    allIn: 'Sve usluge iz ove oblasti',
   },
   work: {
     title: 'Radovi',

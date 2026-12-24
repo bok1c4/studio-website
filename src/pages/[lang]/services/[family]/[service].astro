@@ -8,7 +8,8 @@ import { toolsByService } from '../../../../data/tech';
 import { href, langs, type Lang } from '../../../../i18n';
 import { ui } from '../../../../i18n/ui';
 import { families } from '../../../../data/services';
-import { people } from '../../../../data/people';
+import { profilePath, teamFor } from '../../../../data/people';
+import { howFor } from '../../../../data/how';
 import { work } from '../../../../data/work';
 import { serviceArticle } from '../../../../data/founder';
 import { site } from '../../../../data/site';
@@ -24,7 +25,10 @@ const family = families.find((f) => f.slug === Astro.params.family)!;
 const service = family.services.find((s) => s.slug === Astro.params.service)!;
 const group = family.groups?.find((g) => g.services.includes(service.slug));
 const examples = work.filter((w) => w.service === service.slug);
-const others = family.services.filter((s) => s.slug !== service.slug);
+// Next to this one: the services on the same tab of the area page, or the whole area when it has no tabs.
+const siblings = (group ? family.services.filter((s) => group.services.includes(s.slug)) : family.services).filter((s) => s.slug !== service.slug);
+const how = examples.map((w) => howFor[w.slug]).find(Boolean);
+const crew = teamFor(family.slug).filter((p) => p.name);
 const price = service.price;
 const showAmount = price.fromEur !== null && (price.approved || site.showDraftPrices);
 const tools = toolsByService[service.slug] ?? [];
@@ -32,36 +36,78 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}&topic=service:${se
 ---
 
 <Base lang={lang} title={service.name[lang]} description={service.summary[lang]}>
-  <div class="wrap page-head">
-    <ol class="crumbs">
-      <li><a href={href(lang, 'services')}>{t.services.title}</a></li>
-      <li><a href={href(lang, `services/${family.slug}`) + (group ? `#${group.id}` : '')}>{group ? group.name[lang] : family.name[lang]}</a></li>
-      <li aria-current="page">{service.name[lang]}</li>
-    </ol>
-    <h1 class="h1-page">{service.name[lang]}</h1>
-    <p class="lede">{service.summary[lang]}</p>
+  <div class="wrap page-head work-head">
+    <div class="work-head-text">
+      <ol class="crumbs">
+        <li><a href={href(lang, 'services')}>{t.services.title}</a></li>
+        <li><a href={href(lang, `services/${family.slug}`) + (group ? `#${group.id}` : '')}>{group ? group.name[lang] : family.name[lang]}</a></li>
+        <li aria-current="page">{service.name[lang]}</li>
+      </ol>
+      <h1 class="h1-page">{service.name[lang]}</h1>
+      <p class="lede">{service.summary[lang]}</p>
+      <p class="work-head-actions">
+        <a class="btn btn-primary" href={bookUrl}>{t.services.bookThis}</a>
+        {examples[0] && <a class="btn btn-ghost" href={href(lang, `work/${examples[0].slug}`)}>{t.work.tryIt}</a>}
+      </p>
+    </div>
+    <div class="work-head-art" aria-hidden="true">
+      {examples[0] ? <WorkArt slug={examples[0].slug} kind={examples[0].discipline} /> : <Plate kind={family.plate} />}
+    </div>
   </div>
 
-  <div class="wrap detail">
+  <div class="wrap detail svc-detail">
     <div class="detail-main">
       <section>
-        <h2>{lang === 'sr' ? 'Primer iz prakse' : 'How it could work'}</h2>
-        <a class="link" href={serviceArticle(lang, family.slug, service.slug)}>
-          {lang === 'sr' ? 'Pročitajte na Borisovom blogu' : 'Read on Boris’s blog'}
-        </a>
-      </section>
-      <section>
         <h2>{t.services.whoFor}</h2>
-        <ul class="checks">{service.forWho[lang].map((x) => <li>{x}</li>)}</ul>
+        <ul class="fit">{service.forWho[lang].map((x) => <li>{x}</li>)}</ul>
       </section>
-      <section>
-        <h2>{t.services.deliver}</h2>
-        <ul class="checks">{service.deliverables[lang].map((x) => <li>{x}</li>)}</ul>
+      <section class="scope">
+        <div class="scope-col scope-in">
+          <h2>{t.services.deliver}</h2>
+          <ul class="checks">{service.deliverables[lang].map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="scope-col">
+          <h2>{t.services.notIncl}</h2>
+          <ul class="checks checks-minus">{service.notIncluded[lang].map((x) => <li>{x}</li>)}</ul>
+        </div>
       </section>
-      <section>
-        <h2>{t.services.notIncl}</h2>
-        <ul class="checks checks-minus">{service.notIncluded[lang].map((x) => <li>{x}</li>)}</ul>
-      </section>
+      {
+        how && (
+          <section>
+            <h2>{how.title[lang]}</h2>
+            <ol class="flow">
+              {how.steps.map((s) => (
+                <li>
+                  <h3>{s.t[lang]}</h3>
+                  <p>{s.d[lang]}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+      {
+        showAmount && price.tiers && (
+          <section>
+            <h2>
+              {t.price.tiersH} {!price.approved && <span class="tag tag-draft">{t.draft.draftPrice}</span>}
+            </h2>
+            <p class="muted">{t.price.tiersP}</p>
+            <ul class="tier-cards">
+              {price.tiers.map((tier) => (
+                <li>
+                  <h3>{tier.name[lang]}</h3>
+                  <p>{tier.includes[lang]}</p>
+                  <p class="tier-from">
+                    <small>{t.price.from}</small> €{tier.fromEur.toLocaleString('en-US')}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p class="note">{t.price.net}</p>
+          </section>
+        )
+      }
       {
         tools.length > 0 && (
           <section>
@@ -77,50 +123,12 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}&topic=service:${se
           </section>
         )
       }
-      {
-        showAmount && price.tiers && (
-          <section>
-            <h2>
-              {t.price.tiersH} {!price.approved && <span class="tag tag-draft">{t.draft.draftPrice}</span>}
-            </h2>
-            <p class="muted">{t.price.tiersP}</p>
-            <table class="tiers">
-              <thead>
-                <tr>
-                  <th scope="col">{t.price.package}</th>
-                  <th scope="col">{t.price.includes}</th>
-                  <th scope="col" class="num">{t.price.from}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {price.tiers.map((tier) => (
-                  <tr>
-                    <th scope="row">{tier.name[lang]}</th>
-                    <td>{tier.includes[lang]}</td>
-                    <td class="num">€{tier.fromEur.toLocaleString('en-US')}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p class="note">{t.price.net}</p>
-          </section>
-        )
-      }
-      {
-        examples.length > 0 && (
-          <section>
-            <h2>{t.services.related}</h2>
-            <div class="work-grid work-grid-3">
-              {examples.map((w) => (
-                <a class="work-item" href={href(lang, `work/${w.slug}`)}>
-                  <WorkArt slug={w.slug} kind={w.discipline} />
-                  <h3>{w.title[lang]}</h3>
-                </a>
-              ))}
-            </div>
-          </section>
-        )
-      }
+      <section class="svc-read">
+        <h2>{lang === 'sr' ? 'Primer iz prakse' : 'How it could work'}</h2>
+        <a class="link" href={serviceArticle(lang, family.slug, service.slug)}>
+          {lang === 'sr' ? 'Pročitajte na Borisovom blogu' : 'Read on Boris’s blog'}
+        </a>
+      </section>
       {family.faqs.length > 0 && (
       <section>
         <h2>{t.services.faqH}</h2>
@@ -136,21 +144,6 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}&topic=service:${se
         </div>
       </section>
       )}
-      <section>
-        <h2>{t.services.otherIn} {family.name[lang]}</h2>
-        <ul class="rows">
-          {
-            others.map((s) => (
-              <li>
-                <a class="row" href={href(lang, `services/${family.slug}/${s.slug}`)}>
-                  <h3>{s.name[lang]}</h3>
-                  <p>{s.summary[lang]}</p>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
     </div>
 
     <aside class="pricebox" aria-label={t.services.priceH}>
@@ -171,12 +164,80 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}&topic=service:${se
       <dl>
         <dt>{showAmount ? t.services.basis : t.services.priceH}</dt>
         <dd>{price.basis[lang]}</dd>
-        <dt>{t.services.deliveredBy}</dt>
-        <dd>{family.deliveredBy[lang]}</dd>
+        <dt>{crew.length > 0 ? t.services.worksHere : t.services.deliveredBy}</dt>
+        <dd>
+          {crew.length > 0 ? (
+            <ul class="pricebox-crew">
+              {crew.map((p) => (
+                <li>
+                  <a class="crew-person" href={href(lang, profilePath(p)!)}>
+                    {p.photo && <img src={p.photo} alt="" width="80" height="50" loading="lazy" decoding="async" />}
+                    <span>
+                      <strong>{p.name}</strong>
+                      <small>{p.title?.[lang] ?? p.role[lang]}</small>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            family.deliveredBy[lang]
+          )}
+        </dd>
       </dl>
       <a class="btn btn-primary" href={bookUrl}>{t.services.bookThis}</a>
       <p class="note">{t.price.net}</p>
     </aside>
   </div>
+
+  {
+    examples.length > 0 && (
+      <section class="work-sec">
+        <div class="wrap">
+          <div class="head">
+            <div class="head-text">
+              <h2>{t.services.related}</h2>
+            </div>
+            <a class="link" href={href(lang, 'work')}>{t.work.back}</a>
+          </div>
+          <div class="work-grid work-grid-3">
+            {examples.map((w) => (
+              <a class="work-item" href={href(lang, `work/${w.slug}`)}>
+                <WorkArt slug={w.slug} kind={w.discipline} />
+                <h3>{w.title[lang]}</h3>
+                <p>{w.tagline[lang]}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    siblings.length > 0 && (
+      <section class="work-sec">
+        <div class="wrap">
+          <div class="head">
+            <div class="head-text">
+              <h2>{t.services.otherIn} {group ? group.name[lang] : family.name[lang]}</h2>
+            </div>
+            <a class="link" href={href(lang, `services/${family.slug}`)}>{t.services.allIn}</a>
+          </div>
+          <ul class="profile-services">
+            {siblings.map((s) => (
+              <li>
+                <a class="svc-card" href={href(lang, `services/${family.slug}/${s.slug}`)}>
+                  <h4>{s.name[lang]}</h4>
+                  <p>{s.summary[lang]}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
   <CallBlock lang={lang} family={family.slug} topic={service.name[lang]} service={service.slug} />
 </Base>
