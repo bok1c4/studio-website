@@ -3013,6 +3013,15 @@ input:checked + .slot {
   font-weight: 500;
   white-space: nowrap;
 }
+/* A tool without a logo is named in words, sometimes a whole phrase. It may
+   wrap, so it cannot push the page wider than a phone. */
+.logo-text {
+  min-width: 0;
+}
+.logo-text .logo-name {
+  white-space: normal;
+  line-height: 1.25;
+}
 
 /* hero: logo badges over the collage, one staggered entrance */
 .collage {
@@ -3119,7 +3128,8 @@ input:checked + .slot {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0 0.85rem;
+  /* The block padding only shows when a long name wraps to two lines. */
+  padding: 0.45rem 0.85rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
