@@ -84,12 +84,12 @@ Two ways to run the site: Railway, which the owner asked for on 2026-12-24, or a
 
 Railway builds the `Dockerfile` at the root of the repository and runs `node server.mjs` (`npm start`). `server.mjs` runs the built site and does what nginx does on a VPS: it compresses pages, sends the security headers listed in the nginx block below, and takes the visitor's address from the proxy. The headers live in `server.mjs`; change them there and in the nginx block together. `scripts/test-server.mjs` checks all of it.
 
-Set up once, in the Railway dashboard:
+Set up once, in the Railway dashboard. Steps 1, 2, 4 and 5 were done on 2026-12-24 (project `charming-liberation`, service `studio-website`, region EU West); the variables and the site's own domain are still to do. Changes in the dashboard are staged, and take effect with "Deploy".
 
 1. New project, "Deploy from GitHub repo", `bok1c4/studio-website`, branch `main`. In the service settings turn on "Wait for CI", so a commit is deployed only after `ci` passes. Leave "Serverless" off: the site keeps limits in memory and refreshes its documents on a timer.
 2. Add a volume to the service with the mount path `/app/data`. Everything the site keeps is there: invoices, the assistant's copy of approved documents, lab usage, and visitors' files when R2 is not set. Turn on daily backups of the volume. A service with a volume is down for a moment at each deploy.
-3. Variables: the settings from `.env.example`, typed in by the owner. Leave out `FILES_DIR`, `PAY_DIR`, `SOURCES_DB` and `LAB_USAGE_FILE`: their defaults are on the volume. `HOST` and `PORT` are set by the image and by Railway.
-4. Networking, "Generate Domain". This gives `name.up.railway.app`. Deploy again after it: the site learns this name when it is built, and refuses form posts under a name it does not know.
+3. Variables: the settings from `.env.example`, typed in by the owner (Railway lists them as suggestions). Leave out `FILES_DIR`, `PAY_DIR`, `SOURCES_DB` and `LAB_USAGE_FILE`: their defaults are on the volume. `HOST` is set by the image.
+4. Networking, "Generate Domain", target port `8080`, and the variable `PORT=8080`, so the port the site listens on is the one Railway sends visitors to. This gives `name.up.railway.app`. Deploy again after it: the site learns this name when it is built, and refuses form posts under a name it does not know.
 5. Healthcheck path: `/en/`.
 6. The site's own domain: Networking, "Custom Domain", then create the CNAME and the TXT record it shows at the registrar. A name without `www` needs a registrar that supports CNAME flattening or ALIAS records; otherwise move the DNS to Cloudflare. Set the variable `SITE_URL` to the address (for example `https://kibnet.rs`) and deploy again: it is read when the site is built, and it becomes the address in canonical links, the sitemap and links in Discord. Until it is set the address is the one in `astro.config.mjs`.
 7. A second domain cannot be redirected by the site on Railway. Redirect it at the registrar or in Cloudflare.
@@ -101,7 +101,7 @@ Working with it:
 - The Google Calendar key (docs/CALENDAR.md) is a file. Copy it to the volume with `railway ssh` and set `GOOGLE_CALENDAR_KEY_FILE=/app/data/google-calendar.json`.
 - BTCPay needs its own server either way (docs/PAYMENTS.md).
 
-Checked on 2026-12-24 with the image built and run locally the way Railway would, with a volume: pages and the healthcheck answer, pages are compressed (the Serbian home page goes from 230 KB to 30 KB), the security headers are sent, a form post from the site is accepted and one from another site is refused, a helper script runs inside the container, a file on the volume survives a new container, and the container stops in under a second. At rest it used 40 MB of memory. Not checked: a deploy on Railway itself.
+Checked on 2026-12-24 with the image built and run locally the way Railway would, with a volume: pages and the healthcheck answer, pages are compressed (the Serbian home page goes from 230 KB to 30 KB), the security headers are sent, a form post from the site is accepted and one from another site is refused, a helper script runs inside the container, a file on the volume survives a new container, and the container stops in under a second. At rest it used 40 MB of memory. The first build on Railway (2026-12-24) was refused because the Dockerfile had a `VOLUME` line, which Railway does not allow; the line is gone.
 
 Cost, from Railway's price page on 2026-12-24: the Hobby plan is 5 USD a month and includes 5 USD of usage; memory is 10 USD per GB a month, CPU 20 USD per vCPU a month, volume storage 0.15 USD per GB a month, outgoing traffic 0.05 USD per GB. Hobby allows a 5 GB volume and two custom domains per service.
 
