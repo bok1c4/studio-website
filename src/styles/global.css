@@ -3043,12 +3043,23 @@ input:checked + .slot {
 }
 
 /* marquee */
+/* A strip in the middle of the page, as wide as the text column, with logos
+   fading out at both ends (the same arrangement as on the founder's portfolio). */
 .marquee {
-  overflow: hidden;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--wrap) - 2 * var(--gutter));
+  margin-inline: auto;
   border-block: 1px solid var(--line);
   padding-block: 1.1rem;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+/* The strip already ends in its own line, so the next section does not draw a second, wider one. */
+.marquee + .section-ruled {
+  border-top: 0;
+}
+.marquee-view {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 .marquee-track {
   display: flex;
@@ -3060,8 +3071,15 @@ input:checked + .slot {
 }
 .marquee-row {
   display: flex;
+  align-items: center;
   gap: 2.5rem;
   padding-right: 2.5rem;
+}
+/* Every logo sits on the same middle line, whatever its own height. */
+.marquee-row li {
+  display: flex;
+  align-items: center;
+  height: 1.75rem;
 }
 @keyframes marquee {
   to {
