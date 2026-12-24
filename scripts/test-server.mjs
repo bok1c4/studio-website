@@ -1,0 +1,147 @@
+// The production entry (server.mjs) for a host with no nginx in front:
+// compression, security headers, the visitor's address from the proxy, and
+// same-site posts behind a proxy. No real keys, no network.
+//
+//   npm run build && node scripts/test-server.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import zlib from 'node:zlib';
+
+const PORT = String(5800 + Math.floor(Math.random() * 400));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-server-'));
+
+Object.assign(process.env, {
+  HOST: '127.0.0.1',
+  PORT,
+  // What Railway sets inside a running service.
+  RAILWAY_ENVIRONMENT_NAME: 'test',
+  SOURCES_SYNC: 'off',
+  SOURCES_DB: path.join(tmp, 'sources.sqlite'),
+  FILES_DIR: path.join(tmp, 'uploads'),
+  PAY_DIR: path.join(tmp, 'invoices'),
+  LAB_USAGE_FILE: path.join(tmp, 'lab-usage.json'),
+});
+// Placeholders, so real values from a local .env are never picked up.
+Object.assign(process.env, { DISCORD_BOT_TOKEN: 'off', DISCORD_BRIEFS_CHANNEL_ID: 'off', DEMO_AI: 'off', GOOGLE_CALENDAR_KEY_FILE: 'off', TURNSTILE_SITE_KEY: '', TURNSTILE_SECRET_KEY: '' });
+
+// Nothing in this test may leave the machine.
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (input, init) => {
+  const url = new URL(typeof input === 'string' ? input : input.url);
+  if (url.hostname === '127.0.0.1') return realFetch(input, init);
+  throw new Error(`unexpected request to ${url.hostname}`);
+};
+
+await import('../server.mjs');
+await new Promise((r) => setTimeout(r, 300));
+
+/** A raw request, so the Host header can be the one a proxy would send. */
+function request(method, url, { headers = {}, body } = {}) {
+  return new Promise((resolve, reject) => {
+    const req = http.request({ host: '127.0.0.1', port: PORT, method, path: url, headers }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
+    });
+    req.on('error', reject);
+    if (body) req.write(body);
+    req.end();
+  });
+}
+
+const results = [];
+async function test(name, fn) {
+  try {
+    await fn();
+    console.log(`ok   ${name}`);
+    results.push(true);
+  } catch (err) {
+    console.log(`FAIL ${name}\n     ${err.message}`);
+    results.push(false);
+  }
+}
+
+const page = fs.readFileSync('dist/client/en/index.html');
+
+await test('a page carries the security headers', async () => {
+  const r = await request('GET', '/en/');
+  assert.equal(r.status, 200);
+  assert.equal(r.headers['x-content-type-options'], 'nosniff');
+  assert.equal(r.headers['x-frame-options'], 'DENY');
+  assert.equal(r.headers['referrer-policy'], 'strict-origin-when-cross-origin');
+  assert.match(r.headers['permissions-policy'], /camera=\(\)/);
+  assert.match(r.headers['content-security-policy'], /default-src 'self'/);
+  assert.match(r.headers['content-security-policy'], /frame-ancestors 'none'/);
+});
+
+await test('an API answer carries them too', async () => {
+  const r = await request('GET', '/api/turnstile/');
+  assert.equal(r.headers['x-content-type-options'], 'nosniff');
+  assert.match(r.headers['content-security-policy'], /default-src 'self'/);
+});
+
+await test('HTTPS-only header is sent only when the proxy says the visitor came over HTTPS', async () => {
+  const plain = await request('GET', '/en/');
+  assert.equal(plain.headers['strict-transport-security'], undefined);
+  const secure = await request('GET', '/en/', { headers: { 'x-forwarded-proto': 'https' } });
+  assert.equal(secure.headers['strict-transport-security'], 'max-age=31536000');
+});
+
+await test('a page is compressed for a browser that accepts it, and is the same page', async () => {
+  const r = await request('GET', '/en/', { headers: { 'accept-encoding': 'gzip' } });
+  assert.equal(r.headers['content-encoding'], 'gzip');
+  assert.ok(r.body.length < page.length / 3, `${r.body.length} bytes of ${page.length}`);
+  assert.ok(zlib.gunzipSync(r.body).equals(page));
+});
+
+await test('a page is sent as it is to a client that does not accept compression', async () => {
+  const r = await request('GET', '/en/');
+  assert.equal(r.headers['content-encoding'], undefined);
+  assert.ok(r.body.equals(page));
+});
+
+await test('a part of the video can still be asked for', async () => {
+  const r = await request('GET', '/video/assistant-en.mp4', { headers: { range: 'bytes=0-99', 'accept-encoding': 'gzip' } });
+  assert.equal(r.status, 206);
+  assert.equal(r.headers['content-encoding'], undefined);
+  assert.equal(r.body.length, 100);
+});
+
+const post = (ip, extra = {}) =>
+  request('POST', '/api/sources/', {
+    headers: { 'content-type': 'application/json', host: 'kibnet.io', origin: 'https://kibnet.io', 'x-forwarded-proto': 'https', 'x-real-ip': ip, ...extra },
+    body: '{}',
+  });
+
+await test('a same-site form post behind the proxy is accepted, another site is refused', async () => {
+  // The origin check covers form posts; a browser cannot send JSON across sites.
+  const form = { 'content-type': 'application/x-www-form-urlencoded' };
+  const same = await post('203.0.113.1', form);
+  assert.equal(same.status, 400, 'reaches the endpoint, which refuses a body that is not a question');
+  const other = await post('203.0.113.1', { ...form, origin: 'https://example.com' });
+  assert.equal(other.status, 403);
+  // A name the build does not know is refused. That is why the address Railway
+  // gives the service has to be known when the site is built (astro.config.mjs).
+  const unknown = await post('203.0.113.1', { ...form, host: 'unknown.example', origin: 'https://unknown.example' });
+  assert.equal(unknown.status, 403);
+});
+
+await test('limits count the address the proxy reports, not one the visitor sends', async () => {
+  // 60 requests per visitor are allowed. Each carries a different made-up
+  // X-Forwarded-For, as someone dodging the limit would send.
+  let last;
+  for (let i = 0; i < 61; i++) last = await post('203.0.113.7', { 'x-forwarded-for': `198.51.100.${i}` });
+  assert.equal(last.status, 429);
+  const someoneElse = await post('203.0.113.8', { 'x-forwarded-for': '198.51.100.1' });
+  assert.equal(someoneElse.status, 400);
+});
+
+fs.rmSync(tmp, { recursive: true, force: true });
+if (results.every(Boolean)) {
+  console.log('all server tests passed');
+  process.exit(0);
+}
+process.exit(1);

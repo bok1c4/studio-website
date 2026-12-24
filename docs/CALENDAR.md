@@ -68,6 +68,8 @@ CALENDAR_SOFTWARE_IDS=<ID kalendara za softver>
 CALENDAR_CREATIVE_IDS=<ID kalendara za dizajn, video i fotografiju>
 ```
 
+Na Railway-u nema `/srv`: ključ se kopira na volume (`railway ssh`), a promenljiva je `GOOGLE_CALENDAR_KEY_FILE=/app/data/google-calendar.json` (STATUS.md, „Railway“).
+
 Posle izmene restartujte servis. Lokalno važi isto, sa putanjom do fajla na vašem računaru i u lokalnom `.env`; fajl sa ključem držite van foldera sajta.
 
 ## 6. Provera

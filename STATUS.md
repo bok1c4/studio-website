@@ -16,7 +16,7 @@ Last updated: 2026-12-24. Version: v0.2.0 (Kibnet, payments, guided requests; no
 | Large files (signed links, deleted after 30 days) | Done; needs `FILES_SECRET` |
 | Files over 10 MB through Cloudflare R2 (up to 100 MB a file, deleted after 14 days, capped at 8 GB) | Done, with limits that tighten as the bucket fills. The bucket, CORS rule, lifecycle rule and a 1 USD budget alert exist in Cloudflare, and the keys are in the local `.env`. Tried against the real bucket from localhost on 23 Dec 2026: a 12 MB file went from the browser to R2 and came back through the private link. The server needs its own `.env`, and the CORS rule needs the site's address once it is on the domain (docs/FILES.md) |
 | CI (check, build, tests, key scan) | `ci.yml` on every pull request and push to main; required on `main` |
-| Deploy | `deploy.yml` written, off: no server yet |
+| Deploy | Ready for Railway (`Dockerfile`, `server.mjs`), not deployed yet. `deploy.yml` for a VPS is written and off |
 | Legal (privacy, terms, cookies, company details) | Privacy, cookies and terms are working texts that describe what the site does today, not reviewed. The footer shows Kibnet, Serbia, the registration number and PIB; email and phone are missing. Waiting for a lawyer |
 | Payments (payment link per invoice, IPS QR, BTCPay, PayPal) | Done; bank transfer and crypto by the owner's decision of 2026-12-24, so it needs `PAY_RECIPIENT`, `PAY_ACCOUNT_RSD`, `PAY_IBAN`, `PAY_SWIFT`, `PAY_BANK`, and the Discord commands and BTCPay once on the domain; PayPal stays off |
 | Turnstile (bot protection on forms and demos) | Done; off until the Cloudflare keys are set |
@@ -36,7 +36,7 @@ The team page lists Boris Nikolić as founder, with his portfolio, blog, CV and 
 ## Waiting on the owner
 
 1. Name: **Kibnet**, the owner's registered company (paušalac), for the studio and the assistant. On 2026-12-19 `kibnet.rs` and `kibnet.io` were free, GitHub `kibnet-studio` was free; `kibnet.com` and GitHub `kibnet` are taken (no site on `kibnet.com`). Still to do: buy the domains, create the GitHub organization `kibnet-studio`, LinkedIn and Instagram. A trademark filing is optional, for work abroad.
-2. Domain and a server that runs Node 22 (a VPS, for example Hetzner or a Serbian provider).
+2. Domain, and where the site runs. The owner has a Railway account and asked on 2026-12-24 to prepare the site for it (see "Railway" under Deploy). A VPS with Node 22 stays possible ("Server, once").
 3. Company details for the site (`src/data/site.ts`). Filled in on 2026-12-24 from the business registry's decision of 2025-09-29: registration number and PIB (`registrationNumber`, `taxId`). Owner decision of the same day: the site shows the name Kibnet, not the full registered name, and Serbia, not a street address (`legalEntity` and `address` stay empty). Ask the lawyer whether the law requires the full registered name and seat on the site. Still needed: `email` and `phone`.
 4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`. Optionally one role per area (programeri, dizajneri, montažeri, fotografi) in `DISCORD_AREA_ROLE_IDS`, so each request pings the people who do that work.
 5. `FILES_SECRET` in `.env`, at least 32 random characters.
@@ -77,6 +77,35 @@ git push origin v0.2.0
 ```
 
 ## Deploy
+
+Two ways to run the site: Railway, which the owner asked for on 2026-12-24, or a VPS with nginx. The code is the same; only what starts it differs.
+
+### Railway
+
+Railway builds the `Dockerfile` at the root of the repository and runs `node server.mjs` (`npm start`). `server.mjs` runs the built site and does what nginx does on a VPS: it compresses pages, sends the security headers listed in the nginx block below, and takes the visitor's address from the proxy. The headers live in `server.mjs`; change them there and in the nginx block together. `scripts/test-server.mjs` checks all of it.
+
+Set up once, in the Railway dashboard:
+
+1. New project, "Deploy from GitHub repo", `bok1c4/studio-website`, branch `main`. In the service settings turn on "Wait for CI", so a commit is deployed only after `ci` passes. Leave "Serverless" off: the site keeps limits in memory and refreshes its documents on a timer.
+2. Add a volume to the service with the mount path `/app/data`. Everything the site keeps is there: invoices, the assistant's copy of approved documents, lab usage, and visitors' files when R2 is not set. Turn on daily backups of the volume. A service with a volume is down for a moment at each deploy.
+3. Variables: the settings from `.env.example`, typed in by the owner. Leave out `FILES_DIR`, `PAY_DIR`, `SOURCES_DB` and `LAB_USAGE_FILE`: their defaults are on the volume. `HOST` and `PORT` are set by the image and by Railway.
+4. Networking, "Generate Domain". This gives `name.up.railway.app`. Deploy again after it: the site learns this name when it is built, and refuses form posts under a name it does not know.
+5. Healthcheck path: `/en/`.
+6. The site's own domain: Networking, "Custom Domain", then create the CNAME and the TXT record it shows at the registrar. A name without `www` needs a registrar that supports CNAME flattening or ALIAS records; otherwise move the DNS to Cloudflare. Set the variable `SITE_URL` to the address (for example `https://kibnet.rs`) and deploy again: it is read when the site is built, and it becomes the address in canonical links, the sitemap and links in Discord. Until it is set the address is the one in `astro.config.mjs`.
+7. A second domain cannot be redirected by the site on Railway. Redirect it at the registrar or in Cloudflare.
+
+Working with it:
+
+- Every merge to `main` is deployed. A rollback is "Rollback" in the deployment's menu, within 72 hours on the Hobby plan. Version tags still mark releases; `deploy.yml` stays off.
+- The helper scripts run inside the service, where the volume is: `railway ssh -- npm run pay-link -- <arguments>`. `railway run` runs on your own computer and does not see the volume.
+- The Google Calendar key (docs/CALENDAR.md) is a file. Copy it to the volume with `railway ssh` and set `GOOGLE_CALENDAR_KEY_FILE=/app/data/google-calendar.json`.
+- BTCPay needs its own server either way (docs/PAYMENTS.md).
+
+Checked on 2026-12-24 with the image built and run locally the way Railway would, with a volume: pages and the healthcheck answer, pages are compressed (the Serbian home page goes from 230 KB to 30 KB), the security headers are sent, a form post from the site is accepted and one from another site is refused, a helper script runs inside the container, a file on the volume survives a new container, and the container stops in under a second. At rest it used 40 MB of memory. Not checked: a deploy on Railway itself.
+
+Cost, from Railway's price page on 2026-12-24: the Hobby plan is 5 USD a month and includes 5 USD of usage; memory is 10 USD per GB a month, CPU 20 USD per vCPU a month, volume storage 0.15 USD per GB a month, outgoing traffic 0.05 USD per GB. Hobby allows a 5 GB volume and two custom domains per service.
+
+### VPS
 
 `deploy.yml` builds the tagged commit, tests it, copies `dist/` to the server, installs runtime packages, switches `current` to the new release, restarts the service and checks that the site answers. It keeps the last five releases, so a rollback is pointing `current` back and restarting.
 
