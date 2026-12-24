@@ -9,7 +9,7 @@ import CallBlock from '../../../../components/CallBlock.astro';
 import { href, langs, type Lang } from '../../../../i18n';
 import { ui } from '../../../../i18n/ui';
 import { families } from '../../../../data/services';
-import { people, teamFor } from '../../../../data/people';
+import { people, teamAnchor, teamFor } from '../../../../data/people';
 import { work } from '../../../../data/work';
 
 export function getStaticPaths() {
@@ -24,8 +24,9 @@ const examples = work.filter((w) => w.family === family.slug);
 const tabs = family.groups?.map((g) => ({
   ...g,
   items: g.services.map((slug) => family.services.find((s) => s.slug === slug)!).filter(Boolean),
-  people: team.filter((p) => p.family === family.slug && p.systems?.includes(g.id)),
 }));
+// The engineers who do the work, by name. Everyone named works across all the tabs, so they are shown once.
+const crew = team.filter((p) => p.family === family.slug && p.name);
 ---
 
 <Base lang={lang} title={family.name[lang]} description={family.short[lang]}>
@@ -46,6 +47,32 @@ const tabs = family.groups?.map((g) => ({
   <section class="wrap section-tight">
     <div class="head"><div class="head-text"><h2>{t.services.inFamily}</h2></div></div>
     {
+      crew.length > 0 && (
+        <div class="svc-panel-team">
+          <div class="crew-who">
+            <h3 class="crew-h">{t.services.worksHere}</h3>
+            <ul class="crew-list">
+              {crew.map((p) => (
+                <li>
+                  <a class="crew-person" href={`${href(lang, 'team')}#${teamAnchor(p)}`}>
+                    {p.photo && <img src={p.photo} alt="" width="80" height="50" loading="lazy" decoding="async" />}
+                    <span>
+                      <strong>{p.name}</strong>
+                      <small>{p.role[lang]}</small>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="crew-bench">
+            <p>{t.services.together}</p>
+            <p>{t.services.bench}</p>
+          </div>
+        </div>
+      )
+    }
+    {
       tabs ? (
         <div class="svc-tabs" data-tabs>
           <div class="svc-tablist" role="tablist" aria-label={family.name[lang]}>
@@ -60,16 +87,6 @@ const tabs = family.groups?.map((g) => ({
             <div class="svc-panel" role="tabpanel" id={g.id} aria-labelledby={`tab-${g.id}`}>
               <div class="svc-panel-head">
                 <p class="lede">{g.short[lang]}</p>
-                {g.people.length > 0 && (
-                  <div class="svc-panel-team">
-                    <span class="muted small">{t.services.worksHere}</span>
-                    <ul class="role-badges">
-                      {g.people.map((p) => (
-                        <li class={`role-badge role-${g.id}`}>{p.role[lang]}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
               </div>
               <ul class="svc-grid">
                 {g.items.map((s) => (
