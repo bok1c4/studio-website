@@ -42,7 +42,7 @@ The team page lists Boris Nikolić as founder, with his portfolio, blog, CV and 
 5. `FILES_SECRET` in `.env`, at least 32 random characters.
 6. An AI key (Anthropic or OpenAI) with a monthly spending limit set at the provider.
 7. Lawyer: review the privacy and cookies texts (written from the code on 2026-12-24), write the terms of use, the online payments text (crypto) and the SIM wording, and say whether a cookie notice is needed (the site sets no cookies; it uses browser storage for the theme, language and the draft of a request). The privacy text still needs four facts from the owner: which AI service runs the demos, how long requests stay in Discord, who hosts the server and how long its logs are kept, and an address for deletion requests (it points to the contact page for now).
-8. Prices confirmed (with or without VAT), then `approved: true` per service.
+8. Prices: the founder confirmed the prices of twelve services as net amounts (`approved: true`): websites, business applications, web and mobile apps, AI automation, chatbots, UI/UX, graphic design, brand identity, short videos, long-form, AI video and promo edits. Still open: the wording on VAT, and the two prices below.
    Server care (100 EUR a month), website care (50 EUR a month) and urgent help (by the hour) were added on 2026-12-23 with working prices. Still needed from the owner: who is on call, the response time the studio can promise, and a phone or chat contact for urgent cases. Until then the site promises no response time and these three services are on no team card.
 9. Consultants on the site from day one, each with written consent (see "Adding a consultant"). David Nikolić (art director, photography lead) was added on 2026-12-24 at the owner's request; still needed: his written consent on file, a larger photo than the 400 px one from LinkedIn, and his rates.
 10. Contact is by email, calls on Google Meet, and the Discord community and forum (owner, 2026-12-20; SimpleX and XMPP removed). Still needed: the studio email address (`src/data/site.ts`) and a permanent Discord community invite (`src/data/channels.ts`).
@@ -57,7 +57,7 @@ Dates are a proposal and skip 1, 2 and 7 January.
 | Week | What |
 | --- | --- |
 | 21 to 27 Dec | GitHub organization, name, domain and server, company details, Discord `#upiti`, `FILES_SECRET`, AI key, drafts to the lawyer, first real AI test |
-| 28 Dec to 3 Jan | prices, consultants with consent, channel addresses, photos, LinkedIn, Serbian copy review, Turnstile keys from Cloudflare |
+| 28 Dec to 3 Jan | consultants with consent, channel addresses, photos, LinkedIn, Serbian copy review, Turnstile keys from Cloudflare |
 | 4 to 10 Jan | real domain in the code, final legal texts, server set up (below), staging on `staging.` with indexing blocked, full check on phone and desktop |
 | 11 to 17 Jan | `draft: false`, indexing on, privacy and terms links in the Discord Developer Portal, Discord community opened, tag `v1.0.0`, announcement on LinkedIn |
 
