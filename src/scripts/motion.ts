@@ -69,6 +69,7 @@ if (!calm && 'IntersectionObserver' in window) {
     '.svc-panel-team',
     '.price-list',
     '.steps > *',
+    '.flow > *',
     '.how-steps > *',
     '.call',
     '.band',
