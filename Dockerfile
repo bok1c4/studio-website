@@ -28,6 +28,6 @@ COPY src/lib ./src/lib
 # Everything the site keeps is in /app/data: invoices, the assistant's copy of
 # approved documents, lab usage, and visitors' files when R2 is not set. Mount
 # a volume there. The process runs as root because Railway mounts volumes as root.
-VOLUME /app/data
+# The volume is not declared here: Railway refuses a Dockerfile that declares one.
 EXPOSE 4321
 CMD ["node", "server.mjs"]
