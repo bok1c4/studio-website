@@ -614,7 +614,53 @@ const en = {
     taxId: 'Tax number (PIB)',
   },
   legal: {
-    pending: 'This document will be published before launch, after legal review.',
+    termsAsk: 'A question about these terms? Write to us:',
+    terms: [
+      { id: 'who', h: 'Who runs this site', body: [
+        'This site is run by Kibnet, an IT consulting and solutions studio based in Serbia. Our company details are in the footer of every page.',
+        'These terms cover the use of this website. Work we do for you is agreed separately, in an offer or a contract. Where that document differs from this page, that document applies.',
+      ] },
+      { id: 'info', h: 'What the site shows', body: [
+        'The site describes our services, our work and our team. It is information, not an offer that binds you or us.',
+        'Prices on the site are starting prices in euros. "From" is the smallest sensible version of a job. "Quote on request" means we name a price after we talk. The price of your job is the one in the offer we send you.',
+        'We keep the site accurate and correct mistakes when we find them.',
+      ] },
+      { id: 'requests', h: 'Requests and calls', body: [
+        'Sending a request or booking a call does not create a contract and does not oblige you to anything. The first call is free.',
+        'The time you pick in the booking form is a request for that time. It is fixed when we confirm it by email.',
+        'Send us only information and files you have the right to share. Do not put passwords, access keys or other people\'s personal data in a request.',
+        'Files are checked before anyone on the team opens them. We may refuse a file or a request.',
+      ] },
+      { id: 'ai', h: 'The assistant and AI demos', body: [
+        'The assistant answers from texts we wrote and from our public documentation. It helps you find your way around the site. It is not advice on your case.',
+        'Demos on our work pages show examples written by an outside AI service. An example can be wrong or incomplete, so check it before you rely on it. Do not enter personal or confidential data.',
+        'A draft made in the assistant or in a demo is a starting point for the call. It is not a finished design, plan or offer.',
+      ] },
+      { id: 'use', h: 'Fair use', body: [
+        'Use the forms, the assistant and the demos for what they are meant for. Do not send automated requests, do not try to get around the limits or the check that a person is sending the form, and do not upload files meant to cause harm.',
+        'We limit how many requests one visitor can send, and we may block access that overloads or abuses the site.',
+      ] },
+      { id: 'pay', h: 'Payment', body: [
+        'Nothing is paid on the site itself, and the site holds no card or account details. For agreed work we issue an invoice and may send you a link to a page with the payment details.',
+        'You pay by bank transfer, in dinars or from abroad, or in crypto through our own payment server. We do not take cash.',
+        'In jobs that involve crypto we do not hold your funds or your keys, and we do not buy, sell or exchange crypto for you. A subscription that is part of a job, such as a SIM card or a VPN, is bought by you in your own name.',
+      ] },
+      { id: 'content', h: 'Content and names', body: [
+        'The texts, design, illustrations and code of this site belong to Kibnet or are used with permission. You may quote a short part with a link to the source. Ask us before you use more.',
+        'Names and logos of technologies and of other companies belong to their owners. We show them because we work with those tools, not because their owners recommend us.',
+      ] },
+      { id: 'links', h: 'Other sites and services', body: [
+        'The site links to other sites and uses a few outside services, which are listed on the privacy page. Their own terms apply to them. We do not answer for their content or for whether they are available.',
+      ] },
+      { id: 'liability', h: 'Availability and liability', body: [
+        'We work to keep the site running and correct, but we do not promise that it will always be available or free of mistakes.',
+        'As far as the law allows, we are not liable for damage that comes from relying on the site, on the assistant or on an AI example instead of on an offer or a contract with us. Nothing on this page limits the rights the law gives you, including your rights as a consumer.',
+      ] },
+      { id: 'changes', h: 'Changes and the law that applies', body: [
+        'We may change these terms. The text on this page is the one that applies.',
+        'The law of the Republic of Serbia applies to these terms. Disputes go to the court that covers our registered office, unless the law gives you the right to another court.',
+      ] },
+    ],
     draft: 'Working text. It describes what the site does today and has not had legal review yet.',
     ask: 'To see what we hold about you, or to have it deleted, write to us:',
     briefsH: 'Project requests, files and the assistant',
@@ -1368,7 +1414,53 @@ const sr: typeof en = {
     taxId: 'PIB',
   },
   legal: {
-    pending: 'Ovaj dokument biće objavljen pre puštanja sajta, nakon pravne provere.',
+    termsAsk: 'Imate pitanje o ovim uslovima? Pišite nam:',
+    terms: [
+      { id: 'who', h: 'Ko vodi ovaj sajt', body: [
+        'Ovaj sajt vodi Kibnet, studio za IT konsalting i rešenja iz Srbije. Podaci o firmi su u dnu svake strane.',
+        'Ovi uslovi važe za korišćenje sajta. Posao koji radimo za vas dogovara se posebno, ponudom ili ugovorom. Ako se taj dokument razlikuje od ove strane, važi taj dokument.',
+      ] },
+      { id: 'info', h: 'Šta sajt prikazuje', body: [
+        'Sajt opisuje naše usluge, radove i tim. To su informacije, a ne ponuda koja obavezuje vas ili nas.',
+        'Cene na sajtu su početne i izražene su u evrima. „Od“ je najmanja smislena verzija posla. „Cena po upitu“ znači da cenu kažemo posle razgovora. Cena vašeg posla je ona u ponudi koju vam pošaljemo.',
+        'Trudimo se da sajt bude tačan i greške ispravljamo čim ih uočimo.',
+      ] },
+      { id: 'requests', h: 'Zahtevi i razgovori', body: [
+        'Slanjem zahteva ili zakazivanjem razgovora ne nastaje ugovor i ne obavezujete se ni na šta. Prvi razgovor je besplatan.',
+        'Termin koji izaberete u formularu je zahtev za taj termin. Zakazan je kada ga potvrdimo imejlom.',
+        'Šaljite nam samo podatke i fajlove koje imate pravo da podelite. U zahtev ne upisujte lozinke, pristupne ključeve ni lične podatke drugih ljudi.',
+        'Fajlove proveravamo pre nego što ih iko iz tima otvori. Fajl ili zahtev možemo da odbijemo.',
+      ] },
+      { id: 'ai', h: 'Asistent i AI demoi', body: [
+        'Asistent odgovara iz tekstova koje smo mi napisali i iz naše javne dokumentacije. Pomaže vam da se snađete na sajtu. Nije savet za vaš slučaj.',
+        'Demoi na stranama radova prikazuju primere koje piše spoljni AI servis. Primer može da bude pogrešan ili nepotpun, pa ga proverite pre nego što se na njega oslonite. Ne unosite lične ni poverljive podatke.',
+        'Nacrt napravljen u asistentu ili u demou je polazna tačka za razgovor. Nije gotov dizajn, plan ni ponuda.',
+      ] },
+      { id: 'use', h: 'Pošteno korišćenje', body: [
+        'Formulare, asistenta i demoe koristite za ono čemu služe. Ne šaljite automatske zahteve, ne pokušavajte da zaobiđete ograničenja ni proveru da formular šalje čovek, i ne šaljite fajlove napravljene da nanesu štetu.',
+        'Ograničavamo koliko zahteva jedan posetilac može da pošalje i možemo da blokiramo pristup koji preopterećuje ili zloupotrebljava sajt.',
+      ] },
+      { id: 'pay', h: 'Plaćanje', body: [
+        'Na samom sajtu se ništa ne plaća i sajt ne čuva podatke o vašoj kartici ni računu. Za dogovoreni posao izdajemo fakturu i možemo da vam pošaljemo link ka strani sa podacima za plaćanje.',
+        'Plaćate uplatom na račun, u dinarima ili iz inostranstva, ili kriptovalutom preko našeg servera za plaćanje. Gotovinu ne primamo.',
+        'U poslovima koji uključuju kriptovalute ne držimo vaša sredstva ni vaše ključeve i ne kupujemo, ne prodajemo i ne menjamo kriptovalute za vas. Pretplatu koja je deo posla, na primer SIM karticu ili VPN, kupujete vi, na svoje ime.',
+      ] },
+      { id: 'content', h: 'Sadržaj i nazivi', body: [
+        'Tekstovi, dizajn, ilustracije i kod ovog sajta pripadaju Kibnetu ili se koriste uz dozvolu. Kratak deo možete da citirate uz link ka izvoru. Za više od toga nas pitajte.',
+        'Nazivi i logotipi tehnologija i drugih firmi pripadaju njihovim vlasnicima. Prikazujemo ih zato što radimo sa tim alatima, a ne zato što nas njihovi vlasnici preporučuju.',
+      ] },
+      { id: 'links', h: 'Drugi sajtovi i servisi', body: [
+        'Sajt vodi ka drugim sajtovima i koristi nekoliko spoljnih servisa, koji su navedeni na strani o privatnosti. Za njih važe njihovi uslovi. Ne odgovaramo za njihov sadržaj ni za to da li su dostupni.',
+      ] },
+      { id: 'liability', h: 'Dostupnost i odgovornost', body: [
+        'Trudimo se da sajt radi i da bude tačan, ali ne obećavamo da će uvek biti dostupan ni da u njemu nema grešaka.',
+        'Koliko zakon dozvoljava, ne odgovaramo za štetu nastalu zato što ste se oslonili na sajt, asistenta ili AI primer umesto na ponudu ili ugovor sa nama. Ništa na ovoj strani ne ograničava prava koja imate po zakonu, uključujući prava potrošača.',
+      ] },
+      { id: 'changes', h: 'Izmene i merodavno pravo', body: [
+        'Ove uslove možemo da menjamo. Važi tekst koji je na ovoj strani.',
+        'Na ove uslove primenjuje se pravo Republike Srbije. Za sporove je nadležan sud prema našem sedištu, osim ako vam zakon daje pravo na drugi sud.',
+      ] },
+    ],
     draft: 'Radni tekst. Opisuje šta sajt danas radi i još nije prošao pravnu proveru.',
     ask: 'Ako želite da vidite šta čuvamo o vama ili da to obrišemo, pišite nam:',
     briefsH: 'Zahtevi za projekat, fajlovi i asistent',
