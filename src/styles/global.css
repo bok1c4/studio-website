@@ -5465,10 +5465,6 @@ html[data-wave] .header {
 }
 
 /* legal pages */
-.legal-note {
-  margin-top: 1.5rem;
-  max-width: 40rem;
-}
 .legal {
   max-width: 46rem;
   padding-bottom: 4rem;

@@ -13,7 +13,7 @@ export const site = {
   // Confirmed: the company is physically based in Serbia. City / address not confirmed.
   country: { en: 'Serbia', sr: 'Srbija' } as Loc,
   // Email: the owner's own address for now (owner, 24 Dec 2026); the studio address replaces it once it exists.
-  // TODO: phone. null = shown as "to be confirmed".
+  // Phone: none yet. null = the contact page and the footer leave it out.
   email: 'borisnikolic2302@gmail.com' as string | null,
   phone: null as string | null,
   // Owner decision 2026-12-24: no street address on the site, only the country. null = the footer shows `country`.
@@ -24,8 +24,8 @@ export const site = {
   registrationNumber: '68248175' as string | null,
   taxId: '115289215' as string | null,
 
-  /** Shows the placeholder tags and the "working text" notes on what is still unconfirmed. Set to false only at launch. */
-  draft: true,
+  /** Shows what is still unconfirmed, with a "to be confirmed" tag. Off since 24 Dec 2026 (owner): a channel without an address and a description nobody checked are left out. */
+  draft: false,
   /** A closed preview: shows the "draft preview" bar and keeps search engines out. Off since 24 Dec 2026 (owner). */
   preview: false,
   // Prices: always on request (owner, 24 Dec 2026). The site names no amount, so there is no price switch here.

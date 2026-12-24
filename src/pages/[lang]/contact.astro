@@ -11,7 +11,6 @@ import { visibleChannels } from '../../data/channels';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
-const tbc = t.draft.tbc;
 const topics = [{ value: 'general', label: t.contact.general }, ...families.map((f) => ({ value: f.slug, label: f.name[lang] }))];
 const has = (g: Parameters<typeof visibleChannels>[0]) => visibleChannels(g).length > 0;
 const nav = [
@@ -119,10 +118,10 @@ const nav = [
       <section class="c-block" id="c-studio" aria-labelledby="c-studio-h">
         <h2 id="c-studio-h">{t.contact.studioH}</h2>
         <dl class="facts contact-facts">
-          <dt>{t.contact.email}</dt>
-          <dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="tag tag-draft">{tbc}</span>}</dd>
-          <dt>{t.contact.phone}</dt>
-          <dd>{site.phone ?? <span class="tag tag-draft">{tbc}</span>}</dd>
+          {site.email && <dt>{t.contact.email}</dt>}
+          {site.email && <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>}
+          {site.phone && <dt>{t.contact.phone}</dt>}
+          {site.phone && <dd>{site.phone}</dd>}
           {site.address && <dt>{t.contact.address}</dt>}
           {site.address && <dd>{site.address}</dd>}
           <dt>{t.contact.location}</dt>
