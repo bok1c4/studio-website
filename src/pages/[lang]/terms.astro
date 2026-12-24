@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import { langPaths, href, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
-import { site } from '../../data/site';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -12,7 +11,6 @@ const t = ui[lang];
 <Base lang={lang} title={t.footer.terms}>
   <div class="wrap page-head">
     <h1 class="h1-page">{t.footer.terms}</h1>
-    {site.draft && <p class="notice legal-note">{t.legal.draft}</p>}
   </div>
   <div class="wrap">
     <div class="legal">

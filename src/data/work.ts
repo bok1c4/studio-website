@@ -6,9 +6,9 @@ import type { DemoKind } from '../demos/schemas';
  * "Our work" items. Each one is an interactive demo: the visitor describes an
  * idea and the AI drafts a concept a specialist can pick up.
  *
- * Photography items also have a gallery. `src: null` shows a labelled
- * placeholder; put real files in public/images/work/<slug>/ and set `src`
- * once the photographer approves them.
+ * Photography items also have a gallery. An entry with `src: null` is not
+ * shown; put real files in public/images/work/<slug>/ and set `src` once the
+ * photographer approves them.
  */
 export interface Photo {
   src: string | null;

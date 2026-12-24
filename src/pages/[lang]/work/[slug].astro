@@ -1,6 +1,5 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import Plate from '../../../components/Plate.astro';
 import WorkArt from '../../../components/WorkArt.astro';
 import Logo from '../../../components/Logo.astro';
 import Demo from '../../../components/Demo.astro';
@@ -29,6 +28,8 @@ const how = howFor[item.slug];
 const tools = toolsByService[service.slug] ?? [];
 const more = work.filter((w) => w.family === item.family && w.slug !== item.slug).slice(0, 3);
 // A photography page links the photographer's own portfolio once they have approved one.
+// Only photos that exist are shown: an entry without a file is left out.
+const photos = (item.gallery ?? []).flatMap((photo) => (photo.src ? [{ src: photo.src, alt: photo.alt }] : []));
 const folio = item.gallery ? people.find((p) => p.id === 'art-director')?.links?.portfolio : undefined;
 const folioHref = typeof folio === 'string' ? folio : folio?.[lang];
 ---
@@ -123,18 +124,11 @@ const folioHref = typeof folio === 'string' ? folio : folio?.[lang];
   }
 
   {
-    item.gallery && (
+    photos.length > 0 && (
       <section class="wrap section-tight" aria-label={t.work.gallery}>
         <div class="gallery">
-          {item.gallery.map((photo) =>
-            photo.src ? (
-              <img src={photo.src} alt={photo.alt[lang]} loading="lazy" />
-            ) : (
-              <Plate kind="photo" slot label={t.work.placeholderPhoto} />
-            ),
-          )}
+          {photos.map((photo) => <img src={photo.src} alt={photo.alt[lang]} loading="lazy" />)}
         </div>
-        <p class="muted small" style="margin-top:0.75rem">{t.work.galleryNote}</p>
       </section>
     )
   }

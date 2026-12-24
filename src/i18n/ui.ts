@@ -132,8 +132,6 @@ const en = {
     slot: 'A real project will be shown here',
     tryIt: 'Try the demo',
     photographer: 'Your photographer',
-    galleryNote: 'Placeholder images. The photographer’s own work will appear here.',
-    placeholderPhoto: 'Placeholder photo',
     howNote: 'The exact scope and price are agreed in writing after the first call.',
     photographerPortfolio: 'See the photographer’s portfolio',
     realProjects: 'Client projects are published only with permission and with results we can verify.',
@@ -657,7 +655,6 @@ const en = {
         'The law of the Republic of Serbia applies to these terms. Disputes go to the court that covers our registered office, unless the law gives you the right to another court.',
       ] },
     ],
-    draft: 'Working text. It describes what the site does today and has not had legal review yet.',
     ask: 'To see what we hold about you, or to have it deleted, write to us:',
     briefsH: 'Project requests, files and the assistant',
     briefs: [
@@ -939,8 +936,6 @@ const sr: typeof en = {
     slot: 'Ovde će biti prikazan stvarni projekat',
     tryIt: 'Probajte demo',
     photographer: 'Vaš fotograf',
-    galleryNote: 'Privremene slike. Ovde će biti prikazani fotografovi radovi.',
-    placeholderPhoto: 'Privremena fotografija',
     howNote: 'Tačan obim i cena dogovaraju se pisano posle prvog razgovora.',
     photographerPortfolio: 'Pogledajte portfolio fotografa',
     realProjects: 'Projekte klijenata objavljujemo samo uz dozvolu i sa rezultatima koje možemo da potvrdimo.',
@@ -1464,7 +1459,6 @@ const sr: typeof en = {
         'Na ove uslove primenjuje se pravo Republike Srbije. Za sporove je nadležan sud prema našem sedištu, osim ako vam zakon daje pravo na drugi sud.',
       ] },
     ],
-    draft: 'Radni tekst. Opisuje šta sajt danas radi i još nije prošao pravnu proveru.',
     ask: 'Ako želite da vidite šta čuvamo o vama ili da to obrišemo, pišite nam:',
     briefsH: 'Zahtevi za projekat, fajlovi i asistent',
     briefs: [
