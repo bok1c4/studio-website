@@ -13,9 +13,13 @@
  * Each is one calendar ID or several separated by commas; with several, a time
  * is offered only when all of them are free.
  *
- * GOOGLE_CALENDAR_KEY_FILE is the path of a Google service account key (JSON).
+ * The Google service account key (JSON) comes from one of two settings:
+ *   GOOGLE_CALENDAR_KEY_JSON   the content of the key file, as it is or in base64
+ *                              (for a host with variables and no files, such as Railway)
+ *   GOOGLE_CALENDAR_KEY_FILE   the path of the key file
+ * The first one that is set is used.
  * Each calendar is shared with that account's address as "See only free/busy".
- * Off until the key file and at least one calendar ID are set (docs/CALENDAR.md).
+ * Off until a key and at least one calendar ID are set (docs/CALENDAR.md).
  */
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -53,21 +57,41 @@ interface Key {
   email: string;
   privateKey: string;
 }
-let key: { path: string; value: Key | null } | null = null;
+/**
+ * The two fields the server needs from a key file's text. A host's variable
+ * editor may turn the "\n" inside the private key into real line breaks, which
+ * is no longer JSON, so when the text does not parse the fields are picked out.
+ */
+function parseKey(text: string): Key | null {
+  let email: unknown;
+  let privateKey: unknown;
+  try {
+    ({ client_email: email, private_key: privateKey } = JSON.parse(text) as { client_email?: unknown; private_key?: unknown });
+  } catch {
+    email = /"client_email"\s*:\s*"([^"\s]+)"/.exec(text)?.[1];
+    privateKey = /"private_key"\s*:\s*"(-----BEGIN [A-Z ]*PRIVATE KEY-----[^"]+?-----END [A-Z ]*PRIVATE KEY-----(?:\\n|\s)*)"/.exec(text)?.[1]?.replace(/\\n/g, '\n');
+  }
+  return typeof email === 'string' && typeof privateKey === 'string' ? { email, privateKey } : null;
+}
+
+let key: { source: string; value: Key | null } | null = null;
 /** Reads the service account key once. The key itself is never logged. */
 function serviceKey(): Key | null {
+  const inline = env('GOOGLE_CALENDAR_KEY_JSON');
   const file = env('GOOGLE_CALENDAR_KEY_FILE');
-  if (!file) return null;
-  if (key?.path === file) return key.value;
+  if (!inline && !file) return null;
+  const source = inline ? `variable:${crypto.createHash('sha256').update(inline).digest('hex')}` : `file:${file}`;
+  if (key?.source === source) return key.value;
+  const name = inline ? 'GOOGLE_CALENDAR_KEY_JSON' : 'the key file';
   let value: Key | null = null;
   try {
-    const data = JSON.parse(fs.readFileSync(file, 'utf8')) as { client_email?: unknown; private_key?: unknown };
-    if (typeof data.client_email === 'string' && typeof data.private_key === 'string') value = { email: data.client_email, privateKey: data.private_key };
-    else console.error('calendar: the key file has no client_email or private_key');
+    const text = inline ? (inline.startsWith('{') ? inline : Buffer.from(inline, 'base64').toString('utf8')) : fs.readFileSync(file as string, 'utf8');
+    value = parseKey(text);
+    if (!value) console.error(`calendar: ${name} has no client_email or private_key`);
   } catch {
-    console.error('calendar: the key file could not be read');
+    console.error(`calendar: ${name} could not be read`);
   }
-  key = { path: file, value };
+  key = { source, value };
   return value;
 }
 

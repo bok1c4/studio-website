@@ -254,6 +254,33 @@ try {
   process.env.GOOGLE_CALENDAR_KEY_FILE = KEY_FILE;
   passed('unusable key file: calendar off, example times, Google not asked');
 
+  // 12. The key as a variable (a host with no files): as JSON, in base64, and
+  //     with the line breaks of the private key made real by a variable editor.
+  //     Each has its own account address, so each must get its own token.
+  const pem = privateKey.export({ type: 'pkcs8', format: 'pem' });
+  const inline = (email) => JSON.stringify({ type: 'service_account', client_email: email, private_key: pem }, null, 2);
+  const forms = {
+    'as-json@test-project.iam.example.test': (t) => t,
+    'in-base64@test-project.iam.example.test': (t) => Buffer.from(t).toString('base64'),
+    'real-breaks@test-project.iam.example.test': (t) => t.replaceAll('\\n', '\n'),
+  };
+  process.env.GOOGLE_CALENDAR_KEY_FILE = path.join(TMP, 'missing.json');
+  for (const [email, form] of Object.entries(forms)) {
+    process.env.GOOGLE_CALENDAR_KEY_JSON = form(inline(email));
+    r = await slots('software-engineering');
+    assert.equal(r.state, 'live', email);
+    assert.equal(google.tokens.at(-1).claims.iss, email);
+    assert.equal(google.tokens.at(-1).ok, true, `${email}: the request is signed with the key`);
+  }
+  process.env.GOOGLE_CALENDAR_KEY_JSON = '{"client_email": 1}';
+  r = await slots('software-engineering');
+  assert.equal(r.state, 'example');
+  process.env.GOOGLE_CALENDAR_KEY_JSON = '';
+  process.env.GOOGLE_CALENDAR_KEY_FILE = KEY_FILE;
+  r = await slots('software-engineering');
+  assert.equal(r.state, 'live', 'back to the key file');
+  passed('key from a variable: JSON, base64 and real line breaks; a broken one switches the calendar off');
+
   console.log('\nall calendar tests passed');
 } finally {
   fs.rmSync(TMP, { recursive: true, force: true });
