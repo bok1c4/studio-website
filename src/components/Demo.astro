@@ -2,7 +2,7 @@
 import type { WorkItem } from '../data/work';
 import { href, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
-import { samples, samplesBySlug, sampleQuestions } from '../demos/samples';
+import { sampleFor, sampleQuestionsFor } from '../demos/samples';
 import { guides } from '../data/guides';
 import { discoverySlugs } from '../data/discovery';
 import Discovery from './Discovery.astro';
@@ -42,8 +42,8 @@ const config = {
   techLogos,
   t: { ...t.demo, serviceName: Object.fromEntries(families.flatMap((f) => f.services.map((s) => [s.slug, s.name[lang]]))) },
   slug: item.slug,
-  sample: samplesBySlug[item.slug] ?? samples[item.demo],
-  sampleQuestions,
+  sample: sampleFor(lang, item.demo, item.slug),
+  sampleQuestions: sampleQuestionsFor(lang),
 };
 ---
 
