@@ -57,14 +57,14 @@ export const families: Family[] = [
     plate: 'tech',
     name: { en: 'Software engineering', sr: 'Softversko inženjerstvo' },
     short: {
-      en: 'Websites and apps, AI and automation, infrastructure and security. One engineering team, split by the systems you need.',
-      sr: 'Sajtovi i aplikacije, AI i automatizacija, infrastruktura i bezbednost. Jedan inženjerski tim, podeljen po sistemima koji vam trebaju.',
+      en: 'Websites and apps, AI and automation, infrastructure and security. AI and software engineers who work inside your business until it runs.',
+      sr: 'Sajtovi i aplikacije, AI i automatizacija, infrastruktura i bezbednost. AI i softverski inženjeri koji rade u vašoj firmi dok rešenje ne proradi.',
     },
     intro: {
-      en: 'We start with the problem: missed calls, orders on paper, hours of copying between systems, servers nobody watches. Then our engineers build the fix. That can be a website or app, an automation or AI assistant, or the infrastructure underneath. They stay with it after launch.',
-      sr: 'Krećemo od problema: propušteni pozivi, porudžbine na papiru, sati prepisivanja iz jednog sistema u drugi, serveri koje niko ne prati. Onda naši inženjeri naprave ono što to rešava. To može biti sajt ili aplikacija, automatizacija ili AI asistent, ili infrastruktura ispod svega. Uz to ostaju i posle puštanja u rad.',
+      en: 'We start with the problem: missed calls, orders on paper, hours of copying between systems, servers nobody watches. Then our engineers build the fix. That can be a website or app, an automation or AI assistant, or the infrastructure underneath. We work as forward deployed engineers: with your people, inside your systems and on your real data, and we stay with it after launch. AI is part of the job where it helps, built into the tools you already use.',
+      sr: 'Krećemo od problema: propušteni pozivi, porudžbine na papiru, sati prepisivanja iz jednog sistema u drugi, serveri koje niko ne prati. Onda naši inženjeri naprave ono što to rešava. To može biti sajt ili aplikacija, automatizacija ili AI asistent, ili infrastruktura ispod svega. Radimo kao forward deployed inženjeri: sa vašim ljudima, u vašim sistemima i na vašim stvarnim podacima, i ostajemo uz rešenje i posle puštanja u rad. AI je deo posla tamo gde pomaže, ugrađen u alate koje već koristite.',
     },
-    deliveredBy: { en: 'Software engineers', sr: 'Softverski inženjeri' },
+    deliveredBy: { en: 'AI and software engineers', sr: 'AI i softverski inženjeri' },
     groups: [
       {
         id: 'web',
