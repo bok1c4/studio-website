@@ -682,13 +682,19 @@ const en = {
       'The site and its server run at Railway (a service of Railway Corporation, USA), in its data centre in Amsterdam, the Netherlands. Where this text says "our server", that is where it runs, and what we keep on it is kept there.',
       'Like any host, Railway handles every request to the site. It sees your IP address and technical details of the request, and records them in its own logs, which it keeps under its own rules.',
     ],
+    statsH: 'Visit statistics',
+    stats: [
+      'To see how many people visit the site and which pages they read, we use Cloudflare Web Analytics (a service of Cloudflare, Inc., USA). Your browser loads a small script from Cloudflare, and the script tells Cloudflare which page you opened, which page you came from and how fast the page loaded. Anything after a question mark in the address is left out. As with any request, Cloudflare receives your IP address and technical details about your browser.',
+      'It sets no cookies and keeps nothing in your browser. Cloudflare states that it does not use your IP address or browser details to recognise you. We see totals only: page views, visits, pages, countries and the sites visitors came from.',
+      'Pages opened through a private link, such as a payment page or the private lab, do not load this script.',
+    ],
     callsH: 'Calls and payments',
     calls: [
       'Calls are held on Google Meet. The invitation is sent to the email address you gave us.',
       'When a job is done we may send you a payment link. Its page shows only the invoice number, the amount, the currency, the purpose and whether a company or a private person is paying. It holds no card or account details of yours. A bank transfer is made in your own bank, and a crypto payment through BTCPay Server.',
     ],
     cookiesIntro: [
-      'This site sets no cookies. It has no analytics, no advertising and no content embedded from other sites. Fonts and video come from our own server.',
+      'This site sets no cookies. It has no advertising and no content embedded from other sites. Fonts and video come from our own server. Visits are counted with Cloudflare Web Analytics, which sets no cookies and keeps nothing in your browser; the privacy page says what it receives.',
       'To remember your choices, and to carry a request you have started from one page to the next, the site keeps a few things in your browser. They stay on your device. Your request reaches us only when you send the form.',
     ],
     storageH: 'What is kept in your browser',
@@ -699,7 +705,7 @@ const en = {
       { name: 'studio-handoff', purpose: 'Files you attached in the assistant, on their way to the booking form.', kept: 'Removed as soon as the booking form opens.' },
     ],
     othersH: 'Other services',
-    others: 'The check that a person is sending a form is loaded from Cloudflare (Turnstile) and runs under Cloudflare\'s own rules. The BTCPay payment page, if you pay in crypto, is a separate site with its own rules.',
+    others: 'The check that a person is sending a form (Turnstile) and the script that counts visits (Web Analytics) are loaded from Cloudflare and run under Cloudflare\'s own rules. The BTCPay payment page, if you pay in crypto, is a separate site with its own rules.',
     clearing: 'You can delete all of this at any time in your browser\'s settings, under site data. The site works without it; you only lose the saved choices.',
   },
   suggest: {
@@ -1486,13 +1492,19 @@ const sr: typeof en = {
       'Sajt i njegov server rade kod Railway-a (usluga firme Railway Corporation iz SAD), u data centru u Amsterdamu, u Holandiji. Kada u ovom tekstu piše „naš server“, on radi tamo, i tamo se čuva ono što na njemu držimo.',
       'Kao i svaki hosting, Railway obrađuje svaki zahtev ka sajtu. Vidi vašu IP adresu i tehničke podatke o zahtevu i beleži ih u svojim zapisima, koje čuva po svojim pravilima.',
     ],
+    statsH: 'Statistika poseta',
+    stats: [
+      'Da bismo videli koliko ljudi posećuje sajt i koje strane čitaju, koristimo Cloudflare Web Analytics (usluga firme Cloudflare, Inc. iz SAD). Vaš pregledač učitava malu skriptu sa Cloudflare-a, a ona javlja Cloudflare-u koju ste stranu otvorili, sa koje ste strane došli i koliko se brzo strana učitala. Sve što u adresi stoji iza upitnika se izostavlja. Kao i kod svakog zahteva, Cloudflare prima vašu IP adresu i tehničke podatke o pregledaču.',
+      'Ne postavlja kolačiće i ništa ne čuva u vašem pregledaču. Cloudflare navodi da IP adresu i podatke o pregledaču ne koristi da vas prepozna. Mi vidimo samo zbirove: prikaze strana, posete, strane, države i sajtove sa kojih posetioci dolaze.',
+      'Strane koje se otvaraju preko privatnog linka, kao strana za plaćanje ili privatna laboratorija, ne učitavaju ovu skriptu.',
+    ],
     callsH: 'Razgovori i plaćanje',
     calls: [
       'Razgovori su preko Google Meet-a. Pozivnica stiže na imejl adresu koju ste nam dali.',
       'Kada je posao gotov, možemo da vam pošaljemo link za plaćanje. Ta strana prikazuje samo broj fakture, iznos, valutu, svrhu i da li plaća firma ili fizičko lice. Ne čuva podatke o vašoj kartici ni računu. Uplata na račun ide preko vaše banke, a plaćanje kriptom preko BTCPay Servera.',
     ],
     cookiesIntro: [
-      'Ovaj sajt ne postavlja kolačiće. Nema analitiku, reklame ni sadržaj ugrađen sa drugih sajtova. Fontovi i video stižu sa našeg servera.',
+      'Ovaj sajt ne postavlja kolačiće. Nema reklame ni sadržaj ugrađen sa drugih sajtova. Fontovi i video stižu sa našeg servera. Posete brojimo preko Cloudflare Web Analytics-a, koji ne postavlja kolačiće i ništa ne čuva u vašem pregledaču; na strani o privatnosti piše šta prima.',
       'Da bi zapamtio vaše izbore i preneo započeti zahtev sa jedne strane na drugu, sajt čuva nekoliko stvari u vašem pregledaču. One ostaju na vašem uređaju. Vaš zahtev stiže do nas tek kada pošaljete formular.',
     ],
     storageH: 'Šta se čuva u vašem pregledaču',
@@ -1503,7 +1515,7 @@ const sr: typeof en = {
       { name: 'studio-handoff', purpose: 'Fajlovi koje ste priložili u asistentu, na putu do formulara za zakazivanje.', kept: 'Brišu se čim se formular za zakazivanje otvori.' },
     ],
     othersH: 'Drugi servisi',
-    others: 'Provera da formular šalje čovek učitava se sa Cloudflare-a (Turnstile) i radi po pravilima Cloudflare-a. BTCPay strana za plaćanje, ako plaćate kriptom, zaseban je sajt sa svojim pravilima.',
+    others: 'Provera da formular šalje čovek (Turnstile) i skripta koja broji posete (Web Analytics) učitavaju se sa Cloudflare-a i rade po pravilima Cloudflare-a. BTCPay strana za plaćanje, ako plaćate kriptom, zaseban je sajt sa svojim pravilima.',
     clearing: 'Sve ovo možete da obrišete kad god želite u podešavanjima pregledača, pod podacima sajta. Sajt radi i bez toga; gubite samo sačuvane izbore.',
   },
   suggest: {

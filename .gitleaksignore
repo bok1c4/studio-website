@@ -1,0 +1,8 @@
+# Findings the key scan (gitleaks) is told to pass, one fingerprint a line:
+# <commit>:<file>:<rule>:<line>. Add one only for a value that is public by
+# design, and say why. Everything else still fails the scan.
+
+# analyticsToken in src/data/site.ts: the Cloudflare Web Analytics site token.
+# It is not a key: Cloudflare puts it in the HTML of every page, so any visitor
+# can read it (owner, 24 Dec 2026).
+84975dbe465055f1567b083bd47dc66c71081b23:src/data/site.ts:generic-api-key:34

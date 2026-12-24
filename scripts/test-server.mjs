@@ -77,6 +77,24 @@ await test('a page carries the security headers', async () => {
   assert.match(r.headers['content-security-policy'], /frame-ancestors 'none'/);
 });
 
+await test('visit statistics: the script is allowed, is on public pages and not on private ones', async () => {
+  const r = await request('GET', '/en/');
+  const csp = r.headers['content-security-policy'];
+  assert.match(csp, /script-src [^;]*https:\/\/static\.cloudflareinsights\.com/);
+  assert.match(csp, /connect-src [^;]*https:\/\/cloudflareinsights\.com/);
+  const beacon = /static\.cloudflareinsights\.com\/beacon\.min\.js/;
+  // `npm test` builds with ANALYTICS_TOKEN=test. A build without the token has no script anywhere.
+  const built = beacon.test(fs.readFileSync('dist/client/en/index.html', 'utf8'));
+  for (const p of built ? ['en/index.html', 'sr/index.html', 'en/privacy/index.html', 'sr/services/index.html'] : []) {
+    assert.match(fs.readFileSync(`dist/client/${p}`, 'utf8'), beacon, p);
+  }
+  for (const p of ['en/lab/index.html', '404.html']) {
+    if (fs.existsSync(`dist/client/${p}`)) assert.doesNotMatch(fs.readFileSync(`dist/client/${p}`, 'utf8'), beacon, p);
+  }
+  const pay = await request('GET', '/pay/does-not-exist/');
+  assert.doesNotMatch(pay.body.toString(), beacon);
+});
+
 await test('an API answer carries them too', async () => {
   const r = await request('GET', '/api/turnstile/');
   assert.equal(r.headers['x-content-type-options'], 'nosniff');
