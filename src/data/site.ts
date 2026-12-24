@@ -12,14 +12,16 @@ export const site = {
   url: import.meta.env.SITE,
   // Confirmed: the company is physically based in Serbia. City / address not confirmed.
   country: { en: 'Serbia', sr: 'Srbija' } as Loc,
-  // TODO: contact details. null = shown as "to be confirmed".
+  // TODO: email and phone. null = shown as "to be confirmed".
   email: null as string | null,
   phone: null as string | null,
+  // Owner decision 2026-12-24: no street address on the site, only the country. null = the footer shows `country`.
   address: null as string | null,
+  // Owner decision 2026-12-24: the site shows the name Kibnet only. null = the footer shows `name`.
   legalEntity: null as string | null,
   // Company registration number (matični broj) and tax number (PIB). Shown in the footer once set.
-  registrationNumber: null as string | null,
-  taxId: null as string | null,
+  registrationNumber: '68248175' as string | null,
+  taxId: '115289215' as string | null,
 
   /** Shows the "draft preview" bar and placeholder tags. Set to false only at launch. */
   draft: true,
