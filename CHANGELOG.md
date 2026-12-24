@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Docs: docs/PAYMENTS.md compares what each way of getting paid costs (bank transfer, SEPA, cards, PayPal, Payoneer, crypto), with sources and what was not confirmed, and records the owner's decision of 2026-12-24 to take payment by bank transfer only (dinar and foreign currency account); crypto and PayPal stay switched off.
 - Prices: the hourly rate from 35 EUR is confirmed (founder decision, 24 Dec 2026), so the "Draft price" tag next to it on the Prices page is gone.
 - Phones: a tool named in words instead of a logo (the photographers' cameras and lighting) now wraps inside its box. On English photography pages it made the page wider than a 375 px screen. Profiles: the billing and languages lines start with a capital letter.
 - Prices: server care (from 100 EUR a month) and website care (from 50 EUR a month) are confirmed too (founder decision, 24 Dec 2026), so no service carries the "Draft price" tag any more. The hourly rate on the Prices page keeps it while the site is a draft.
