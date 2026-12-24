@@ -10,7 +10,8 @@ const ids = Object.keys(tech).filter((id) => tech[id].group !== 'photo');
 ---
 
 <section class="marquee" aria-label={Astro.props.label}>
-  <div class="marquee-track" style={`--marquee-time:${ids.length * 2.2}s`}>
+  <div class="marquee-view">
+    <div class="marquee-track" style={`--marquee-time:${ids.length * 2.2}s`}>
     {
       [0, 1].map((copy) => (
         <ul class="marquee-row" aria-hidden={copy === 1 ? 'true' : undefined}>
@@ -22,5 +23,6 @@ const ids = Object.keys(tech).filter((id) => tech[id].group !== 'photo');
         </ul>
       ))
     }
+  </div>
   </div>
 </section>
