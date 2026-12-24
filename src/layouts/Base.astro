@@ -7,7 +7,6 @@ import '../styles/global.css';
 import { href, htmlLang, hreflang, langs, swapLang, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
 import { site } from '../data/site';
-import { portfolioUrl } from '../data/founder';
 import { families } from '../data/services';
 
 interface Props {
@@ -163,14 +162,27 @@ const assistantData = {
               </span>
             </a>
             <p class="footer-tagline">{t.footer.tagline}</p>
+            {
+              (site.email || site.phone) && (
+                <ul class="footer-contact">
+                  {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
+                  {site.phone && <li><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></li>}
+                </ul>
+              )
+            }
+          </div>
+          <div>
+            <h2><a href={href(lang, 'services')}>{t.nav.services}</a></h2>
+            <ul>
+              {families.map((f) => <li><a href={href(lang, `services/${f.slug}`)}>{f.name[lang]}</a></li>)}
+              <li><a href={href(lang, 'prices')}>{t.nav.prices}</a></li>
+            </ul>
           </div>
           <div>
             <h2>{t.footer.explore}</h2>
             <ul>
-              {nav.map((item) => <li><a href={href(lang, item.path)}>{item.label}</a></li>)}
+              {nav.filter((item) => !['services', 'prices'].includes(item.path)).map((item) => <li><a href={href(lang, item.path)}>{item.label}</a></li>)}
               <li><a href={href(lang, 'book')}>{t.nav.book}</a></li>
-              <li><a href={href(lang, 'contact')}>{t.links.allChannels}</a></li>
-              <li><a href={portfolioUrl(lang, 'blog').href}>{lang === 'sr' ? 'Borisov blog' : 'Boris’s blog'}</a></li>
             </ul>
           </div>
           <div>
@@ -182,6 +194,17 @@ const assistantData = {
             </ul>
           </div>
         </div>
+        {
+          /* Company details, shown once the owner fills them in (src/data/site.ts). */
+          (site.address || site.registrationNumber || site.taxId) && (
+            <ul class="footer-company">
+              {site.legalEntity && <li>{site.legalEntity}</li>}
+              {site.address && <li>{site.address}</li>}
+              {site.registrationNumber && <li>{t.footer.regNo}: {site.registrationNumber}</li>}
+              {site.taxId && <li>{t.footer.taxId}: {site.taxId}</li>}
+            </ul>
+          )
+        }
         <div class="footer-base">
           <p>© {new Date().getFullYear()} {site.legalEntity ?? site.name}. {t.footer.rights}</p>
           <div class="langs" role="group" aria-label={t.nav.language} hidden={single}>

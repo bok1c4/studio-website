@@ -1380,8 +1380,28 @@ fieldset {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-columns: 1.7fr 1.2fr 1fr 1fr;
   gap: 2rem;
+}
+.footer h2 a {
+  color: inherit;
+}
+.footer-contact {
+  margin-top: 1rem;
+}
+.footer-company {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 2.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.footer-company li + li {
+  margin-top: 0;
+}
+.footer-company + .footer-base {
+  margin-top: 1rem;
 }
 .footer h2 {
   font-family: var(--sans);
@@ -1422,6 +1442,14 @@ fieldset {
 @media (max-width: 44rem) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+  }
+  .footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 44.01rem) and (max-width: 62rem) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr 1fr;
   }
   .footer-grid > :first-child {
     grid-column: 1 / -1;

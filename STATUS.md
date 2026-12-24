@@ -36,7 +36,7 @@ The team page lists Boris Nikolić as founder, with his portfolio, blog, CV and 
 
 1. Name: **Kibnet**, the owner's registered company (paušalac), for the studio and the assistant. On 2026-12-19 `kibnet.rs` and `kibnet.io` were free, GitHub `kibnet-studio` was free; `kibnet.com` and GitHub `kibnet` are taken (no site on `kibnet.com`). Still to do: buy the domains, create the GitHub organization `kibnet-studio`, LinkedIn and Instagram. A trademark filing is optional, for work abroad.
 2. Domain and a server that runs Node 22 (a VPS, for example Hetzner or a Serbian provider).
-3. Company details for the site: full name, PIB, registration number, address, email and phone (`src/data/site.ts`, `legalEntity`).
+3. Company details for the site: full name, PIB, registration number, address, email and phone (`src/data/site.ts`: `legalEntity`, `taxId`, `registrationNumber`, `address`, `email`, `phone`). The footer shows each one as soon as it is filled in.
 4. Discord: a private `#upiti` forum in a TIM category, the bot given access, its ID in `.env` as `DISCORD_BRIEFS_CHANNEL_ID`. Optionally one role per area (programeri, dizajneri, montažeri, fotografi) in `DISCORD_AREA_ROLE_IDS`, so each request pings the people who do that work.
 5. `FILES_SECRET` in `.env`, at least 32 random characters.
 6. An AI key (Anthropic or OpenAI) with a monthly spending limit set at the provider.

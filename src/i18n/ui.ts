@@ -605,6 +605,8 @@ const en = {
     terms: 'Terms',
     cookies: 'Cookies',
     rights: 'All rights reserved.',
+    regNo: 'Registration number',
+    taxId: 'Tax number (PIB)',
   },
   legal: {
     pending: 'This document will be published before launch, after legal review.',
@@ -1351,6 +1353,8 @@ const sr: typeof en = {
     terms: 'Uslovi',
     cookies: 'Kolačići',
     rights: 'Sva prava zadržana.',
+    regNo: 'Matični broj',
+    taxId: 'PIB',
   },
   legal: {
     pending: 'Ovaj dokument biće objavljen pre puštanja sajta, nakon pravne provere.',
