@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Footer: shows Kibnet, Serbia, and the registration number and PIB of the business on every page. The contact page no longer has an empty address row. Email and phone are still empty.
 - Legal: the privacy and cookies texts no longer name PayPal as a way to pay us, in line with the decision to take bank transfers and crypto only.
 - Prices: the note under prices and the assistant's pricing answer now say that Kibnet is not registered for VAT, so no VAT is added (owner, 24 Dec 2026), instead of "net amounts".
 - Legal: the terms of use page has a working text in both languages, written from what the site does (information and starting prices, requests and calls, the assistant and AI demos, fair use, payment, content, other services, liability, changes and the law that applies). It carries the working-text notice and waits for legal review.
