@@ -7,6 +7,8 @@ import { site } from './site';
  *  - discord:  a permanent invite link, e.g. https://discord.gg/abc123
  *  - social:   the full profile URL
  * A channel with `info: true` has no link and is always shown (how calls happen).
+ * A channel with `soon: true` is one we will open: it is always shown, with a
+ * "coming soon" tag and no link, until it gets an address.
  * Any other channel with `address: null` is shown as "to be confirmed" while the site
  * is in draft, and hidden once `site.draft` is false.
  */
@@ -22,6 +24,8 @@ export interface Channel {
   qr?: boolean;
   /** Information only, no link (e.g. Google Meet for calls). */
   info?: boolean;
+  /** Not open yet: shown with a "coming soon" tag until `address` is set (owner, 25 Dec 2026). */
+  soon?: boolean;
 }
 
 export const channels: Channel[] = [
@@ -51,25 +55,27 @@ export const channels: Channel[] = [
     note: { en: 'Our community and forum: questions, help and project updates. Join whenever you like.', sr: 'Naša zajednica i forum: pitanja, pomoć i novosti o projektima. Pridružite se kad god želite.' },
   },
   {
+    id: 'linkedin',
+    group: 'follow',
+    name: 'LinkedIn',
+    address: 'https://www.linkedin.com/company/kibnet/',
+    note: { en: 'For businesses and partners', sr: 'Za firme i partnere' },
+  },
+  {
     id: 'instagram',
     group: 'follow',
     name: 'Instagram',
-    address: null, // TODO
+    address: null,
+    soon: true,
     note: { en: 'Photo, video and design work', sr: 'Fotografija, video i dizajn' },
   },
   {
     id: 'youtube',
     group: 'follow',
     name: 'YouTube',
-    address: null, // TODO
+    address: null,
+    soon: true,
     note: { en: 'Demos and longer videos', sr: 'Demoi i duži video' },
-  },
-  {
-    id: 'linkedin',
-    group: 'follow',
-    name: 'LinkedIn',
-    address: 'https://www.linkedin.com/company/kibnet/',
-    note: { en: 'For businesses and partners', sr: 'Za firme i partnere' },
   },
 ];
 
@@ -90,7 +96,7 @@ export function channelLabel(c: Channel): string | null {
   return c.address.replace(/^https?:\/\//, '');
 }
 
-/** Channels to show: all while in draft (unset ones marked), only set ones at launch. */
+/** Channels to show: all while in draft (unset ones marked); at launch the set ones and the ones coming soon. */
 export function visibleChannels(group?: ChannelGroup) {
-  return channels.filter((c) => (!group || c.group === group) && (site.draft || c.address || c.info));
+  return channels.filter((c) => (!group || c.group === group) && (site.draft || c.address || c.info || c.soon));
 }

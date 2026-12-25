@@ -356,8 +356,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'contact',
     q: { en: 'How can I contact you?', sr: 'Kako da vas kontaktiram?' },
     a: {
-      en: 'Book a free call, send a message through the contact page, or write to the email address shown there. We are also on Discord and LinkedIn; the links are on the same page. A phone number is not published yet.',
-      sr: 'Zakažite besplatan razgovor, pošaljite poruku preko stranice za kontakt ili pišite na imejl adresu koja je tamo navedena. Tu smo i na Discordu i LinkedInu; linkovi su na istoj strani. Broj telefona još nije objavljen.',
+      en: 'Book a free call, send a message through the contact page, or write to the email address shown there. We are also on Discord and LinkedIn; the links are on the same page. You can also call us; the number is on the same page.',
+      sr: 'Zakažite besplatan razgovor, pošaljite poruku preko stranice za kontakt ili pišite na imejl adresu koja je tamo navedena. Tu smo i na Discordu i LinkedInu; linkovi su na istoj strani. Možete nas i pozvati; broj je na istoj strani.',
     },
     words: 'contact kontakt email mejl imejl phone telefon broj number reach javiti message poruka discord linkedin',
     link: 'contact',

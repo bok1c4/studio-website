@@ -121,7 +121,7 @@ const nav = [
           {site.email && <dt>{t.contact.email}</dt>}
           {site.email && <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>}
           {site.phone && <dt>{t.contact.phone}</dt>}
-          {site.phone && <dd>{site.phone}</dd>}
+          {site.phone && <dd><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></dd>}
           {site.address && <dt>{t.contact.address}</dt>}
           {site.address && <dd>{site.address}</dd>}
           <dt>{t.contact.location}</dt>
