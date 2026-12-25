@@ -65,7 +65,7 @@ export function bookTopics(lang: Lang): Record<string, BookTopic> {
       label: w.title[lang],
       example: sr
         ? `Na primer: video sam „${w.title.sr}“ i zanima me nešto slično. Čime se bavim i šta bi trebalo da bude drugačije.`
-        : `For example: I saw "${w.title.en}" and want something similar. What I do and what should be different.`,
+        : `For example: I saw “${w.title.en}” and want something similar. What I do and what should be different.`,
       picks: w.ideas.map((i) => i[lang]),
     };
   }

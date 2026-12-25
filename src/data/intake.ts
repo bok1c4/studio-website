@@ -22,10 +22,10 @@ export const intake: Record<string, Intake> = {
   'software-engineering': {
     audienceChips: true,
     questions: [
-      { en: 'What should we build or solve? In your own words is fine.', sr: 'Šta treba da napravimo ili rešimo? Može vašim rečima.' },
+      { en: 'What should we build or solve? In your own words is fine.', sr: 'Šta treba da napravimo ili rešimo? Slobodno svojim rečima.' },
       { en: 'Who will use it, and how many people? For example: “my gym, 3 trainers” or “just for me”.', sr: 'Ko će to koristiti i koliko ljudi? Na primer: „moja teretana, 3 trenera“ ili „samo za mene“.' },
       {
-        en: 'Which tools and systems do you use today (Excel, Odoo, a web shop, email, paper), and where does it get stuck?',
+        en: 'Which tools and systems do you use today (Excel, Odoo, an online shop, email, paper), and where does it get stuck?',
         sr: 'Koje alate i sisteme koristite danas (Excel, Odoo, onlajn prodavnica, imejl, papir) i gde zapinje?',
       },
       { en: 'What would a good result look like? Add a deadline or rough budget if you have one.', sr: 'Kako bi izgledao dobar rezultat? Dodajte rok ili okvirni budžet ako ih imate.' },
@@ -48,7 +48,7 @@ export const intake: Record<string, Intake> = {
         en: 'What do you already have: footage from a phone or camera, how much of it, a logo, music?',
         sr: 'Šta već imate: snimke sa telefona ili kamere, koliko materijala, logo, muziku?',
       },
-      { en: 'How many videos, how long, and by when?', sr: 'Koliko videa, koliko dugih i do kada?' },
+      { en: 'How many videos, how long, and by when?', sr: 'Koliko videa, koje dužine i do kada?' },
     ],
     headings: [
       { en: 'Kind of video', sr: 'Vrsta videa' },
