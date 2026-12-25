@@ -29,8 +29,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'about',
     q: { en: 'Who are you?', sr: 'Ko ste vi?' },
     a: {
-      en: 'A small digital and creative studio in Serbia. We do software and AI, design, video editing and photography. Each of these has its own specialist.',
-      sr: 'Mali digitalni i kreativni studio iz Srbije. Radimo softver i AI, dizajn, montažu videa i fotografiju. Za svaku od tih oblasti imamo posebnog specijalistu.',
+      en: 'A small digital and creative studio in Serbia. We do software and AI, design, video editing and photography. Each area has its own specialist.',
+      sr: 'Mali digitalni i kreativni studio iz Srbije. Radimo softver i AI, dizajn, montažu videa i fotografiju. Svaka oblast ima svog specijalistu.',
     },
     words: 'who about studio company firma ko ste o vama agencija agency',
     link: 'about',
@@ -39,8 +39,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'experience',
     q: { en: 'What have you worked on?', sr: 'Na čemu ste radili?' },
     a: {
-      en: 'We are software engineers first. Our work includes custom Odoo modules for processes companies wanted to automate, migrations out of Excel sheets and older tools, and AI assistants that turn scattered data into files ready for import. We build with AI-assisted development, and most of the testing is automated. Our senior engineer brings 20+ years of programming experience, and a wider circle of developers steps in when a project needs it. We share references on a call.',
-      sr: 'Pre svega smo softverski inženjeri. Radili smo Odoo module po meri za procese koje su firme htele da automatizuju, migracije iz Excel tabela i starijih alata, i AI asistente koji od razbacanih podataka prave fajlove spremne za uvoz. U razvoju koristimo AI, a testiranje je većim delom automatizovano. Naš senior inženjer ima preko 20 godina iskustva u programiranju, a širi krug programera uskače kada projekat to traži. Reference delimo na razgovoru.',
+      en: 'We are software engineers first. Our work includes custom Odoo modules for processes companies wanted to automate, migrations from Excel sheets and older tools, and AI assistants that turn scattered data into files ready for import. We use AI in development, and most of the testing is automated. Our senior engineer has more than 20 years of programming experience, and a wider circle of developers joins when a project needs it. We share references on a call.',
+      sr: 'Pre svega smo softverski inženjeri. Radili smo Odoo module po meri za procese koje su firme htele da automatizuju, migracije iz Excel tabela i starijih alata, i AI asistente koji od razbacanih podataka prave fajlove spremne za uvoz. U razvoju koristimo AI, a testiranje je većim delom automatizovano. Naš senior inženjer ima preko 20 godina iskustva u programiranju, a kada projekat to traži, uključuje se i širi krug programera. Reference dajemo na razgovoru.',
     },
     words: 'iskustvo experience reference references klijenti clients portfolio radili worked projekti projects odoo erp modul moduli module modules import uvoz excel tabele spreadsheets migracija migration automatizacija automation custom po meri proces procesi senior godina years tim team',
     link: 'about',
@@ -79,7 +79,7 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'call',
     q: { en: 'What is the free call?', sr: 'Šta je besplatan razgovor?' },
     a: {
-      en: 'A video call of up to an hour on Google Meet with the specialist for your project, to understand what you need and whether we are the right fit. It is free, you are not committing to anything, and you are welcome even if you just want to get to know us. The Meet link comes by email.',
+      en: 'A video call of up to an hour on Google Meet with the specialist for your project, to understand what you need and whether we are the right fit. It is free, you are not committing to anything, and you are welcome even if you only want to meet us. The Meet link comes by email.',
       sr: 'Video razgovor do sat vremena preko Google Meet-a sa specijalistom za vaš projekat, da razumemo šta vam treba i da li smo pravi izbor. Besplatan je, ničim vas ne obavezuje, i dobrodošli ste i ako samo želite da nas upoznate. Link za Meet stiže imejlom.',
     },
     words: 'call razgovor poziv free besplatno besplatan meeting sastanak consultation konsultacija book booking schedule zakazati zakazivanje zakazem termin video zoom google meet traje trajanje dugo long duration sat hour upoznamo know',
@@ -90,7 +90,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'How does pricing work?', sr: 'Kako se formiraju cene?' },
     a: {
       en: 'Every price is on request, so the site names no amounts. Tell us what you need on a free first call and you get a written quote with the scope and the price. Work is priced by the hour or per project. We are not registered for VAT, so no VAT is added.',
-      sr: 'Sve cene su na upit, pa na sajtu nema iznosa. Na besplatnom prvom razgovoru nam kažete šta vam treba i dobijate pisanu ponudu sa obimom i cenom. Posao naplaćujemo po satu ili po projektu. Nismo u sistemu PDV-a, pa se PDV ne dodaje.',
+      sr: 'Sve cene su na upit, pa na sajtu nema iznosa. Na besplatnom prvom razgovoru nam kažete šta vam treba i dobijate pisanu ponudu sa obimom posla i cenom. Posao naplaćujemo po satu ili po projektu. Nismo u sistemu PDV-a, pa se PDV ne dodaje.',
     },
     words: 'price cena cene pricing cost kosta koliko how much quote ponuda budget budzet eur evro vat pdv charge charged upit request cenovnik',
     link: 'prices',
@@ -100,7 +100,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Do you charge by the hour or per project?', sr: 'Naplaćujete po satu ili po projektu?' },
     a: {
       en: 'Both, depending on the work. Each specialist works with us as a consultant under contract, billed hourly or per project; photography can also be billed per product or per session. The quote says which applies.',
-      sr: 'Oboje, zavisno od posla. Svaki specijalista sa nama radi kao konsultant po ugovoru, uz naplatu po satu ili po projektu; fotografija može i po proizvodu ili po snimanju. U ponudi piše šta važi.',
+      sr: 'Oboje, zavisno od posla. Svaki specijalista sa nama radi kao konsultant po ugovoru, a posao naplaćujemo po satu ili po projektu; fotografiju možemo i po proizvodu ili po snimanju. U ponudi piše šta važi.',
     },
     words: 'hour sat satnica hourly project projekat per po billing naplata contract ugovor consultant konsultant',
     link: 'team',
@@ -109,7 +109,7 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'timeline',
     q: { en: 'How long does a project take?', sr: 'Koliko traje projekat?' },
     a: {
-      en: 'It depends on the scope, so we do not promise dates up front. The timeline is agreed in the written scope after the first call.',
+      en: 'It depends on the scope, so we do not promise dates in advance. The timeline is agreed in the written scope after the first call.',
       sr: 'Zavisi od obima, pa rokove ne obećavamo unapred. Rok se dogovara u pisanom obimu posla posle prvog razgovora.',
     },
     words: 'how long koliko traje trajanje rok rokovi deadline timeline brzo weeks nedelja nedelje meseci months',
@@ -118,7 +118,7 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'website-or-ai',
     q: { en: 'Can I get just a website, without AI?', sr: 'Mogu li samo sajt, bez AI-ja?' },
     a: {
-      en: 'Yes. AI is an option, not a requirement. Many clients only need a website or an app; others add an AI assistant, automation or a connection to their existing systems. We recommend what fits on the call.',
+      en: 'Yes. AI is an option, not a requirement. Many clients only need a website or an app; others add an AI assistant, automation or a connection to their existing systems. On the call we recommend what fits.',
       sr: 'Da. AI je opcija, ne obaveza. Mnogim klijentima treba samo sajt ili aplikacija; drugi dodaju AI asistenta, automatizaciju ili povezivanje sa postojećim sistemima. Na razgovoru predlažemo šta odgovara.',
     },
     words: 'only samo website sajt without bez ai optional opcija need treba',
@@ -138,7 +138,7 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'ai-local',
     q: { en: 'Can AI run on our own computers?', sr: 'Može li AI da radi na našim računarima?' },
     a: {
-      en: 'Yes. We can set up an open AI model on your own server or workstation, connected to your systems. Your data stays in-house and you pay no AI provider per use. The downside is the hardware cost, and the largest models need strong GPUs.',
+      en: 'Yes. We can set up an open AI model on your own server or workstation, connected to your systems. Your data stays with you and you do not pay an AI provider per use. The downside is the hardware cost, and the largest models need strong GPUs.',
       sr: 'Može. Možemo da postavimo otvoreni AI model na vaš server ili radnu stanicu, povezan sa vašim sistemima. Podaci ostaju kod vas i ne plaćate AI provajdera po korišćenju. Mana je trošak hardvera, a najveći modeli traže jake GPU-ove.',
     },
     words: 'local lokalno lokalni on-premise self-hosted own nas nasi racunar racunari computer server offline private privatno privatni',
@@ -148,7 +148,7 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'gpu',
     q: { en: 'Do you rent GPUs for AI?', sr: 'Da li iznajmljujete grafičke kartice za AI?' },
     a: {
-      en: 'Yes. If your AI system needs more computing power than your own hardware has, we can run it on GPU capacity we rent and manage, connected to your system. You pay for what you use, with a monthly spending limit you set, plus our setup and support as quoted. The engineer works out the details with you on a short call.',
+      en: 'Yes. If your AI system needs more computing power than your own hardware has, we can run it on GPU capacity we rent and manage, connected to your system. You pay for what you use, with a monthly spending limit you set, plus our setup and support as quoted. The engineer agrees the details with you on a short call.',
       sr: 'Da. Ako vašem AI sistemu treba više snage nego što vaš hardver ima, možemo da ga pokrećemo na GPU kapacitetima koje iznajmljujemo i održavamo, povezanim sa vašim sistemom. Plaćate koliko koristite, uz mesečni limit potrošnje koji vi postavite, plus naše postavljanje i podršku prema ponudi. Detalje inženjer dogovara sa vama na kratkom razgovoru.',
     },
     words: 'gpu gpus grafick graficke kartice karte graphics card rent iznajmljivanje iznajmljujete najam compute snaga power nvidia limit potrosnja spending usage koristite',
@@ -158,7 +158,7 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'integrations',
     q: { en: 'Can you connect our existing systems?', sr: 'Možete li da povežete naše postojeće sisteme?' },
     a: {
-      en: 'Yes. We connect tools through their APIs: CRM, accounting, web shop, calendar, email, phone, spreadsheets. Data then moves on its own and nobody copies it by hand. On the call we list the systems you have and what should talk to what.',
+      en: 'Yes. We connect tools through their APIs: CRM, accounting, web shop, calendar, email, phone, spreadsheets. Data then moves on its own and nobody copies it by hand. On the call we list the systems you have and what should connect to what.',
       sr: 'Da. Alate povezujemo preko njihovih API-ja: CRM, knjigovodstvo, onlajn prodavnica, kalendar, imejl, telefon, tabele. Tako podaci idu sami i niko ih ne prepisuje ručno. Na razgovoru popišemo koje sisteme imate i šta sa čim treba da se poveže.',
     },
     words: 'connect povezati povezivanje integration integracija integrate api apis crm erp accounting knjigovodstvo shop prodavnica calendar kalendar email sistem systems',
@@ -169,7 +169,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Can AI answer our phone calls?', sr: 'Može li AI da se javlja na naše pozive?' },
     a: {
       en: 'Yes. An AI phone assistant can answer calls in Serbian or English, talk with callers from your approved information, book appointments, and send you a transcript and summary of every call. Anything it should not handle goes to a person.',
-      sr: 'Može. AI telefonski asistent se javlja na pozive na srpskom ili engleskom, razgovara sa pozivaocima na osnovu vaših odobrenih informacija, zakazuje termine i šalje vam transkript i rezime svakog poziva. Sve što ne treba da rešava prepušta čoveku.',
+      sr: 'Može. AI telefonski asistent se javlja na pozive na srpskom ili engleskom, razgovara sa pozivaocima na osnovu informacija koje ste odobrili, zakazuje termine i šalje vam transkript i rezime svakog poziva. Sve što ne treba da rešava prepušta čoveku.',
     },
     words: 'phone telefon call calls poziv pozivi answer javlja voice glas transcript transkript receptionist recepcija sekretarica',
     link: 'work/phone-assistant',
@@ -189,7 +189,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Do you work with individuals, not only businesses?', sr: 'Da li radite i sa pojedincima, ne samo sa firmama?' },
     a: {
       en: 'Yes. For individuals we build apps and personal websites, set up personal AI on your own computer and teach AI tools 1:1, secure your accounts and photos, build a personal brand, launch creator channels, edit films from your own footage, restore old photos and shoot portraits. On the Services page, choose “For individuals”.',
-      sr: 'Da. Za pojedince pravimo aplikacije i lične sajtove, podešavamo lični AI na vašem računaru i učimo vas AI alatima 1 na 1, obezbeđujemo naloge i fotografije, pravimo lični brend, pokrećemo kanale za kreatore, montiramo filmove od vaših snimaka, restauriramo stare fotografije i snimamo portrete. Na stranici Usluge izaberite „Za pojedince“.',
+      sr: 'Da. Za pojedince pravimo aplikacije i lične sajtove, podešavamo lični AI na vašem računaru i učimo vas AI alatima 1 na 1, štitimo vaše naloge i fotografije, pravimo lični brend, pokrećemo kanale za kreatore, montiramo filmove od vaših snimaka, restauriramo stare fotografije i snimamo portrete. Na stranici Usluge izaberite „Za pojedince“.',
     },
     words: 'individual individuals pojedinac pojedinci licno licni privatno person personal me mene za mene fizicko lice',
     link: 'services',
@@ -199,7 +199,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'I am a personal trainer or coach. What can you build for me?', sr: 'Ja sam lični trener ili kouč. Šta možete da napravite za mene?' },
     a: {
       en: 'If the usual apps do not fit how you work, we build your own. Your clients get an app on their phones with plans and progress. You get online booking, memberships and payments by card or crypto. AI can draft a plan from a client’s goals, and you check it.',
-      sr: 'Ako vam gotove aplikacije ne odgovaraju, napravićemo vašu. Klijenti dobijaju aplikaciju na telefonu sa planovima i napretkom. Vi dobijate onlajn zakazivanje, članarine i naplatu karticom ili kriptom. AI može da sastavi plan prema ciljevima klijenta, a vi ga proverite.',
+      sr: 'Ako vam gotove aplikacije ne odgovaraju, napravićemo vašu. Klijenti dobijaju aplikaciju na telefonu sa planovima i napretkom. Vi dobijate onlajn zakazivanje, članarine i naplatu karticom ili kriptovalutama. AI može da sastavi plan prema ciljevima klijenta, a vi ga proverite.',
     },
     words: 'trener trainer personal coach kouc fitness teretana gym nutricionista instruktor tutor klijenti clients plan treninga',
     link: 'services/software-engineering/apps',
@@ -229,7 +229,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Do you have a blog or guides?', sr: 'Imate li blog ili vodiče?' },
     a: {
       en: 'Yes. Boris, the founder, writes about software budgets, online payments, AI at work and digital privacy on his blog.',
-      sr: 'Da. Boris, osnivač, na svom blogu piše o budžetu za softver, online naplati, AI-ju u svakodnevnom radu i digitalnoj privatnosti.',
+      sr: 'Da. Boris, osnivač, na svom blogu piše o budžetu za softver, onlajn naplati, AI-ju u svakodnevnom radu i digitalnoj privatnosti.',
     },
     words: 'blog clanak članak clanci članci tekstovi article articles vodic vodič guide naucim naučim learn ucenje učenje edukacija education boris portfolio',
     blog: 'blog',
@@ -238,8 +238,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'vpn-sim',
     q: { en: 'Can you set up a VPN or an eSIM for me?', sr: 'Možete li da mi podesite VPN ili eSIM?' },
     a: {
-      en: 'Yes. We work with Proton VPN, Mullvad VPN and eSIM or second-number packages. Which one fits you, the engineer works out with you on a short call.',
-      sr: 'Da. Radimo sa Proton VPN-om, Mullvad VPN-om i paketima za eSIM i drugi broj. Šta vam odgovara, inženjer dogovara sa vama na kratkom razgovoru.',
+      en: 'Yes. We work with Proton VPN, Mullvad VPN and eSIM or second-number packages. On a short call the engineer agrees with you which one fits.',
+      sr: 'Da. Koristimo Proton VPN, Mullvad VPN i pakete za eSIM ili drugi broj. Šta vam odgovara, inženjer dogovara sa vama na kratkom razgovoru.',
     },
     words: 'vpn mullvad proton protonvpn esim e-sim sim kartica broj drugi second number privremeni temp temporary putovanje travel roaming privatnost privacy',
     link: 'services/software-engineering/digital-safety',
@@ -259,7 +259,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Can our customers pay in crypto?', sr: 'Mogu li naši kupci da plaćaju kriptovalutama?' },
     a: {
       en: 'Yes. We can add Bitcoin, Monero, stablecoins and other coins at checkout, through a crypto payment processor or a payment server on your own infrastructure. You choose whether to keep the crypto or convert it to money in your account through a licensed provider. Tax, accounting and licensing are confirmed with your accountant or lawyer before going live.',
-      sr: 'Mogu. Na naplatu možemo da dodamo Bitcoin, Monero, stablecoine i druge kriptovalute, preko procesora za kripto plaćanje ili servera za naplatu na vašoj infrastrukturi. Vi birate da li kriptovalute zadržavate ili ih preko licenciranog provajdera pretvarate u novac na računu. Porezi, knjigovodstvo i dozvole proveravaju se sa vašim knjigovođom ili pravnikom pre puštanja u rad.',
+      sr: 'Mogu. U naplatu možemo da dodamo Bitcoin, Monero, stablecoine i druge kriptovalute, preko procesora za kripto plaćanje ili servera za naplatu na vašoj infrastrukturi. Vi birate da li kriptovalute zadržavate ili ih preko licenciranog provajdera pretvarate u novac na računu. Porezi, knjigovodstvo i dozvole proveravaju se sa vašim knjigovođom ili pravnikom pre puštanja u rad.',
     },
     words: 'crypto kripto kriptovalute cryptocurrency bitcoin btc monero xmr usdt usdc stablecoin ethereum eth wallet novcanik btcpay',
     link: 'services/software-engineering/online-payments',
@@ -279,7 +279,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'What happens to our data?', sr: 'Šta se dešava sa našim podacima?' },
     a: {
       en: 'Your data is used only for your project, and how it is handled is written into the agreement. If an AI service processes it, we tell you which one and where; if data must not leave your company, we can run the AI locally.',
-      sr: 'Vaši podaci se koriste samo za vaš projekat, a način rukovanja upisuje se u ugovor. Ako ih obrađuje AI servis, kažemo vam koji i gde; ako podaci ne smeju da izađu iz firme, AI možemo da pokrenemo lokalno.',
+      sr: 'Vaši podaci se koriste samo za vaš projekat, a u ugovoru piše kako se njima rukuje. Ako ih obrađuje AI servis, kažemo vam koji i gde; ako podaci ne smeju da izađu iz firme, AI možemo da pokrenemo lokalno.',
     },
     words: 'data podaci privacy privatnost gdpr security bezbednost sigurnost confidential poverljivo nda',
     link: 'privacy',
@@ -325,8 +325,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'demos',
     q: { en: 'What are the demos on this site?', sr: 'Šta su demoi na ovom sajtu?' },
     a: {
-      en: 'Under “Our work” you describe an idea, and a developer drafts a concept with the help of AI and presents it on the first call. It can be an app, an automation, a phone assistant, a brand direction, a homepage, a video plan or a photo shoot plan. Each one also says what AI can do there and what the specialist does.',
-      sr: 'U „Radovima“ opišete ideju, a developer uz pomoć AI-ja pravi nacrt i predstavlja ga na prvom razgovoru. To može biti aplikacija, automatizacija, telefonski asistent, pravac brenda, početna strana, plan videa ili fotografisanja. Uz svaki piše šta tu može AI, a šta radi specijalista.',
+      en: 'Under “Our work” you describe an idea, and the specialist for that area drafts a concept with the help of AI and presents it on the first call. It can be an app, an automation, a phone assistant, a brand direction, a homepage, a video plan or a photo shoot plan. Each one also says what AI can do there and what the specialist does.',
+      sr: 'U „Radovima“ opišete ideju, a specijalista za tu oblast uz pomoć AI-ja pravi nacrt i predstavlja ga na prvom razgovoru. To može biti aplikacija, automatizacija, telefonski asistent, pravac brenda, početna strana, plan videa ili fotografisanja. Uz svaki piše šta tu može AI, a šta radi specijalista.',
     },
     words: 'demo demoi example primer try probati portfolio radovi work projects projekti',
     link: 'work',
@@ -346,7 +346,7 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'paying-us',
     q: { en: 'How do I pay you?', sr: 'Kako se plaća?' },
     a: {
-      en: 'We send an invoice with a payment link. You pay by bank transfer to the company account, in dinars or from abroad, or in crypto. We are not in the VAT system, so no VAT is added.',
+      en: 'We send an invoice with a payment link. You pay by bank transfer to the company account, in dinars or from abroad, or in crypto. We are not registered for VAT, so no VAT is added.',
       sr: 'Šaljemo fakturu sa linkom za plaćanje. Plaća se uplatom na račun firme, u dinarima ili iz inostranstva, ili kriptovalutama. Nismo u sistemu PDV-a, pa se PDV ne dodaje.',
     },
     words: 'pay paying placam platim platiti uplata uplatiti racun transfer wire bank banka faktura invoice nacin placanja payment method methods',
@@ -356,8 +356,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'contact',
     q: { en: 'How can I contact you?', sr: 'Kako da vas kontaktiram?' },
     a: {
-      en: 'Book a free call, send a message through the contact page, or write to the email address shown there. We are also on Discord and LinkedIn; the links are on the same page. You can also call us; the number is on the same page.',
-      sr: 'Zakažite besplatan razgovor, pošaljite poruku preko stranice za kontakt ili pišite na imejl adresu koja je tamo navedena. Tu smo i na Discordu i LinkedInu; linkovi su na istoj strani. Možete nas i pozvati; broj je na istoj strani.',
+      en: 'Book a free call, send a message through the contact page, or write to the email address shown there. We are also on Discord and LinkedIn, and you can call us. The links and the number are on the same page.',
+      sr: 'Zakažite besplatan razgovor, pošaljite poruku preko stranice za kontakt ili pišite na imejl adresu koja je tamo navedena. Tu smo i na Discordu i LinkedInu, a možete nas i pozvati. Linkovi i broj su na istoj stranici.',
     },
     words: 'contact kontakt email mejl imejl phone telefon broj number reach javiti message poruka discord linkedin',
     link: 'contact',

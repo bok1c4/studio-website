@@ -9,9 +9,9 @@ import type { SampleSet } from './samples';
 
 const delivery = {
   mode: 'ai_assisted' as const,
-  summary: 'Vodi specijalista, a AI alati ubrzavaju prve nacrte i poslove koji se ponavljaju.',
+  summary: 'Posao vodi specijalista, a AI alati ubrzavaju prve nacrte i poslove koji se ponavljaju.',
   aiCanDo: ['Prvi nacrti i varijante', 'Pripremni poslovi koji se ponavljaju'],
-  specialistNeeded: ['Konačne odluke i provera kvaliteta', 'Sve što dotiče vaše stvarne podatke ili naloge'],
+  specialistNeeded: ['Konačne odluke i provera kvaliteta', 'Sve što se tiče vaših stvarnih podataka ili naloga'],
   tools: ['Primer niza alata, prikazuje se kada se AI poveže'],
 };
 const aiLed = {
@@ -20,16 +20,16 @@ const aiLed = {
   summary: 'AI alati mogu da naprave veći deo, a specijalista proverava i dovršava.',
 };
 const handoff = {
-  brief: 'Primer opisa: ovo je kratak rezime koji bi specijalista dobio pre vašeg razgovora.',
+  brief: 'Primer opisa: ovo je kratak rezime koji bi specijalista dobio pre razgovora sa vama.',
   openQuestions: ['Okvirni budžet', 'Željeni rok'],
 };
 
 function aiLedChat() {
   return {
     mode: 'ai_led' as const,
-    summary: 'Kada se podesi, AI radi veći deo posla. Programer ga povezuje i određuje pravila šta sme da radi.',
+    summary: 'Kada se podesi, AI radi veći deo posla. Programer ga povezuje i određuje pravila o tome šta sme da radi.',
     aiCanDo: ['Odgovaranje i pisanje nacrta', 'Čitanje i sažimanje dokumenata'],
-    specialistNeeded: ['Povezivanje vaših sistema', 'Pravila za predaju osobi', 'Testiranje na stvarnim primerima'],
+    specialistNeeded: ['Povezivanje vaših sistema', 'Pravila o tome šta se prepušta čoveku', 'Testiranje na stvarnim primerima'],
     tools: ['AI model (cloud ili lokalni)', 'Vaši postojeći sistemi preko njihovih API-ja'],
   };
 }
@@ -54,8 +54,8 @@ export const sr: SampleSet = {
       hook: 'Jedna greška sa cenama koju pravi svaka mala radnja',
       shots: [
         { start: 0, end: 45, visual: 'Najbolji trenutak epizode kao najava, zatim logo', onScreenText: 'Epizoda 12', audio: 'Citat gosta, zatim uvodna muzika' },
-        { start: 45, end: 180, visual: 'Široki kadar oba voditelja', onScreenText: 'Poglavlje 1: Zašto je ovo važno', audio: 'Voditelji uvode temu' },
-        { start: 180, end: 900, visual: 'Smena dve kamere prema tome ko govori', onScreenText: 'Potpisi sa imenima u dnu kadra', audio: 'Glavni razgovor' },
+        { start: 45, end: 180, visual: 'Široki kadar sa oba voditelja', onScreenText: 'Poglavlje 1: Zašto je ovo važno', audio: 'Voditelji uvode temu' },
+        { start: 180, end: 900, visual: 'Dve kamere se smenjuju prema tome ko govori', onScreenText: 'Potpisi sa imenima u dnu kadra', audio: 'Glavni razgovor' },
         { start: 900, end: 1500, visual: 'Kamere i snimci ekrana sa primerima', onScreenText: 'Poglavlje 2: Stvarni primeri', audio: 'Diskusija' },
         { start: 1500, end: 1740, visual: 'Krupni kadrovi za ključne zaključke', onScreenText: 'Poglavlje 3: Šta uraditi sutra', audio: 'Rezime' },
         { start: 1740, end: 1800, visual: 'Završni ekran sa sledećom epizodom', onScreenText: 'Pretplatite se', audio: 'Odjavna muzika' },
@@ -91,15 +91,15 @@ export const sr: SampleSet = {
     },
     'chat-assistant': {
       title: 'Primer: čet asistent za prodavnicu nameštaja',
-      summary: 'Odgovara na pitanja na sajtu i u porukama, proverava zone dostave i prikuplja zahteve za porudžbinu za tim.',
+      summary: 'Odgovara na pitanja na sajtu i u porukama, proverava zone dostave i za tim prikuplja zahteve za porudžbinu.',
       delivery: aiLedChat(),
       handoff,
       channel: 'chat',
       businessName: 'Nameštaj Primer',
-      greeting: 'Dobar dan! Ja sam AI asistent prodavnice. Pitajte me za proizvode, dostavu ili porudžbinu.',
+      greeting: 'Dobar dan. Ja sam AI asistent prodavnice. Pitajte me za proizvode, dostavu ili porudžbinu.',
       scenario: 'Posetilac pita za dostavu garniture.',
       call: [
-        { speaker: 'assistant', text: 'Dobar dan! Ja sam AI asistent prodavnice. Pitajte me za proizvode, dostavu ili porudžbinu.' },
+        { speaker: 'assistant', text: 'Dobar dan. Ja sam AI asistent prodavnice. Pitajte me za proizvode, dostavu ili porudžbinu.' },
         { speaker: 'caller', text: 'Da li dostavljate u Novi Sad i koliko to traje?' },
         { speaker: 'assistant', text: 'Da, dostavljamo u Novi Sad. Artikli koje imamo na stanju stižu za 3–5 radnih dana. Koji artikal vas zanima?' },
         { speaker: 'caller', text: 'Siva ugaona garnitura.' },
@@ -116,7 +116,7 @@ export const sr: SampleSet = {
         urgency: 'normal',
       },
       handles: ['Pitanja o proizvodima, stanju i dostavi', 'Zahtevi za porudžbinu', 'Radno vreme i adresa salona'],
-      handsOver: ['Reklamacije i povraćaj robe', 'Porudžbine po meri', 'Svako ko traži da razgovara sa osobom'],
+      handsOver: ['Reklamacije i povraćaj robe', 'Porudžbine po meri', 'Svako ko traži da razgovara sa čovekom'],
       connectsTo: ['Katalog proizvoda', 'Sajt i aplikacije za poruke', 'Mejl prodajnom timu'],
     },
     'knowledge-assistant': {
@@ -188,7 +188,7 @@ export const sr: SampleSet = {
     },
     'document-processing': {
       title: 'Primer: fakture dobavljača koje čita AI',
-      summary: 'Fakture iz mejla se čitaju, upoređuju sa porudžbinama i pripremaju za knjigovodstvo. Osoba potvrđuje sve što nije jasno.',
+      summary: 'Fakture iz mejla se čitaju, upoređuju sa porudžbinama i pripremaju za knjigovodstvo. Sve što nije jasno potvrđuje čovek.',
       delivery: aiLedChat(),
       handoff,
       trigger: 'Faktura stigne u zajedničko sanduče',
@@ -199,7 +199,7 @@ export const sr: SampleSet = {
         { name: 'Potvrda razlika', kind: 'human', tool: 'Lista za odobravanje', detail: 'Samo fakture koje se ne slažu' },
         { name: 'Priprema knjiženja', kind: 'automatic', tool: 'Knjigovodstveni program', detail: 'Nacrt knjiženja, spreman za proknjižavanje' },
       ],
-      exceptions: ['Nečitljivi skenovi idu osobi', 'Novi dobavljači se označavaju za proveru'],
+      exceptions: ['Nečitljive skenove preuzima čovek', 'Novi dobavljači se označavaju za proveru'],
       timeSaved: 'Veći deo kucanja. Ljudi gledaju samo izuzetke.',
     } as Result,
   },
@@ -218,7 +218,7 @@ export const sr: SampleSet = {
       handoff,
       product: 'Mobilna aplikacija za jednog ličnog trenera i njegovih 20–60 klijenata: planovi, termini, napredak i plaćanja na jednom mestu.',
       platform: 'pwa_then_native',
-      platformWhy: 'Počinje kao web aplikacija koju klijenti instaliraju na početni ekran. Nema odobrenja prodavnice i jedna verzija radi na iPhone-u i Androidu. Na aplikacije u prodavnicama se prelazi kada trener ima dovoljno klijenata da se to isplati.',
+      platformWhy: 'Počinje kao web aplikacija koju klijenti instaliraju na početni ekran. Ne treba odobrenje prodavnice, a jedna verzija radi na iPhone-u i Androidu. Na aplikacije u prodavnicama se prelazi kada trener ima dovoljno klijenata da se to isplati.',
       users: [
         { role: 'Trener', needs: ['Vidi današnje termine', 'Brzo piše i menja planove', 'Zna ko je platio'] },
         { role: 'Klijent', needs: ['Vidi plan za ovu nedelju', 'Zakazuje ili pomera termin', 'Prati napredak', 'Piše treneru'] },
@@ -236,7 +236,7 @@ export const sr: SampleSet = {
         { feature: 'Aplikacije u prodavnicama', what: 'Objavljivanje na App Store-u i Google Play-u.' },
       ],
       screens: [
-        { name: 'Danas', forRole: 'Trener', purpose: 'Ceo dan na jedan pogled', elements: ['Termini sa imenima klijenata', 'Ko nije trenirao ove nedelje', 'Neplaćeni paketi'] },
+        { name: 'Danas', forRole: 'Trener', purpose: 'Pregled celog dana', elements: ['Termini sa imenima klijenata', 'Ko nije trenirao ove nedelje', 'Neplaćeni paketi'] },
         { name: 'Profil klijenta', forRole: 'Trener', purpose: 'Sve o jednom klijentu', elements: ['Cilj i beleške', 'Trenutni plan', 'Grafikoni napretka', 'Status plaćanja'] },
         { name: 'Moja nedelja', forRole: 'Klijent', purpose: 'Šta se radi ove nedelje', elements: ['Treninzi po danima', 'Video snimci vežbi', 'Označavanje urađenog'] },
         { name: 'Zakazivanje termina', forRole: 'Klijent', purpose: 'Izbor vremena', elements: ['Slobodni termini', 'Preostali termini u paketu', 'Potvrda i dodavanje u kalendar'] },
@@ -255,7 +255,7 @@ export const sr: SampleSet = {
       ],
       stack: [
         { layer: 'Aplikacija (telefon i web)', tech: ['nextjs', 'pwa', 'tailwind'], why: 'Jedna web aplikacija koja se instalira na iPhone i Android i brzo se menja. Aplikacije u prodavnicama dolaze kasnije, ako zatreba' },
-        { layer: 'Backend i API', tech: ['python', 'fastapi'], why: 'Python odgovara poslu sa AI-jem i optimizacijom, a uz FastAPI je API jednostavan i dokumentovan' },
+        { layer: 'Backend i API', tech: ['python', 'fastapi'], why: 'Python je pogodan za AI i optimizaciju, a uz FastAPI je API jednostavan i dokumentovan' },
         { layer: 'Podaci', tech: ['postgres', 'redis'], why: 'Klijenti, planovi, termini i uplate u jednoj pouzdanoj bazi. Redis služi za podsetnike i brze upite' },
         { layer: 'AI', tech: ['anthropic', 'openai'], why: 'Piše nacrte planova i objašnjava ih. Model može da se zameni bez izmene aplikacije' },
         { layer: 'Optimizacija', tech: ['ortools'], why: 'Računa najbolju kombinaciju obroka i treninga u okviru ograničenja vremena, proteina i kalorija. Sam AI ne garantuje brojke' },
@@ -268,7 +268,7 @@ export const sr: SampleSet = {
       services: [
         { slug: 'apps', package: 'Jednostavna web aplikacija', why: 'Sama aplikacija, prvo kao web aplikacija koja se instalira' },
         { slug: 'apps', package: '', why: 'Zakazivanje, paketi i plaćanje karticom' },
-        { slug: 'ui-ux-design', package: 'Ključni ekrani', why: 'Pet ekrana odozgo, dizajniranih i klikabilnih pre izrade' },
+        { slug: 'ui-ux-design', package: 'Ključni ekrani', why: 'Pet gore navedenih ekrana, dizajniranih i klikabilnih pre izrade' },
         { slug: 'short-form', package: 'Osnovna montaža', why: 'Kratki video snimci vežbi od trenerovih klipova' },
       ],
       phases: [
@@ -284,7 +284,7 @@ export const sr: SampleSet = {
       summary: 'Pozivi ostaju bez odgovora dok majstori rade, a radni nalozi su na papiru. Mušterije zato čekaju, a vlasnik nikad ne zna šta je gotovo.',
       delivery: {
         ...delivery,
-        summary: 'Programer ga pravi i povezuje, a AI posle podešavanja preuzima pozive i rezimee.',
+        summary: 'Programer sve pravi i povezuje, a AI posle podešavanja preuzima pozive i rezimee.',
       },
       handoff,
       problem: 'Mušterije tokom dana ne mogu da dobiju servis telefonom, a status svakog automobila je na papirnim radnim nalozima.',
@@ -301,7 +301,7 @@ export const sr: SampleSet = {
           name: 'Onlajn zakazivanje i SMS kada je gotovo',
           service: 'websites',
           what: 'Zakazivanje na sajtu i automatska SMS poruka kada se posao označi kao završen.',
-          why: 'Jeftinije i bez AI-ja: smanjuje većinu poziva, ali pitanja i dalje stižu telefonom.',
+          why: 'Jeftinije i bez AI-ja. Većina poziva otpada, ali pitanja i dalje stižu telefonom.',
           size: 'small',
           aiRuns: 'none',
         },
@@ -330,7 +330,7 @@ export const sr: SampleSet = {
     },
     payments: {
       title: 'Primer: srpska web prodavnica koja prodaje u Srbiji i EU',
-      summary: 'Plaćanje karticom i instant plaćanje pri kupovini, uz kripto po želji, tako da novac stiže na račune same prodavnice umesto plaćanja pouzećem.',
+      summary: 'Plaćanje karticom i instant plaćanje pri kupovini, uz kripto po želji, tako da novac stiže na račune same prodavnice, umesto da se plaća pouzećem.',
       delivery,
       handoff,
       markets: [
@@ -364,7 +364,7 @@ export const sr: SampleSet = {
         'Uplata se beleži u knjigovodstvu',
       ],
       requirements: ['Registrovana firma i poslovni račun u banci', 'Ugovor o prihvatanju plaćanja sa provajderom', 'Uslovi korišćenja, pravila dostave i povraćaja novca objavljeni na sajtu', 'Provera firme kod svakog provajdera'],
-      checks: ['Poreski i knjigovodstveni tretman prihoda od kartica i kripta', 'Da li je za zamenu kripta po domaćem zakonu potreban licencirani provajder', 'Potrošačka pravila za povraćaj novca na svakom tržištu'],
+      checks: ['Poreski i knjigovodstveni tretman prihoda od kartica i kripta', 'Da li je za zamenu kripta po domaćem zakonu potreban licencirani provajder', 'Pravila zaštite potrošača za povraćaj novca na svakom tržištu'],
     },
     'business-app': {
       title: 'Primer: praćenje porudžbina za malu pekaru',
@@ -373,7 +373,7 @@ export const sr: SampleSet = {
       handoff,
       appName: 'Crumb',
       roles: [
-        { name: 'Vlasnik', does: 'Vidi ceo dan na jedan pogled i menja cene' },
+        { name: 'Vlasnik', does: 'Vidi pregled celog dana i menja cene' },
         { name: 'Pekar', does: 'Svako jutro dobija spisak za pečenje' },
         { name: 'Osoblje za pultom', does: 'Prima porudžbine i beleži preuzimanja' },
       ],
@@ -404,7 +404,7 @@ export const sr: SampleSet = {
     },
     workflow: {
       title: 'Primer: fakture dobavljača u knjigovodstvo',
-      summary: 'Fakture koje stižu mejlom se čitaju, proveravaju i pripremaju za knjigovodstveni program, a osoba odobrava svaku.',
+      summary: 'Fakture koje stižu mejlom se čitaju, proveravaju i pripremaju za knjigovodstveni program, a svaku odobrava čovek.',
       delivery: aiLed,
       handoff,
       trigger: 'Faktura dobavljača stigne u zajedničko sanduče',
@@ -415,15 +415,15 @@ export const sr: SampleSet = {
         { name: 'Odobravanje', kind: 'human', tool: 'Lista za odobravanje', detail: 'Neko potvrđuje ili ispravlja unos' },
         { name: 'Slanje u knjigovodstvo', kind: 'automatic', tool: 'Knjigovodstveni program', detail: 'Odobren unos se pravi kao nacrt' },
       ],
-      exceptions: ['Nečitljive ili neuobičajene fakture idu osobi', 'Svaka greška šalje upozorenje'],
-      timeSaved: 'Veći deo ručnog prepisivanja. Provera ostaje kod vašeg tima.',
+      exceptions: ['Nečitljive ili neuobičajene fakture preuzima čovek', 'Za svaku grešku stiže upozorenje'],
+      timeSaved: 'Veći deo ručnog prepisivanja. Provera ostaje na vašem timu.',
     },
     'phone-assistant': {
       title: 'Primer: telefonski asistent za stomatološku ordinaciju',
       summary: 'Javlja se na svaki poziv, upisuje kontrolne preglede u kalendar i šalje ordinaciji kratak rezime svakog poziva.',
       delivery: {
         ...aiLed,
-        summary: 'Platforma za glasovne agente radi veći deo posla. Programer podešava znanje, vezu sa kalendarom i pravila predaje, i testira ga na stvarnim pitanjima.',
+        summary: 'Platforma za glasovne agente radi veći deo posla. Programer podešava znanje, vezu sa kalendarom i pravila predaje, i testira asistenta na stvarnim pitanjima.',
         aiCanDo: ['Javljanje i vođenje razgovora', 'Transkripti i rezimei svakog poziva', 'Zakazivanje u slobodne termine u kalendaru'],
         specialistNeeded: ['Podešavanje telefonskog broja i pristupa kalendaru', 'Pisanje onoga što sme i ne sme da kaže', 'Testiranje pre nego što počne da se javlja pravim pacijentima'],
         tools: ['Platforma za glasovne agente sa telefonskim brojem', 'Pretvaranje govora u tekst', 'Integracija sa kalendarom', 'Mejl ili CRM za rezimee'],
@@ -453,7 +453,7 @@ export const sr: SampleSet = {
         urgency: 'normal',
       },
       handles: ['Zakazivanje, pomeranje i otkazivanje termina', 'Radno vreme, adresa i parking', 'Koje usluge ordinacija pruža'],
-      handsOver: ['Jak bol, otok ili krvarenje, označeno kao hitno za povratni poziv', 'Pitanja o računima ili o konkretnom planu terapije', 'Svako ko traži da razgovara sa osobom'],
+      handsOver: ['Jak bol, otok ili krvarenje, označeno kao hitno za povratni poziv', 'Pitanja o računima ili o konkretnom planu terapije', 'Svako ko traži da razgovara sa čovekom'],
       connectsTo: ['Kalendar ordinacije', 'Mejl recepciji', 'Spisak pacijenata (samo čitanje)'],
     },
     'brand-identity': {

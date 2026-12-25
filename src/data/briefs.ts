@@ -50,7 +50,7 @@ export const palettes: { id: string; label: Loc; colors: string[] }[] = [
   { id: 'tech', label: { en: 'Cool and technical', sr: 'Hladno i tehnološko' }, colors: ['#10284a', '#2f6fed', '#9cc3ff', '#e8eef9'] },
   { id: 'pastel', label: { en: 'Soft pastels', sr: 'Nežni pasteli' }, colors: ['#e9a6b5', '#a9d6cb', '#f6e2a8', '#b9d3ef'] },
   { id: 'mono', label: { en: 'Black and white with one accent', sr: 'Crno-belo sa jednim akcentom' }, colors: ['#1a1a1a', '#f3f1ee', '#8c8c8c', '#d7372f'] },
-  { id: 'green', label: { en: 'Natural greens', sr: 'Prirodne zelene' }, colors: ['#2e4a38', '#78a07c', '#d6e2c6', '#f3eee4'] },
+  { id: 'green', label: { en: 'Natural greens', sr: 'Prirodni zeleni tonovi' }, colors: ['#2e4a38', '#78a07c', '#d6e2c6', '#f3eee4'] },
   { id: 'bold', label: { en: 'Bold and bright', sr: 'Smelo i jarko' }, colors: ['#ff5a36', '#ffc83d', '#2ec4a6', '#141a33'] },
 ];
 
@@ -100,7 +100,7 @@ export const shootTypes: (Choice & { service: string; countLabel: Loc; countUnit
 /** The extra question for each shoot type. */
 export const shootStyle: Record<string, Choice[]> = {
   product: [
-    { id: 'white', label: { en: 'Clean white background', sr: 'Bela pozadina' } },
+    { id: 'white', label: { en: 'Clean white background', sr: 'Čista bela pozadina' } },
     { id: 'styled', label: { en: 'Styled scene', sr: 'U ambijentu' } },
     { id: 'detail', label: { en: 'Close-up details', sr: 'Detalji izbliza' } },
   ],
@@ -112,7 +112,7 @@ export const shootStyle: Record<string, Choice[]> = {
   ],
   portrait: [
     { id: 'business', label: { en: 'Business and LinkedIn', sr: 'Posao i LinkedIn' } },
-    { id: 'creative', label: { en: 'Acting or model portfolio', sr: 'Glumački ili model portfolio' } },
+    { id: 'creative', label: { en: 'Acting or model portfolio', sr: 'Portfolio za glumce ili modele' } },
     { id: 'personal', label: { en: 'Personal or family', sr: 'Lično ili porodično' } },
   ],
   event: [
@@ -144,7 +144,7 @@ export const prepare: Record<string, Loc[]> = {
   ],
   brand: [
     { en: 'Who will be photographed, and their consent', sr: 'Ko se fotografiše, i njihova saglasnost' },
-    { en: 'A tidy space and a quiet hour to shoot it', sr: 'Uređen prostor i mirno vreme za snimanje' },
+    { en: 'A tidy space and a quiet hour to shoot it', sr: 'Uređen prostor i miran sat za snimanje' },
     { en: 'Clothing in your brand colours, if you want them', sr: 'Odeća u bojama brenda, ako ih želite' },
   ],
   portrait: [
@@ -154,7 +154,7 @@ export const prepare: Record<string, Loc[]> = {
   ],
   event: [
     { en: 'The schedule and the moments that matter most', sr: 'Raspored i trenuci koji su najvažniji' },
-    { en: 'Who must be in the photos', sr: 'Ko obavezno mora biti na fotografijama' },
+    { en: 'Who must be in the photos', sr: 'Ko mora da bude na fotografijama' },
     { en: 'Whether guests agreed to be photographed', sr: 'Da li su gosti saglasni da budu fotografisani' },
   ],
 };

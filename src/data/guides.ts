@@ -62,7 +62,7 @@ export const guides: Record<string, GuideCategory[]> = {
       label: { en: 'Our systems and data', sr: 'Naši sistemi i podaci' },
       situations: [
         {
-          label: { en: 'Our tools do not talk to each other', sr: 'Naši alati nisu povezani' },
+          label: { en: 'Our tools are not connected', sr: 'Naši alati nisu povezani' },
           fill: { en: 'We use …, … and …, and none of them are connected. ', sr: 'Koristimo …, … i …, i nijedan nije povezan sa drugim. ' },
         },
         {
@@ -116,7 +116,7 @@ export const guides: Record<string, GuideCategory[]> = {
           fill: { en: 'We get a lot of messages on …, mostly asking about ', sr: 'Dobijamo mnogo poruka na …, najviše pitaju o ' },
         },
         {
-          label: { en: 'Website visitors leave without asking', sr: 'Posetioci sajta odu bez pitanja' },
+          label: { en: 'Website visitors leave without asking', sr: 'Posetioci sajta odu, a ništa ne pitaju' },
           fill: { en: 'Visitors come to our website but leave without contacting us. They usually need to know ', sr: 'Posetioci dođu na sajt, ali odu a da nam se ne jave. Obično treba da saznaju ' },
         },
       ],
@@ -134,11 +134,11 @@ export const guides: Record<string, GuideCategory[]> = {
 
   'knowledge-assistant': [
     {
-      label: { en: 'Repeated internal questions', sr: 'Ponavljana interna pitanja' },
+      label: { en: 'Repeated internal questions', sr: 'Interna pitanja koja se ponavljaju' },
       situations: [
         {
           label: { en: 'New people ask the same things for weeks', sr: 'Novi ljudi nedeljama pitaju iste stvari' },
-          fill: { en: 'When someone new joins, they ask the same questions for weeks about ', sr: 'Kad neko novi dođe, nedeljama pita ista pitanja o ' },
+          fill: { en: 'When someone new joins, they ask the same questions for weeks about ', sr: 'Kad neko novi dođe, nedeljama postavlja ista pitanja o ' },
         },
         {
           label: { en: 'Answers are spread across folders, email and chats', sr: 'Odgovori su rasuti po folderima, mejlu i porukama' },
@@ -154,14 +154,14 @@ export const guides: Record<string, GuideCategory[]> = {
       situations: [
         {
           label: { en: 'Supplier invoices', sr: 'Fakture dobavljača' },
-          fill: { en: 'We receive about … supplier invoices a month as PDFs and scans, and type them into ', sr: 'Mesečno primamo oko … faktura dobavljača kao PDF i skenove i ukucavamo ih u ' },
+          fill: { en: 'We receive about … supplier invoices a month as PDFs and scans, and type them into ', sr: 'Mesečno primamo oko … faktura dobavljača kao PDF fajlove i skenove i ukucavamo ih u ' },
         },
         {
           label: { en: 'Orders or forms from customers', sr: 'Porudžbenice ili obrasci od klijenata' },
           fill: { en: 'Customers send orders and forms by email in different formats, and we retype them into ', sr: 'Klijenti šalju porudžbenice i obrasce mejlom u različitim formatima, a mi ih prekucavamo u ' },
         },
         {
-          label: { en: 'Contracts or CVs to sort and summarise', sr: 'Ugovori ili CV-jevi za sortiranje i sažimanje' },
+          label: { en: 'Contracts or CVs to sort and summarise', sr: 'Ugovori ili CV-jevi koje treba razvrstati i sažeti' },
           fill: { en: 'We go through many … by hand to find ', sr: 'Ručno prolazimo kroz mnogo … da bismo našli ' },
         },
       ],
@@ -178,7 +178,7 @@ export const guides: Record<string, GuideCategory[]> = {
         },
         {
           label: { en: 'We need more power without buying hardware', sr: 'Treba nam više snage bez kupovine hardvera' },
-          fill: { en: 'Our AI workload is … and we do not want to buy GPUs ourselves. ', sr: 'Naš AI posao je … i ne želimo sami da kupujemo GPU-ove. ' },
+          fill: { en: 'Our AI workload is … and we do not want to buy GPUs ourselves. ', sr: 'AI koristimo za … i ne želimo sami da kupujemo GPU-ove. ' },
         },
       ],
     },
@@ -198,7 +198,7 @@ export const guides: Record<string, GuideCategory[]> = {
       label: { en: 'Orders and customers', sr: 'Porudžbine i klijenti' },
       situations: [
         {
-          label: { en: 'Orders come by phone or chat and live in a spreadsheet', sr: 'Porudžbine stižu telefonom ili porukom i vode se u tabeli' },
+          label: { en: 'Orders come by phone or chat and are kept in a spreadsheet', sr: 'Porudžbine stižu telefonom ili porukom i vode se u tabeli' },
           fill: {
             en: 'We take orders by phone and messages and keep them in a spreadsheet. Things get lost or mixed up when it is busy. We would like one place where ',
             sr: 'Porudžbine primamo telefonom i porukama i vodimo ih u tabeli. Kada je gužva, nešto se izgubi ili pomeša. Želeli bismo jedno mesto gde ',
@@ -244,14 +244,14 @@ export const guides: Record<string, GuideCategory[]> = {
       label: { en: 'Overview and numbers', sr: 'Pregled i brojke' },
       situations: [
         {
-          label: { en: 'I cannot see how the business is doing without asking around', sr: 'Ne vidim kako posao ide dok ne pitam sve redom' },
+          label: { en: 'I cannot see how the business is doing without asking everyone', sr: 'Ne vidim kako posao ide dok ne pitam sve redom' },
           fill: {
             en: 'Our numbers are spread across several tools and spreadsheets. I would like one screen that shows ',
             sr: 'Naše brojke su razbacane po više alata i tabela. Želeo bih jedan ekran koji pokazuje ',
           },
         },
         {
-          label: { en: 'Our tools do not talk to each other', sr: 'Naši alati nisu povezani' },
+          label: { en: 'Our tools are not connected', sr: 'Naši alati nisu povezani' },
           fill: {
             en: 'We use several tools (for example: …) and copy data between them by hand. ',
             sr: 'Koristimo više alata (na primer: …) i ručno prepisujemo podatke iz jednog u drugi. ',
@@ -350,13 +350,13 @@ export const guides: Record<string, GuideCategory[]> = {
           label: { en: 'Most calls are to book, move or cancel', sr: 'Većina poziva je zakazivanje, pomeranje ili otkazivanje' },
           fill: {
             en: 'Most of our calls are people booking, moving or cancelling appointments. We keep the schedule in ',
-            sr: 'Većina naših poziva su ljudi koji zakazuju, pomeraju ili otkazuju termine. Raspored vodimo u ',
+            sr: 'Ljudi nas najčešće zovu da zakažu, pomere ili otkažu termin. Raspored vodimo u ',
           },
         },
         {
           label: { en: 'Table or room reservations at busy times', sr: 'Rezervacije stolova ili soba u gužvi' },
           fill: {
-            en: 'At busy times we cannot keep up with reservation calls. A reservation needs ',
+            en: 'At busy times we cannot answer all the reservation calls. A reservation needs ',
             sr: 'U gužvi ne stižemo da odgovorimo na pozive za rezervacije. Za rezervaciju nam treba ',
           },
         },
@@ -398,7 +398,7 @@ export const guides: Record<string, GuideCategory[]> = {
       situations: [
         {
           label: { en: 'Our look feels outdated', sr: 'Naš izgled deluje zastarelo' },
-          fill: { en: 'Our business … has a logo that feels outdated. We want to keep … but look more ', sr: 'Naša firma … ima logo koji deluje zastarelo. Želimo da zadržimo … ali da izgledamo ' },
+          fill: { en: 'Our business … has a logo that feels outdated. We want to keep … but look more ', sr: 'Naša firma … ima logo koji deluje zastarelo. Želimo da zadržimo …, ali da izgledamo ' },
         },
         {
           label: { en: 'Everything looks different everywhere', sr: 'Svuda izgledamo drugačije' },
@@ -443,7 +443,7 @@ export const guides: Record<string, GuideCategory[]> = {
         },
         {
           label: { en: 'A long video to cut into short ones', sr: 'Dug video koji treba iseći na kratke' },
-          fill: { en: 'We have a long video (podcast, talk, webinar) about … and want short clips from it for ', sr: 'Imamo dug video (podkast, predavanje, vebinar) o … i želimo kratke klipove od njega za ' },
+          fill: { en: 'We have a long video (podcast, talk, webinar) about … and want short clips from it for ', sr: 'Imamo dug video (podkast, predavanje, vebinar) o … i želimo da od njega napravimo kratke klipove za ' },
         },
       ],
     },
@@ -464,7 +464,7 @@ export const guides: Record<string, GuideCategory[]> = {
       situations: [
         {
           label: { en: 'Products on a clean background', sr: 'Proizvodi na čistoj pozadini' },
-          fill: { en: 'We need photos of about … products for our online shop. They are ', sr: 'Treba nam fotografija oko … proizvoda za onlajn prodavnicu. Proizvodi su ' },
+          fill: { en: 'We need photos of about … products for our online shop. They are ', sr: 'Trebaju nam fotografije za oko … proizvoda, za onlajn prodavnicu. Proizvodi su ' },
         },
       ],
     },
@@ -473,7 +473,7 @@ export const guides: Record<string, GuideCategory[]> = {
       situations: [
         {
           label: { en: 'Styled shots that show the product in use', sr: 'Stilizovane fotografije proizvoda u upotrebi' },
-          fill: { en: 'We want styled photos of … in use, for social media. The feeling should be ', sr: 'Želimo stilizovane fotografije … u upotrebi, za društvene mreže. Osećaj treba da bude ' },
+          fill: { en: 'We want styled photos of … in use, for social media. The feeling should be ', sr: 'Želimo stilizovane fotografije … u upotrebi, za društvene mreže. Atmosfera treba da bude ' },
         },
       ],
     },
@@ -485,11 +485,11 @@ export const guides: Record<string, GuideCategory[]> = {
       situations: [
         {
           label: { en: 'Team photos for the website', sr: 'Fotografije tima za sajt' },
-          fill: { en: 'We need photos of our team of … people and our … for the website. ', sr: 'Treba nam fotografija našeg tima od … ljudi i našeg … za sajt. ' },
+          fill: { en: 'We need photos of our team of … people and our … for the website. ', sr: 'Trebaju nam fotografije našeg tima od … ljudi i našeg … za sajt. ' },
         },
         {
           label: { en: 'Show how we work', sr: 'Da se vidi kako radimo' },
-          fill: { en: 'We want photos that show our work in progress: ', sr: 'Želimo fotografije koje pokazuju posao u toku: ' },
+          fill: { en: 'We want photos that show our work in progress: ', sr: 'Želimo fotografije koje pokazuju kako radimo: ' },
         },
       ],
     },
@@ -510,7 +510,7 @@ export const guides: Record<string, GuideCategory[]> = {
       situations: [
         {
           label: { en: 'Family or personal photoshoot', sr: 'Porodično ili lično fotografisanje' },
-          fill: { en: 'We would like a … photoshoot, around … people, preferably ', sr: 'Želeli bismo … fotografisanje, oko … osoba, najbolje ' },
+          fill: { en: 'We would like a … photoshoot, around … people, preferably ', sr: 'Želeli bismo … fotografisanje, oko … osoba, po mogućstvu ' },
         },
       ],
     },

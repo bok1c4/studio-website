@@ -28,15 +28,15 @@ const sampleQuestions: Questions = {
 
 const delivery = {
   mode: 'ai_assisted' as const,
-  summary: 'A specialist leads; AI tooling speeds up drafting and repetitive parts.',
+  summary: 'A specialist leads, and AI tools speed up first drafts and repetitive work.',
   aiCanDo: ['First drafts and variations', 'Repetitive setup work'],
   specialistNeeded: ['Final decisions and quality review', 'Anything that touches your real data or accounts'],
-  tools: ['Example tool chain shown once the AI is connected'],
+  tools: ['Example set of tools, shown once the AI is connected'],
 };
 const aiLed = {
   ...delivery,
   mode: 'ai_led' as const,
-  summary: 'AI tooling can produce most of this; a specialist checks and finishes it.',
+  summary: 'AI tools can produce most of this, and a specialist checks and finishes it.',
 };
 const handoff = {
   brief: 'Example brief: this is the short summary the specialist would receive before your call.',
@@ -56,14 +56,14 @@ const samplesBySlug: SampleSet['bySlug'] = {
     shots: [
       { start: 0, end: 45, visual: 'Best moment of the episode as a teaser, then logo', onScreenText: 'Episode 12', audio: 'Guest quote, then intro music' },
       { start: 45, end: 180, visual: 'Wide shot of both hosts', onScreenText: 'Chapter 1: Why this matters', audio: 'Hosts introduce the topic' },
-      { start: 180, end: 900, visual: 'Switching between two cameras on who speaks', onScreenText: 'Lower thirds with names', audio: 'Main conversation' },
-      { start: 900, end: 1500, visual: 'Cameras plus screen shots of examples', onScreenText: 'Chapter 2: Real examples', audio: 'Discussion' },
-      { start: 1500, end: 1740, visual: 'Close-ups for the key takeaways', onScreenText: 'Chapter 3: What to do tomorrow', audio: 'Summary' },
+      { start: 180, end: 900, visual: 'Two cameras, switching to the person who speaks', onScreenText: 'Names at the bottom of the frame', audio: 'Main conversation' },
+      { start: 900, end: 1500, visual: 'Cameras and screenshots of examples', onScreenText: 'Chapter 2: Real examples', audio: 'Discussion' },
+      { start: 1500, end: 1740, visual: 'Close-ups for the main conclusions', onScreenText: 'Chapter 3: What to do tomorrow', audio: 'Summary' },
       { start: 1740, end: 1800, visual: 'End screen with next episode', onScreenText: 'Subscribe', audio: 'Outro music' },
     ],
-    captionStyle: 'Lower thirds for names and chapter titles; full captions for the social clips',
+    captionStyle: 'Names and chapter titles at the bottom of the frame, and full captions for the social clips',
     music: 'Calm intro and outro theme from a licensed library',
-    footageNeeded: ['Both camera recordings', 'Separate audio from each microphone', 'Logo and any screen shots you mention'],
+    footageNeeded: ['Both camera recordings', 'Separate audio from each microphone', 'Logo and any screenshots you mention'],
   },
   'ai-video': {
     title: 'Example: a 30-second AI ad for a budgeting app',
@@ -71,9 +71,9 @@ const samplesBySlug: SampleSet['bySlug'] = {
     delivery: {
       ...delivery,
       mode: 'ai_led',
-      summary: 'AI video tools generate the scenes and the voice; our AI video creator picks the best takes and an editor finishes the cut.',
+      summary: 'AI video tools generate the scenes and the voice. Our AI video creator picks the best takes, and an editor finishes the cut.',
       aiCanDo: ['Generating each scene from the storyboard', 'Voice-over in several languages', 'First rough cut'],
-      specialistNeeded: ['Choosing and fixing the generated scenes', 'Final edit, timing and captions', 'Checking licence terms of the tools used'],
+      specialistNeeded: ['Choosing and fixing the generated scenes', 'Final edit, timing and captions', 'Checking the licence terms of the tools used'],
       tools: ['AI video generation', 'AI voice-over', 'Editing software'],
     },
     handoff,
@@ -82,9 +82,9 @@ const samplesBySlug: SampleSet['bySlug'] = {
     hook: 'Where did your salary go this month?',
     shots: [
       { start: 0, end: 3, visual: 'Generated: a wallet slowly emptying, coins floating away, soft studio light', onScreenText: 'Where did your salary go?', audio: 'Voice-over asks the question' },
-      { start: 3, end: 12, visual: 'Generated: a phone on a desk showing colourful spending categories, slow push-in', onScreenText: 'See every euro', audio: 'Voice-over: the app sorts your spending for you' },
+      { start: 3, end: 12, visual: 'Generated: a phone on a desk showing colourful spending categories, the camera moves in slowly', onScreenText: 'See every euro', audio: 'Voice-over: the app sorts your spending for you' },
       { start: 12, end: 24, visual: 'Generated: a calm person at a kitchen table smiling at the phone (not a real person)', onScreenText: 'Set a goal. Keep it.', audio: 'Voice-over and light music' },
-      { start: 24, end: 30, visual: 'Your logo and app store badges', onScreenText: 'Free to try', audio: 'Music out' },
+      { start: 24, end: 30, visual: 'Your logo and app store badges', onScreenText: 'Free to try', audio: 'Music fades out' },
     ],
     captionStyle: 'Bold captions synced to the voice-over',
     music: 'Light, optimistic, around 100 BPM, licensed library track',
@@ -97,10 +97,10 @@ const samplesBySlug: SampleSet['bySlug'] = {
     handoff,
     channel: 'chat',
     businessName: 'Example Furniture',
-    greeting: 'Hi! I am the shop’s AI assistant. Ask me about products, delivery or an order.',
+    greeting: 'Hello. I am the shop’s AI assistant. Ask me about products, delivery or an order.',
     scenario: 'A visitor asks about delivery of a sofa.',
     call: [
-      { speaker: 'assistant', text: 'Hi! I am the shop’s AI assistant. Ask me about products, delivery or an order.' },
+      { speaker: 'assistant', text: 'Hello. I am the shop’s AI assistant. Ask me about products, delivery or an order.' },
       { speaker: 'caller', text: 'Do you deliver to Novi Sad, and how long does it take?' },
       { speaker: 'assistant', text: 'Yes, we deliver to Novi Sad. Items in stock arrive within 3–5 working days. Which item are you interested in?' },
       { speaker: 'caller', text: 'The grey corner sofa.' },
@@ -132,9 +132,9 @@ const samplesBySlug: SampleSet['bySlug'] = {
     call: [
       { speaker: 'assistant', text: 'Ask me about our procedures, templates or client rules.' },
       { speaker: 'caller', text: 'A client sent last month’s invoices late. What do we do?' },
-      { speaker: 'assistant', text: 'Per the “Late documents” procedure: book them in the current month, note it in the client file, and email the client using template 4. Source: Procedures › Bookkeeping › Late documents.' },
+      { speaker: 'assistant', text: 'According to the “Late documents” procedure: book them in the current month, note it in the client file, and email the client using template 4. Source: Procedures › Bookkeeping › Late documents.' },
       { speaker: 'caller', text: 'Who approves that?' },
-      { speaker: 'assistant', text: 'The client’s lead accountant. For this client that is listed in the client card in the CRM.' },
+      { speaker: 'assistant', text: 'The client’s lead accountant. For this client, that person is listed in the client card in the CRM.' },
     ],
     durationSeconds: 0,
     ownerSummary: {
@@ -153,7 +153,7 @@ const samplesBySlug: SampleSet['bySlug'] = {
     summary: 'A private clinic wants AI help with reports and patient questions, but patient data must not leave the clinic.',
     delivery: {
       ...delivery,
-      summary: 'A developer sets up the server, model and connections; the clinic’s staff approve everything the AI drafts.',
+      summary: 'A developer sets up the server, model and connections, and the clinic’s staff approve everything the AI drafts.',
     },
     handoff,
     problem: 'Doctors spend evenings writing reports, but patient records cannot be sent to a public AI service.',
@@ -162,7 +162,7 @@ const samplesBySlug: SampleSet['bySlug'] = {
         name: 'Open model on a clinic server',
         service: 'ai-infrastructure',
         what: 'An open AI model on a GPU server in the clinic, connected to the records system, drafting reports for the doctor to approve.',
-        why: 'Data never leaves the building; no per-use fees.',
+        why: 'Data never leaves the building, and there are no fees per use.',
         size: 'large',
         aiRuns: 'local',
       },
@@ -170,7 +170,7 @@ const samplesBySlug: SampleSet['bySlug'] = {
         name: 'Dedicated rented GPU',
         service: 'ai-infrastructure',
         what: 'The same model on a GPU server rented and managed by the studio, reachable only from the clinic over a private connection.',
-        why: 'No hardware to buy; more power when needed.',
+        why: 'No hardware to buy, and more power when needed.',
         size: 'medium',
         aiRuns: 'rented-gpu',
       },
@@ -189,7 +189,7 @@ const samplesBySlug: SampleSet['bySlug'] = {
   },
   'document-processing': {
     title: 'Example: supplier invoices read by AI',
-    summary: 'Invoices from email are read, checked against orders and prepared for accounting; a person confirms anything unclear.',
+    summary: 'Invoices from email are read, checked against orders and prepared for accounting. A person confirms anything unclear.',
     delivery: aiLedChat(),
     handoff,
     trigger: 'An invoice arrives in the shared inbox',
@@ -201,27 +201,27 @@ const samplesBySlug: SampleSet['bySlug'] = {
       { name: 'Prepare the entry', kind: 'automatic', tool: 'Accounting software', detail: 'Draft entry, ready to post' },
     ],
     exceptions: ['Unreadable scans go to a person', 'New suppliers are flagged for a check'],
-    timeSaved: 'Most of the typing; people only look at the exceptions.',
+    timeSaved: 'Most of the typing. People only look at the exceptions.',
   } as Result,
 };
 
 function aiLedChat() {
   return {
     mode: 'ai_led' as const,
-    summary: 'AI does most of the work once set up; a developer connects it and sets the rules for what it may do.',
-    aiCanDo: ['Answering and drafting', 'Reading documents and summarising'],
+    summary: 'Once set up, AI does most of the work. A developer connects it and sets the rules for what it may do.',
+    aiCanDo: ['Answering and drafting', 'Reading and summarising documents'],
     specialistNeeded: ['Connecting your systems', 'Rules for hand-over to a person', 'Testing on real examples'],
-    tools: ['AI model (cloud or local)', 'Your existing systems via their APIs'],
+    tools: ['AI model (cloud or local)', 'Your existing systems through their APIs'],
   };
 }
 
 const samples: SampleSet['byKind'] = {
   blueprint: {
     title: 'Example: an app for a personal trainer and their clients',
-    summary: 'Clients see their training and meal plan, book sessions and pay; the trainer manages everyone from one place, and AI plus an optimiser build plans that fit each client’s time and protein targets in seconds.',
+    summary: 'Clients see their training and meal plan, book sessions and pay. The trainer manages everyone from one place, and AI with an optimiser builds plans in seconds that fit each client’s time and protein targets.',
     delivery: {
       ...delivery,
-      summary: 'A developer builds it; AI tooling speeds up the screens and the first plan drafts. The trainer always approves plans before clients see them.',
+      summary: 'A developer builds it, and AI tools speed up the screens and the first plan drafts. The trainer always approves plans before clients see them.',
       aiCanDo: ['First drafts of screens and code', 'Draft training plans from a client’s goals', 'Weekly progress summaries'],
       specialistNeeded: ['Data model, sign-in and payments', 'Testing on real phones', 'Publishing and privacy of client data'],
       tools: ['PWA framework', 'Calendar and payment provider', 'Cloud AI API'],
@@ -235,22 +235,22 @@ const samples: SampleSet['byKind'] = {
       { role: 'Client', needs: ['See this week’s plan', 'Book or move a session', 'Track progress', 'Message the trainer'] },
     ],
     mvp: [
-      { feature: 'Training plans', what: 'The trainer builds a weekly plan per client from an exercise library; the client ticks off what they did.' },
+      { feature: 'Training plans', what: 'The trainer builds a weekly plan per client from an exercise library, and the client marks what they have done.' },
       { feature: 'Booking', what: 'Clients book free slots from the trainer’s calendar, with reminders.' },
       { feature: 'Progress', what: 'Weight, measurements and lifted weights over time, shown as simple charts.' },
-      { feature: 'Messages', what: 'One chat per client, with photos of form or meals.' },
-      { feature: 'Packages and payments', what: 'Monthly packages paid by card; the trainer sees who is behind.' },
+      { feature: 'Messages', what: 'One chat per client, with photos of exercise technique or meals.' },
+      { feature: 'Packages and payments', what: 'Monthly packages are paid by card, and the trainer sees who is late with a payment.' },
     ],
     later: [
-      { feature: 'Optimised meal plans', what: 'Meal plans that hit each client’s protein and calorie targets within their budget and prep time.' },
-      { feature: 'Nutrition log', what: 'Clients log meals with a photo; weekly summary for the trainer.' },
+      { feature: 'Optimised meal plans', what: 'Meal plans that meet each client’s protein and calorie targets within their budget and preparation time.' },
+      { feature: 'Nutrition log', what: 'Clients log meals with a photo, and the trainer gets a weekly summary.' },
       { feature: 'Store apps', what: 'Publish on the App Store and Google Play.' },
     ],
     screens: [
-      { name: 'Today', forRole: 'Trainer', purpose: 'The day at a glance', elements: ['Sessions with client names', 'Who has not trained this week', 'Unpaid packages'] },
+      { name: 'Today', forRole: 'Trainer', purpose: 'Overview of the day', elements: ['Sessions with client names', 'Who has not trained this week', 'Unpaid packages'] },
       { name: 'Client profile', forRole: 'Trainer', purpose: 'Everything about one client', elements: ['Goal and notes', 'Current plan', 'Progress charts', 'Payment status'] },
-      { name: 'My week', forRole: 'Client', purpose: 'What to do this week', elements: ['Workouts by day', 'Exercise videos', 'Tick off done'] },
-      { name: 'Book a session', forRole: 'Client', purpose: 'Pick a time', elements: ['Free slots', 'Package sessions left', 'Confirm and add to calendar'] },
+      { name: 'My week', forRole: 'Client', purpose: 'What to do this week', elements: ['Workouts by day', 'Exercise videos', 'Mark as done'] },
+      { name: 'Book a session', forRole: 'Client', purpose: 'Pick a time', elements: ['Free slots', 'Sessions left in the package', 'Confirm and add to calendar'] },
       { name: 'Progress', forRole: 'Client', purpose: 'See results', elements: ['Weight and measurements chart', 'Personal bests', 'Photo comparisons'] },
     ],
     data: [
@@ -262,17 +262,17 @@ const samples: SampleSet['byKind'] = {
     ],
     aiParts: [
       { what: 'Draft next week’s training plan from the client’s goal, logged results and the time they have', runs: 'cloud', personChecks: 'The trainer edits and approves every plan before the client sees it' },
-      { what: 'Meal plan: an optimiser picks foods that hit the protein and calorie targets at the lowest cost and prep time; AI explains it in plain words', runs: 'cloud', personChecks: 'The trainer checks allergies and preferences before sending' },
+      { what: 'Meal plan: an optimiser picks foods that meet the protein and calorie targets at the lowest cost and preparation time, and AI explains it in plain words', runs: 'cloud', personChecks: 'The trainer checks allergies and preferences before sending' },
     ],
     stack: [
-      { layer: 'App (phone and web)', tech: ['nextjs', 'pwa', 'tailwind'], why: 'One installable web app for iPhone and Android, fast to change; store apps later if needed' },
-      { layer: 'Backend and API', tech: ['python', 'fastapi'], why: 'Python fits the AI and optimisation work, FastAPI keeps the API simple and documented' },
-      { layer: 'Data', tech: ['postgres', 'redis'], why: 'Clients, plans, sessions and payments in one reliable database; Redis for reminders and quick lookups' },
-      { layer: 'AI', tech: ['anthropic', 'openai'], why: 'Drafts plans and explains them; the model can be swapped without changing the app' },
+      { layer: 'App (phone and web)', tech: ['nextjs', 'pwa', 'tailwind'], why: 'One installable web app for iPhone and Android, fast to change. Store apps come later, if needed' },
+      { layer: 'Backend and API', tech: ['python', 'fastapi'], why: 'Python fits the AI and optimisation work, and FastAPI keeps the API simple and documented' },
+      { layer: 'Data', tech: ['postgres', 'redis'], why: 'Clients, plans, sessions and payments in one reliable database. Redis handles reminders and quick lookups' },
+      { layer: 'AI', tech: ['anthropic', 'openai'], why: 'Drafts plans and explains them. The model can be replaced without changing the app' },
       { layer: 'Optimisation', tech: ['ortools'], why: 'Computes the best meal and training combination within time, protein and calorie limits. AI alone does not guarantee the numbers' },
-      { layer: 'Booking and payments', tech: ['calcom', 'stripe'], why: 'Proven booking and card payments instead of building them from scratch' },
+      { layer: 'Booking and payments', tech: ['calcom', 'stripe'], why: 'Proven booking and card payments, instead of building our own' },
       { layer: 'Wearables (later)', tech: ['garmin', 'strava', 'fitbit'], why: 'Import workouts automatically once clients ask for it' },
-      { layer: 'Hosting and monitoring', tech: ['docker', 'hetzner', 'grafana', 'sentry'], why: 'Low-cost EU hosting, with alerts and error tracking from day one' },
+      { layer: 'Hosting and monitoring', tech: ['docker', 'hetzner', 'grafana', 'sentry'], why: 'Low-cost EU hosting, with alerts and error tracking from the first day' },
       { layer: 'Testing', tech: ['pytest', 'playwright', 'githubactions'], why: 'Every change is tested automatically before it reaches clients' },
     ],
     integrations: ['Card payments through a payment provider', 'Google or Apple calendar', 'Email and push reminders'],
@@ -291,28 +291,28 @@ const samples: SampleSet['byKind'] = {
     openQuestions: ['How many clients, and do they train in person, online or both?', 'Which calendar does the trainer use today?', 'Should clients pay per session or per month?'],
   },
   solution: {
-    title: 'Example: a car service losing customers and time',
+    title: 'Example: a car repair shop losing customers and time',
     summary: 'Calls go unanswered while mechanics work, and job cards are on paper, so customers wait and the owner never knows what is ready.',
     delivery: {
       ...delivery,
-      summary: 'A developer builds and connects it; AI handles the calls and summaries once it is set up.',
+      summary: 'A developer builds and connects it, and AI handles the calls and summaries once it is set up.',
     },
     handoff,
-    problem: 'Customers cannot get through by phone during the day, and the status of each car lives on paper job cards.',
+    problem: 'Customers cannot reach the workshop by phone during the day, and the status of each car is on paper job cards.',
     options: [
       {
-        name: 'Phone assistant + digital job cards',
+        name: 'Phone assistant and digital job cards',
         service: 'chatbots',
-        what: 'An AI assistant answers calls, books inspections and tells customers if their car is ready, reading the status from a simple job-card app the mechanics update on a tablet.',
-        why: 'Removes the missed calls and the “is my car ready?” calls in one go.',
+        what: 'An AI assistant answers calls, books inspections and tells customers if their car is ready. It reads the status from a simple job-card app that the mechanics update on a tablet.',
+        why: 'Solves the missed calls and the “is my car ready?” calls at the same time.',
         size: 'medium',
         aiRuns: 'cloud',
       },
       {
-        name: 'Online booking + SMS when ready',
+        name: 'Online booking and SMS when ready',
         service: 'websites',
         what: 'Booking on the website and an automatic text message when a job is marked done.',
-        why: 'Cheaper, no AI: cuts most calls, but questions still come by phone.',
+        why: 'Cheaper and without AI. It removes most calls, but questions still come by phone.',
         size: 'small',
         aiRuns: 'none',
       },
@@ -335,13 +335,13 @@ const samples: SampleSet['byKind'] = {
     connections: [
       { from: 'AI phone assistant', to: 'Calendar', what: 'books inspections' },
       { from: 'AI phone assistant', to: 'Job-card app', what: 'reads car status' },
-      { from: 'Job-card app', to: 'SMS service', what: 'job done → customer notified' },
+      { from: 'Job-card app', to: 'SMS service', what: 'job done, customer notified' },
     ],
     firstStep: 'Two weeks of digital job cards on one tablet, to see whether mechanics keep them up to date.',
   },
   payments: {
     title: 'Example: a Serbian web shop selling to Serbia and the EU',
-    summary: 'Card and instant payments at checkout, with optional crypto, so money lands in the shop’s own accounts instead of cash on delivery.',
+    summary: 'Card and instant payments at checkout, with optional crypto, so money arrives in the shop’s own accounts instead of cash on delivery.',
     delivery,
     handoff,
     markets: [
@@ -357,15 +357,15 @@ const samples: SampleSet['byKind'] = {
         methods: ['Cards', 'Apple Pay / Google Pay'],
         provider: 'The Serbian acquirer if it accepts foreign cards, or an international provider if the company is registered in a supported country',
         payout: 'EUR account',
-        note: 'International providers such as Stripe or Adyen depend on the country of the company',
+        note: 'International providers such as Stripe or Adyen depend on the country where the company is registered',
       },
     ],
     crypto: {
       offered: true,
       coins: ['Bitcoin', 'Monero', 'USDT / USDC'],
-      how: 'A self-hosted payment server on the shop’s own server shows a payment address at checkout and confirms the order when the payment arrives.',
+      how: 'A payment server on the shop’s own server shows a payment address at checkout and confirms the order when the payment arrives.',
       payout: 'Kept in the shop’s wallet, or converted to RSD/EUR through a licensed provider',
-      note: 'Fewer providers support Monero; licensing, tax and accounting treatment to be confirmed.',
+      note: 'Fewer providers support Monero. Licensing, tax and accounting treatment are still to be confirmed.',
     },
     flow: [
       'Customer chooses card, IPS or crypto at checkout',
@@ -384,7 +384,7 @@ const samples: SampleSet['byKind'] = {
     handoff,
     appName: 'Crumb',
     roles: [
-      { name: 'Owner', does: 'Sees the day at a glance and edits prices' },
+      { name: 'Owner', does: 'Sees an overview of the day and edits prices' },
       { name: 'Baker', does: 'Gets the baking list for each morning' },
       { name: 'Counter staff', does: 'Takes orders and marks pickups' },
     ],
@@ -415,7 +415,7 @@ const samples: SampleSet['byKind'] = {
   },
   workflow: {
     title: 'Example: supplier invoices into accounting',
-    summary: 'Invoices arriving by email are read, checked and prepared for the accounting system, with a person approving each one.',
+    summary: 'Invoices arriving by email are read, checked and prepared for the accounting system, and a person approves each one.',
     delivery: aiLed,
     handoff,
     trigger: 'A supplier invoice arrives in the shared inbox',
@@ -427,14 +427,14 @@ const samples: SampleSet['byKind'] = {
       { name: 'Send to accounting', kind: 'automatic', tool: 'Accounting software', detail: 'The approved entry is created as a draft' },
     ],
     exceptions: ['Unreadable or unusual invoices go to a person', 'Every failure sends an alert'],
-    timeSaved: 'Most of the manual copying; the checking stays with your team.',
+    timeSaved: 'Most of the manual copying. The checking stays with your team.',
   },
   'phone-assistant': {
     title: 'Example: phone assistant for a dental practice',
     summary: 'Answers every call, books check-ups into the calendar and sends the practice a short summary of each call.',
     delivery: {
       ...aiLed,
-      summary: 'A voice-agent platform does most of the work; a developer sets up the knowledge, the calendar link and the hand-over rules, and tests it on real questions.',
+      summary: 'A voice-agent platform does most of the work. A developer sets up the knowledge, the calendar link and the hand-over rules, and tests it on real questions.',
       aiCanDo: ['Answering and holding the conversation', 'Transcripts and summaries of every call', 'Booking into free calendar slots'],
       specialistNeeded: ['Setting up the phone number and calendar access', 'Writing what it may and may not say', 'Testing before it answers real patients'],
       tools: ['Voice-agent platform with a phone number', 'Speech-to-text transcription', 'Calendar integration', 'Email or CRM for summaries'],
@@ -505,10 +505,10 @@ const samples: SampleSet['byKind'] = {
     lengthSeconds: 20,
     hook: 'You have not tried this yet',
     shots: [
-      { start: 0, end: 2, visual: 'Close-up of the finished dish', onScreenText: 'You have not tried this yet', audio: 'Beat drops' },
+      { start: 0, end: 2, visual: 'Close-up of the finished dish', onScreenText: 'You have not tried this yet', audio: 'The beat starts' },
       { start: 2, end: 9, visual: 'Quick cuts of preparation', onScreenText: 'Made fresh every morning', audio: 'Music' },
-      { start: 9, end: 15, visual: 'First bite, reaction', onScreenText: '', audio: 'Natural sound + music' },
-      { start: 15, end: 20, visual: 'Storefront and logo', onScreenText: 'Only this month', audio: 'Music out' },
+      { start: 9, end: 15, visual: 'First bite, reaction', onScreenText: '', audio: 'Natural sound and music' },
+      { start: 15, end: 20, visual: 'Storefront and logo', onScreenText: 'Only this month', audio: 'Music fades out' },
     ],
     captionStyle: 'Bold white captions, centred, one line at a time',
     music: 'Upbeat, around 110 BPM, licensed library track',
@@ -520,7 +520,7 @@ const samples: SampleSet['byKind'] = {
     delivery: {
       ...delivery,
       mode: 'specialist_led',
-      summary: 'The photographer does the shoot; AI only helps plan it.',
+      summary: 'The photographer does the shoot. AI only helps to plan it.',
       aiCanDo: ['A first shot list', 'Organising files after the shoot'],
     },
     handoff,
@@ -534,7 +534,7 @@ const samples: SampleSet['byKind'] = {
     setup: ['Studio table with white background', 'Two soft lights', 'A few simple props for styled shots'],
     deliverables: ['Edited images for the shop', 'Square crops for social media'],
     pricingBasis: 'per_product',
-    pricingNote: 'Catalogue work is easiest to price per product; styled shots are planned separately.',
+    pricingNote: 'Catalogue work is easiest to price per product, and styled shots are planned separately.',
   },
 };
 

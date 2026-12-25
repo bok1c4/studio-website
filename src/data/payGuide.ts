@@ -60,10 +60,10 @@ export const paySteps: PayStep[] = [
     q: { en: 'Where do customers pay you?', sr: 'Gde vam kupci plaćaju?' },
     multi: true,
     options: [
-      O('site', 'On the website or online shop', 'Na sajtu ili u web prodavnici', 'on our website or online shop', 'na sajtu ili u web prodavnici'),
+      O('site', 'On the website or online shop', 'Na sajtu ili u onlajn prodavnici', 'on our website or online shop', 'na sajtu ili u onlajn prodavnici'),
       O('app', 'In a mobile app', 'U mobilnoj aplikaciji', 'in a mobile app', 'u mobilnoj aplikaciji'),
       O('store', 'In the shop or venue, at the till', 'U radnji ili lokalu, na kasi', 'in the shop or venue, at the till', 'u radnji ili lokalu, na kasi'),
-      O('field', 'On the spot or on delivery', 'Na terenu ili pri dostavi', 'on the spot or on delivery', 'na terenu ili pri dostavi'),
+      O('field', 'On site or on delivery', 'Na terenu ili pri dostavi', 'on site or on delivery', 'na terenu ili pri dostavi'),
       O('chat', 'Through messages and social media', 'Preko poruka i društvenih mreža', 'after ordering through messages and social media', 'posle porudžbine preko poruka i društvenih mreža'),
       O('invoice', 'By bank transfer on an invoice', 'Uplatom na račun po fakturi', 'by bank transfer on an invoice', 'uplatom na račun po fakturi'),
     ],
@@ -82,8 +82,8 @@ export const paySteps: PayStep[] = [
   },
   {
     id: 'methods',
-    q: { en: 'How should customers be able to pay?', sr: 'Kako bi kupci trebalo da mogu da plate?' },
-    hint: { en: 'Pick what your customers ask for, or let us suggest.', sr: 'Izaberite ono što kupci traže, ili prepustite nama predlog.' },
+    q: { en: 'How should customers be able to pay?', sr: 'Kako želite da kupci plaćaju?' },
+    hint: { en: 'Pick what your customers ask for, or let us suggest.', sr: 'Izaberite ono što kupci traže ili nam prepustite da predložimo.' },
     multi: true,
     options: [
       O('cards', 'Cards', 'Platnim karticama', 'by card', 'karticom'),
@@ -99,23 +99,23 @@ export const paySteps: PayStep[] = [
   },
   {
     id: 'have',
-    q: { en: 'What do you already work with?', sr: 'Sa čim već radite?' },
+    q: { en: 'What do you already have?', sr: 'Šta već imate?' },
     hint: { en: 'New payments connect to these, so nothing is typed twice.', sr: 'Nova plaćanja se povezuju sa ovim, da se ništa ne kuca dva puta.' },
     multi: true,
     optional: true,
     options: [
       O('fiscal', 'A fiscal register or ESIR', 'Fiskalnu kasu ili ESIR', 'a fiscal register (ESIR)', 'fiskalnu kasu (ESIR)'),
-      O('shop', 'An online shop (WooCommerce, Shopify or similar)', 'Web prodavnicu (WooCommerce, Shopify i slično)', 'an online shop', 'web prodavnicu'),
+      O('shop', 'An online shop (WooCommerce, Shopify or similar)', 'Onlajn prodavnicu (WooCommerce, Shopify i slično)', 'an online shop', 'onlajn prodavnicu'),
       O('erp', 'Accounting or ERP software', 'Knjigovodstveni ili ERP program', 'accounting or ERP software', 'knjigovodstveni ili ERP program'),
       O('acquirer', 'A card agreement with a bank', 'Ugovor sa bankom za kartice', 'a card agreement with a bank', 'ugovor sa bankom za kartice'),
       O('fx', 'A foreign currency account', 'Devizni račun', 'a foreign currency account', 'devizni račun'),
-      O('none', 'None of these yet', 'Ništa od toga još'),
+      O('none', 'None of these yet', 'Još ništa od toga'),
     ],
     say: { en: 'We already have {list}.', sr: 'Već imamo {list}.' },
   },
   {
     id: 'pain',
-    q: { en: 'What gets in the way today?', sr: 'Šta vam danas najviše smeta?' },
+    q: { en: 'What bothers you most today?', sr: 'Šta vam danas najviše smeta?' },
     multi: true,
     optional: true,
     options: [
@@ -127,7 +127,7 @@ export const paySteps: PayStep[] = [
       O('recurring', 'Memberships are not charged on their own', 'Članarine se ne naplaćuju same', 'memberships are not charged on their own', 'članarine se ne naplaćuju same'),
       O('abroad', 'Customers abroad cannot pay easily', 'Kupci iz inostranstva ne mogu lako da plate', 'customers abroad cannot pay easily', 'kupci iz inostranstva ne mogu lako da plate'),
     ],
-    say: { en: 'What gets in the way: {list}.', sr: 'Najviše nam smeta to što {list}.' },
+    say: { en: 'What bothers us most: {list}.', sr: 'Najviše nam smeta to što {list}.' },
     other: {
       label: { en: 'Something else', sr: 'Nešto drugo' },
       say: { en: 'Also: {text}.', sr: 'Takođe: {text}.' },
@@ -150,6 +150,6 @@ export const paySteps: PayStep[] = [
 /** Sentences for answers that do not fit the step's sentence. */
 export const paySpecial: Record<string, Loc> = {
   unsure: { en: 'We are not sure which payment methods fit best, so suggestions are welcome.', sr: 'Nismo sigurni koji načini plaćanja nam najviše odgovaraju, pa su predlozi dobrodošli.' },
-  none: { en: 'We do not have a fiscal register, online shop or accounting software connected yet.', sr: 'Još nemamo povezanu kasu, web prodavnicu ni knjigovodstveni program.' },
+  none: { en: 'We do not have a fiscal register, online shop or accounting software connected yet.', sr: 'Još nemamo povezanu fiskalnu kasu, onlajn prodavnicu ni knjigovodstveni program.' },
   unknown: { en: 'We do not know the number of payments yet.', sr: 'Broj plaćanja još ne znamo.' },
 };
