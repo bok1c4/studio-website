@@ -11,7 +11,7 @@ The website of an IT consulting and solutions studio, in English and Serbian. St
 - Astro 5 with `@astrojs/node` (standalone), TypeScript, Zod
 - No CSS framework: one stylesheet, `src/styles/global.css`, with light and dark theme tokens
 - AI: `@anthropic-ai/sdk` or any OpenAI-compatible API, chosen in `src/demos/providers.ts`
-- SQLite (`better-sqlite3`): only the assistant's copy of approved public GitHub documents, `src/lib/sources.mjs`
+- SQLite (`better-sqlite3`): the assistant's copy of approved public GitHub documents, `src/lib/sources.mjs`, and its AI limits per visitor (a daily keyed hash of the address, never the address), `src/lib/visitor-limits.mjs`
 - Files: `unpdf`, `mammoth`, `exceljs`, `fflate`, `sharp`
 
 ## Commands
@@ -19,7 +19,7 @@ The website of an IT consulting and solutions studio, in English and Serbian. St
 ```bash
 npm run dev       # http://localhost:4321
 npm run check     # tsc --noEmit
-npm test          # build, then scripts/test-{brief,upload,pay,turnstile,sources,calendar,assistant,server}.mjs against fake APIs, no network
+npm test          # build, then scripts/test-{brief,upload,pay,turnstile,sources,calendar,assistant,assistant-ai,server}.mjs against fake APIs, no network
 node scripts/test-pay.mjs   # one test script; needs a current build in dist/
 npm run build     # dist/client (pages) and dist/server (API)
 npm start         # the built site as it runs on Railway (server.mjs)

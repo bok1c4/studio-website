@@ -206,6 +206,8 @@ const CONTACT =
 const NEED =
   /\b(treba(ju)? (mi|nam)|potreb(an|na|no|ni|ne) (mi|nam|je|su)|hoc(u|emo)|zelim|zelimo|zeleo bih|zelela bih|trazim|trazimo|zanima (me|nas)|interesuje (me|nas)|napravite|izrad[aiue]|i need|we need|i want|we want|looking for|i would like|we would like|i d like|can you (build|make|create|do|design|set up)|could you (build|make|create|do|design|set up)|do you (build|make|do|offer|design|shoot|edit)|da li (pravite|radite|nudite|snimate|montirate|dizajnirate)|radite li|pravite li|nudite li|mozete li (da )?(mi |nam )?(napravit|uradit|izradit|podesit|dizajnirat|snimit))/;
 const PRICE = /^(price|prices|pricing|cost|costs|much|cen[aeiu]?|cenu|cenama|kosta|kostaju|koliko|kolko|kosti|cenovnik)$/;
+/** True when the message asks what something costs. */
+export const asksPrice = (question) => tokenize(question).some((tok) => PRICE.test(tok));
 const HOW_LONG = /\b(traje|traju|trajanje|dugo|long|duration)\b/;
 
 const ANSWER = 3;

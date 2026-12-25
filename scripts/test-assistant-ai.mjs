@@ -1,0 +1,323 @@
+// The site assistant's AI step: the gateway, the per-visitor limits, the checks
+// on a model's answer and the API, against the built server with a fake model
+// and a fake Cloudflare check. No real keys, no network.
+//
+//   npm run build && node scripts/test-assistant-ai.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const PORT = String(5900 + Math.floor(Math.random() * 300));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'assistant-ai-test-'));
+const GOOD = 'token-good';
+
+Object.assign(process.env, {
+  HOST: '127.0.0.1',
+  PORT,
+  ASSISTANT_AI: 'on',
+  ASSISTANT_AI_BASE_URL: 'https://ai.mock/v1/',
+  ASSISTANT_AI_KEY: 'test-not-real',
+  ASSISTANT_AI_MODEL: 'mock-model',
+  ASSISTANT_AI_2_BASE_URL: 'https://reserve.mock/v1',
+  ASSISTANT_AI_2_KEY: 'test-not-real-two',
+  ASSISTANT_AI_2_MODEL: 'mock-reserve',
+  ASSISTANT_SECRET: 'test-test-test-test-test',
+  ASSISTANT_DB: path.join(dir, 'assistant.sqlite'),
+  TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
+  TURNSTILE_SECRET_KEY: 'test-secret-not-real',
+});
+// Placeholders, so real values from a local .env are never picked up.
+Object.assign(process.env, { DISCORD_BOT_TOKEN: 'off', DISCORD_BRIEFS_CHANNEL_ID: 'off', DEMO_AI: 'off', GOOGLE_CALENDAR_KEY_FILE: 'off' });
+
+const realFetch = globalThis.fetch;
+/** What the fake models answer; a number is an HTTP status. */
+const model = { first: 'ok', reserve: 'ok' };
+const sent = [];
+globalThis.fetch = async (input, init = {}) => {
+  const url = new URL(typeof input === 'string' ? input : input.url);
+  if (url.hostname === '127.0.0.1') return realFetch(input, init);
+  if (url.href === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') {
+    const token = new URLSearchParams(String(init.body)).get('response');
+    const ok = token.startsWith(GOOD);
+    return Response.json({ success: ok, action: ok ? token.slice(GOOD.length + 1) : undefined });
+  }
+  const which = { 'https://ai.mock': 'first', 'https://reserve.mock': 'reserve' }[url.origin];
+  if (which && url.pathname === '/v1/chat/completions') {
+    sent.push({ which, auth: init.headers.authorization, body: JSON.parse(init.body) });
+    const reply = model[which];
+    if (typeof reply === 'number') return new Response('no', { status: reply });
+    return Response.json({ choices: [{ message: { content: reply } }] });
+  }
+  throw new Error(`unexpected outside request to ${url.href}`);
+};
+
+const results = [];
+async function test(name, fn) {
+  try {
+    await fn();
+    results.push(true);
+    console.log(`ok  ${name}`);
+  } catch (err) {
+    results.push(false);
+    console.log(`not ok  ${name}\n   ${err.message}`);
+  }
+}
+
+// ---------- the parts on their own ----------
+const { createGateway, providersFromEnv, GatewayError } = await import('../src/lib/ai-gateway.mjs');
+const { createVisitorLimits } = await import('../src/lib/visitor-limits.mjs');
+const { guard, eligible, notesFor, buildPrompt, languageOf } = await import('../src/lib/assistant-ai.mjs');
+const { decide } = await import('../src/lib/assistant-match.mjs');
+const load = (lang) => JSON.parse(fs.readFileSync(new URL(`../dist/client/${lang}/knowledge.json`, import.meta.url), 'utf8'));
+const kb = { sr: load('sr'), en: load('en') };
+
+await test('no AI provider is read from the settings unless ASSISTANT_AI=on', () => {
+  const full = { ASSISTANT_AI_BASE_URL: 'https://x.test/v1', ASSISTANT_AI_MODEL: 'm', ASSISTANT_AI_KEY: 'k' };
+  assert.deepEqual(providersFromEnv(full), []);
+  assert.deepEqual(providersFromEnv({ ...full, ASSISTANT_AI: 'off' }), []);
+  assert.equal(providersFromEnv({ ...full, ASSISTANT_AI: 'on' }).length, 1);
+  assert.deepEqual(providersFromEnv({ ASSISTANT_AI: 'on' }), [], 'a switch without a provider is still off');
+});
+
+await test('the gateway moves to the reserve when the first provider is over its limit, down or silent', async () => {
+  for (const bad of [429, 500, 401, 'timeout', 'empty']) {
+    const calls = [];
+    const gateway = createGateway({
+      providers: [
+        { name: 'first', baseUrl: 'https://a.test/v1', model: 'a', key: 'ka', daily: 5 },
+        { name: 'reserve', baseUrl: 'https://b.test/v1', model: 'b', key: 'kb', daily: 5 },
+      ],
+      fetch: async (url) => {
+        calls.push(url);
+        if (url.startsWith('https://b.test')) return Response.json({ choices: [{ message: { content: ' from reserve ' } }] });
+        if (bad === 'timeout') throw new DOMException('timed out', 'TimeoutError');
+        if (bad === 'empty') return Response.json({ choices: [{ message: { content: '  ' } }] });
+        return new Response('no', { status: bad });
+      },
+    });
+    const out = await gateway.complete({ system: 's', user: 'u' });
+    assert.deepEqual(out, { text: 'from reserve', provider: 'reserve' }, String(bad));
+    assert.deepEqual(calls, ['https://a.test/v1/chat/completions', 'https://b.test/v1/chat/completions'], 'each provider is tried once');
+  }
+});
+
+await test('the gateway stops at each provider\'s daily number and starts again the next day', async () => {
+  let now = Date.UTC(2027, 0, 10, 12);
+  let calls = 0;
+  const gateway = createGateway({
+    providers: [{ name: 'first', baseUrl: 'https://a.test/v1', model: 'a', key: '', daily: 2 }],
+    fetch: async () => (calls++, Response.json({ choices: [{ message: { content: 'yes' } }] })),
+    now: () => now,
+  });
+  assert.equal(gateway.left(), 2);
+  await gateway.complete({ system: 's', user: 'u' });
+  await gateway.complete({ system: 's', user: 'u' });
+  assert.equal(gateway.left(), 0);
+  await assert.rejects(gateway.complete({ system: 's', user: 'u' }), (e) => e instanceof GatewayError && e.code === 'unavailable');
+  assert.equal(calls, 2, 'nothing is sent once the day is spent');
+  now += 24 * 60 * 60 * 1000;
+  assert.equal(gateway.left(), 2);
+  await assert.rejects(createGateway({ providers: [] }).complete({ system: 's', user: 'u' }), (e) => e.code === 'not_configured');
+});
+
+await test('a visitor gets 10 answers a day and 3 a minute, counted on a keyed hash that changes every day', () => {
+  let now = Date.UTC(2027, 0, 10, 8);
+  const limits = createVisitorLimits({ secret: 'unit-unit-unit-unit-unit', file: ':memory:', now: () => now });
+  for (let i = 0; i < 3; i++) assert.equal(limits.take('203.0.113.7').ok, true);
+  const fast = limits.take('203.0.113.7');
+  assert.deepEqual([fast.ok, fast.reason], [false, 'minute']);
+  assert.ok(fast.retryAfter > 0 && fast.retryAfter <= 60);
+  assert.equal(limits.take('203.0.113.8').ok, true, 'another visitor is not held back');
+  for (let i = 3; i < 10; i++) {
+    now += 61_000;
+    assert.equal(limits.take('203.0.113.7').ok, true, `answer ${i + 1}`);
+  }
+  now += 61_000;
+  const spent = limits.take('203.0.113.7');
+  assert.deepEqual([spent.ok, spent.reason], [false, 'day']);
+  limits.refund('203.0.113.7');
+  assert.equal(limits.take('203.0.113.7').ok, true, 'an answer given back can be used again');
+
+  const { uses } = limits.rows();
+  assert.ok(uses.every((r) => /^[0-9a-f]{64}$/.test(r.visitor)), 'only hashes are stored');
+  assert.ok(!JSON.stringify(uses).includes('203.0.113'), 'no address is stored');
+  assert.ok(uses.every((r) => r.expires_at - r.at === 24 * 60 * 60 * 1000), 'every row expires after 24 hours');
+  const today = limits.visitorKey('203.0.113.7');
+  now += 24 * 60 * 60 * 1000;
+  assert.notEqual(limits.visitorKey('203.0.113.7'), today, 'the same visitor has another key the next day');
+  assert.equal(limits.take('203.0.113.7').ok, true, 'and a fresh allowance');
+  assert.equal(limits.rows().uses.length, 1, 'rows past their time are deleted');
+  assert.throws(() => createVisitorLimits({ secret: 'short', file: ':memory:' }));
+  limits.close();
+});
+
+await test('a remembered answer is found for 24 hours and stored under a hash of the question', () => {
+  let now = Date.UTC(2027, 0, 10, 8);
+  const limits = createVisitorLimits({ secret: 'unit-unit-unit-unit-unit', file: ':memory:', now: () => now });
+  const key = limits.questionKey('sr', 'da li radite vikendom', 'v1');
+  assert.equal(limits.cached(key), null);
+  limits.remember(key, 'Odgovor.');
+  assert.equal(limits.cached(key), 'Odgovor.');
+  assert.notEqual(limits.questionKey('sr', 'da li radite vikendom', 'v2'), key, 'changed notes mean a new answer');
+  assert.ok(!JSON.stringify(limits.rows().answers).includes('vikendom'));
+  now += 24 * 60 * 60 * 1000 + 1;
+  assert.equal(limits.cached(key), null);
+  limits.close();
+});
+
+await test('an answer with an amount, a link, a phone number, the wrong language or "I do not know" is not shown', () => {
+  const ok = 'Hitnu pomoć radimo kada sistem padne ili je napadnut. Javite nam se i dogovorićemo sledeći korak.';
+  assert.equal(guard(ok, 'sr'), ok);
+  assert.equal(guard(`**${ok}** [1]`, 'sr'), ok, 'formatting and note marks are removed');
+  for (const bad of [
+    'NE_ZNAM',
+    'Ne znam odgovor na to pitanje.',
+    'To košta oko 500 EUR mesečno.',
+    'Cena je 1.200 € za ceo projekat.',
+    'It is $40 an hour for that kind of work.',
+    'Pišite nam na info@example.com za više detalja.',
+    'Pogledajte https://example.com za više detalja.',
+    'Pozovite nas na 062 199 6517 da se dogovorimo.',
+    'Хитну помоћ радимо када систем падне.',
+    'We do urgent help when a system is down and we can start the same day.',
+    '',
+    42,
+  ])
+    assert.equal(guard(bad, 'sr'), null, String(bad));
+  assert.equal(guard(ok, 'en'), null, 'a Serbian answer to an English question');
+  assert.equal(languageOf('We can start when you are ready.'), 'en');
+  const long = guard(`${'Ovo je jedna rečenica koja je tu da popuni mesto. '.repeat(20)}`, 'sr');
+  assert.ok(long.length <= 600 && long.endsWith('.'), 'a long answer is cut at the end of a sentence');
+});
+
+await test('a model is asked only when the matcher is unsure, never about a price, a greeting or one word', () => {
+  const ask = (lang, q) => {
+    const d = decide(kb[lang], q);
+    return eligible(d, q) && notesFor(kb[lang], d, q).length > 0;
+  };
+  assert.equal(ask('sr', 'Da li radite vikendom ako je hitno?'), true);
+  assert.equal(ask('en', 'Do you sign a non-disclosure agreement?'), true);
+  for (const [lang, q] of [
+    ['sr', 'Zdravo'],
+    ['sr', 'Koliko košta sajt?'],
+    ['sr', 'Koliko bi koštalo da radite vikendom ako je hitno?'],
+    ['en', 'How much is a website?'],
+    ['sr', 'Ko je u timu?'],
+    ['sr', 'test'],
+    ['sr', 'radno vreme'],
+    ['en', 'Who owns the code when you finish?'],
+  ])
+    assert.equal(ask(lang, q), false, q);
+  const d = decide(kb.sr, 'Da li radite vikendom ako je hitno?');
+  const notes = notesFor(kb.sr, d, 'Da li radite vikendom ako je hitno?');
+  assert.ok(notes.length <= 5 && notes.every((n) => !n.repository));
+  const prompt = buildPrompt('sr', 'Da li radite vikendom ako je hitno?', notes);
+  assert.match(prompt.system, /NE_ZNAM/);
+  assert.match(prompt.system, /Never state a price/);
+  assert.ok(prompt.user.includes(notes[0].a) && prompt.user.endsWith('Question: Da li radite vikendom ako je hitno?'));
+});
+
+// ---------- the API on the built server ----------
+await import('../dist/server/entry.mjs');
+const base = `http://127.0.0.1:${PORT}`;
+for (let i = 0; i < 50; i++) {
+  try {
+    await realFetch(`${base}/api/assistant/`);
+    break;
+  } catch {
+    await new Promise((r) => setTimeout(r, 100));
+  }
+}
+const ask = async (question, { lang = 'sr', token } = {}) => {
+  const res = await realFetch(`${base}/api/assistant/`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', origin: base },
+    body: JSON.stringify({ lang, question, ...(token ? { turnstile: `${GOOD}:${token}` } : {}) }),
+  });
+  return { status: res.status, body: await res.json(), retry: res.headers.get('retry-after') };
+};
+const WEEKEND = 'Da li radite vikendom ako je hitno?';
+const ANSWER = 'Hitnu pomoć radimo kada sistem padne ili je napadnut. Javite nam se i dogovorićemo sledeći korak.';
+
+await test('the API says it is on, and answers a question the matcher knows without asking a model', async () => {
+  assert.deepEqual(await (await realFetch(`${base}/api/assistant/`)).json(), { enabled: true });
+  for (const q of ['Koliko košta sajt?', 'Zdravo', 'Ko je u timu?']) {
+    const r = await ask(q);
+    assert.deepEqual([r.status, r.body], [200, { answer: null, reason: 'internal' }], q);
+  }
+  assert.equal(sent.length, 0);
+  assert.equal((await ask('x'.repeat(501))).status, 400);
+  assert.equal((await ask(WEEKEND, { lang: 'de' })).status, 400);
+});
+
+await test('a visitor\'s first AI answer needs proof of a person; then the model gets the notes and the question, nothing else', async () => {
+  model.first = ANSWER;
+  assert.equal((await ask(WEEKEND)).status, 403);
+  assert.equal((await ask(WEEKEND, { token: 'brief' })).status, 403, 'a token made for another form');
+  assert.equal(sent.length, 0);
+  const r = await ask(WEEKEND, { token: 'assistant' });
+  assert.deepEqual([r.status, r.body], [200, { answer: ANSWER, left: 9 }]);
+  assert.equal(sent.length, 1);
+  const [call] = sent;
+  assert.equal(call.which, 'first');
+  assert.equal(call.auth, 'Bearer test-not-real');
+  assert.equal(call.body.model, 'mock-model');
+  assert.deepEqual(call.body.messages.map((m) => m.role), ['system', 'user']);
+  assert.ok(call.body.messages[1].content.includes(`Question: ${WEEKEND}`));
+  assert.ok(call.body.max_tokens <= 300);
+  assert.ok(!JSON.stringify(call.body).includes('127.0.0.1'), 'the visitor\'s address is not sent to the model');
+});
+
+await test('the same question again is answered from memory: no model, no count, no check', async () => {
+  const r = await ask('da li radite VIKENDOM ako je hitno');
+  assert.deepEqual([r.status, r.body], [200, { answer: ANSWER }]);
+  assert.equal(sent.length, 1);
+});
+
+await test('when no provider can answer, the visitor gets no AI answer and their allowance back', async () => {
+  model.first = 500;
+  model.reserve = 500;
+  const r = await ask('Sta ako nismo zadovoljni rezultatom?');
+  assert.deepEqual([r.status, r.body], [200, { answer: null, reason: 'unavailable' }]);
+  assert.deepEqual(sent.slice(1).map((c) => c.which), ['first', 'reserve'], 'each provider was tried once');
+});
+
+await test('when the first provider is over its limit, the reserve answers', async () => {
+  model.first = 429;
+  model.reserve = ANSWER;
+  const r = await ask('Mozete li vikendom da pogledate hitan kvar?');
+  // 8 left, not 7: the answer nobody could give was not counted.
+  assert.deepEqual([r.status, r.body], [200, { answer: ANSWER, left: 8 }]);
+  assert.deepEqual([sent.at(-1).which, sent.at(-1).auth, sent.at(-1).body.model], ['reserve', 'Bearer test-not-real-two', 'mock-reserve']);
+});
+
+await test('an answer that names an amount is dropped and not remembered', async () => {
+  model.first = 'Hitna pomoć vikendom košta 300 EUR po izlasku.';
+  const priced = await ask('Da li dolazite vikendom ako je hitno?');
+  assert.deepEqual([priced.status, priced.body], [200, { answer: null, reason: 'no_answer', left: 7 }]);
+  assert.equal(sent.length, 6);
+});
+
+await test('more than 3 AI answers in a minute are refused with the time to wait', async () => {
+  model.first = ANSWER;
+  const r = await ask('Kada ste dostupni tokom vikenda?');
+  assert.deepEqual([r.status, r.body], [429, { error: 'limit', reason: 'minute' }]);
+  assert.ok(Number(r.retry) >= 1 && Number(r.retry) <= 60);
+  assert.equal(sent.length, 6, 'the model is not asked');
+});
+
+await test('the file holds hashes only, and only its owner can read it', () => {
+  const file = process.env.ASSISTANT_DB;
+  assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+  const raw = Buffer.concat(fs.readdirSync(dir).map((f) => fs.readFileSync(path.join(dir, f)))).toString('latin1');
+  assert.ok(!raw.includes('127.0.0.1') && !raw.includes('vikendom'), 'no address and no question text');
+  assert.ok(raw.includes('Hitnu pomo'), 'the remembered answer is there');
+});
+
+fs.rmSync(dir, { recursive: true, force: true });
+if (results.every(Boolean)) {
+  console.log('all assistant AI tests passed');
+  process.exit(0);
+}
+process.exit(1);
