@@ -38,7 +38,7 @@ const items = await Promise.all(
         ) : (
           <div class="channel-main is-pending">
             <span class="channel-name">
-              {c.name} <span class="tag tag-draft">{t.draft.tbc}</span>
+              {c.name} {c.soon ? <span class="tag">{t.links.soon}</span> : <span class="tag tag-draft">{t.draft.tbc}</span>}
             </span>
             <span class="channel-note">{c.note[lang]}</span>
           </div>

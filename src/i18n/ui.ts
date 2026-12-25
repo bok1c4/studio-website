@@ -549,6 +549,7 @@ const en = {
   },
   links: {
     title: 'All our links',
+    soon: 'Coming soon',
     lede: 'IT consulting, design, video and photography. Reach us wherever suits you.',
     book: 'Book a free call',
     bookNote: 'Up to an hour with the specialist for your project.',
@@ -1359,6 +1360,7 @@ const sr: typeof en = {
   },
   links: {
     title: 'Svi naši linkovi',
+    soon: 'Uskoro',
     lede: 'IT konsalting, dizajn, video i fotografija. Javite nam se gde vam najviše odgovara.',
     book: 'Zakažite besplatan razgovor',
     bookNote: 'Do sat vremena sa specijalistom za vaš projekat.',

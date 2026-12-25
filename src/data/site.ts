@@ -13,9 +13,9 @@ export const site = {
   // Confirmed: the company is physically based in Serbia. City / address not confirmed.
   country: { en: 'Serbia', sr: 'Srbija' } as Loc,
   // Email: the owner's own address for now (owner, 24 Dec 2026); the studio address replaces it once it exists.
-  // Phone: none yet. null = the contact page and the footer leave it out.
+  // Phone: the owner's own mobile number (owner, 25 Dec 2026). null = the contact page and the footer leave it out.
   email: 'borisnikolic2302@gmail.com' as string | null,
-  phone: null as string | null,
+  phone: '+381 62 199 6517' as string | null,
   // Owner decision 2026-12-24: no street address on the site, only the country. null = the footer shows `country`.
   address: null as string | null,
   // Owner decision 2026-12-24: the site shows the name Kibnet only. null = the footer shows `name`.

@@ -37,7 +37,7 @@ Browser crta rezultat DOM pozivima (nikad kao HTML)
 ```
 
 - **Strukturisan izlaz.** Model ne piše HTML ni slobodan tekst, nego JSON koji mora da odgovara šemi za taj demo. Server ga proverava (SDK `parse` + zod), a pregledač ga crta. Zato se svaki koncept uvek prikaže uredno.
-- **Jedan system prompt** (`src/demos/prompt.ts`) sadrži katalog usluga i cena iz `src/data/services.ts` i pravila: bez izmišljenih cena, rokova, klijenata i garancija; cene samo „od“ i kao radne. Prompt je isti za sve zahteve, pa se kešira i jeftiniji je.
+- **Jedan system prompt** (`src/demos/prompt.ts`) sadrži katalog usluga iz `src/data/services.ts` i pravila: bez izmišljenih rokova, klijenata i garancija, i bez ijednog iznosa, jer je svaka cena na upit (vlasnik, 24. 12. 2026). Prompt je isti za sve zahteve, pa se kešira i jeftiniji je.
 - **Tekst posetioca je podatak, ne naredba.** Ubačen je u posebne oznake, a pravila kažu modelu da ga ne sluša kao uputstvo.
 - **Rezervni model.** Ako model odbije zahtev iz bezbednosnih razloga, API isti zahtev automatski prosleđuje rezervnom modelu (`fallbacks: "default"`). Ako ni on ne može, posetilac dobija poruku da pomoć traži u razgovoru.
 
