@@ -112,7 +112,7 @@ export const people: Person[] = [
     family: 'design-branding',
     also: ['video-editing', 'photography'],
     focus: {
-      en: 'Manages design and branding, video editing and photography. They are three separate services, each with its own team behind David.',
+      en: 'Manages design and branding, video editing and photography. These are three separate services, and David has a team behind him for each.',
       sr: 'Vodi dizajn i brending, video montažu i fotografiju. To su tri zasebne usluge, a iza Davida je tim za svaku od njih.',
     },
     contract: 'hourly-or-project',

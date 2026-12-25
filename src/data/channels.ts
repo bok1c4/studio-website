@@ -34,7 +34,7 @@ export const channels: Channel[] = [
     group: 'talk',
     name: 'Email',
     address: site.email,
-    note: { en: 'For anything longer, with attachments', sr: 'Za sve duže, sa prilozima' },
+    note: { en: 'For longer messages, with attachments', sr: 'Za duže poruke, sa prilozima' },
   },
   {
     id: 'meet',
