@@ -200,7 +200,7 @@ HTTPS with `certbot --nginx`, for both names. Files older than 30 days are delet
 
 1. Settings > Environments > `production`: deployment tags `v*` only; secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`; variables `DEPLOY_HOST`, `DEPLOY_USER` (`studio`), `DEPLOY_PATH` (`/srv/studio-website`).
 2. Settings > Secrets and variables > Actions > Variables: `DEPLOY_ENABLED` = `true`.
-3. Done on 2026-12-19: `main` is protected (pull request and a passing `ci` required, no force push, no deletion). The repository is public, which branch protection needs on a free account.
+3. Done on 2026-12-19: `main` is protected (pull request and a passing `ci` required, no force push, no deletion). Since 2026-12-25 it also needs one approving review from the owner (`.github/CODEOWNERS`), and an approval is dropped when new commits are pushed; the owner's own pull requests are merged by the owner as administrator. Pavle Josić (`jxpaa25`) is a collaborator with write access. The repository is public, which branch protection needs on a free account.
 
 ## Adding a consultant
 

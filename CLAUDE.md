@@ -38,6 +38,7 @@ npm start         # the built site as it runs on Railway (server.mjs)
 ## Git
 
 - Branch per change (`feat/`, `fix/`, `docs/`, `content/`, `chore/`, `ci/`), pull request to main, `ci` must pass.
+- main needs one approving review from the owner (`.github/CODEOWNERS`, branch protection). GitHub does not let an author approve their own pull request, so the owner's own pull requests are merged by the owner as administrator (`gh pr merge --admin`), only when the owner says so and `ci` has passed.
 - Commits: `<type>(<scope>): <summary>`; `content:` for copy only.
 - Versions: tag `vX.Y.Z` on main with a `CHANGELOG.md` entry; a version tag deploys once deploy is on.
 - Workflows: never `pull_request_target` or `workflow_run`, read-only token, actions pinned to a full SHA with the version in a comment, event data into a shell only through `env:`.
