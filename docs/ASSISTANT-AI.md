@@ -31,7 +31,7 @@ Plan je Cloudflare Workers AI, model `@cf/meta/llama-3.3-70b-instruct-fp8-fast`:
 
 ## Podešavanje (vlasnik)
 
-Pre uključivanja moraju biti objavljeni tekstovi o privatnosti koji pominju AI model, i pregledano 30 probnih pitanja na oba jezika (STATUS.md).
+Tekstovi o privatnosti i uslovima već pominju AI model i Cloudflare Workers AI. Posle uključivanja pregledajte 30 probnih pitanja na oba jezika (STATUS.md), i isključite ako odgovori nisu dobri. Rezervni servis (`ASSISTANT_AI_2_*`) ne podešavajte dok nije imenovan u tekstu o privatnosti.
 
 1. Cloudflare > My Profile > API Tokens > Create Token, sa dozvolama **Workers AI: Read** i **Workers AI: Edit**.
 2. U Railway > Variables upišite, sami, bez navodnika:
@@ -43,6 +43,10 @@ Pre uključivanja moraju biti objavljeni tekstovi o privatnosti koji pominju AI 
 3. Posle deploya `https://kibnet.rs/api/assistant/` vraća `{"enabled":true}`.
 
 Isključivanje: obrišite `ASSISTANT_AI` ili upišite `off`.
+
+## U pregledaču
+
+Asistent pita `/api/assistant/` da li je korak uključen. Ako jeste, za pitanje na koje nema siguran odgovor prikaže „Tražim odgovor…“, pa odgovor uz napomenu da ga je sastavio AI model iz naših tekstova i link za zakazivanje razgovora. Ako odgovora nema, nastavlja kao bez modela (`src/scripts/site.ts`, `askModel`).
 
 ## Provera
 

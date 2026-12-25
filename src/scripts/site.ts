@@ -1,6 +1,7 @@
 /* Site-wide behaviour: theme, mobile menu, language preference, assistant preview. */
 import { createBrief, type AreaText } from './assistant-brief';
 import { setupAssistantSize } from './assistant-size';
+import { humanToken } from './turnstile';
 import { intake } from '../data/intake';
 import { decide, names, norm, score, tokenize, type KEntry } from '../lib/assistant-match.mjs';
 
@@ -132,6 +133,12 @@ function openAssistant() {
   panel.hidden = false;
   toggle.setAttribute('aria-expanded', 'true');
   input?.focus();
+  // The line under the name says whether an AI model takes part, as the server reports it.
+  if (wasHidden)
+    void aiEnabled().then((on) => {
+      const note = panel.querySelector<HTMLElement>('[data-assistant-note]');
+      if (on && note && data) note.textContent = data.t.previewAi;
+    });
   // A description started on another page continues where it stopped.
   if (wasHidden && brief?.active && !resumed) {
     resumed = true;
@@ -160,13 +167,14 @@ function link(url: string, label: string) {
   return a;
 }
 function say(text: string, extra?: Node, user = false) {
-  if (!log) return;
+  if (!log) return null;
   const p = document.createElement('div');
   p.className = user ? 'msg msg-user' : 'msg';
   p.append(text);
   if (extra) p.append(extra);
   log.append(p);
   log.scrollTop = log.scrollHeight;
+  return p;
 }
 function list(items: Node[]) {
   const ul = document.createElement('ul');
@@ -301,10 +309,63 @@ async function answer(kind: string, question = '') {
   if (d.kind === 'offer' || d.kind === 'human') return answer(d.kind);
   if (d.kind === 'project') return void (await quote(question, d.entry));
   if (d.kind === 'entry') return reply(d.entry, d.related);
-  // Not sure: a passage from the public documentation if one fits, then the closest entries, then a person.
+  // Not sure: a passage from the public documentation if one fits, then an answer an AI model words
+  // from our own entries (when the server has that switched on), then the closest entries, then a person.
   if (d.docs && (await quote(question))) return;
+  if (await askModel(question)) return;
   if (!d.entries.length) return say(t.unknown, bookLink());
   didYouMean(d.entries);
+}
+
+/* The AI step. The server decides whether a model is asked at all (src/pages/api/assistant.ts). */
+let aiOn: Promise<boolean> | null = null;
+const aiEnabled = () =>
+  (aiOn ??= fetch('/api/assistant/')
+    .then((r) => (r.ok ? r.json() : { enabled: false }))
+    .then((j: { enabled?: boolean }) => Boolean(j.enabled))
+    .catch(() => false));
+
+/**
+ * Shows an answer an AI model worded from our own knowledge base. Returns
+ * false when there is none: the step is off, the question is one the model is
+ * not asked, the visitor is over the limit, or the answer did not pass the
+ * server's checks. The caller then goes on as it does without a model.
+ */
+async function askModel(question: string) {
+  if (!data || !(await aiEnabled())) return false;
+  const t = data.t;
+  const lang = root.lang.startsWith('sr') ? 'sr' : 'en';
+  const send = (turnstile?: string) =>
+    fetch('/api/assistant/', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ lang, question: question.slice(0, 500), turnstile }),
+      signal: AbortSignal.timeout(15_000),
+    });
+  const waiting = say(t.thinking);
+  waiting?.classList.add('msg-note');
+  try {
+    let res = await send();
+    // The first AI answer of the day needs proof that a person is asking.
+    if (res.status === 403) {
+      const token = await humanToken('assistant');
+      if (!token) return false;
+      res = await send(token);
+    }
+    if (!res.ok) return false;
+    const body: { answer?: string | null } = await res.json();
+    if (!body.answer) return false;
+    waiting?.remove();
+    const note = document.createElement('p');
+    note.className = 'msg-related';
+    note.append(t.aiNote, bookLink());
+    say(body.answer, note);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    waiting?.remove();
+  }
 }
 
 /** "Did you mean…": the closest entries as buttons, and the way to a person. */
