@@ -3475,6 +3475,12 @@ input:checked + .slot {
   font-size: 0.9rem;
   font-weight: 600;
 }
+.worked-more {
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
 .worked-note {
   margin-top: 1.5rem;
   font-size: 0.8rem;

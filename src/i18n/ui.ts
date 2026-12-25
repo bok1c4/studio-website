@@ -69,6 +69,7 @@ const en = {
     more: 'What we did',
     none: 'Experience will be added.',
     homeH: 'Who our team has worked with',
+    andMore: 'And more…',
     note: 'Names and logos belong to their owners. They show who the people in our team have worked with, not a partnership or a recommendation.',
   },
   home: {
@@ -889,6 +890,7 @@ const sr: typeof en = {
     more: 'Šta smo radili',
     none: 'Iskustvo će biti dodato.',
     homeH: 'Sa kim je naš tim radio',
+    andMore: 'I drugi…',
     note: 'Nazivi i logotipi pripadaju njihovim vlasnicima. Pokazuju sa kim su ljudi iz našeg tima radili, a ne partnerstvo ni preporuku.',
   },
   home: {

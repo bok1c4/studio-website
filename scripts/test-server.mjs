@@ -236,7 +236,7 @@ await test('every page a search engine may list has its own title and descriptio
   assert.ok(listed > 100, `${listed} pages`);
 });
 
-await test('the home page names past work only with the person who did it, and the link leads to their profile', async () => {
+await test('the home page names past work only with the person who did it, says there is more, and the link leads to their profile', async () => {
   for (const lang of ['en', 'sr']) {
     const html = fs.readFileSync(`dist/client/${lang}/index.html`, 'utf8');
     const items = [...html.matchAll(/<li class="worked-item"[^>]*>(.*?)<\/li>/gs)].map((m) => m[1]);
@@ -249,6 +249,7 @@ await test('the home page names past work only with the person who did it, and t
       assert.doesNotMatch(item, /€|\bEUR\b|\bRSD\b|\$\d/, lang);
     }
     assert.match(html, /class="worked-note"/, `${lang}: the note that logos belong to their owners`);
+    assert.match(html, /class="worked-more"/, `${lang}: the line that says there is more`);
   }
 });
 
