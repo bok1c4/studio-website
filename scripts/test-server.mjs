@@ -107,6 +107,15 @@ await test('the assistant uses no AI model until it is switched on', async () =>
   assert.deepEqual(await res.json(), { error: 'not_configured' });
 });
 
+await test('the privacy page says where a question to the assistant may go, in both languages', async () => {
+  for (const lang of ['en', 'sr']) {
+    const privacy = fs.readFileSync(new URL(`../dist/client/${lang}/privacy/index.html`, import.meta.url), 'utf8');
+    assert.match(privacy, /Cloudflare Workers AI/, lang);
+    const home = fs.readFileSync(new URL(`../dist/client/${lang}/index.html`, import.meta.url), 'utf8');
+    assert.match(home, /data-assistant-note/, 'the line the browser changes when the AI step is on');
+  }
+});
+
 await test('an API answer carries them too', async () => {
   const r = await request('GET', '/api/turnstile/');
   assert.equal(r.headers['x-content-type-options'], 'nosniff');

@@ -51,7 +51,7 @@ function lang() {
  * A fresh token for one request, or undefined when Turnstile is off. Rejects
  * when Cloudflare cannot be reached or the check is not passed in time.
  */
-export async function humanToken(action: 'brief' | 'files' | 'demo'): Promise<string | undefined> {
+export async function humanToken(action: 'brief' | 'files' | 'demo' | 'assistant'): Promise<string | undefined> {
   const sitekey = await key();
   if (!sitekey) return undefined;
   const ts = await load();
