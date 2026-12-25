@@ -10,6 +10,7 @@ import { ui } from '../../../../i18n/ui';
 import { families } from '../../../../data/services';
 import { profilePath, teamFor } from '../../../../data/people';
 import { howFor } from '../../../../data/how';
+import { serviceNode } from '../../../../lib/schema';
 import { work } from '../../../../data/work';
 import { serviceArticle } from '../../../../data/founder';
 
@@ -33,7 +34,17 @@ const tools = toolsByService[service.slug] ?? [];
 const bookUrl = `${href(lang, 'book')}?service=${family.slug}&topic=service:${service.slug}`;
 ---
 
-<Base lang={lang} title={service.name[lang]} description={service.summary[lang]}>
+<Base
+  lang={lang}
+  title={service.name[lang]}
+  description={service.summary[lang]}
+  crumbs={[
+    { name: t.services.title, path: href(lang, 'services') },
+    { name: family.name[lang], path: href(lang, `services/${family.slug}`) },
+    { name: service.name[lang] },
+  ]}
+  schema={[serviceNode({ url: href(lang, `services/${family.slug}/${service.slug}`), name: service.name[lang], description: service.summary[lang], area: family.name[lang] })]}
+>
   <div class="wrap page-head work-head">
     <div class="work-head-text">
       <ol class="crumbs">

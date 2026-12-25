@@ -57,7 +57,7 @@ export default defineConfig({
   redirects: oldAreaRedirects(),
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'en', locales: { en: 'en', sr: 'sr-Latn-RS' } },
+      i18n: { defaultLocale: 'en', locales: { en: 'en', sr: 'sr' } }, // the same codes as the pages' own hreflang links (src/i18n)
       // Pages that say noindex stay out of the sitemap: the private lab (only
       // reachable through links the studio sends), the links page and the
       // root address, which only forwards to a language.

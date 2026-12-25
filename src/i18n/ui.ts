@@ -131,6 +131,7 @@ const en = {
     all: 'All',
     slot: 'A real project will be shown here',
     tryIt: 'Try the demo',
+    pageTitle: 'try the demo',
     photographer: 'Your photographer',
     howNote: 'The exact scope and price are agreed in writing after the first call.',
     photographerPortfolio: 'See the photographer’s portfolio',
@@ -610,6 +611,9 @@ const en = {
   },
   legal: {
     termsAsk: 'A question about these terms? Write to us:',
+    privacyDesc: 'What this site receives and why: your requests and files, the check against bots, hosting, visit statistics without cookies, and calls.',
+    termsDesc: 'The terms for using the Kibnet website. Work for clients is agreed separately, in an offer or a contract.',
+    cookiesDesc: 'This site sets no cookies. What it keeps in your browser to remember your choices, and how visits are counted.',
     terms: [
       { id: 'who', h: 'Who runs this site', body: [
         'This site is run by Kibnet, an IT consulting and solutions studio based in Serbia. Our company details are in the footer of every page.',
@@ -942,6 +946,7 @@ const sr: typeof en = {
     all: 'Sve',
     slot: 'Ovde će biti prikazan stvarni projekat',
     tryIt: 'Probajte demo',
+    pageTitle: 'probajte demo',
     photographer: 'Vaš fotograf',
     howNote: 'Tačan obim i cena dogovaraju se pisano posle prvog razgovora.',
     photographerPortfolio: 'Pogledajte portfolio fotografa',
@@ -1421,6 +1426,9 @@ const sr: typeof en = {
   },
   legal: {
     termsAsk: 'Imate pitanje o ovim uslovima? Pišite nam:',
+    privacyDesc: 'Šta ovaj sajt prima i zašto: vaši zahtevi i fajlovi, zaštita od botova, hosting, statistika poseta bez kolačića i razgovori.',
+    termsDesc: 'Uslovi korišćenja sajta Kibnet. Posao za klijente dogovara se posebno, ponudom ili ugovorom.',
+    cookiesDesc: 'Ovaj sajt ne postavlja kolačiće. Šta čuva u vašem pregledaču da bi zapamtio vaše izbore i kako brojimo posete.',
     terms: [
       { id: 'who', h: 'Ko vodi ovaj sajt', body: [
         'Ovaj sajt vodi Kibnet, studio za IT konsalting i rešenja iz Srbije. Podaci o firmi su u dnu svake strane.',

@@ -8,7 +8,7 @@ const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 ---
 
-<Base lang={lang} title={t.footer.cookies}>
+<Base lang={lang} title={t.footer.cookies} description={t.legal.cookiesDesc}>
   <div class="wrap page-head">
     <h1 class="h1-page">{t.footer.cookies}</h1>
   </div>
