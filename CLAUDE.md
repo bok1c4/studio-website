@@ -27,7 +27,7 @@ npm start         # the built site as it runs on Railway (server.mjs)
 
 ## Rules
 
-- **Nothing invented.** No made-up clients, prices, people, numbers or integrations. Anything unconfirmed carries the draft tag while `site.draft` is true. Clients are named only with their written permission.
+- **Nothing invented.** No made-up clients, prices, people, numbers or integrations. Anything unconfirmed carries the draft tag while `site.draft` is true. Clients of the studio are named only with their written permission. Past work of the people in the team (`src/data/experience.ts`) names who it was for and the area, never the project itself, because some of it is under a non-disclosure agreement (owner, 25 Dec 2026).
 - **No prices.** Every price is on request (owner, 24 Dec 2026). No amount, "from" price or hourly rate on the site, in the assistant or in the demos; a service says what its price depends on and what the job includes.
 - **Both languages.** Every visible string exists in English and Serbian (`src/i18n/ui.ts`, and `{ en, sr }` in `src/data/`). Serbian keys are typed from English, so a missing one fails `npm run check`.
 - **Plain copy.** No spaced em dashes, no middle-dot lists, no arrows on buttons, no buzzwords. Short sentences. Details are decided by the engineer on the call, so service copy lists what exists without long explanations. How the site sounds, with the words to use for the same thing in both languages, is in [docs/VOICE.md](./docs/VOICE.md).

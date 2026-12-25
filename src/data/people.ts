@@ -97,9 +97,11 @@ export const people: Person[] = [
     focus: { en: 'Business software, private AI and system integration', sr: 'Poslovni softver, privatni AI i povezivanje sistema' },
     contract: 'hourly-or-project',
     billing: ['project', 'hour'],
+    work: ['fairphone'],
   },
   {
     id: 'art-director',
+    work: ['coca-cola'],
     // Added at the owner's request, 2026-12-24: art director for design, branding and video, and the lead
     // on photo and video shoots. Links are from the person's own site and LinkedIn profile.
     name: 'David Nikolić',
@@ -132,6 +134,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'software-developer-1',
+    work: ['fonis'],
     services: [...engineering, 'online-payments'],
     // Consent to a public profile confirmed by the owner, 2026-12-22.
     name: 'Nikola Kostić',
@@ -155,6 +158,7 @@ export const people: Person[] = [
   {
     ...blank,
     id: 'ai-engineer-1',
+    work: ['egolubac'],
     services: [...engineering, 'devops-cloud'],
     // Added at the owner's request, 2026-12-23. Facts are from the person's own portfolio and CV.
     name: 'Pavle Josić',

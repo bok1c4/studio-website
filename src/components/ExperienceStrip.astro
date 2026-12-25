@@ -1,0 +1,53 @@
+---
+/**
+ * "Who our team has worked with", on the home page: who the people in the team
+ * have worked for, each with the area and the person. Names only, no project
+ * descriptions: some of the work is under a non-disclosure agreement.
+ */
+import Logo from './Logo.astro';
+import { experience } from '../data/experience';
+import { people, personSlug } from '../data/people';
+import { families } from '../data/services';
+import { ui } from '../i18n/ui';
+import { href, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].experience;
+/** A wide wordmark is drawn as tall as fits: at most 28 px high and 128 px wide. */
+const markSize = (crop?: string) => {
+  if (!crop) return 28;
+  const [, , w, h] = crop.split(' ').map(Number);
+  return Math.min(28, (128 * h) / w);
+};
+const items = experience
+  .filter((e) => e.named && e.confirmed)
+  .map((e) => ({ e, by: people.find((p) => p.name && p.work?.includes(e.id)) }));
+---
+
+{
+  items.length > 0 && (
+    <section class="section worked">
+      <div class="wrap">
+        <h2 class="worked-h">{t.homeH}</h2>
+        <ul class="worked-list">
+          {items.map(({ e, by }) => (
+            <li class="worked-item">
+              <h3 class="worked-name">
+                {e.logo ? <Logo icon={e.logo} name={e.client[lang]} size={markSize(e.logoCrop)} crop={e.logoCrop} /> : e.client[lang]}
+              </h3>
+              <p>{e.areas.map((a) => families.find((f) => f.slug === a)?.name[lang]).filter(Boolean).join(', ')}</p>
+              {by && (
+                <a class="worked-by" href={href(lang, `team/${personSlug(by)}`)}>
+                  {by.name}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p class="worked-note">{t.note}</p>
+      </div>
+    </section>
+  )
+}

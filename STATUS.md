@@ -207,7 +207,7 @@ HTTPS with `certbot --nginx`, for both names. Files older than 30 days are delet
 1. Written consent for a public profile: name, photo, years of experience, which work may be named.
 2. Profile in `src/data/people.ts`: name, `photo` (8:5, at least 800 px wide, face in the middle, in `public/images/team/`), `services` (slugs, shown on the card), area, the systems they work on (`systems`: `web`, `ai`, `infra`), how they bill.
 3. Their `links` in the same file: portfolio, blog, CV, GitHub, LinkedIn, Behance, Instagram or YouTube. Only the filled ones show.
-4. Their work in `src/data/experience.ts` and its `id` in their `work` list.
+4. Their work in `src/data/experience.ts` and its `id` in their `work` list. It shows on their profile and in the strip "Who our team has worked with" on the home page: the name or logo, the area and the person, and nothing about the project, because some of the work is under a non-disclosure agreement (owner, 25 Dec 2026). Four entries so far: Fairphone, Coca-Cola, FONIS and egolubac.rs.
 5. Discord: the `@Tim` role, so they see `#upiti`, plus the role for their area if `DISCORD_AREA_ROLE_IDS` is set.
 6. GitHub: member of the organization, access only to the repositories they work on.
 7. LinkedIn: linked to the company page.
