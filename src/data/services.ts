@@ -53,7 +53,7 @@ export const families: Family[] = [
     plate: 'tech',
     name: { en: 'Software engineering', sr: 'Softversko inženjerstvo' },
     short: {
-      en: 'Websites and apps, AI and automation, infrastructure and security. AI and software engineers who work inside your business until it runs.',
+      en: 'Websites and apps, AI and automation, infrastructure and security. AI and software engineers who work inside your business until the solution works.',
       sr: 'Sajtovi i aplikacije, AI i automatizacija, infrastruktura i bezbednost. AI i softverski inženjeri koji rade u vašoj firmi dok rešenje ne proradi.',
     },
     intro: {
@@ -95,23 +95,23 @@ export const families: Family[] = [
         slug: 'it-consulting',
         name: { en: 'IT consulting', sr: 'IT konsalting' },
         summary: {
-          en: 'Help with anything around computers, for businesses and people. A slow or broken computer, new equipment, privacy, a task you repeat every day, private AI for a company, or simply a question. An engineer listens, tells you plainly what to do and can do it with you. The first call is free.',
+          en: 'Help with anything around computers, for businesses and individuals. A slow or broken computer, new equipment, privacy, a task you repeat every day, private AI for a company, or simply a question. An engineer listens, tells you plainly what to do and can do it with you. The first call is free.',
           sr: 'Pomoć oko svega što ima veze sa računarima, za firme i pojedince. Spor ili pokvaren računar, nova oprema, privatnost, posao koji svakog dana ponavljate, privatni AI za firmu ili samo pitanje. Inženjer vas sasluša, jasno kaže šta treba uraditi i može to da uradi sa vama. Prvi razgovor je besplatan.',
         },
         forWho: {
           en: [
             'Businesses whose data must not end up with third-party AI services or train someone else’s model',
-            'Businesses and people with a problem or a repetitive workflow they would like to automate',
+            'Businesses and individuals with a problem or a repetitive workflow they would like to automate',
             'Anyone whose computer, phone or network is slow, broken or confusing',
             'People who want more privacy and control over their phone, messages and accounts',
             'Anyone with a question or an idea about these systems, even a rough one',
           ],
           sr: [
             'Firme čiji podaci ne smeju da završe kod tuđih AI servisa niti da treniraju tuđi model',
-            'Firme i pojedinci sa problemom ili poslom koji se ponavlja, a voleli bi da ga automatizuju',
+            'Firme i pojedinci koji imaju problem ili posao koji se ponavlja i voleli bi da ga automatizuju',
             'Svi kojima računar, telefon ili mreža rade sporo, ne rade ili ih zbunjuju',
             'Oni koji žele više privatnosti i kontrole nad telefonom, porukama i nalozima',
-            'Svi koji imaju pitanje ili ideju u vezi sa ovim sistemima, makar i grubu',
+            'Svi koji imaju pitanje ili ideju u vezi sa ovim sistemima, makar i okvirnu',
           ],
         },
         deliverables: {
@@ -125,17 +125,17 @@ export const families: Family[] = [
           sr: [
             'Besplatan prvi razgovor: saslušamo vas i jasno kažemo šta vredi uraditi',
             'Pomoć oko hardvera i softvera: pronalaženje kvara, nadogradnja, nova oprema, Linux ili Windows',
-            'Podešavanje privatnosti uz objašnjenje: podešavamo sa vama i objasnimo svaki korak',
+            'Podešavanje privatnosti uz objašnjenje: podešavamo sa vama i objašnjavamo svaki korak',
             'Plan za automatizaciju problema ili posla koji se ponavlja, uz okvirnu procenu',
             'Za firme: pregled alata, troškova i bezbednosti, ili privatni AI koji podatke drži kod vas',
           ],
         },
         notIncluded: {
           en: ['Building what the plan recommends (quoted separately)', 'Buying, selling or exchanging crypto, or holding your keys or money', 'Legal, tax or financial advice'],
-          sr: ['Izrada onoga što plan preporučuje (posebna ponuda)', 'Kupovina, prodaja ili zamena kriptovaluta, ni čuvanje vaših ključeva ili novca', 'Pravni, poreski i finansijski saveti'],
+          sr: ['Izrada onoga što plan preporučuje (posebna ponuda)', 'Kupovina, prodaja ili zamena kriptovaluta, kao i čuvanje vaših ključeva ili novca', 'Pravni, poreski i finansijski saveti'],
         },
         price: {
-          basis: { en: 'The first call, up to an hour, is free. After that, by the hour, or a fixed price once we know the scope.', sr: 'Prvi razgovor do sat vremena je besplatan. Posle toga po satu, ili fiksna cena kada znamo obim.' },
+          basis: { en: 'The first call, up to an hour, is free. After that, by the hour, or a fixed price once we know the scope.', sr: 'Prvi razgovor do sat vremena je besplatan. Posle toga po satu, ili fiksna cena kada znamo obim posla.' },
         },
         audience: ['business', 'individual'],
       },
@@ -171,7 +171,7 @@ export const families: Family[] = [
             'Kontakt forma ili forma za upit',
             'Osnovno SEO podešavanje i analitika',
             'Primopredaja uz kratko uputstvo za izmenu sadržaja',
-            "Online naplata ako vam treba: kartice, Apple Pay / Google Pay, IPS QR u Srbiji, PayPal ili kriptovalute. Novac ide direktno na vaš račun",
+            "Onlajn naplata ako vam treba: kartice, Apple Pay / Google Pay, IPS QR u Srbiji, PayPal ili kriptovalute. Novac ide direktno na vaš račun",
           ],
         },
         notIncluded: {
@@ -179,7 +179,7 @@ export const families: Family[] = [
           sr: ['Hosting, domen i plaćeni dodaci ili planovi platformi', 'Pisanje tekstova i fotografija, osim ako je dogovoreno'],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "One-page site", sr: "Sajt od jedne stranice" }, includes: { en: "Design made for you, your texts and photos, contact form, works on phones, your own domain connected", sr: "Dizajn rađen za vas, vaši tekstovi i fotografije, kontakt forma, radi na telefonu, povezan vaš domen" } },
             { name: { en: "Business site", sr: "Poslovni sajt" }, includes: { en: "Up to 10 pages, two languages, content you can edit yourself, blog or booking, basic search optimisation", sr: "Do 10 stranica, dva jezika, sadržaj koji sami menjate, blog ili zakazivanje, osnovna optimizacija za pretragu" } },
@@ -193,7 +193,7 @@ export const families: Family[] = [
         name: { en: 'Custom business applications', sr: 'Poslovne aplikacije po meri' },
         summary: {
           en: 'Internal tools, dashboards, client portals and first versions of digital products, built for one clearly defined workflow at a time.',
-          sr: 'Interni alati, kontrolne table, klijentski portali i prve verzije digitalnih proizvoda, pravljeni za jedan jasno definisan proces.',
+          sr: 'Interni alati, kontrolne table, klijentski portali i prve verzije digitalnih proizvoda, pravljeni za po jedan jasno definisan proces.',
         },
         forWho: {
           en: [
@@ -226,7 +226,7 @@ export const families: Family[] = [
           sr: ['Veći ili regulisani sistemi (posebna procena)', 'Hosting i troškovi eksternih servisa'],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "Internal tool", sr: "Interni alat" }, includes: { en: "Sign-in, a database and 3–5 screens for one workflow", sr: "Prijava, baza podataka i 3–5 ekrana za jedan proces" } },
             { name: { en: "Client portal", sr: "Portal za klijente" }, includes: { en: "Accounts for your customers, status tracking, files and messages", sr: "Nalozi za vaše klijente, praćenje statusa, fajlovi i poruke" } },
@@ -238,7 +238,7 @@ export const families: Family[] = [
       {
         slug: "apps",
         name: { en: "Web and mobile apps", sr: "Web i mobilne aplikacije" },
-        summary: { en: "Apps for businesses and people whose needs a mainstream app does not cover: web apps that install on the home screen like a real app (PWA), and native apps for iPhone and Android published on the App Store and Google Play. We add AI features where they help.", sr: "Aplikacije za firme i ljude kojima gotova aplikacija ne odgovara: web aplikacije koje se instaliraju na početni ekran kao prava aplikacija (PWA) i prave aplikacije za iPhone i Android, objavljene na App Store-u i Google Play-u. AI funkcije dodajemo tamo gde pomažu." },
+        summary: { en: "Apps for businesses and individuals whose needs a ready-made app does not cover: web apps that install on the home screen like a real app (PWA), and native apps for iPhone and Android published on the App Store and Google Play. We add AI features where they help.", sr: "Aplikacije za firme i pojedince kojima gotova aplikacija ne odgovara: web aplikacije koje se instaliraju na početni ekran kao prava aplikacija (PWA) i prave aplikacije za iPhone i Android, objavljene na App Store-u i Google Play-u. AI funkcije dodajemo tamo gde pomažu." },
         forWho: {
           en: [
             "Businesses that need an app for customers or for their team in the field",
@@ -266,7 +266,7 @@ export const families: Family[] = [
             "Prva radna verzija, sa prijavom, podacima koji su joj potrebni i pregledom za administratora",
             "AI funkcije gde imaju smisla: npr. plan treninga sastavljen prema ciljevima klijenta ili odgovori iz vašeg sadržaja",
             "Objavljivanje na App Store-u i Google Play-u pod vašim nalogom programera",
-            "Zakazivanje, članarine, paketi i naplata u aplikaciji, sa novcem koji ide direktno na vaš račun",
+            "Zakazivanje, članarine, paketi i naplata u aplikaciji, a novac ide direktno na vaš račun",
           ],
         },
         notIncluded: {
@@ -282,11 +282,11 @@ export const families: Family[] = [
           ],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Web app that installs on the phone", sr: "Web aplikacija koja se instalira na telefon" }, includes: { en: "Accounts, a calendar and bookings for your clients, e.g. training sessions. Opens from the home screen, no app stores needed", sr: "Nalozi, kalendar i zakazivanje za vaše klijente, npr. treninga. Otvara se sa početnog ekrana, bez prodavnica aplikacija" } },
+            { name: { en: "Web app that installs on the phone", sr: "Web aplikacija koja se instalira na telefon" }, includes: { en: "Accounts, a calendar and bookings for your clients, e.g. training sessions. Opens from the home screen, no app stores needed", sr: "Nalozi, kalendar i zakazivanje za vaše klijente, npr. za treninge. Otvara se sa početnog ekrana, bez prodavnica aplikacija" } },
             { name: { en: "The same app on the App Store and Google Play", sr: "Ista aplikacija na App Store-u i Google Play-u" }, includes: { en: "A first version for iPhone and Android with accounts, a calendar, bookings and notifications", sr: "Prva verzija za iPhone i Android sa nalozima, kalendarom, zakazivanjem i obaveštenjima" } },
-            { name: { en: "App with payments and administration", sr: "Aplikacija sa naplatom i administracijom" }, includes: { en: "Payments, memberships or packages, and an admin view for your team", sr: "Naplata, članarine ili paketi, i pregled za administraciju vašeg tima" } },
+            { name: { en: "App with payments and administration", sr: "Aplikacija sa naplatom i administracijom" }, includes: { en: "Payments, memberships or packages, and an admin view for your team", sr: "Naplata, članarine ili paketi, i administratorski pregled za vaš tim" } },
           ],
         },
         audience: ['business',  'individual'],
@@ -349,8 +349,8 @@ export const families: Family[] = [
         slug: 'ai-automation',
         name: { en: 'Automation with AI', sr: 'Automatizacija uz AI' },
         summary: {
-          en: 'Repetitive work handed to software: connected apps, document and invoice processing, and AI steps where they actually help. A person still approves what matters.',
-          sr: 'Ponavljajući poslovi prepušteni softveru: povezane aplikacije, obrada dokumenata i faktura, i AI koraci tamo gde zaista pomažu. Ono što je važno i dalje odobrava čovek.',
+          en: 'We hand repetitive work to software: connected apps, document and invoice processing, and AI steps where they help. A person still approves what matters.',
+          sr: 'Poslove koji se ponavljaju prepuštamo softveru: povezane aplikacije, obrada dokumenata i faktura, i AI koraci tamo gde pomažu. Ono što je važno i dalje odobrava čovek.',
         },
         forWho: {
           en: [
@@ -360,7 +360,7 @@ export const families: Family[] = [
           ],
           sr: [
             'Timovi koji svakodnevno prepisuju iste podatke iz alata u alat',
-            'Finansije i administracija koji ručno obrađuju fakture i dokumenta',
+            'Zaposleni u finansijama i administraciji koji ručno obrađuju fakture i dokumenta',
             'Vlasnici koji žele manje ručnog rada bez zamene postojećih sistema',
           ],
         },
@@ -383,10 +383,10 @@ export const families: Family[] = [
           sr: ['Troškovi korišćenja AI modela i API-ja', 'Potpuno samostalne finansijske odluke (čovek uvek odobrava)'],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "Simple automation", sr: "Jednostavna automatizacija" }, includes: { en: "Two tools connected, e.g. a form that fills a sheet and sends an email", sr: "Dva povezana alata, npr. forma koja upisuje u tabelu i šalje mejl" } },
-            { name: { en: "Workflow with an AI step", sr: "Proces sa AI korakom" }, includes: { en: "AI reads, sorts or drafts; a person approves", sr: "AI čita, razvrstava ili piše nacrt; osoba odobrava" } },
+            { name: { en: "Workflow with an AI step", sr: "Proces sa AI korakom" }, includes: { en: "AI reads, sorts or drafts; a person approves", sr: "AI čita, razvrstava ili piše nacrt; čovek odobrava" } },
             { name: { en: "Connected workflows", sr: "Povezani procesi" }, includes: { en: "A process across several systems, with monitoring", sr: "Proces kroz više sistema, sa praćenjem rada" } },
           ],
         },
@@ -402,13 +402,13 @@ export const families: Family[] = [
         forWho: {
           en: [
             'Businesses that miss calls or answer the same questions all day',
-            'Clinics, salons, restaurants and services that take bookings by phone',
+            'Clinics, salons, restaurants and service businesses that take bookings by phone',
             'Teams that want every call written down and summarised automatically',
             'Websites that need to guide visitors to the right service',
           ],
           sr: [
             'Firme koje propuštaju pozive ili ceo dan odgovaraju na ista pitanja',
-            'Ordinacije, saloni, restorani i usluge koje zakazuju telefonom',
+            'Ordinacije, saloni, restorani i uslužne delatnosti koje zakazuju telefonom',
             'Timovi koji žele da svaki poziv bude zapisan i sažet automatski',
             'Sajtovi koji treba da usmere posetioca na pravu uslugu',
           ],
@@ -418,14 +418,14 @@ export const families: Family[] = [
             'A phone assistant that answers calls, in Serbian or English, from your approved information',
             'Transcripts and short summaries of every call, sent to email, CRM or a shared sheet',
             'Bookings, call-backs and messages taken during the conversation',
-            'Chat assistant for your website or messaging apps, from the same knowledge',
-            'Hand-over to a person, and a set of real questions it is tested on before launch',
+            'Chat assistant for your website or messaging apps, answering from the same information',
+            'Handover to a person, and a set of real questions it is tested on before launch',
           ],
           sr: [
             'Telefonski asistent koji se javlja na pozive, na srpskom ili engleskom, na osnovu vaših odobrenih informacija',
             'Transkript i kratak rezime svakog poziva, poslat na imejl, u CRM ili u zajedničku tabelu',
-            'Zakazivanje, zahtevi za povratni poziv i poruke uzeti tokom razgovora',
-            'Čet asistent za sajt ili aplikacije za poruke, iz istog znanja',
+            'Zakazivanje, zahtevi za povratni poziv i poruke, zabeleženi tokom razgovora',
+            'Čet asistent za sajt ili aplikacije za poruke, koji odgovara iz istih informacija',
             'Prebacivanje na čoveka i provera na skupu stvarnih pitanja pre puštanja u rad',
           ],
         },
@@ -440,9 +440,9 @@ export const families: Family[] = [
           ],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Website chat assistant", sr: "Čet asistent na sajtu" }, includes: { en: "Answers from your FAQ and price list, hands over to a person", sr: "Odgovara iz vaših čestih pitanja i cenovnika, prebacuje na osobu" } },
+            { name: { en: "Website chat assistant", sr: "Čet asistent na sajtu" }, includes: { en: "Answers from your FAQ and price list, hands over to a person", sr: "Odgovara iz vaših čestih pitanja i cenovnika, prebacuje na čoveka" } },
             { name: { en: "Assistant connected to your systems", sr: "Asistent povezan sa vašim sistemima" }, includes: { en: "Books, checks orders or writes to your CRM; messaging apps too", sr: "Zakazuje, proverava porudžbine ili upisuje u CRM; i u aplikacijama za poruke" } },
             { name: { en: "Phone assistant", sr: "Telefonski asistent" }, includes: { en: "Answers calls, transcribes and summarises; phone line and AI usage billed at cost", sr: "Javlja se na pozive, pravi transkript i rezime; linija i korišćenje AI-ja po stvarnom trošku" } },
           ],
@@ -453,23 +453,23 @@ export const families: Family[] = [
         slug: 'document-ai',
         name: { en: 'Document processing with AI', sr: 'Obrada dokumenata uz AI' },
         summary: {
-          en: 'Invoices, orders, contracts, forms and CVs read by AI: the important data is pulled out, checked and sent where it belongs, with a person confirming anything uncertain.',
-          sr: 'Fakture, porudžbenice, ugovore, obrasce i CV-jeve čita AI: važni podaci se izvlače, proveravaju i šalju gde treba, a čovek potvrđuje sve što je nesigurno.',
+          en: 'AI reads invoices, orders, contracts, forms and CVs. It pulls out the important data, checks it and sends it where it belongs, and a person confirms anything uncertain.',
+          sr: 'AI čita fakture, porudžbenice, ugovore, obrasce i CV-jeve. Važne podatke izdvaja, proverava i šalje gde treba, a čovek potvrđuje sve što nije sigurno.',
         },
         forWho: {
           en: ['Accounting and admin teams typing data from PDFs and scans', 'Businesses receiving orders or forms by email', 'HR teams sorting applications'],
-          sr: ['Knjigovodstveni i administrativni timovi koji kucaju podatke iz PDF-ova i skenova', 'Firme koje porudžbine ili obrasce primaju mejlom', 'HR timovi koji sortiraju prijave'],
+          sr: ['Knjigovodstveni i administrativni timovi koji prekucavaju podatke iz PDF-ova i skenova', 'Firme koje porudžbine ili obrasce primaju mejlom', 'HR timovi koji sortiraju prijave'],
         },
         deliverables: {
           en: ['Extraction of the fields you need from each document type', 'Checks against your existing data, with uncertain items sent to a person', 'Results written into your accounting, ERP, CRM or a spreadsheet', 'A log of every processed document'],
-          sr: ['Izvlačenje polja koja vam trebaju iz svake vrste dokumenta', 'Provera u odnosu na postojeće podatke, uz slanje nesigurnih stavki čoveku', 'Upis rezultata u knjigovodstvo, ERP, CRM ili tabelu', 'Evidencija svakog obrađenog dokumenta'],
+          sr: ['Izvlačenje polja koja vam trebaju iz svake vrste dokumenta', 'Provera prema vašim postojećim podacima, a nesigurne stavke idu čoveku', 'Upis rezultata u knjigovodstvo, ERP, CRM ili tabelu', 'Evidencija svakog obrađenog dokumenta'],
         },
         notIncluded: {
           en: ['AI model or hosting usage, billed at cost', 'Cleaning up historical archives, unless agreed'],
           sr: ['Korišćenje AI modela ili hostinga, po stvarnom trošku', 'Sređivanje starih arhiva, osim ako se dogovori'],
         },
         price: {
-          basis: { en: 'Quoted after a call, by document types and volume', sr: 'Cena na upit, prema vrstama i broju dokumenata' },
+          basis: { en: 'Quoted after a call, by document types and volume', sr: 'Cena na upit, posle razgovora, prema vrstama i broju dokumenata' },
         },
         audience: ['business'],
       },
@@ -478,7 +478,7 @@ export const families: Family[] = [
         name: { en: 'Internal knowledge assistant', sr: 'Interni asistent za znanje firme' },
         summary: {
           en: 'An assistant your team asks instead of searching folders or asking a colleague: it answers from your own documents, procedures and price lists, and shows where each answer comes from.',
-          sr: 'Asistent kog tim pita umesto da pretražuje foldere ili zove kolegu: odgovara iz vaših dokumenata, procedura i cenovnika i pokazuje odakle je svaki odgovor.',
+          sr: 'Asistent kome se vaš tim obraća umesto da pretražuje foldere ili pita kolegu: odgovara iz vaših dokumenata, procedura i cenovnika i pokazuje odakle je svaki odgovor.',
         },
         forWho: {
           en: ['Teams where the same internal questions repeat', 'Companies onboarding new staff often', 'Businesses with knowledge spread across documents, email and chats'],
@@ -493,24 +493,24 @@ export const families: Family[] = [
           sr: ['Korišćenje AI modela ili hostinga, po stvarnom trošku', 'Pisanje dokumentacije koja ne postoji'],
         },
         price: {
-          basis: { en: 'Quoted after a call, by sources, users and where it runs', sr: 'Cena na upit, prema izvorima, broju korisnika i mestu gde radi' },
+          basis: { en: 'Quoted after a call, by sources, users and where it runs', sr: 'Cena na upit, posle razgovora, prema izvorima, broju korisnika i mestu gde radi' },
         },
         audience: ['business'],
       },
       {
         slug: "personal-ai",
         name: { en: "Personal AI: on your computer, and 1:1 training", sr: "Lični AI: na vašem računaru i obuka 1 na 1" },
-        summary: { en: "AI that works for you personally: an assistant that runs on your own computer and reads your documents without sending them anywhere, small automations for mail, bills and reminders, and one-to-one sessions where we show you how to use AI tools on your real work.", sr: "AI koji radi za vas lično: asistent koji radi na vašem računaru i čita vaša dokumenta bez slanja bilo gde, male automatizacije za mejl, račune i podsetnike, i rad jedan na jedan gde vam pokazujemo kako da AI alate koristite na svom stvarnom poslu." },
+        summary: { en: "AI that works for you personally: an assistant that runs on your own computer and reads your documents without sending them anywhere, small automations for email, bills and reminders, and one-to-one sessions where we show you how to use AI tools on your real work.", sr: "AI koji radi za vas lično: asistent koji radi na vašem računaru i čita vaša dokumenta ne šaljući ih nikuda, male automatizacije za mejl, račune i podsetnike, i rad jedan na jedan, u kom vam pokazujemo kako da AI alate koristite na svom stvarnom poslu." },
         forWho: {
           en: [
             "Professionals who want AI help without uploading private documents",
             "Anyone who wants to learn AI tools quickly, on their own tasks",
-            "People drowning in email, bills and reminders",
+            "People with too many emails, bills and reminders",
           ],
           sr: [
-            "Profesionalci koji žele pomoć AI-ja bez slanja privatnih dokumenata",
+            "Profesionalci koji žele pomoć AI-ja, a da ne šalju privatna dokumenta",
             "Svi koji žele brzo da nauče AI alate, na sopstvenim zadacima",
-            "Oni koje guše mejlovi, računi i podsetnici",
+            "Oni koji imaju previše mejlova, računa i podsetnika",
           ],
         },
         deliverables: {
@@ -522,7 +522,7 @@ export const families: Family[] = [
           ],
           sr: [
             "Lokalni AI asistent instaliran na vašem računaru, podešen da pretražuje i sažima vaša dokumenta",
-            "Savet koji računar ili grafička kartica vam treba, ako vaš nije dovoljan, ili pristup GPU-ovima koje iznajmljujemo",
+            "Savet koji vam računar ili grafička kartica treba, ako vaš nije dovoljan, ili pristup GPU-ovima koje iznajmljujemo",
             "Lične automatizacije: npr. računi iz mejla u tabelu, podsetnici, usklađivanje kalendara",
             "Rad 1 na 1 (onlajn ili uživo): pisanje, istraživanje, prevod i tabele uz AI",
           ],
@@ -538,7 +538,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          basis: { en: "Billed per hour or per project, agreed in writing before work starts", sr: "Naplata po satu ili po projektu, dogovara se pisano pre početka rada" },
+          basis: { en: "By the hour or per project, agreed in writing before work starts", sr: "Po satu ili po projektu, što dogovaramo pismeno pre početka rada" },
         },
         audience: ['individual'],
       },
@@ -567,11 +567,11 @@ export const families: Family[] = [
             'Integrations through the APIs your tools already offer',
             'A recommendation on where AI should run (cloud API, your own hardware or rented GPUs), with the cost and privacy trade-offs explained',
             'Setup of an open AI model on your server or on rented GPUs, if you choose that',
-            'Rented GPUs on a pay-per-use basis, with a monthly spending limit you set. Details on the call',
-            'Documentation and hand-over to your team',
+            'Rented GPUs: you pay for what you use, with a monthly spending limit you set. Details on the call',
+            'Documentation and handover to your team',
           ],
           sr: [
-            'Mapa vaših sistema i kako podaci treba da teku između njih',
+            'Mapa vaših sistema i toga kako podaci treba da teku između njih',
             'Povezivanje preko API-ja koje vaši alati već nude',
             'Preporuka gde AI treba da radi (cloud API, vaš hardver ili iznajmljeni GPU), uz objašnjenje razlike u ceni i privatnosti',
             'Postavljanje otvorenog AI modela na vašem serveru ili na iznajmljenim GPU-ovima, ako se za to odlučite',
@@ -581,7 +581,7 @@ export const families: Family[] = [
         },
         notIncluded: {
           en: ['Hardware purchase, and GPU or cloud usage, billed at cost', 'Licences for third-party software'],
-          sr: ['Kupovina hardvera i korišćenje GPU-a ili clouda, naplaćuje se po stvarnom trošku', 'Licence za softver trećih strana'],
+          sr: ['Kupovina hardvera i korišćenje GPU-a ili clouda, naplaćuju se po stvarnom trošku', 'Licence za softver trećih strana'],
         },
         price: {
           basis: {
@@ -595,12 +595,12 @@ export const families: Family[] = [
         slug: 'devops-cloud',
         name: { en: 'DevOps, cloud and monitoring', sr: 'DevOps, cloud i monitoring' },
         summary: {
-          en: 'Getting software to production and keeping it there: servers or cloud, containers, automatic deploys, backups, and dashboards and alerts that tell you something is wrong before your customers do.',
-          sr: 'Da softver stigne do produkcije i tamo ostane: serveri ili cloud, kontejneri, automatsko puštanje novih verzija, rezervne kopije, i paneli i upozorenja koji vam jave da nešto ne radi pre nego što to primete klijenti.',
+          en: 'We get your software to production and keep it there: servers or cloud, containers, automatic deploys, backups, and dashboards and alerts that tell you something is wrong before your customers notice.',
+          sr: 'Dovodimo vaš softver do produkcije i održavamo ga tamo: serveri ili cloud, kontejneri, automatsko puštanje novih verzija, rezervne kopije, i paneli i upozorenja koji vam javljaju da nešto ne radi pre nego što to primete klijenti.',
         },
         forWho: {
           en: [
-            'Teams whose releases are manual, slow or scary',
+            'Teams whose releases are manual, slow or risky',
             'Businesses running on one server nobody fully understands',
             'Projects moving to the cloud, or back from it to cut costs',
           ],
@@ -622,7 +622,7 @@ export const families: Family[] = [
             'Infrastruktura kao kod (Terraform, Ansible), da se serveri mogu ponovo podići',
             'Docker ili Kubernetes i CI/CD procesi',
             'Bezbednosne provere u CI/CD procesu: zavisnosti sa poznatim propustima, tajni ključevi ostavljeni u kodu, slike kontejnera',
-            'Monitoring i upozorenja uz Grafana i Prometheus, praćenje grešaka',
+            'Monitoring i upozorenja uz Grafanu i Prometheus, praćenje grešaka',
             'Rezervne kopije sa proverenim vraćanjem i pisana uputstva',
           ],
         },
@@ -645,7 +645,7 @@ export const families: Family[] = [
         forWho: {
           en: [
             'Businesses with a server and nobody whose job it is to look after it',
-            'Teams whose developer left and took the knowledge of the server along',
+            'Teams whose developer left and took the knowledge of the server with them',
             'Anyone who wants updates and backups done on schedule, not after a problem',
           ],
           sr: [
@@ -660,7 +660,7 @@ export const families: Family[] = [
             'Hardening: SSH keys, firewall, automatic security updates, fail2ban',
             'Regular system and package updates, with a note of what changed',
             'Monitoring and alerts for disk, memory, certificates and uptime',
-            'Backups with a restore that is actually tested',
+            'Backups with a tested restore',
             'A short monthly report: what was done, what we noticed, what we suggest',
           ],
           sr: [
@@ -668,13 +668,13 @@ export const families: Family[] = [
             'Zaštita servera: SSH ključevi, firewall, automatska bezbednosna ažuriranja, fail2ban',
             'Redovna ažuriranja sistema i paketa, sa beleškom šta je promenjeno',
             'Nadzor i upozorenja za disk, memoriju, sertifikate i dostupnost',
-            'Rezervne kopije sa vraćanjem koje je zaista isprobano',
+            'Rezervne kopije sa isprobanim vraćanjem',
             'Kratak mesečni izveštaj: šta je urađeno, šta smo primetili, šta predlažemo',
           ],
         },
         notIncluded: {
           en: ['Hosting and cloud bills, paid directly to the provider', '24/7 on-call and guaranteed response times, unless agreed in writing', 'New features in your application'],
-          sr: ['Računi za hosting i cloud, plaćaju se direktno provajderu', 'Dežurstvo 24/7 i garantovani rokovi odgovora, osim ako se dogovore pisano', 'Nove funkcije u vašoj aplikaciji'],
+          sr: ['Računi za hosting i cloud, plaćaju se direktno provajderu', 'Dežurstvo 24/7 i garantovani rokovi odgovora, osim ako se dogovore pismeno', 'Nove funkcije u vašoj aplikaciji'],
         },
         price: {
           basis: { en: 'A monthly price. It depends on the number of servers and the hours of work a month, and is quoted after the first review.', sr: 'Mesečna cena. Zavisi od broja servera i sati rada mesečno, a ponudu dajemo posle prvog pregleda.' },
@@ -685,7 +685,7 @@ export const families: Family[] = [
         slug: 'website-care',
         name: { en: 'Website care and protection', sr: 'Održavanje i zaštita sajta' },
         summary: {
-          en: 'Your WordPress or other site kept updated, backed up, fast and protected, whether we built it or not.',
+          en: 'We keep your WordPress or other site updated, backed up, fast and protected, whether we built it or not.',
           sr: 'Vaš WordPress ili drugi sajt ostaje ažuran, sa rezervnim kopijama, brz i zaštićen, bez obzira na to da li smo ga mi pravili.',
         },
         forWho: {
@@ -720,7 +720,7 @@ export const families: Family[] = [
         },
         notIncluded: {
           en: ['Hosting, domain and paid plugin licences, paid directly to the provider', 'A redesign or new sections, quoted as a separate job', '24/7 on-call, unless agreed in writing'],
-          sr: ['Hosting, domen i licence plaćenih dodataka, plaćaju se direktno provajderu', 'Redizajn ili nove sekcije, to je poseban posao sa svojom ponudom', 'Dežurstvo 24/7, osim ako se dogovori pisano'],
+          sr: ['Hosting, domen i licence plaćenih dodataka, plaćaju se direktno provajderu', 'Redizajn ili nove sekcije, to je poseban posao sa svojom ponudom', 'Dežurstvo 24/7, osim ako se dogovori pismeno'],
         },
         price: {
           basis: { en: 'A monthly price. It depends on the number of sites and the hours of work a month.', sr: 'Mesečna cena. Zavisi od broja sajtova i sati rada mesečno.' },
@@ -731,8 +731,8 @@ export const families: Family[] = [
         slug: 'incident-help',
         name: { en: 'Urgent help: hacked site or server down', sr: 'Hitna pomoć: hakovan sajt ili pao server' },
         summary: {
-          en: 'When a site is hacked or a server stops working: we stop the damage, keep the evidence, get you back online and find how it happened.',
-          sr: 'Kada je sajt hakovan ili server prestane da radi: zaustavimo štetu, sačuvamo dokaze, vratimo vas na mrežu i nađemo kako se to desilo.',
+          en: 'When a site is hacked or a server stops working: we stop the damage, keep the evidence, get you back online and find out how it happened.',
+          sr: 'Kada je sajt hakovan ili server prestane da radi: zaustavimo štetu, sačuvamo dokaze, vratimo sajt ili server u rad i utvrdimo kako se to desilo.',
         },
         forWho: {
           en: [
@@ -750,9 +750,9 @@ export const families: Family[] = [
           en: [
             'First step: stop the damage and save logs and a copy of the current state before anything is changed',
             'Getting back online: from a clean backup, or by cleaning what is there',
-            'Finding the cause: how they got in, or why it fell over',
+            'Finding the cause: how they got in, or why it stopped working',
             'Closing the hole: updates, changed passwords and keys, access rules',
-            'A written report: what happened, what was done and what to change so it does not repeat',
+            'A written report: what happened, what was done and what to change so it does not happen again',
           ],
           sr: [
             'Prvi korak: zaustaviti štetu i sačuvati logove i kopiju trenutnog stanja pre bilo kakve izmene',
@@ -776,18 +776,18 @@ export const families: Family[] = [
         name: { en: 'Security review and hardening', sr: 'Bezbednosni pregled i zaštita' },
         summary: {
           en: 'We check your apps, servers and accounts the way an attacker would, fix what matters first, and set up sign-in, secrets and network access properly.',
-          sr: 'Proverimo vaše aplikacije, servere i naloge onako kako bi to uradio napadač, prvo popravimo ono što je najvažnije, i pravilno podesimo prijavu, tajne ključeve i pristup mreži.',
+          sr: 'Proveravamo vaše aplikacije, servere i naloge onako kako bi to uradio napadač, prvo popravljamo ono što je najvažnije i pravilno podešavamo prijavu, tajne ključeve i pristup mreži.',
         },
         forWho: {
           en: [
             'Businesses that handle customer data or payments',
             'Teams before a launch, an audit or a large client',
-            'Anyone who has had a breach or a scare and wants it not to happen again',
+            'Anyone who has had a breach or a scare and does not want it to happen again',
           ],
           sr: [
             'Firme koje rade sa podacima kupaca ili plaćanjima',
             'Timovi pred objavu, reviziju ili velikog klijenta',
-            'Svi koji su imali upad ili strah od njega i žele da se ne ponovi',
+            'Svi koji su imali upad ili sumnju na upad i ne žele da se to ponovi',
           ],
         },
         deliverables: {
@@ -799,7 +799,7 @@ export const families: Family[] = [
           ],
           sr: [
             'Pregled web aplikacija prema OWASP-u, uz proveru servera i naloga',
-            'Pisani izveštaj poređan po riziku, sa popravkama',
+            'Pisani izveštaj: nalazi poređani po riziku, sa popravkama',
             'Prijava u dva koraka i bezbedno čuvanje lozinki i ključeva',
             'VPN i firewall (WireGuard, OPNsense) gde je potrebno',
           ],
@@ -809,7 +809,7 @@ export const families: Family[] = [
           sr: ['Testiranje sistema koji nisu vaši ili za koje nemate pisanu dozvolu', 'Pravna potvrda usklađenosti'],
         },
         price: {
-          basis: { en: 'Fixed price per review once we know the scope, or by the hour.', sr: 'Fiksna cena po pregledu kada znamo obim, ili po satu.' },
+          basis: { en: 'Fixed price per review once we know the scope, or by the hour.', sr: 'Fiksna cena po pregledu kada znamo obim posla, ili po satu.' },
         },
         audience: ['business', 'individual'],
       },
@@ -817,15 +817,15 @@ export const families: Family[] = [
         slug: 'privacy-setup',
         name: { en: 'Privacy setup', sr: 'Podešavanje privatnosti' },
         summary: {
-          en: 'Help choosing and setting up a privacy-focused phone, encrypted messaging apps and a VPN.',
-          sr: 'Pomoć pri izboru i podešavanju telefona usmerenog na privatnost, aplikacija za šifrovane poruke i VPN-a.',
+          en: 'We help you choose and set up a privacy-focused phone, encrypted messaging apps and a VPN.',
+          sr: 'Pomažemo vam da izaberete i podesite telefon koji čuva privatnost, aplikacije za šifrovane poruke i VPN.',
         },
         forWho: {
           en: [
-            'People who want to know which phone and apps actually protect their privacy',
+            'People who want to know which phone and apps protect their privacy',
           ],
           sr: [
-            'Oni koji žele da znaju koji telefon i aplikacije zaista čuvaju privatnost',
+            'Oni koji žele da znaju koji telefon i aplikacije čuvaju privatnost',
           ],
         },
         deliverables: {
@@ -836,7 +836,7 @@ export const families: Family[] = [
           ],
           sr: [
             'Pregled privatnosti i plan jednostavnim rečima: šta da promenite i kojim redom',
-            'Pomoć u izboru i podešavanju telefona usmerenog na privatnost',
+            'Pomoć pri izboru i podešavanju telefona koji čuva privatnost',
             'Šifrovane poruke za vas i vaše kontakte, Proton Mail i Proton VPN',
           ],
         },
@@ -852,15 +852,15 @@ export const families: Family[] = [
       {
         slug: "digital-safety",
         name: { en: "Digital safety for devices and accounts", sr: "Digitalna bezbednost uređaja i naloga" },
-        summary: { en: "We set up your devices and accounts so they are hard to break into and easy to recover: password manager, two-step sign-in and backups.", sr: "Podešavamo vaše uređaje i naloge tako da ih je teško provaliti, a lako vratiti: menadžer lozinki, dvostepena prijava i rezervne kopije." },
+        summary: { en: "We set up your devices and accounts so they are hard to break into and easy to recover: password manager, two-step sign-in and backups.", sr: "Podešavamo vaše uređaje i naloge tako da ih je teško provaliti, a lako vratiti: menadžer lozinki, prijava u dva koraka i rezervne kopije." },
         forWho: {
           en: [
-            "Individuals and families who want their accounts and photos safe",
+            "Individuals and families who want their accounts and photos to be safe",
             "Travellers and anyone who wants a separate number for work or online accounts",
           ],
           sr: [
-            "Pojedinci i porodice koji žele da su im nalozi i fotografije bezbedni",
-            "Oni koji putuju ili žele poseban broj za posao i naloge na internetu",
+            "Pojedinci i porodice koji žele da im nalozi i fotografije budu bezbedni",
+            "Oni koji putuju ili žele poseban broj za posao ili naloge na internetu",
           ],
         },
         deliverables: {
@@ -873,7 +873,7 @@ export const families: Family[] = [
             "A one-page written guide to what was set up and what to do if a device is lost",
           ],
           sr: [
-            "Provera glavnih naloga: koji su izloženi u poznatim curenjima podataka i kojima nedostaje dvostepena prijava",
+            "Provera glavnih naloga: koji su izloženi u poznatim curenjima podataka i koji nemaju prijavu u dva koraka",
             "Proton podešen zajedno sa vama: Proton Pass za lozinke, Proton Mail, Proton VPN i Proton Drive, uz prijavu u dva koraka. Lozinke kucate vi. Mi ih nikad ne vidimo",
             "VPN: Proton VPN ili Mullvad VPN",
             "Paketi za eSIM i drugi broj. Detalje dogovaramo na razgovoru",
@@ -892,7 +892,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          basis: { en: "Billed per hour or per project, agreed in writing before work starts", sr: "Naplata po satu ili po projektu, dogovara se pisano pre početka rada" },
+          basis: { en: "By the hour or per project, agreed in writing before work starts", sr: "Po satu ili po projektu, što dogovaramo pismeno pre početka rada" },
         },
         audience: ['individual'],
       },
@@ -915,14 +915,14 @@ export const families: Family[] = [
       {
         q: { en: 'Is the first call free?', sr: 'Da li je prvi razgovor besplatan?' },
         a: {
-          en: 'Yes. It is a conversation of up to an hour to see whether we are a fit. A detailed technical specification is a separate, paid discovery step.',
-          sr: 'Da. To je razgovor do sat vremena da vidimo da li smo pravi izbor. Detaljna tehnička specifikacija je poseban, plaćen korak.',
+          en: 'Yes. It is a conversation of up to an hour to see whether we are the right fit. A detailed technical specification is a separate, paid discovery step.',
+          sr: 'Da. To je razgovor do sat vremena da vidimo da li smo pravi izbor za vas. Detaljna tehnička specifikacija je poseban, plaćen korak.',
         },
       },
       {
         q: { en: 'Does AI replace our staff?', sr: 'Da li AI zamenjuje naše zaposlene?' },
         a: {
-          en: 'It takes over the repetitive parts: answering the same questions, copying data, first drafts. Decisions, exceptions and anything sensitive stay with your people, and every system we build has a clear hand-over to a person.',
+          en: 'It takes over the repetitive parts: answering the same questions, copying data, first drafts. Decisions, exceptions and anything sensitive stay with your people, and every system we build has a clear handover to a person.',
           sr: 'Preuzima ono što se ponavlja: ista pitanja, prepisivanje podataka, prve nacrte. Odluke, izuzeci i sve osetljivo ostaju vašim ljudima, a svaki sistem koji pravimo ima jasno prebacivanje na čoveka.',
         },
       },
@@ -934,7 +934,7 @@ export const families: Family[] = [
         },
       },
       {
-        q: { en: 'How do you keep AI running costs predictable?', sr: 'Kako držite troškove rada AI-ja predvidivim?' },
+        q: { en: 'How do you keep AI running costs predictable?', sr: 'Kako troškovi rada AI-ja ostaju predvidivi?' },
         a: {
           en: 'We pick where it runs to fit your volume: a cloud API for a light start, an open model on your own server, or GPU servers we rent and manage for you, so you are not paying per message as you grow. You see the estimate for your volume before you decide.',
           sr: 'Mesto gde AI radi biramo prema vašem obimu: cloud API za lagan početak, otvoreni model na vašem serveru ili GPU serveri koje iznajmljujemo i održavamo za vas, pa ne plaćate po poruci kako rastete. Procenu za vaš obim vidite pre odluke.',
@@ -943,8 +943,8 @@ export const families: Family[] = [
       {
         q: { en: 'Do you test systems without permission?', sr: 'Da li testirate sisteme bez dozvole?' },
         a: {
-          en: 'Never. Security testing happens only on systems you own or have written permission to test, within a scope agreed in writing.',
-          sr: 'Nikada. Bezbednosno testiranje radimo samo na sistemima koje posedujete ili za koje imate pisanu dozvolu, u obimu dogovorenom pisano.',
+          en: 'Never. We test security only on systems you own or have written permission to test, within a scope agreed in writing.',
+          sr: 'Nikada. Bezbednost testiramo samo na sistemima koji su vaši ili za koje imate pisanu dozvolu, u obimu koji smo pismeno dogovorili.',
         },
       },
       {
@@ -979,8 +979,8 @@ export const families: Family[] = [
       sr: 'UI/UX dizajn, grafički dizajn i vizuelni identitet.',
     },
     intro: {
-      en: 'A UI/UX designer for screens and a graphic designer for everything printed and posted. Each works in their own discipline, and both work alongside our developers when a design has to be built.',
-      sr: 'UI/UX dizajner za ekrane i grafički dizajner za sve što se štampa i objavljuje. Svako radi u svojoj disciplini, a oboje sarađuju sa našim programerima kada dizajn treba i napraviti.',
+      en: 'A UI/UX designer for screens and a graphic designer for everything printed and posted. Each does their own part, and both work with our developers when a design has to be built.',
+      sr: 'UI/UX dizajner za ekrane i grafički dizajner za sve što se štampa i objavljuje. Svako radi svoj deo, a oboje sarađuju sa našim programerima kada dizajn treba i napraviti.',
     },
     deliveredBy: { en: 'UI/UX designer and graphic designer', sr: 'UI/UX dizajner i grafički dizajner' },
     services: [
@@ -989,7 +989,7 @@ export const families: Family[] = [
         name: { en: 'UI/UX design', sr: 'UI/UX dizajn' },
         summary: {
           en: 'Interfaces for websites, web apps and digital products. A single landing page or the core screens of a new product.',
-          sr: 'Interfejsi za sajtove, veb-aplikacije i digitalne proizvode. Može jedna landing stranica, mogu i ključni ekrani novog proizvoda.',
+          sr: 'Interfejsi za sajtove, web aplikacije i digitalne proizvode. Može jedna landing stranica, mogu i ključni ekrani novog proizvoda.',
         },
         forWho: {
           en: [
@@ -1022,11 +1022,11 @@ export const families: Family[] = [
           sr: ['Programiranje dizajna', 'Pisanje tekstova i ilustracije, osim ako je dogovoreno'],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "Review of an existing site or app", sr: "Pregled postojećeg sajta ili aplikacije" }, includes: { en: "Usability review with a prioritised list of fixes", sr: "Pregled upotrebljivosti sa spiskom izmena po važnosti" } },
             { name: { en: "Key screens", sr: "Ključni ekrani" }, includes: { en: "Up to 5 screens, designed and clickable", sr: "Do 5 ekrana, dizajnirani i klikabilni" } },
-            { name: { en: "Full product design", sr: "Kompletan dizajn proizvoda" }, includes: { en: "All screens, components and a handoff for developers", sr: "Svi ekrani, komponente i predaja programerima" } },
+            { name: { en: "Full product design", sr: "Kompletan dizajn proizvoda" }, includes: { en: "All screens, components and a handover for developers", sr: "Svi ekrani, komponente i predaja programerima" } },
           ],
         },
         audience: ['business'],
@@ -1042,7 +1042,7 @@ export const families: Family[] = [
           en: [
             'Businesses that post regularly and want a consistent look',
             'Anyone preparing an event, launch or campaign',
-            'Teams with a presentation that needs to look the part',
+            'Teams with a presentation that needs to look professional',
           ],
           sr: [
             'Firme koje redovno objavljuju i žele ujednačen izgled',
@@ -1054,7 +1054,7 @@ export const families: Family[] = [
           en: [
             'Designs in the agreed formats',
             'Print-ready and digital files',
-            'The number of revision rounds stated up front',
+            'The number of revision rounds stated in advance',
           ],
           sr: [
             'Dizajn u dogovorenim formatima',
@@ -1067,7 +1067,7 @@ export const families: Family[] = [
           sr: ['Štampa', 'Pisanje tekstova, stock fotografije i fontovi koji zahtevaju licencu'],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "Set of 3 graphics", sr: "Set od 3 grafike" }, includes: { en: "Three social posts or banners in one style", sr: "Tri objave za mreže ili banera u istom stilu" } },
             { name: { en: "Print material", sr: "Materijal za štampu" }, includes: { en: "Flyer, poster or menu, print-ready", sr: "Flajer, plakat ili jelovnik, spremni za štampu" } },
@@ -1085,7 +1085,7 @@ export const families: Family[] = [
         },
         forWho: {
           en: ['New businesses that need a first identity', 'Established businesses whose look no longer fits them'],
-          sr: ['Nove firme kojima treba prvi identitet', 'Postojeće firme čiji izgled im više ne odgovara'],
+          sr: ['Nove firme kojima treba prvi identitet', 'Postojeće firme čiji im izgled više ne odgovara'],
         },
         deliverables: {
           en: [
@@ -1104,7 +1104,7 @@ export const families: Family[] = [
           sr: ['Provera i registracija žiga', 'Osmišljavanje naziva i strategija brenda'],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "Logo", sr: "Logo" }, includes: { en: "2 concepts, 2 rounds of changes, files for web and print", sr: "2 predloga, 2 kruga izmena, fajlovi za web i štampu" } },
             { name: { en: "Small identity", sr: "Mali identitet" }, includes: { en: "Logo, colours, type and a one-page guide", sr: "Logo, boje, tipografija i uputstvo na jednoj strani" } },
@@ -1165,7 +1165,7 @@ export const families: Family[] = [
       {
         q: { en: 'How many revisions are included?', sr: 'Koliko izmena je uključeno?' },
         a: {
-          en: 'Every package states its revision rounds before you commit. Further rounds are possible and priced separately.',
+          en: 'Every package states its revision rounds before you decide. Further rounds are possible and priced separately.',
           sr: 'Svaki paket navodi broj krugova izmena pre nego što se odlučite. Dodatni krugovi su mogući i posebno se naplaćuju.',
         },
       },
@@ -1187,8 +1187,8 @@ export const families: Family[] = [
       sr: 'Kratke forme, duži formati, promo video i video generisan uz AI.',
     },
     intro: {
-      en: 'Send us your footage and tell us where it will be shown. A video editor cuts it, cleans up the sound and colour, adds captions and delivers it in the formats you need.',
-      sr: 'Pošaljite nam snimljeni materijal i recite gde će se prikazivati. Video montažer ga montira, sređuje zvuk i boju, dodaje titlove i isporučuje u formatima koji vam trebaju.',
+      en: 'Send us your footage and tell us where it will be shown. A video editor cuts it, cleans up the sound and colour, adds captions and sends it to you in the formats you need.',
+      sr: 'Pošaljite nam snimljeni materijal i recite gde će se prikazivati. Video montažer ga montira, sređuje zvuk i boju, dodaje titlove i šalje vam ga u formatima koji vam trebaju.',
     },
     deliveredBy: { en: 'Video editors and AI video creators', sr: 'Video montažeri i kreatori AI videa' },
     services: [
@@ -1197,7 +1197,7 @@ export const families: Family[] = [
         name: { en: 'Short-form video', sr: 'Kratke video forme' },
         summary: {
           en: 'Reels, TikToks and Shorts of up to 60 seconds, edited from footage you send us. One at a time or in batches.',
-          sr: 'Reels, TikTok i Shorts video do 60 sekundi, montirani od vašeg materijala. Pojedinačno ili u serijama.',
+          sr: 'Reels, TikTok i Shorts videi do 60 sekundi, montirani od materijala koji nam pošaljete. Pojedinačno ili u serijama.',
         },
         forWho: {
           en: ['Businesses posting regularly on social media', 'Creators who film but do not want to edit'],
@@ -1212,7 +1212,7 @@ export const families: Family[] = [
           sr: ['Snimanje', 'Licencirana muzika i stock snimci, osim ako je dogovoreno'],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "Basic edit", sr: "Osnovna montaža" }, includes: { en: "Cuts and captions from your clips, per video", sr: "Rezovi i titlovi od vaših snimaka, po videu" } },
             { name: { en: "Standard reel", sr: "Standardni rils" }, includes: { en: "Captions, music, b-roll and motion text, per video", sr: "Titlovi, muzika, dodatni kadrovi i animiran tekst, po videu" } },
@@ -1226,14 +1226,14 @@ export const families: Family[] = [
         name: { en: 'YouTube, interview & podcast', sr: 'YouTube, intervju i podkast' },
         summary: {
           en: 'Longer edits with clean sound, titles and a steady pace, from one camera or a simple multi-camera setup.',
-          sr: 'Duže montaže sa čistim zvukom, najavama i ujednačenim ritmom, sa jedne ili više kamera.',
+          sr: 'Duže montaže sa čistim zvukom, najavama i ujednačenim ritmom, sa jedne kamere ili jednostavne postavke sa više kamera.',
         },
         forWho: {
           en: ['Companies recording interviews, talks or webinars', 'YouTube channels and podcasts'],
           sr: ['Firme koje snimaju intervjue, predavanja ili vebinare', 'YouTube kanali i podkasti'],
         },
         deliverables: {
-          en: ['Edited episode in the agreed length', 'Audio clean-up', 'Basic titles', 'One revision round'],
+          en: ['Edited episode of the agreed length', 'Audio clean-up', 'Basic titles', 'One revision round'],
           sr: ['Montirana epizoda dogovorene dužine', 'Čišćenje zvuka', 'Osnovne najave i potpisi', 'Jedan krug izmena'],
         },
         notIncluded: {
@@ -1241,7 +1241,7 @@ export const families: Family[] = [
           sr: ['Snimanje', 'Zahtevnija popravka zvuka (procena posle preslušavanja)'],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "Podcast or interview, one camera", sr: "Podkast ili intervju, jedna kamera" }, includes: { en: "Clean sound, cuts and an intro", sr: "Čist zvuk, rezovi i najava" } },
             { name: { en: "YouTube video up to 15 min", sr: "YouTube video do 15 min" }, includes: { en: "Pacing, graphics and music", sr: "Ritam, grafike i muzika" } },
@@ -1253,7 +1253,7 @@ export const families: Family[] = [
       {
         slug: "creator-launch",
         name: { en: "Channel launch for creators", sr: "Pokretanje kanala za kreatore" },
-        summary: { en: "Everything to start a YouTube, TikTok or Instagram channel looking finished from day one: channel design, a thumbnail template, your first edited videos and one page with all your links.", sr: "Sve da YouTube, TikTok ili Instagram kanal od prvog dana izgleda završeno: izgled kanala, šablon za sličice, prvi montirani videi i jedna stranica sa svim vašim linkovima." },
+        summary: { en: "Everything you need for a YouTube, TikTok or Instagram channel that looks finished from the first day: channel design, a thumbnail template, your first edited videos and one page with all your links.", sr: "Sve što je potrebno da YouTube, TikTok ili Instagram kanal od prvog dana izgleda završeno: izgled kanala, šablon za sličice, prvi montirani videi i jedna stranica sa svim vašim linkovima." },
         forWho: {
           en: [
             "New creators who want to start properly",
@@ -1296,7 +1296,7 @@ export const families: Family[] = [
       {
         slug: "memory-film",
         name: { en: "A film from your own footage", sr: "Film od vaših snimaka" },
-        summary: { en: "Send us the clips from your phone: a trip, a birthday, a year with the family. We edit them into a short film with music and titles that you will actually watch again.", sr: "Pošaljite nam snimke sa telefona: putovanje, rođendan, godinu sa porodicom. Od njih montiramo kratak film sa muzikom i natpisima, koji ćete rado gledati ponovo." },
+        summary: { en: "Send us the clips from your phone: a trip, a birthday, a year with the family. We edit them into a short film with music and titles that you will want to watch again.", sr: "Pošaljite nam snimke sa telefona: putovanje, rođendan, godinu sa porodicom. Od njih montiramo kratak film sa muzikom i natpisima, koji ćete rado gledati ponovo." },
         forWho: {
           en: [
             "Families and couples",
@@ -1314,7 +1314,7 @@ export const families: Family[] = [
             "A version for TV and a short version for social media",
           ],
           sr: [
-            "Film od 3–10 minuta montiran od vaših snimaka i fotografija",
+            "Film od 3 do 10 minuta montiran od vaših snimaka i fotografija",
             "Licencirana muzika, korekcija boja i natpisi",
             "Verzija za TV i kratka verzija za društvene mreže",
           ],
@@ -1377,7 +1377,7 @@ export const families: Family[] = [
           ],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "AI clip from your photos or product", sr: "AI klip od vaših fotografija ili proizvoda" }, includes: { en: "A short animated clip generated from your images, checked and finished by an editor", sr: "Kratak animiran klip generisan od vaših slika, koji montažer proveri i dovrši" } },
             { name: { en: "AI explainer or ad with voice-over", sr: "AI objašnjenje ili reklama sa naracijom" }, includes: { en: "Up to 60 seconds: generated scenes, AI voice in your language, music and captions", sr: "Do 60 sekundi: generisane scene, AI glas na vašem jeziku, muzika i titlovi" } },
@@ -1390,8 +1390,8 @@ export const families: Family[] = [
         slug: 'promo-edits',
         name: { en: 'Promo video edits', sr: 'Promo video' },
         summary: {
-          en: 'A 30–90 second promotional video shaped from your footage: structure, colour, sound and titles.',
-          sr: 'Promotivni video od 30 do 90 sekundi oblikovan od vašeg materijala: struktura, boja, zvuk i tekst.',
+          en: 'A 30–90 second promotional video edited from your footage: structure, colour, sound and titles.',
+          sr: 'Promotivni video od 30 do 90 sekundi montiran od vašeg materijala: struktura, boja, zvuk i tekst.',
         },
         forWho: {
           en: ['Businesses launching a product, service or venue', 'Events that need a recap video'],
@@ -1406,7 +1406,7 @@ export const families: Family[] = [
           sr: ['Snimanje', 'Animirana grafika izvan jednostavnih natpisa (posebna procena)'],
         },
         price: {
-          basis: { en: "Depends on what you need. See the packages below. The final price is confirmed in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba, pogledajte pakete. Konačna cena se potvrđuje pisano kada vidimo vaše zahteve." },
+          basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "Short promo", sr: "Kratak promo" }, includes: { en: "Up to 30 seconds from your footage", sr: "Do 30 sekundi od vašeg materijala" } },
             { name: { en: "Brand or product video", sr: "Video za brend ili proizvod" }, includes: { en: "Up to 2 minutes with music and motion text", sr: "Do 2 minuta sa muzikom i animiranim tekstom" } },
@@ -1420,8 +1420,8 @@ export const families: Family[] = [
       {
         q: { en: 'Do you film as well?', sr: 'Da li i snimate?' },
         a: {
-          en: 'At the moment we edit footage you supply. If you need filming, tell us and we will say honestly whether we can arrange it.',
-          sr: 'Trenutno montiramo materijal koji nam dostavite. Ako vam treba snimanje, recite nam i iskreno ćemo reći da li možemo da ga organizujemo.',
+          en: 'At the moment we edit footage you supply. If you need filming, tell us and we will say whether we can arrange it.',
+          sr: 'Trenutno montiramo materijal koji nam dostavite. Ako vam treba snimanje, recite nam, pa ćemo vam reći da li možemo da ga organizujemo.',
         },
       },
       {
@@ -1442,8 +1442,8 @@ export const families: Family[] = [
       sr: 'Fotografija proizvoda, brenda, portreta i događaja.',
     },
     intro: {
-      en: 'A photographer who only does photography. For businesses that need pictures of their products, people and spaces, and for individuals marking something that matters. Our photographers work with their own professional cameras and lighting, and we rent higher-end gear when a shoot calls for it. Shoots take place in Serbia; travel elsewhere is by arrangement.',
-      sr: 'Fotograf koji se bavi samo fotografijom. Za firme kojima trebaju fotografije proizvoda, ljudi i prostora, i za pojedince koji žele da zabeleže važan trenutak. Naši fotografi rade sa sopstvenim profesionalnim aparatima i rasvetom, a bolju opremu iznajmljujemo kada snimanje to traži. Snimanja su u Srbiji; putovanja van nje po dogovoru.',
+      en: 'A photographer who only does photography. For businesses that need pictures of their products, people and spaces, and for individuals marking something that matters. Our photographers work with their own professional cameras and lighting, and we rent higher-end gear when a shoot needs it. Shoots take place in Serbia; travel elsewhere is by arrangement.',
+      sr: 'Fotograf koji se bavi samo fotografijom. Za firme kojima trebaju fotografije proizvoda, ljudi i prostora, i za pojedince koji žele da zabeleže važan trenutak. Naši fotografi koriste sopstvene profesionalne aparate i rasvetu, a bolju opremu iznajmljujemo kada snimanje to traži. Snimanja su u Srbiji; putovanja van nje po dogovoru.',
     },
     deliveredBy: { en: 'Photographer', sr: 'Fotograf' },
     services: [
@@ -1499,8 +1499,8 @@ export const families: Family[] = [
         slug: 'portraits',
         name: { en: 'Portraits & personal sessions', sr: 'Portreti i lična snimanja' },
         summary: {
-          en: 'A relaxed session for portraits you will actually use: for a profile, a portfolio or just for yourself.',
-          sr: 'Opušteno snimanje za portrete koje ćete zaista koristiti: za profil, portfolio ili samo za sebe.',
+          en: 'A relaxed session for portraits you will use: for a profile, a portfolio or only for yourself.',
+          sr: 'Opušteno snimanje za portrete koje ćete koristiti: za profil, portfolio ili samo za sebe.',
         },
         forWho: {
           en: ['Professionals who need a current portrait', 'Individuals, couples and families'],
@@ -1508,7 +1508,7 @@ export const families: Family[] = [
         },
         deliverables: {
           en: ['Session of 45–60 minutes at one location', '8–12 edited images'],
-          sr: ['Snimanje od 45–60 minuta na jednoj lokaciji', '8–12 obrađenih fotografija'],
+          sr: ['Snimanje od 45 do 60 minuta na jednoj lokaciji', '8–12 obrađenih fotografija'],
         },
         notIncluded: {
           en: ['Studio hire and make-up', 'Prints and albums'],
@@ -1522,7 +1522,7 @@ export const families: Family[] = [
       {
         slug: "photo-restoration",
         name: { en: "Old photo restoration", sr: "Restauracija starih fotografija" },
-        summary: { en: "Faded, torn or scratched family photos repaired and, if you like, coloured. AI does the first pass, then our designer checks and finishes every photo by hand.", sr: "Izbledele, pocepane ili izgrebane porodične fotografije popravljene i, ako želite, obojene. AI uradi prvi prolaz, a naš dizajner proveri i ručno dovrši svaku fotografiju." },
+        summary: { en: "We repair faded, torn or scratched family photos and, if you like, colour them. AI does the first pass, then our designer checks and finishes every photo by hand.", sr: "Popravljamo izbledele, pocepane ili izgrebane porodične fotografije i, ako želite, bojimo ih. AI uradi prvi prolaz, a naš dizajner proveri i ručno dovrši svaku fotografiju." },
         forWho: {
           en: [
             "Families preserving old photos",
@@ -1551,8 +1551,8 @@ export const families: Family[] = [
             "Prints and frames",
           ],
           sr: [
-            "Skeniranje. Pošaljite dobar sken ili oštru fotografiju originala telefonom",
-            "Štampa i rami",
+            "Skeniranje. Pošaljite dobar sken ili oštru fotografiju originala snimljenu telefonom",
+            "Štampa i ramovi",
           ],
         },
         price: {

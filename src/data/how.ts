@@ -21,28 +21,28 @@ export const howFor: Record<string, How> = {
         t: { en: 'One process, from start to finish', sr: 'Jedan proces, od početka do kraja' },
         d: {
           en: 'On the first call we go through how the job is done today: who enters what, which spreadsheets and emails are involved and where it gets stuck.',
-          sr: 'Na prvom razgovoru prolazimo kako se posao radi danas: ko šta unosi, koje tabele i mejlovi učestvuju i gde zapinje.',
+          sr: 'Na prvom razgovoru prolazimo kako se posao radi danas: ko šta unosi, koje tabele i imejlovi učestvuju i gde zapinje.',
         },
       },
       {
-        t: { en: 'Written scope and price', sr: 'Pisani obim i cena' },
+        t: { en: 'Written scope and price', sr: 'Obim posla i cena u pisanom obliku' },
         d: {
           en: 'You get the list of screens, user roles and reports, with the price. Nothing is built before you approve it.',
-          sr: 'Dobijate spisak ekrana, vrsta korisnika i izveštaja, sa cenom. Ništa se ne pravi dok to ne odobrite.',
+          sr: 'Dobijate spisak ekrana, korisničkih uloga i izveštaja, sa cenom. Ništa se ne pravi dok to ne odobrite.',
         },
       },
       {
         t: { en: 'A working version for that process', sr: 'Radna verzija za taj proces' },
         d: {
-          en: 'We build user accounts, admin screens, data storage and basic reports for the agreed process, one clearly defined process at a time.',
-          sr: 'Pravimo korisničke naloge, administraciju, skladištenje podataka i osnovne izveštaje za dogovoreni proces, jedan jasno definisan proces u jednom koraku.',
+          en: 'We build user accounts, admin screens, data storage and basic reports for the agreed process. We work on one clearly defined process at a time.',
+          sr: 'Pravimo korisničke naloge, administraciju, skladištenje podataka i osnovne izveštaje za dogovoreni proces. Radimo jedan po jedan proces, a svaki je jasno definisan.',
         },
       },
       {
         t: { en: 'Handover', sr: 'Primopredaja' },
         d: {
-          en: 'You receive the source code and documentation, so your team or another provider can take it on. We keep supporting it if a support plan is agreed.',
-          sr: 'Dobijate izvorni kod i dokumentaciju, pa posao može da preuzme vaš tim ili drugi izvođač. Održavamo je i dalje ako se dogovori plan podrške.',
+          en: 'You receive the source code and documentation, so your team or another provider can continue the work. We continue to support the application if a support plan is agreed.',
+          sr: 'Dobijate izvorni kod i dokumentaciju, pa posao može da preuzme vaš tim ili drugi izvođač. Aplikaciju održavamo i dalje ako dogovorimo plan podrške.',
         },
       },
     ],
@@ -60,22 +60,22 @@ export const howFor: Record<string, How> = {
       {
         t: { en: 'The money goes straight to you', sr: 'Novac ide direktno vama' },
         d: {
-          en: 'Payments land in your own business account or wallet. We never hold your money or your keys, and bank and provider fees are paid to them directly.',
+          en: 'Payments arrive in your own business account or wallet. We never hold your money or your keys, and you pay bank and provider fees directly to them.',
           sr: 'Uplate stižu na vaš poslovni račun ili u vaš novčanik. Mi nikada ne držimo vaš novac ni vaše ključeve, a provizije banke i provajdera plaćate direktno njima.',
         },
       },
       {
         t: { en: 'Built into your site, shop or app', sr: 'Ugrađeno u vaš sajt, prodavnicu ili aplikaciju' },
         d: {
-          en: 'We set up checkout and refunds and connect them to what you already use, for example WooCommerce or Shopify. Every payment ends up in records your accountant can use.',
+          en: 'We set up checkout and refunds and connect them to what you already use, for example WooCommerce or Shopify. Every payment goes into records your accountant can use.',
           sr: 'Postavljamo naplatu i povraćaj novca i povezujemo ih sa onim što već koristite, na primer WooCommerce ili Shopify. Svaka uplata završava u evidenciji koju vaš knjigovođa može da koristi.',
         },
       },
       {
         t: { en: 'Tested with small payments', sr: 'Proba malim uplatama' },
         d: {
-          en: 'Before going live we run small payments through it and check that they arrive and show up in the reports.',
-          sr: 'Pre puštanja u rad puštamo male uplate i proveravamo da li stižu i da li se vide u izveštajima.',
+          en: 'Before it goes into use, we send small payments through it and check that they arrive and appear in the reports.',
+          sr: 'Pre puštanja u rad šaljemo male uplate i proveravamo da li stižu i da li se vide u izveštajima.',
         },
       },
     ],
@@ -93,8 +93,8 @@ export const howFor: Record<string, How> = {
       {
         t: { en: 'What software does, what a person does', sr: 'Šta radi softver, a šta čovek' },
         d: {
-          en: 'Software moves data between your apps, and AI steps go only where they actually help. A person still approves what matters, and always any financial decision.',
-          sr: 'Softver prenosi podatke između vaših aplikacija, a AI koraci idu samo tamo gde zaista pomažu. Ono što je važno i dalje odobrava čovek, a finansijske odluke uvek.',
+          en: 'Software moves data between your apps, and AI steps go only where they help. A person still approves what matters, and every financial decision.',
+          sr: 'Softver prenosi podatke između vaših aplikacija, a AI koraci idu samo tamo gde pomažu. Ono što je važno i dalje odobrava čovek, a finansijske odluke uvek.',
         },
       },
       {
@@ -105,10 +105,10 @@ export const howFor: Record<string, How> = {
         },
       },
       {
-        t: { en: 'Failures do not pass quietly', sr: 'Greške ne prolaze neprimećeno' },
+        t: { en: 'Errors are logged and reported', sr: 'Greške se beleže i prijavljuju' },
         d: {
           en: 'Errors are logged and you get an alert when something fails. At the end you receive documentation and a handover.',
-          sr: 'Greške se beleže i dobijate upozorenje kada nešto ne prođe. Na kraju dobijate dokumentaciju i primopredaju.',
+          sr: 'Greške se beleže i dobijate upozorenje kada nešto ne prođe. Na kraju dobijate dokumentaciju i radimo primopredaju.',
         },
       },
     ],
@@ -124,10 +124,10 @@ export const howFor: Record<string, How> = {
         },
       },
       {
-        t: { en: 'What it does on a call', sr: 'Šta radi u pozivu' },
+        t: { en: 'What it does on a call', sr: 'Šta radi tokom poziva' },
         d: {
-          en: 'It picks up, talks to the caller in Serbian or English, books an appointment, or takes a message or a call-back request.',
-          sr: 'Javlja se, razgovara sa pozivaocem na srpskom ili engleskom, zakazuje termin ili beleži poruku i molbu za povratni poziv.',
+          en: 'It answers the call, talks to the caller in Serbian or English, books an appointment, or takes a message or a call-back request.',
+          sr: 'Javlja se, razgovara sa pozivaocem na srpskom ili engleskom, zakazuje termin, ili beleži poruku ili molbu za povratni poziv.',
         },
       },
       {
@@ -141,7 +141,7 @@ export const howFor: Record<string, How> = {
         t: { en: 'After every call', sr: 'Posle svakog poziva' },
         d: {
           en: 'Your team gets a transcript and a short summary by email, in your CRM or in a shared sheet.',
-          sr: 'Vaš tim dobija transkript i kratak sažetak, mejlom, u CRM ili u zajedničku tabelu.',
+          sr: 'Vaš tim dobija transkript i kratak rezime: imejlom, u CRM-u ili u zajedničkoj tabeli.',
         },
       },
     ],
@@ -167,7 +167,7 @@ export const howFor: Record<string, How> = {
         t: { en: 'Bookings and messages', sr: 'Zakazivanje i poruke' },
         d: {
           en: 'During the conversation it can take a booking, a call-back request or a message for your team.',
-          sr: 'Tokom razgovora može da primi zakazivanje, molbu za povratni poziv ili poruku za vaš tim.',
+          sr: 'Tokom razgovora može da zakaže termin, ili da primi molbu za povratni poziv ili poruku za vaš tim.',
         },
       },
       {
@@ -204,10 +204,10 @@ export const howFor: Record<string, How> = {
         },
       },
       {
-        t: { en: 'In the cloud or on your server', sr: 'U oblaku ili na vašem serveru' },
+        t: { en: 'In the cloud or on your server', sr: 'U cloudu ili na vašem serveru' },
         d: {
           en: 'It can run in the cloud, or locally on your own server when the data must stay in the company.',
-          sr: 'Može da radi u oblaku, ili lokalno na vašem serveru kada podaci moraju da ostanu u firmi.',
+          sr: 'Može da radi u cloudu, ili lokalno na vašem serveru kada podaci moraju da ostanu u firmi.',
         },
       },
     ],
@@ -230,7 +230,7 @@ export const howFor: Record<string, How> = {
         },
       },
       {
-        t: { en: 'Uncertain items go to a person', sr: 'Nesigurno ide čoveku' },
+        t: { en: 'Uncertain items go to a person', sr: 'Nesigurne stavke idu čoveku' },
         d: {
           en: 'Anything the system is not sure about is sent to a person to confirm.',
           sr: 'Sve u šta sistem nije siguran šalje se čoveku na potvrdu.',
@@ -258,14 +258,14 @@ export const howFor: Record<string, How> = {
       {
         t: { en: 'Where the AI runs', sr: 'Gde AI radi' },
         d: {
-          en: 'Through a cloud API, on your own server so the data stays in-house, or on GPUs we rent and manage for you. We explain what each option costs and what it means for privacy.',
-          sr: 'Preko cloud API-ja, na vašem serveru da podaci ostanu u firmi, ili na GPU-ovima koje iznajmljujemo i vodimo za vas. Objašnjavamo koliko koja opcija košta i šta znači za privatnost.',
+          en: 'Through a cloud API, on your own server so the data stays in the company, or on GPUs we rent and manage for you. We explain what each option costs and what it means for privacy.',
+          sr: 'Preko cloud API-ja, na vašem serveru, da podaci ostanu u firmi, ili na GPU-ovima koje iznajmljujemo i održavamo za vas. Objašnjavamo koliko koja opcija košta i šta znači za privatnost.',
         },
       },
       {
         t: { en: 'Setup and connections', sr: 'Postavljanje i povezivanje' },
         d: {
-          en: 'If you choose it, we set up an open AI model on your server or on rented GPUs, with a monthly spending limit you set. Systems are connected through the APIs your tools already offer.',
+          en: 'If you choose that, we set up an open AI model on your server or on rented GPUs, with a monthly spending limit you set. Systems are connected through the APIs your tools already offer.',
           sr: 'Ako to izaberete, postavljamo otvoreni AI model na vaš server ili na iznajmljene GPU-ove, uz mesečni limit potrošnje koji sami odredite. Sisteme povezujemo preko API-ja koje vaši alati već nude.',
         },
       },
@@ -273,7 +273,7 @@ export const howFor: Record<string, How> = {
         t: { en: 'Documentation and handover', sr: 'Dokumentacija i primopredaja' },
         d: {
           en: 'Your team gets documentation and a handover.',
-          sr: 'Vaš tim dobija dokumentaciju i primopredaju.',
+          sr: 'Vašem timu predajemo dokumentaciju i radimo primopredaju.',
         },
       },
     ],
@@ -324,22 +324,22 @@ export const howFor: Record<string, How> = {
       {
         t: { en: 'Direction first', sr: 'Prvo pravac' },
         d: {
-          en: 'The design direction is agreed before any detailed work.',
-          sr: 'Pravac dizajna se dogovara pre detaljnog rada.',
+          en: 'We agree the design direction with you before any detailed work.',
+          sr: 'Pravac dizajna dogovaramo sa vama pre detaljnog rada.',
         },
       },
       {
         t: { en: 'Desktop and mobile', sr: 'Računar i telefon' },
         d: {
           en: 'You get desktop and mobile layouts for the agreed screens, and a clickable prototype where it helps.',
-          sr: 'Dobijate izgled za računar i telefon za dogovorene ekrane, i prototip koji može da se klikće tamo gde to pomaže.',
+          sr: 'Za dogovorene ekrane dobijate izgled za računar i telefon, a gde to pomaže i klikabilni prototip.',
         },
       },
       {
         t: { en: 'Ready for developers', sr: 'Spremno za programere' },
         d: {
-          en: 'Files and notes are prepared for developers. Building the site is a separate service.',
-          sr: 'Fajlovi i napomene su pripremljeni za programere. Izrada sajta je posebna usluga.',
+          en: 'We prepare the files and notes for developers. Building the site is a separate service.',
+          sr: 'Fajlove i napomene pripremamo za programere. Izrada sajta je posebna usluga.',
         },
       },
     ],
@@ -369,10 +369,10 @@ export const howFor: Record<string, How> = {
         },
       },
       {
-        t: { en: 'One round of changes', sr: 'Jedna runda izmena' },
+        t: { en: 'One round of changes', sr: 'Jedan krug izmena' },
         d: {
           en: 'You watch it and send your comments, and we make one round of revisions.',
-          sr: 'Pogledate video i pošaljete primedbe, a mi radimo jednu rundu izmena.',
+          sr: 'Pogledate video i pošaljete primedbe, a mi radimo jedan krug izmena.',
         },
       },
     ],
@@ -388,7 +388,7 @@ export const howFor: Record<string, How> = {
         },
       },
       {
-        t: { en: 'An episode in the agreed length', sr: 'Epizoda u dogovorenoj dužini' },
+        t: { en: 'An episode of the agreed length', sr: 'Epizoda dogovorene dužine' },
         d: {
           en: 'We edit it to the agreed length, with a steady pace.',
           sr: 'Montiramo je na dogovorenu dužinu, sa ujednačenim ritmom.',
@@ -397,15 +397,15 @@ export const howFor: Record<string, How> = {
       {
         t: { en: 'Clean sound and titles', sr: 'Čist zvuk i naslovi' },
         d: {
-          en: 'The audio is cleaned up and basic titles are added. Heavy audio repair is quoted after we hear the material.',
-          sr: 'Zvuk se čisti i dodaju se osnovni naslovi. Teža popravka zvuka se procenjuje kada čujemo materijal.',
+          en: 'We clean the audio and add basic titles. Heavy audio repair is quoted after we hear the material.',
+          sr: 'Čistimo zvuk i dodajemo osnovne najave i potpise. Zahtevniju popravku zvuka procenjujemo kada preslušamo materijal.',
         },
       },
       {
-        t: { en: 'One round of changes', sr: 'Jedna runda izmena' },
+        t: { en: 'One round of changes', sr: 'Jedan krug izmena' },
         d: {
           en: 'You watch it and send your comments, and we make one round of revisions.',
-          sr: 'Pogledate epizodu i pošaljete primedbe, a mi radimo jednu rundu izmena.',
+          sr: 'Pogledate epizodu i pošaljete primedbe, a mi radimo jedan krug izmena.',
         },
       },
     ],

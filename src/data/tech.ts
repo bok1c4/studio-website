@@ -124,7 +124,7 @@ export const tech: Record<string, Tech> = {
   aftereffects: { name: 'Adobe After Effects', group: 'video' },
 
   camera: { name: { en: 'Our photographers’ professional cameras and lighting', sr: 'Profesionalni aparati i rasveta naših fotografa' }, group: 'photo' },
-  rental: { name: { en: 'Higher-end gear rented when a shoot needs it', sr: 'Iznajmljivanje boljih aparata po potrebi' }, group: 'photo' },
+  rental: { name: { en: 'Higher-end gear rented when a shoot needs it', sr: 'Bolja oprema, iznajmljena kada snimanje to traži' }, group: 'photo' },
   java: { name: 'Java', group: 'backend' },
   spring: { name: 'Spring Boot', icon: 'springboot', group: 'backend' },
   dotnet: { name: '.NET', icon: 'dotnet', group: 'backend' },
