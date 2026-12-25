@@ -25,7 +25,7 @@ Object.assign(process.env, {
   LAB_USAGE_FILE: path.join(tmp, 'lab-usage.json'),
 });
 // Placeholders, so real values from a local .env are never picked up.
-Object.assign(process.env, { DISCORD_BOT_TOKEN: 'off', DISCORD_BRIEFS_CHANNEL_ID: 'off', DEMO_AI: 'off', GOOGLE_CALENDAR_KEY_FILE: 'off', GOOGLE_CALENDAR_KEY_JSON: '', TURNSTILE_SITE_KEY: '', TURNSTILE_SECRET_KEY: '' });
+Object.assign(process.env, { ASSISTANT_AI: 'off', DISCORD_BOT_TOKEN: 'off', DISCORD_BRIEFS_CHANNEL_ID: 'off', DEMO_AI: 'off', GOOGLE_CALENDAR_KEY_FILE: 'off', GOOGLE_CALENDAR_KEY_JSON: '', TURNSTILE_SITE_KEY: '', TURNSTILE_SECRET_KEY: '' });
 
 // Nothing in this test may leave the machine.
 const realFetch = globalThis.fetch;
@@ -93,6 +93,18 @@ await test('visit statistics: the script is allowed, is on public pages and not 
   }
   const pay = await request('GET', '/pay/does-not-exist/');
   assert.doesNotMatch(pay.body.toString(), beacon);
+});
+
+await test('the assistant uses no AI model until it is switched on', async () => {
+  const state = await request('GET', '/api/assistant/');
+  assert.deepEqual(JSON.parse(state.body), { enabled: false });
+  const res = await fetch(`http://127.0.0.1:${PORT}/api/assistant/`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', origin: `http://127.0.0.1:${PORT}` },
+    body: JSON.stringify({ lang: 'sr', question: 'Da li radite vikendom ako je hitno?' }),
+  });
+  assert.equal(res.status, 503);
+  assert.deepEqual(await res.json(), { error: 'not_configured' });
 });
 
 await test('an API answer carries them too', async () => {

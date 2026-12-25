@@ -24,3 +24,4 @@ export function tokenize(text: string): string[];
 export function score(entry: KEntry, tokens: string[]): number;
 export function names(entry: KEntry, question: string): boolean;
 export function decide(kb: KEntry[], question: string): Decision;
+export function asksPrice(question: string): boolean;
