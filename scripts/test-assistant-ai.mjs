@@ -196,7 +196,7 @@ await test('a model is asked only when the matcher is unsure, never about a pric
     const d = decide(kb[lang], q);
     return eligible(d, q) && notesFor(kb[lang], d, q).length > 0;
   };
-  assert.equal(ask('sr', 'Da li radite vikendom ako je hitno?'), true);
+  assert.equal(ask('sr', 'Sta se desava ako projekat kasni?'), true);
   assert.equal(ask('en', 'Do you sign a non-disclosure agreement?'), true);
   for (const [lang, q] of [
     ['sr', 'Zdravo'],
@@ -209,13 +209,13 @@ await test('a model is asked only when the matcher is unsure, never about a pric
     ['en', 'Who owns the code when you finish?'],
   ])
     assert.equal(ask(lang, q), false, q);
-  const d = decide(kb.sr, 'Da li radite vikendom ako je hitno?');
-  const notes = notesFor(kb.sr, d, 'Da li radite vikendom ako je hitno?');
+  const d = decide(kb.sr, 'Sta se desava ako projekat kasni?');
+  const notes = notesFor(kb.sr, d, 'Sta se desava ako projekat kasni?');
   assert.ok(notes.length <= 5 && notes.every((n) => !n.repository));
-  const prompt = buildPrompt('sr', 'Da li radite vikendom ako je hitno?', notes);
+  const prompt = buildPrompt('sr', 'Sta se desava ako projekat kasni?', notes);
   assert.match(prompt.system, /NE_ZNAM/);
   assert.match(prompt.system, /Never state a price/);
-  assert.ok(prompt.user.includes(notes[0].a) && prompt.user.endsWith('Question: Da li radite vikendom ako je hitno?'));
+  assert.ok(prompt.user.includes(notes[0].a) && prompt.user.endsWith('Question: Sta se desava ako projekat kasni?'));
 });
 
 // ---------- the API on the built server ----------
@@ -237,8 +237,8 @@ const ask = async (question, { lang = 'sr', token } = {}) => {
   });
   return { status: res.status, body: await res.json(), retry: res.headers.get('retry-after') };
 };
-const WEEKEND = 'Da li radite vikendom ako je hitno?';
-const ANSWER = 'Hitnu pomoć radimo kada sistem padne ili je napadnut. Javite nam se i dogovorićemo sledeći korak.';
+const LATE = 'Sta se desava ako projekat kasni?';
+const ANSWER = 'Rok se dogovara u pisanom obimu posle prvog razgovora. Ako se nešto promeni, javljamo vam odmah.';
 
 await test('the API says it is on, and answers a question the matcher knows without asking a model', async () => {
   assert.deepEqual(await (await realFetch(`${base}/api/assistant/`)).json(), { enabled: true });
@@ -248,15 +248,15 @@ await test('the API says it is on, and answers a question the matcher knows with
   }
   assert.equal(sent.length, 0);
   assert.equal((await ask('x'.repeat(501))).status, 400);
-  assert.equal((await ask(WEEKEND, { lang: 'de' })).status, 400);
+  assert.equal((await ask(LATE, { lang: 'de' })).status, 400);
 });
 
 await test('a visitor\'s first AI answer needs proof of a person; then the model gets the notes and the question, nothing else', async () => {
   model.first = ANSWER;
-  assert.equal((await ask(WEEKEND)).status, 403);
-  assert.equal((await ask(WEEKEND, { token: 'brief' })).status, 403, 'a token made for another form');
+  assert.equal((await ask(LATE)).status, 403);
+  assert.equal((await ask(LATE, { token: 'brief' })).status, 403, 'a token made for another form');
   assert.equal(sent.length, 0);
-  const r = await ask(WEEKEND, { token: 'assistant' });
+  const r = await ask(LATE, { token: 'assistant' });
   assert.deepEqual([r.status, r.body], [200, { answer: ANSWER, left: 9 }]);
   assert.equal(sent.length, 1);
   const [call] = sent;
@@ -264,13 +264,13 @@ await test('a visitor\'s first AI answer needs proof of a person; then the model
   assert.equal(call.auth, 'Bearer test-not-real');
   assert.equal(call.body.model, 'mock-model');
   assert.deepEqual(call.body.messages.map((m) => m.role), ['system', 'user']);
-  assert.ok(call.body.messages[1].content.includes(`Question: ${WEEKEND}`));
+  assert.ok(call.body.messages[1].content.includes(`Question: ${LATE}`));
   assert.ok(call.body.max_tokens <= 300);
   assert.ok(!JSON.stringify(call.body).includes('127.0.0.1'), 'the visitor\'s address is not sent to the model');
 });
 
 await test('the same question again is answered from memory: no model, no count, no check', async () => {
-  const r = await ask('da li radite VIKENDOM ako je hitno');
+  const r = await ask('sta se desava ako PROJEKAT kasni');
   assert.deepEqual([r.status, r.body], [200, { answer: ANSWER }]);
   assert.equal(sent.length, 1);
 });
@@ -278,7 +278,7 @@ await test('the same question again is answered from memory: no model, no count,
 await test('when no provider can answer, the visitor gets no AI answer and their allowance back', async () => {
   model.first = 500;
   model.reserve = 500;
-  const r = await ask('Sta ako nismo zadovoljni rezultatom?');
+  const r = await ask('Mozete li da napisete tekstove za moj sajt?');
   assert.deepEqual([r.status, r.body], [200, { answer: null, reason: 'unavailable' }]);
   assert.deepEqual(sent.slice(1).map((c) => c.which), ['first', 'reserve'], 'each provider was tried once');
 });
@@ -286,7 +286,7 @@ await test('when no provider can answer, the visitor gets no AI answer and their
 await test('when the first provider is over its limit, the reserve answers', async () => {
   model.first = 429;
   model.reserve = ANSWER;
-  const r = await ask('Mozete li vikendom da pogledate hitan kvar?');
+  const r = await ask('Nasa stara aplikacija pada kad ima puno korisnika');
   // 8 left, not 7: the answer nobody could give was not counted.
   assert.deepEqual([r.status, r.body], [200, { answer: ANSWER, left: 8 }]);
   assert.deepEqual([sent.at(-1).which, sent.at(-1).auth, sent.at(-1).body.model], ['reserve', 'Bearer test-not-real-two', 'mock-reserve']);
@@ -294,14 +294,14 @@ await test('when the first provider is over its limit, the reserve answers', asy
 
 await test('an answer that names an amount is dropped and not remembered', async () => {
   model.first = 'Hitna pomoć vikendom košta 300 EUR po izlasku.';
-  const priced = await ask('Da li dolazite vikendom ako je hitno?');
+  const priced = await ask('Ukraden mi je novi telefon, sta da radim?');
   assert.deepEqual([priced.status, priced.body], [200, { answer: null, reason: 'no_answer', left: 7 }]);
   assert.equal(sent.length, 6);
 });
 
 await test('more than 3 AI answers in a minute are refused with the time to wait', async () => {
   model.first = ANSWER;
-  const r = await ask('Kada ste dostupni tokom vikenda?');
+  const r = await ask('Da li izdajete fakture stranim firmama?');
   assert.deepEqual([r.status, r.body], [429, { error: 'limit', reason: 'minute' }]);
   assert.ok(Number(r.retry) >= 1 && Number(r.retry) <= 60);
   assert.equal(sent.length, 6, 'the model is not asked');
@@ -311,8 +311,8 @@ await test('the file holds hashes only, and only its owner can read it', () => {
   const file = process.env.ASSISTANT_DB;
   assert.equal(fs.statSync(file).mode & 0o777, 0o600);
   const raw = Buffer.concat(fs.readdirSync(dir).map((f) => fs.readFileSync(path.join(dir, f)))).toString('latin1');
-  assert.ok(!raw.includes('127.0.0.1') && !raw.includes('vikendom'), 'no address and no question text');
-  assert.ok(raw.includes('Hitnu pomo'), 'the remembered answer is there');
+  assert.ok(!raw.includes('127.0.0.1') && !raw.includes('kasni'), 'no address and no question text');
+  assert.ok(raw.includes('Rok se dogovara'), 'the remembered answer is there');
 });
 
 fs.rmSync(dir, { recursive: true, force: true });

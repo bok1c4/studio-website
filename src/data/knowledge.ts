@@ -92,7 +92,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'Every price is on request, so the site names no amounts. Tell us what you need on a free first call and you get a written quote with the scope and the price. Work is priced by the hour or per project. We are not registered for VAT, so no VAT is added.',
       sr: 'Sve cene su na upit, pa na sajtu nema iznosa. Na besplatnom prvom razgovoru nam kažete šta vam treba i dobijate pisanu ponudu sa obimom posla i cenom. Posao naplaćujemo po satu ili po projektu. Nismo u sistemu PDV-a, pa se PDV ne dodaje.',
     },
-    words: 'price cena cene pricing cost kosta koliko how much quote ponuda budget budzet eur evro vat pdv charge charged upit request cenovnik',
+    words: 'price cena cene pricing cost kosta koliko how much quote ponuda budget budzet eur evro vat pdv included ukljucen uracunat charge charged upit request cenovnik',
     link: 'prices',
   },
   {
@@ -161,7 +161,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'Yes. We connect tools through their APIs: CRM, accounting, web shop, calendar, email, phone, spreadsheets. Data then moves on its own and nobody copies it by hand. On the call we list the systems you have and what should connect to what.',
       sr: 'Da. Alate povezujemo preko njihovih API-ja: CRM, knjigovodstvo, onlajn prodavnica, kalendar, imejl, telefon, tabele. Tako podaci idu sami i niko ih ne prepisuje ručno. Na razgovoru popišemo koje sisteme imate i šta sa čim treba da se poveže.',
     },
-    words: 'connect povezati povezivanje integration integracija integrate api apis crm erp accounting knjigovodstvo shop prodavnica calendar kalendar email sistem systems',
+    words: 'connect povezati povezivanje integration integracija integrate api apis crm erp accounting knjigovodstvo shop prodavnica calendar kalendar email sistem systems copy copying prepisivanje prepisujemo prepisujuci rucno manually',
     link: 'services/software-engineering/ai-infrastructure',
   },
   {
@@ -281,7 +281,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'Your data is used only for your project, and how it is handled is written into the agreement. If an AI service processes it, we tell you which one and where; if data must not leave your company, we can run the AI locally.',
       sr: 'Vaši podaci se koriste samo za vaš projekat, a u ugovoru piše kako se njima rukuje. Ako ih obrađuje AI servis, kažemo vam koji i gde; ako podaci ne smeju da izađu iz firme, AI možemo da pokrenemo lokalno.',
     },
-    words: 'data podaci privacy privatnost gdpr security bezbednost sigurnost confidential poverljivo nda',
+    words: 'data podaci privacy privatnost gdpr security bezbednost sigurnost confidential poverljivo nda safe bezbedna bezbedno idea ideja',
     link: 'privacy',
   },
   {
@@ -300,7 +300,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'In Serbia. We work remotely in English and Serbian with clients anywhere; photography shoots are in Serbia, and travel elsewhere is by agreement.',
       sr: 'U Srbiji. Radimo na daljinu, na engleskom i srpskom, sa klijentima bilo gde; fotografisanje je u Srbiji, a putovanja van nje po dogovoru.',
     },
-    words: 'where gde based location lokacija serbia srbija belgrade beograd remote daljinu abroad inostranstvo usa europe evropa',
+    words: 'where gde based location lokacija serbia srbija belgrade beograd remote daljinu abroad inostranstvo usa europe evropa office kancelarija kancelariju visit posetim dodjem address adresa sediste',
     link: 'contact',
   },
   {
@@ -360,6 +360,18 @@ export const knowledge: KnowledgeEntry[] = [
       sr: 'Zakažite besplatan razgovor, pošaljite poruku preko stranice za kontakt ili pišite na imejl adresu koja je tamo navedena. Tu smo i na Discordu i LinkedInu, a možete nas i pozvati. Linkovi i broj su na istoj stranici.',
     },
     words: 'contact kontakt email mejl imejl phone telefon broj number reach javiti message poruka discord linkedin',
+    link: 'contact',
+  },
+  {
+    // Not decided by the studio yet, so the answer says so. Replace it with the real hours once the owner gives them.
+    id: 'hours',
+    // The Serbian question avoids "vreme", which is also the weather.
+    q: { en: 'What are your working hours?', sr: 'Kada radite?' },
+    a: {
+      en: 'We have not published working hours yet. Write to us whenever it suits you through the contact page, or book a free call at a time that suits you.',
+      sr: 'Radno vreme još nismo objavili. Pišite nam kad vam odgovara preko stranice za kontakt, ili zakažite besplatan razgovor u terminu koji vam odgovara.',
+    },
+    words: 'hours working opening radno weekend weekends vikend vikendom holiday holidays praznik praznikom',
     link: 'contact',
   },
 ];

@@ -23,6 +23,12 @@ const STOP = new Set(
     ' ',
   ),
 );
+// Words that say nothing about the subject: "was", "if", "them", "mogu", "naša", "ako". Without this an entry
+// whose own question happens to hold one of them ("Our site was hacked") answers anything that holds it too.
+for (const w of 'like nije nisu nisam nismo vama budem bude budu keep keeps know work works working run runs running look actually really znam znamo zapravo stvarno when kada was were been has had did am if them they their us he she his her its also just very some any something anything there here should could may might must than then because get got happens happen happened don didn doesn isn aren moj moja moje moju moji mog mom mojim mojoj nasa nase nasu nasi naseg nasem nasim nasih nasoj vasa vase vasu vasi vaseg vasem vasim vasih vasoj svoj svoja svoje svoju ih im ga mu joj nju njih on ona ono oni one sam si jesam jesi jeste jesu bio bila bilo bili ima imam imamo mogu mozemo ako kad jer pa ni niti vec jos kod iz oko desava desi desilo dogadja nesto nista ovo ovaj ova ove taj ta tu tamo ovde radim puno mnogo vrlo jako dobijem dobijemo dobiti takodje'.split(
+  ' ',
+))
+  STOP.add(w);
 export const tokenize = (text) =>
   norm(text)
     .split(/[^a-z0-9]+/)
@@ -80,7 +86,10 @@ function match(a, b) {
   // The same stem with different endings: "aplikacija" and "aplikacije", but not "restoran" and "restoration".
   let shared = 0;
   while (shared < short.length && a[shared] === b[shared]) shared++;
-  if (shared >= 5 && long.length - shared <= 3) return 0.9;
+  // A short whole word with three letters added is another word ("start", "startups") unless they are an ending;
+  // a long one is the same word in another form ("poverljivo", "poverljivosti").
+  const other = shared === short.length && short.length < 7 && long.length - shared === 3 && !ENDING.test(long.slice(shared));
+  if (shared >= 5 && long.length - shared <= 3 && !other) return 0.9;
   // Only the start is the same ("zakazati" and "zakazivanje", but also "restoran" and "restoration"): a weak sign.
   if (shared >= 5) return 0.6;
   // A four-letter word with a case or plural ending: "sajt" and "sajtovi", but not "logo" and "logovi" (logs).
@@ -115,6 +124,9 @@ function rarity(kb, tok) {
   return Math.min(1, Math.max(0.35, (Math.log(n / (df + 1)) / Math.log(n)) * 1.4));
 }
 
+// From this match up, a word of the question counts as one of the entry's own words.
+const SIGN = 0.8;
+
 /** `raw` counts every word alike; `weighted` counts rare words for more; `key` is how telling the best matched word is, `hits` how many words matched the entry's name or search words. */
 function rate(entry, tokens, weights) {
   const f = fields(entry);
@@ -129,14 +141,15 @@ function rate(entry, tokens, weights) {
     const a = best(tok, f.a);
     let s = Math.max(3 * w, 3 * q, a);
     if (!s) return;
-    if (w || q) {
+    // Only the same word, its stem or a typo is a sign. A shared start ("internships", "internal") adds a little and decides nothing.
+    if (Math.max(w, q) >= SIGN) {
       key = Math.max(key, weights[i]);
       hits++;
     }
     if (w === 1 || q === 1 || a === 1) s += 0.5;
     // The word is in the entry's own name, not only in its search words.
-    if (q && w) s += 1;
-    if (q) inTitle++;
+    if (q >= SIGN && w >= SIGN) s += 1;
+    if (q >= SIGN) inTitle++;
     raw += s;
     weighted += s * weights[i];
   });
@@ -196,9 +209,9 @@ const NOT_OFFERED =
 // "How do I pay you?": about paying the studio, not about payments in the client's own shop.
 const PAY_US =
   /\b(kako (se |vam |da |mogu da )*(placa|placam|platim|placamo|platimo)|nacin(i)? placanja|kako (ide|izgleda) (placanje|naplata)|(da li )?primate (li )?(kripto\w*|bitcoin|kartic\w*|paypal|gotovin\w*)|how (do|can|would|should) (i|we) pay( you)?|how to pay|payment (methods?|options?|terms)|do you (accept|take) (crypto\w*|bitcoin|cards?|paypal|cash|card payments?|bank transfers?))\b/;
-// Working hours and weekends: answered only once the studio has said them (an entry with the id "hours").
+// Working hours and weekends: one entry (id "hours"), which says what the studio has decided and nothing more.
 const HOURS =
-  /\b(radno vreme|radnog vremena|radnim danima|vikend\w*|praznik\w*|working hours|opening hours|business hours|office hours|weekends?|holidays?|what time (are|do) you|do kad radite|od kad radite|kada radite|kad radite|when are you (open|available))\b/;
+  /\b(radno vreme|radnog vremena|radnim danima|vikend\w*|praznik\w*|working hours|opening hours|business hours|office hours|weekends?|holidays?|what time (are|do) you|do kad radite|od kad radite|kada radite|kad radite|when are you (open|available)|are you open|saturdays?|sundays?|subotom|nedeljom)\b/;
 // "What is your email?"
 const CONTACT =
   /^(kontakt|contact|kontakt podaci|contact details|e ?mail|imejl|mejl|broj telefona|phone number)$|\b(vas|vasa|vase|vasu|your|koji je|koja je|what is|what s|imate li|do you have|dajte mi|daj mi|give me|posaljite mi|send me)\b.{0,24}\b(e ?mail\w*|imejl\w*|mejl\w*|telefon\w*|phone|broj\w*|number|kontakt\w*|contact\w*|adres\w*|address|whatsapp|viber)\b/;
@@ -206,14 +219,22 @@ const CONTACT =
 const NEED =
   /\b(treba(ju)? (mi|nam)|potreb(an|na|no|ni|ne) (mi|nam|je|su)|hoc(u|emo)|zelim|zelimo|zeleo bih|zelela bih|trazim|trazimo|zanima (me|nas)|interesuje (me|nas)|napravite|izrad[aiue]|i need|we need|i want|we want|looking for|i would like|we would like|i d like|can you (build|make|create|do|design|set up)|could you (build|make|create|do|design|set up)|do you (build|make|do|offer|design|shoot|edit)|da li (pravite|radite|nudite|snimate|montirate|dizajnirate)|radite li|pravite li|nudite li|mozete li (da )?(mi |nam )?(napravit|uradit|izradit|podesit|dizajnirat|snimit))/;
 const PRICE = /^(price|prices|pricing|cost|costs|much|cen[aeiu]?|cenu|cenama|kosta|kostaju|koliko|kolko|kosti|cenovnik)$/;
+const AMOUNT = /^(much|koliko|kolko)$/;
 /** True when the message asks what something costs. */
 export const asksPrice = (question) => tokenize(question).some((tok) => PRICE.test(tok));
 const HOW_LONG = /\b(traje|traju|trajanje|dugo|long|duration)\b/;
+// "Koliko puta mogu da tražim izmene?", "How much time do you need?": a count, not a price.
+const HOW_MANY =
+  /\b(koliko|kolko) (puta|cesto|izmen\w*|revizij\w*|ljudi|clanova|vas|dana|nedelja|meseci|sati|vremena|kadrova|fotografij\w*|slika|klipova|snimaka|strana|stranica|korisnika|jezika)\b|\bhow (many|often)\b|\bhow much (time|longer)\b/;
 
 const ANSWER = 3;
 // A service fits a request when one of its words does, a stem included ("logoa", "logo").
 const FIT = 2.7;
 const SUGGEST = 1.4;
+// From this many telling words on, a question is long: one matched word no longer decides.
+const LONG = 4;
+// How rare a word must be to decide a short question alone.
+const TELLING = 0.7;
 
 /** The entry whose own question is the same as the one asked, small words included ("Šta ne radite?"). */
 function titled(kb, text) {
@@ -250,6 +271,8 @@ export function decide(kb, question) {
   const text = norm(asked).replace(/[^a-z0-9]+/g, ' ').trim();
   const find = (id) => kb.find((e) => e.id === id);
 
+  const tokens = tokenize(asked);
+
   const named = kb.find((e) => names(e, question));
   if (named) return { kind: 'project', entry: named };
 
@@ -263,7 +286,8 @@ export function decide(kb, question) {
     const entry = re.test(text) && find(id);
     if (entry) return { kind: 'entry', entry, related: [] };
   }
-  if (HOURS.test(text)) {
+  // In a long message "weekend" is a detail of something else ("our booking page was down all weekend").
+  if (HOURS.test(text) && tokens.length <= 4) {
     const hours = find('hours');
     return hours ? { kind: 'entry', entry: hours, related: [] } : { kind: 'unsure', entries: [], docs: false };
   }
@@ -271,7 +295,6 @@ export function decide(kb, question) {
   const exact = titled(kb, text);
   if (exact) return exact.repository ? { kind: 'project', entry: exact } : { kind: 'entry', entry: exact, related: [] };
 
-  const tokens = tokenize(asked);
   const pick = (list, words) => {
     const weights = words.map((tok) => rarity(kb, tok));
     return list
@@ -280,12 +303,21 @@ export function decide(kb, question) {
       .sort((a, b) => b.weighted - a.weighted || b.raw - a.raw);
   };
   const services = kb.filter((e) => e.kind === 'service');
+  // Is the match enough for a direct answer to a question of `n` telling words?
+  // One word is enough in a short question ("Radite li SEO?") when it is a telling one: a word many entries
+  // share ("telefon", "website") decides only when it is the whole question. In a longer question one word may
+  // be there by chance ("Our old app falls over under load" is not about old photographs), so a second sign is
+  // needed: another word of the entry. What the answer's own text says does not count: any long text shares
+  // a word or two with any long question.
+  const enough = (r, n) => r.hits > 0 && (n < LONG ? n === 1 || r.hits > 1 || r.key >= TELLING : r.hits >= 2);
 
   // "How much is X?" — answer with service X and its price, not the general pricing note.
+  // "Koliko" alone means a price only in a short question ("Koliko je sajt?"), not in "Koliko velika firma treba da budem?".
   const subject = tokens.filter((tok) => !PRICE.test(tok));
-  if (!HOW_LONG.test(text) && subject.length < tokens.length && subject.length) {
+  const priced = tokens.some((tok) => PRICE.test(tok) && !AMOUNT.test(tok)) || subject.length <= 3;
+  if (priced && !HOW_LONG.test(text) && !HOW_MANY.test(text) && subject.length < tokens.length && subject.length) {
     const [top] = pick(services, subject).sort((a, b) => b.raw - a.raw || b.weighted - a.weighted);
-    if (top && top.raw >= FIT) return { kind: 'entry', entry: top.entry, related: [] };
+    if (top && top.raw >= FIT && enough(top, subject.length)) return { kind: 'entry', entry: top.entry, related: [] };
   }
 
   // "Radite li Odoo?": the words of the request itself ("radite li", "do you make") are not what is asked for.
@@ -293,7 +325,9 @@ export function decide(kb, question) {
   const wanted = needs ? tokenize(text.replace(new RegExp(NEED.source, 'g'), ' ')) : [];
   const words = wanted.length ? wanted : tokens;
   const ranked = pick(kb, words);
+  // Only the best match can be the answer. When it is not convincing, a weaker one is not either.
   const sure = ranked.filter((r) => r.weighted >= ANSWER);
+  const convinced = sure.length > 0 && enough(sure[0], words.length);
   const related = (top, rest) =>
     rest
       .filter((r) => r.weighted >= top.weighted * 0.6 && r.entry.url && r.entry.url !== top.entry.url)
@@ -302,9 +336,12 @@ export function decide(kb, question) {
 
   // "I need a website for a restaurant": the service, before a general answer that also says "website".
   if (needs) {
+    // Someone asking for a thing means a service, so one of its words is enough ("a website for my restaurant"),
+    // unless the request also names something no entry has a word for ("a game for the phone").
+    const strange = wanted.some((tok) => !rarity(kb, tok));
     const fit = wanted.length ? pick(services, wanted).filter((r) => r.raw >= FIT) : [];
     const top = fit[0];
-    if (top && (!sure.length || top.weighted >= sure[0].weighted * 0.8))
+    if (top && (!strange || enough(top, wanted.length)) && (!sure.length || top.weighted >= sure[0].weighted * 0.8))
       return { kind: 'entry', entry: top.entry, related: related(top, fit.slice(1)) };
   }
 
@@ -320,12 +357,12 @@ export function decide(kb, question) {
     const close = sure.filter((r) => r.weighted >= sure[0].weighted * 0.85);
     if (close.length > 1) return { kind: 'unsure', entries: offer(close), docs: false };
   }
-  if (sure.length) {
+  if (convinced) {
     const [top, ...rest] = sure;
     if (top.entry.repository) return { kind: 'project', entry: top.entry };
     return { kind: 'entry', entry: top.entry, related: related(top, rest) };
   }
-  if (PERSON.test(text)) return { kind: 'human' };
+  if (PERSON.test(text) && tokens.length <= 3) return { kind: 'human' };
 
   // Worth offering: it matched a telling word, or most of the question.
   const entries = offer(ranked.filter((r) => r.weighted >= SUGGEST && (r.key >= 0.5 || r.hits * 2 > words.length)));
