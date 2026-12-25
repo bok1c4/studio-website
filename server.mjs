@@ -4,6 +4,9 @@
 // - compresses pages, styles and scripts (a page is a tenth of its size),
 // - sends the security headers, the same set as the nginx block in STATUS.md,
 // - passes the visitor's address on, so the per-visitor limits count visitors.
+// It also sends the bare address (/) straight to a language, so a link to the
+// domain lands on a page search engines can list (the built / is a noindex
+// page that redirects with a script; it stays as the fallback in `astro dev`).
 //
 //   npm run build && npm start
 import http from 'node:http';
@@ -42,6 +45,25 @@ const onRailway = Boolean(process.env.RAILWAY_ENVIRONMENT_NAME || process.env.RA
 
 const compress = compression();
 
+/**
+ * Which of our two languages the browser prefers, from Accept-Language.
+ * English when it names neither, or sends nothing, as search engines do.
+ * Nothing here looks at where the visitor is.
+ */
+export function rootLanguage(header) {
+  let best = { lang: 'en', q: 0 };
+  for (const part of String(header ?? '').slice(0, 400).split(',')) {
+    const [tag, ...params] = part.trim().toLowerCase().split(';');
+    const primary = tag.split('-')[0];
+    const lang = primary === 'sr' || primary === 'sh' ? 'sr' : primary === 'en' ? 'en' : null;
+    if (!lang) continue;
+    const given = params.map((x) => x.trim()).find((x) => x.startsWith('q='));
+    const q = given ? Number(given.slice(2)) : 1;
+    if (Number.isFinite(q) && q > best.q) best = { lang, q };
+  }
+  return best.lang;
+}
+
 const server = http.createServer((req, res) => {
   for (const [name, value] of Object.entries(securityHeaders)) res.setHeader(name, value);
   // The proxy in front serves HTTPS only, for every name attached to the service.
@@ -49,6 +71,15 @@ const server = http.createServer((req, res) => {
     res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   }
   if (onRailway && req.headers['x-real-ip']) req.headers['x-forwarded-for'] = req.headers['x-real-ip'];
+  const [pathname, query] = String(req.url).split('?');
+  if (pathname === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
+    res.writeHead(302, {
+      Location: `/${rootLanguage(req.headers['accept-language'])}/${query ? `?${query}` : ''}`,
+      Vary: 'Accept-Language',
+      'Cache-Control': 'no-store',
+    });
+    return res.end();
+  }
   compress(req, res, () => handler(req, res));
 });
 

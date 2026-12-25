@@ -157,6 +157,64 @@ await test('limits count the address the proxy reports, not one the visitor send
   assert.equal(someoneElse.status, 400);
 });
 
+await test('the bare address goes straight to a language, chosen by the browser, English by default', async () => {
+  const to = async (headers, url = '/') => {
+    const r = await request('GET', url, { headers });
+    assert.equal(r.status, 302, `${url} ${JSON.stringify(headers)}`);
+    assert.match(r.headers.vary ?? '', /Accept-Language/i);
+    assert.equal(r.headers['x-content-type-options'], 'nosniff', 'the redirect carries the security headers');
+    return r.headers.location;
+  };
+  assert.equal(await to({}), '/en/', 'a search engine sends no language');
+  assert.equal(await to({ 'accept-language': 'en-US,en;q=0.9' }), '/en/');
+  assert.equal(await to({ 'accept-language': 'sr-RS,sr;q=0.9,en;q=0.8' }), '/sr/');
+  assert.equal(await to({ 'accept-language': 'sr-Latn-RS' }), '/sr/');
+  assert.equal(await to({ 'accept-language': 'de-DE,de;q=0.9,en;q=0.8,sr;q=0.7' }), '/en/', 'the language the visitor prefers of our two');
+  assert.equal(await to({ 'accept-language': 'de,sr;q=0.4' }), '/sr/');
+  assert.equal(await to({ 'accept-language': 'fr-FR,fr;q=0.9' }), '/en/');
+  assert.equal(await to({ 'accept-language': 'x'.repeat(5000) }), '/en/', 'a nonsense header');
+  assert.equal(await to({ 'accept-language': 'sr' }, '/?utm_source=linkedin'), '/sr/?utm_source=linkedin', 'the query is kept');
+  const head = await request('HEAD', '/');
+  assert.equal(head.status, 302);
+  // Only the bare address: a page keeps its own address whatever the browser says.
+  assert.equal((await request('GET', '/en/', { headers: { 'accept-language': 'sr' } })).status, 200);
+  assert.equal((await request('POST', '/')).status === 302, false, 'only GET and HEAD are redirected');
+});
+
+await test('every page a search engine may list has its own title and description and one block of structured data', async () => {
+  const pages = fs.readdirSync('dist/client', { recursive: true }).filter((f) => String(f).endsWith('index.html')).map(String);
+  const titles = new Map();
+  const descriptions = new Map();
+  let listed = 0;
+  for (const file of pages) {
+    const html = fs.readFileSync(`dist/client/${file}`, 'utf8');
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+    if (/<meta name="robots" content="noindex/.test(html)) {
+      assert.equal(blocks.length, 0, `${file}: a private page carries no structured data`);
+      continue;
+    }
+    listed += 1;
+    assert.equal(blocks.length, 1, file);
+    const graph = JSON.parse(blocks[0][1])['@graph'];
+    const org = graph.find((n) => n['@type'] === 'Organization');
+    assert.equal(org.name, 'Kibnet', file);
+    assert.ok(graph.some((n) => n['@type'] === 'WebPage'), file);
+    // Every price is on request: nothing in the data may name one.
+    assert.doesNotMatch(blocks[0][1], /"(price|priceRange|offers|aggregateRating|review)"/, file);
+    const title = html.match(/<title>(.*?)<\/title>/)[1];
+    const description = html.match(/<meta name="description" content="(.*?)"/)[1];
+    // A consultant's name is the same in both languages, so the two profile pages share a title.
+    if (!file.includes('/team/')) {
+      assert.ok(!titles.has(title), `${file} has the title of ${titles.get(title)}: ${title}`);
+      titles.set(title, file);
+    }
+    assert.ok(!descriptions.has(description), `${file} has the description of ${descriptions.get(description)}`);
+    descriptions.set(description, file);
+    assert.ok(description.length >= 70, `${file}: the description is only ${description.length} characters`);
+  }
+  assert.ok(listed > 100, `${listed} pages`);
+});
+
 fs.rmSync(tmp, { recursive: true, force: true });
 if (results.every(Boolean)) {
   console.log('all server tests passed');

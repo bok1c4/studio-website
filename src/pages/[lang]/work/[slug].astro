@@ -34,7 +34,7 @@ const folio = item.gallery ? people.find((p) => p.id === 'art-director')?.links?
 const folioHref = typeof folio === 'string' ? folio : folio?.[lang];
 ---
 
-<Base lang={lang} title={item.title[lang]} description={item.intro[lang]}>
+<Base lang={lang} title={`${item.title[lang]}: ${t.work.pageTitle}`} description={item.intro[lang]} crumbs={[{ name: t.work.title, path: href(lang, 'work') }, { name: item.title[lang] }]}>
   <div class="wrap page-head work-head">
     <div class="work-head-text">
       <ol class="crumbs">

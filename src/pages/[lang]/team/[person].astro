@@ -10,6 +10,7 @@ import WorkArt from '../../../components/WorkArt.astro';
 import PersonCard from '../../../components/PersonCard.astro';
 import ExperienceList from '../../../components/ExperienceList.astro';
 import CallBlock from '../../../components/CallBlock.astro';
+import { personNode } from '../../../lib/schema';
 import { href, langs, type Lang } from '../../../i18n';
 import { ui } from '../../../i18n/ui';
 import { families } from '../../../data/services';
@@ -48,7 +49,13 @@ const facts = [
 ].filter(Boolean) as { label: string; text?: string; links?: { label: string; url: string }[] }[];
 ---
 
-<Base lang={lang} title={name} description={`${person.role[lang]}. ${person.focus[lang]}`}>
+<Base
+  lang={lang}
+  title={name}
+  description={`${person.role[lang]}. ${person.focus[lang]}`}
+  crumbs={[{ name: t.team.title, path: href(lang, 'team') }, { name }]}
+  schema={[personNode({ url: Astro.url.pathname, name, role: person.role[lang], photo: person.photo, links: links.map((l) => l.url), languages: person.languages })]}
+>
   <div class="wrap page-head profile-head">
     <div class="profile-text">
       <ol class="crumbs">

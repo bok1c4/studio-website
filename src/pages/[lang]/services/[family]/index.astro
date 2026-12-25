@@ -31,7 +31,7 @@ const crew = teamFor(family.slug).filter((p) => p.name);
 const creative = family.slug !== 'software-engineering';
 ---
 
-<Base lang={lang} title={family.name[lang]} description={family.short[lang]}>
+<Base lang={lang} title={family.name[lang]} description={`${family.short[lang]} ${family.intro[lang]}`} crumbs={[{ name: t.services.title, path: href(lang, 'services') }, { name: family.name[lang] }]}>
   <div class="wrap page-head">
     <ol class="crumbs">
       <li><a href={href(lang, 'services')}>{t.services.title}</a></li>

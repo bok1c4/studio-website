@@ -8,7 +8,7 @@ const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 ---
 
-<Base lang={lang} title={t.footer.terms}>
+<Base lang={lang} title={t.footer.terms} description={t.legal.termsDesc}>
   <div class="wrap page-head">
     <h1 class="h1-page">{t.footer.terms}</h1>
   </div>
