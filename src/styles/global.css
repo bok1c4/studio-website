@@ -3423,6 +3423,64 @@ input:checked + .slot {
   color: var(--accent);
 }
 
+/* Home page: named past work of the people in the team. */
+.worked {
+  padding-block: 2.5rem;
+}
+.marquee + .worked {
+  border-top: 0;
+}
+.worked-h {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+.worked-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+@media (max-width: 60rem) {
+  .worked-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 34rem) {
+  .worked-list {
+    grid-template-columns: 1fr;
+  }
+}
+.worked-item {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+}
+.worked-name {
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.worked-item p {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.worked-by {
+  justify-self: start;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.worked-note {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 /* team page: one area at a time, full-width consultant profiles */
 .team-area {
   padding-block: clamp(2rem, 5vw, 3.5rem);

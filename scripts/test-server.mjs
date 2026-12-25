@@ -215,6 +215,22 @@ await test('every page a search engine may list has its own title and descriptio
   assert.ok(listed > 100, `${listed} pages`);
 });
 
+await test('the home page names past work only with the person who did it, and the link leads to their profile', async () => {
+  for (const lang of ['en', 'sr']) {
+    const html = fs.readFileSync(`dist/client/${lang}/index.html`, 'utf8');
+    const items = [...html.matchAll(/<li class="worked-item"[^>]*>(.*?)<\/li>/gs)].map((m) => m[1]);
+    assert.ok(items.length > 0, `${lang}: the strip is on the home page`);
+    for (const item of items) {
+      const link = item.match(/<a class="worked-by"[^>]* href="(\/[a-z]{2}\/team\/[a-z0-9-]+\/)"/);
+      assert.ok(link, `${lang}: every entry names a person`);
+      assert.ok(fs.existsSync(`dist/client${link[1]}index.html`), `${link[1]} exists`);
+      // Every price is on request, here too.
+      assert.doesNotMatch(item, /€|\bEUR\b|\bRSD\b|\$\d/, lang);
+    }
+    assert.match(html, /class="worked-note"/, `${lang}: the note that logos belong to their owners`);
+  }
+});
+
 fs.rmSync(tmp, { recursive: true, force: true });
 if (results.every(Boolean)) {
   console.log('all server tests passed');

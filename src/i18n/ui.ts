@@ -68,6 +68,8 @@ const en = {
     areaH: 'Experience in this area',
     more: 'What we did',
     none: 'Experience will be added.',
+    homeH: 'Who our team has worked with',
+    note: 'Names and logos belong to their owners. They show who the people in our team have worked with, not a partnership or a recommendation.',
   },
   home: {
     title: 'Specialists for every side of your business',
@@ -882,6 +884,8 @@ const sr: typeof en = {
     areaH: 'Iskustvo u ovoj oblasti',
     more: 'Šta smo radili',
     none: 'Iskustvo će biti dodato.',
+    homeH: 'Sa kim je naš tim radio',
+    note: 'Nazivi i logotipi pripadaju njihovim vlasnicima. Pokazuju sa kim su ljudi iz našeg tima radili, a ne partnerstvo ni preporuku.',
   },
   home: {
     title: 'Specijalisti za svaki deo vašeg posla',

@@ -1,10 +1,11 @@
 ---
 /**
- * Past work on a consultant's profile. Named clients show their logo; unnamed
- * ones show a generic picture and nothing that identifies them.
+ * Past work on a person's profile. Named work shows its logo, or its initials
+ * when there is no logo; unnamed work shows nothing that identifies the client.
  */
 import Logo from './Logo.astro';
 import { experience } from '../data/experience';
+import { families } from '../data/services';
 import { site } from '../data/site';
 import { ui } from '../i18n/ui';
 import type { Lang } from '../i18n';
@@ -23,7 +24,7 @@ const items = ids.map((id) => experience.find((e) => e.id === id)).filter((e) =>
       {items.map((e) => (
         <li class="exp">
           <div class:list={['exp-mark', e.logoCrop && 'is-wide']} aria-hidden="true">
-            {e.named && e.logo ? (
+            {e.named ? (
               <Logo icon={e.logo} name={e.client[lang]} size={e.logoCrop ? 11 : 28} crop={e.logoCrop} />
             ) : (
               <span class="exp-initial">?</span>
@@ -32,10 +33,10 @@ const items = ids.map((id) => experience.find((e) => e.id === id)).filter((e) =>
           <div class="exp-body">
             <h4>
               {e.client[lang]}
-              <span class:list={['exp-status', e.status === 'ongoing' && 'is-ongoing']}>{e.status === 'ongoing' ? t.ongoing : t.done}</span>
+              {e.status && <span class:list={['exp-status', e.status === 'ongoing' && 'is-ongoing']}>{e.status === 'ongoing' ? t.ongoing : t.done}</span>}
             </h4>
             {!e.named && <p class="exp-anon">{t.anonymous}</p>}
-            <p>{e.what[lang]}</p>
+            {e.what ? <p>{e.what[lang]}</p> : <p>{e.areas.map((a) => families.find((f) => f.slug === a)?.name[lang]).filter(Boolean).join(', ')}</p>}
             {e.highlights && e.highlights.length > 0 && (
               <details class="exp-more">
                 <summary>{t.more}</summary>
