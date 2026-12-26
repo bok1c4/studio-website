@@ -8,6 +8,8 @@ export const site = {
   // Brand name of the studio and its assistant, chosen 2026-12-19 (replaces Krugbit). The registered company name may differ (legalEntity).
   name: 'Kibnet',
   descriptor: { en: 'IT consulting & solutions', sr: 'IT konsalting i rešenja' } as Loc,
+  // Other names people search for: the name of the Discord server and the domain. Given to search engines only (src/lib/schema.ts).
+  alternateNames: ['Kibnet Studio', 'kibnet.rs'],
   // Set in astro.config.mjs (SITE).
   url: import.meta.env.SITE,
   // Confirmed: the company is physically based in Serbia. City / address not confirmed.

@@ -14,7 +14,9 @@
     "pay-link": "node scripts/pay-link.mjs",
     "discord-commands": "node scripts/discord-commands.mjs",
     "clean-uploads": "node scripts/clean-uploads.mjs",
-    "sync-sources": "node scripts/sync-sources.mjs"
+    "sync-sources": "node scripts/sync-sources.mjs",
+    "make-icons": "node scripts/make-icons.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
