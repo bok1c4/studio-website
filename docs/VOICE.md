@@ -29,6 +29,7 @@ A specialist talking to a client across a table: direct, calm, respectful. We sa
 | The first conversation | call, conversation | razgovor (not "poziv" for the meeting itself) |
 | What the client approves before work | scope | obim posla |
 | Us | studio, we | studio, mi |
+| Where our engineers work | with your business, with your people (not "inside your business") | sa vašom firmom, sa vašim ljudima (not "u vašoj firmi") |
 
 ## Serbian
 

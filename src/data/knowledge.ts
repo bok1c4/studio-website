@@ -99,10 +99,10 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'billing',
     q: { en: 'Do you charge by the hour or per project?', sr: 'Naplaćujete po satu ili po projektu?' },
     a: {
-      en: 'Both, depending on the work. Each specialist works with us as a consultant under contract, billed hourly or per project; photography can also be billed per product or per session. The quote says which applies.',
-      sr: 'Oboje, zavisno od posla. Svaki specijalista sa nama radi kao konsultant po ugovoru, a posao naplaćujemo po satu ili po projektu; fotografiju možemo i po proizvodu ili po snimanju. U ponudi piše šta važi.',
+      en: 'Both, depending on the work. Each specialist works with us as a consultant under contract, billed hourly or per project; photography can also be billed per product or per session. For a larger software project we can work longer, as part of your team, and we agree the form of the contract on the call. The quote says which applies.',
+      sr: 'Oboje, zavisno od posla. Svaki specijalista sa nama radi kao konsultant po ugovoru, a posao naplaćujemo po satu ili po projektu; fotografiju možemo i po proizvodu ili po snimanju. Za veći softverski projekat možemo da radimo i duže, kao deo vašeg tima, a oblik ugovora dogovaramo na razgovoru. U ponudi piše šta važi.',
     },
-    words: 'hour sat satnica hourly project projekat per po billing naplata contract ugovor consultant konsultant',
+    words: 'hour sat satnica hourly project projekat per po billing naplata contract ugovor consultant konsultant employ employment hire zaposlite zaposlimo zaposlenje',
     link: 'team',
   },
   {
