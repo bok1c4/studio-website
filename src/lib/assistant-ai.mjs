@@ -2,7 +2,7 @@
 // accepts back. The model never gets to say anything the knowledge base does
 // not: it only rewords the entries the matcher already found, and every answer
 // passes the checks in `guard` before a visitor sees it.
-import { asksPrice, score, tokenize } from './assistant-match.mjs';
+import { asksPrice, norm, score, tokenize } from './assistant-match.mjs';
 
 export const MAX_QUESTION = 500;
 const MAX_ANSWER = 600;
@@ -19,7 +19,8 @@ export function eligible(decision, question) {
   if (decision.kind !== 'unsure') return false;
   if (question.length > MAX_QUESTION) return false;
   if (asksPrice(question)) return false;
-  return tokenize(question).length >= 3;
+  // A real question: three words or more, two of them saying something ("Šta ako nismo zadovoljni rezultatom?").
+  return norm(question).split(/[^a-z0-9]+/).filter(Boolean).length >= 3 && tokenize(question).length >= 2;
 }
 
 /**

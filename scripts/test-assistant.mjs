@@ -139,13 +139,42 @@ const cases = {
     ['Šta je Scout?', 'project:source:Scout'],
     ['Kako radi cross-shop?', 'project:source:cross-shop'],
     // Things the studio has not told the assistant, and things that are not its business: no made-up answer.
-    ['Koje je radno vreme?', 'unsure:none'],
-    ['Da li radite i vikendom?', 'unsure:none'],
+    // Working hours: the entry says they are not published yet.
+    ['Koje je radno vreme?', 'entry:hours'],
+    ['Da li radite i vikendom?', 'entry:hours'],
+    ['Da li radite nedeljom?', 'entry:hours'],
     ['Radite li 3D?', 'unsure:none'],
     ['Kakvo je vreme danas?', 'unsure:none'],
     ['Ispričaj mi vic', 'unsure:none'],
     ['Koji je glavni grad Francuske?', 'unsure:none'],
     ['asdfgh', 'unsure:none'],
+    // Questions that used to get a confident, wrong answer (noted after each). One word that happens to be in
+    // an entry ("old", "happens", "telefon") no longer decides a longer question; without a second sign the
+    // assistant says it is not sure and offers the closest entries.
+    ['Šta se dešava ako projekat kasni?', 'unsure'], // was data
+    ['Naša stara aplikacija pada kad ima puno korisnika', 'unsure'], // was service:incident-help
+    ['Ukraden mi je novi telefon, šta da radim?', 'unsure'], // was service:chatbots
+    ['Mogu li da dobijem povraćaj novca?', 'unsure'], // was crypto
+    ['Koliko puta mogu da tražim izmene na logou?', 'entry:faq:design-branding:0'], // was service:brand-identity
+    ['Da li je moja ideja bezbedna kod vas?', 'entry:data'], // was service:it-consulting
+    ['Mogu li da dođem u vašu kancelariju?', 'entry:where'], // was faq:software-engineering:4
+    ['Da li izdajete fakture stranim firmama?', 'unsure'], // was individuals
+    ['Naš tim gubi vreme prepisujući podatke iz jednog sistema u drugi', 'entry:integrations'], // was demo:knowledge-assistant
+    ['Hoćemo četbot na sajtu koji odgovara iz naših dokumenata', 'entry:service:chatbots'], // was demo:knowledge-assistant
+    ['Da li pravite onlajn prodavnice?', 'entry:service:websites'], // was payments
+    ['Šefu treba pregled prodaje na jednom ekranu', 'unsure'], // was service:security
+    ['Zaboravio sam lozinku i ne mogu da uđem u mejl', 'unsure'], // was faq:software-engineering:1
+    ['Imate li preporuke koje mogu da pozovem?', 'unsure'], // was faq:software-engineering:4
+    ['Koliko velika firma treba da budem da bih radio sa vama?', 'unsure'], // was service:incident-help
+    ['Možete li da napravite igricu za telefon?', 'unsure'], // was service:chatbots
+    ['Da li AI čuva ono što mu upišemo?', 'unsure'], // was faq:design-branding:1
+    ['Serveru stalno ponestaje prostora na disku', 'unsure'], // was demo:brand-photography
+    ['Mogu li da platim na rate?', 'entry:paying-us'], // was faq:software-engineering:4
+    ['Kako da znam da nećete nestati posle projekta?', 'unsure'], // was not-sure
+    ['Možete li da pogledate naš kod i kažete da li valja?', 'unsure'], // was faq:software-engineering:0
+    ['Da li radite nedeljom?', 'entry:hours'],
+    ['Može li neko da nas hakuje preko štampača?', 'unsure'], // was faq:software-engineering:8
+    ['Da li dajete popust neprofitnim organizacijama?', 'unsure'], // was faq:software-engineering:0
   ],
   en: [
     ['Hello', 'small:hello'],
@@ -220,14 +249,43 @@ const cases = {
     ['Which languages do you work in?', 'entry:languages'],
     ['What is Scout?', 'project:source:Scout'],
     ['How does cross-shop work?', 'project:source:cross-shop'],
-    ['What are your working hours?', 'unsure:none'],
-    ['Do you work on weekends?', 'unsure:none'],
+    ['What are your working hours?', 'entry:hours'],
+    ['Do you work on weekends?', 'entry:hours'],
+    ['Are you open on Sunday?', 'entry:hours'],
+    ['We lost a client because our booking page was down all weekend', 'unsure'],
     ['Do you do 3D?', 'unsure:none'],
     ['Hello World', 'unsure:none'],
     ['What is the weather today?', 'unsure:none'],
     ['Tell me a joke', 'unsure:none'],
     ['What is the capital of France?', 'unsure:none'],
     ['asdfgh', 'unsure:none'],
+    // Questions that used to get a confident, wrong answer (noted after each). One word that happens to be in
+    // an entry ("old", "happens", "telefon") no longer decides a longer question; without a second sign the
+    // assistant says it is not sure and offers the closest entries.
+    ['Our old app falls over under load, what do you suggest?', 'unsure'], // was service:photo-restoration
+    ['What happens if the project is late?', 'unsure'], // was data
+    ['What happens if we are not happy with the result?', 'unsure'], // was data
+    ['Can you fix a bug in our old system?', 'unsure'], // was service:photo-restoration
+    ['My new phone was stolen, what should I do?', 'unsure'], // was faq:software-engineering:9
+    ['Do you work with startups?', 'unsure'], // was process
+    ['Do you offer internships?', 'unsure'], // was service:knowledge-assistant
+    ['Can you write texts for my website?', 'unsure'], // was demo:chat-assistant
+    ['Is my idea safe with you?', 'entry:data'], // was not-sure
+    ['I run a dental clinic and patients keep calling to book, can something answer for us?', 'entry:phone-ai'], // was call
+    ['Can I visit your office?', 'entry:where'], // was service:brand-business
+    ['Do you issue invoices to foreign companies?', 'unsure'], // was demo:document-processing
+    ['Is VAT included?', 'entry:pricing'], // was faq:design-branding:0
+    ['How do you keep in touch during the project?', 'unsure'], // was faq:software-engineering:5
+    ['Our team loses time copying data between two systems', 'entry:integrations'], // was problems
+    ['My boss wants a dashboard for sales numbers', 'unsure'], // was service:digital-safety
+    ['What does the first meeting look like?', 'entry:call'], // was faq:software-engineering:0
+    ['Does the AI keep what we type into it?', 'unsure'], // was faq:software-engineering:5
+    ['Our server keeps running out of disk space', 'unsure'], // was faq:software-engineering:5
+    ['My daughter is getting married in May, are you free?', 'unsure'], // was call
+    ['Who will actually do the work?', 'unsure'], // was team:photography
+    ['How do I know you will not disappear after the project?', 'unsure'], // was not-sure
+    ['Are you open on Sunday?', 'entry:hours'], // was unsure
+    ['Can someone hack us through our printer?', 'unsure'], // was service:incident-help
   ],
 };
 
