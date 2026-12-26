@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Fixed (assistant): a question about anything that held "how many people" or "koliko ljudi" got the answer about the team ("How many people live in Belgrade?"). Those words now mean the team only when the rest of the question is about the studio. A word that asks ("koliko", "how long", "how many") also no longer decides a short question alone, so "Koliko je sati?" and "How long is the Danube?" no longer get the answer about how long a project takes. 16 more test questions.
 - Assistant: the AI step is on at kibnet.rs since 26 Dec 2026 (the owner's settings on Railway, no change in the code). STATUS.md has what a first review of its answers on the live site showed.
 - Contact (owner, 26 Dec 2026): the email address on the site is `info@kibnet.rs`, in place of the owner's own address. Cloudflare Email Routing forwards it to the owner's inbox; nothing else on the pages changes.
 - Home page (owner, 26 Dec 2026): the demo video is recorded again in both languages with the ERP example. In the software scene the visitor is a made-up wholesaler who wants orders and supplier invoices entered into the ERP without retyping, starts from the AI automation page and attaches a made-up list of orders; the gym and its trainers are gone. The other scenes and the script are the same. The dev server's toolbar no longer shows at the bottom of the frame. About 2:26 and 7 MB each, with new cover images.
