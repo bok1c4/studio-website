@@ -12,13 +12,14 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import { freePort } from './free-port.mjs';
 
 const FORUM = '100000000000000001';
 const TEXT = '100000000000000002';
 const BROKEN = '100000000000000003';
 const LAB = '100000000000000004';
 const TAG = { all: '200000000000000001', booking: '200000000000000002', assistant: '200000000000000003', question: '200000000000000004', lab: '200000000000000005' };
-const PORT = String(4400 + Math.floor(Math.random() * 500));
+const PORT = await freePort(4400, 500);
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-test-'));
 const FILES_SECRET = crypto.randomBytes(32).toString('hex');
 

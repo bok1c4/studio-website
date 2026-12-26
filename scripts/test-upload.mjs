@@ -6,8 +6,9 @@
 //   npm run build && node scripts/test-upload.mjs
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import { freePort } from './free-port.mjs';
 
-const PORT = String(4900 + Math.floor(Math.random() * 90));
+const PORT = await freePort(4900, 90);
 const ACCOUNT = 'a'.repeat(32);
 const BUCKET = 'kibnet-briefs';
 const HOST = `${ACCOUNT}.r2.cloudflarestorage.com`;

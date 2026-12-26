@@ -84,7 +84,7 @@ const bookUrl = `${href(lang, 'book')}?service=${family.slug}&topic=service:${se
         how && (
           <section>
             <h2>{how.title[lang]}</h2>
-            <ol class="flow">
+            <ol class="step-cards">
               {how.steps.map((s) => (
                 <li>
                   <h3>{s.t[lang]}</h3>

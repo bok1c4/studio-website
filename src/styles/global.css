@@ -5673,8 +5673,9 @@ html[data-wave] .header {
 .how-work .small {
   margin-top: 1.25rem;
 }
-/* The steps of a job, side by side: each card is one step, numbered in the logo's pixel type. */
-.flow {
+/* The steps of a job, side by side: each card is one step, numbered in the logo's pixel type.
+   Its own class: `.flow` is the demo's list of workflow rows, and sharing the name broke those rows. */
+.step-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
   gap: 1rem;
@@ -5683,7 +5684,7 @@ html[data-wave] .header {
   margin: 0;
   padding: 0;
 }
-.flow li {
+.step-cards li {
   counter-increment: step;
   position: relative;
   padding: 1.35rem 1.25rem 1.5rem;
@@ -5693,7 +5694,7 @@ html[data-wave] .header {
   border-radius: var(--r-plate);
   transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease;
 }
-.flow li::before {
+.step-cards li::before {
   content: counter(step, decimal-leading-zero);
   display: block;
   margin-bottom: 1.1rem;
@@ -5701,20 +5702,20 @@ html[data-wave] .header {
   font-size: 0.75rem;
   color: var(--accent);
 }
-.flow li:nth-child(even) {
+.step-cards li:nth-child(even) {
   border-top-color: var(--accent-2);
 }
-.flow li:nth-child(even)::before {
+.step-cards li:nth-child(even)::before {
   color: var(--accent-2);
 }
-.flow li:hover {
+.step-cards li:hover {
   transform: translateY(-3px);
   box-shadow: 0 22px 44px -32px var(--accent);
 }
-.flow h3 {
+.step-cards h3 {
   font-size: 1.0625rem;
 }
-.flow p {
+.step-cards p {
   margin-top: 0.5rem;
   color: var(--muted);
   font-size: 0.9375rem;
@@ -6039,7 +6040,7 @@ html[data-wave] .header {
   padding: 0;
   list-style: none;
 }
-.detail-main .flow {
+.detail-main .step-cards {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 @media (max-width: 40rem) {

@@ -9,8 +9,9 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { freePort, REFUSED_BY_FETCH } from './free-port.mjs';
 
-const PORT = String(5800 + Math.floor(Math.random() * 400));
+const PORT = await freePort(5800, 400);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-server-'));
 
 Object.assign(process.env, {
@@ -250,6 +251,25 @@ await test('the home page names past work only with the person who did it, says 
     }
     assert.match(html, /class="worked-note"/, `${lang}: the note that logos belong to their owners`);
     assert.match(html, /<li class="worked-item worked-more"/, `${lang}: the last, empty pass that says there is more`);
+  }
+});
+
+await test('a test server never takes a port that fetch refuses or that is already in use', async () => {
+  // Why the list exists: fetch does not even try these ports.
+  for (const port of [5060, 5061, 6000]) {
+    assert.ok(REFUSED_BY_FETCH.has(port), `${port} is on the list`);
+    await assert.rejects(fetch(`http://127.0.0.1:${port}/`), (e) => e.cause?.message === 'bad port', `fetch refuses ${port}`);
+  }
+  for (let i = 0; i < 50; i += 1) assert.notEqual(await freePort(5999, 3), '6000');
+  await assert.rejects(freePort(6000, 1), /no free port/);
+  // A port somebody already listens on is passed over.
+  const taken = Number(await freePort(6300, 100));
+  const holder = http.createServer().listen(taken, '127.0.0.1');
+  await new Promise((r) => holder.once('listening', r));
+  try {
+    for (let i = 0; i < 20; i += 1) assert.notEqual(await freePort(taken, 5), String(taken));
+  } finally {
+    await new Promise((r) => holder.close(r));
   }
 });
 

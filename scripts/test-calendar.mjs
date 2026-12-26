@@ -8,8 +8,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { freePort } from './free-port.mjs';
 
-const PORT = String(5900 + Math.floor(Math.random() * 400));
+const PORT = await freePort(5900, 400);
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'calendar-test-'));
 const FORUM = '100000000000000001';
 const SOFT = 'software@example.test';

@@ -6,9 +6,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { freePort } from './free-port.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sources-test-'));
-const PORT = String(5800 + Math.floor(Math.random() * 400));
+const PORT = await freePort(5800, 400);
 Object.assign(process.env, {
   HOST: '127.0.0.1',
   PORT,
