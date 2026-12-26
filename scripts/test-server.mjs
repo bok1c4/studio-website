@@ -278,6 +278,39 @@ await test('the home page names past work only with the person who did it, says 
   }
 });
 
+await test('every tool on the home page opens to say what it is for, its service links exist, and the tools we removed are gone', async () => {
+  for (const lang of ['en', 'sr']) {
+    const html = fs.readFileSync(`dist/client/${lang}/index.html`, 'utf8');
+    const chips = [...html.matchAll(/<button class="tech-chip"[^>]* aria-controls="(tech-d-[a-z0-9]+)"/g)].map((m) => m[1]);
+    assert.ok(chips.length > 80, `${lang}: the tools are buttons (${chips.length})`);
+    assert.equal(new Set(chips).size, chips.length, `${lang}: no tool is listed twice`);
+    for (const id of chips) {
+      const card = html.match(new RegExp(`<article class="tech-d" id="${id}"[^>]*>(.*?)</article>`, 's'));
+      assert.ok(card, `${lang}: ${id} has a description`);
+      assert.match(card[1], /<h4[^>]*>[^<]+<\/h4>\s*<p[^>]*>[^<]{20,}<\/p>/, `${lang}: ${id} says what it is for`);
+      for (const [, url] of card[1].matchAll(/<a href="(\/[a-z]{2}\/services\/[a-z0-9/-]+\/)"/g)) assert.ok(fs.existsSync(`dist/client${url}index.html`), `${id}: ${url} exists`);
+      // Every price is on request, and a note on our own use never names a client.
+      assert.doesNotMatch(card[1], /€|\bEUR\b|\bRSD\b|\$\d|Fairphone|micro1|Coca-Cola/, `${lang}: ${id}`);
+    }
+    // Removed on 26 Dec 2026: tools nobody in the team could vouch for.
+    for (const gone of ['Qdrant', 'NVIDIA', 'Neo4j', 'Zabbix', 'Lemon Squeezy']) assert.ok(!html.includes(gone), `${lang}: ${gone} is not on the home page`);
+  }
+  // Our own stack is described as ours.
+  assert.match(fs.readFileSync('dist/client/en/index.html', 'utf8'), /This site is built with Astro\./);
+  assert.match(fs.readFileSync('dist/client/sr/index.html', 'utf8'), /Ovaj sajt je napravljen u Astru\./);
+});
+
+await test('the contact page and the past work say what the owner decided on 26 Dec 2026', async () => {
+  assert.match(fs.readFileSync('dist/client/en/contact/index.html', 'utf8'), /We reply by email within 48 hours\./);
+  assert.match(fs.readFileSync('dist/client/sr/contact/index.html', 'utf8'), /Odgovaramo imejlom u roku od 48 sati\./);
+  for (const lang of ['en', 'sr']) {
+    const html = fs.readFileSync(`dist/client/${lang}/index.html`, 'utf8');
+    assert.doesNotMatch(html, /one working day|jednog radnog dana/, lang);
+    const names = [...html.matchAll(/<h3 class="worked-name"[^>]*>(.*?)<\/h3>/gs)].map((m) => m[1]);
+    assert.ok(names.some((n) => n.trim() === 'micro1'), `${lang}: micro1 is among the past work`);
+  }
+});
+
 await test('a test server never takes a port that fetch refuses or that is already in use', async () => {
   // Why the list exists: fetch does not even try these ports.
   for (const port of [5060, 5061, 6000]) {

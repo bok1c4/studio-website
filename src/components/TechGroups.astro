@@ -1,23 +1,42 @@
 ---
 /**
  * Technologies by area: the areas are a list of tabs, and one area's tools show at a time
- * in an even grid. Without scripts every area is listed, one under the other.
+ * in an even grid. A tool opens under its own row and says what it is for, where we used it
+ * ourselves and which of our services use it. Without scripts every area is listed, one under
+ * the other, with every description under its grid.
  */
 import Logo from './Logo.astro';
 import GroupIcon from './GroupIcon.astro';
-import { tech, groupOrder } from '../data/tech';
+import { tech, groupOrder, servicesUsing } from '../data/tech';
+import { allServices } from '../data/services';
 import { ui } from '../i18n/ui';
-import type { Lang } from '../i18n';
+import { href, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
 }
-const t = ui[Astro.props.lang].tech;
+const { lang } = Astro.props;
+const t = ui[lang].tech;
+const services = allServices();
+const nameOf = (id: string) => {
+  const n = tech[id].name;
+  return typeof n === 'string' ? n : n[lang];
+};
 const groups = groupOrder.map((id) => ({
   id,
   name: t.groups[id],
   tools: Object.entries(tech)
     .filter(([, x]) => x.group === id)
-    .map(([tool]) => tool),
+    .map(([tool, x]) => ({
+      id: tool,
+      name: nameOf(tool),
+      what: x.what?.[lang],
+      here: x.here?.[lang],
+      // Only services that exist as a page; a tool list may name a service that is not published.
+      uses: servicesUsing(tool)
+        .map((slug) => services.find((s) => s.service.slug === slug))
+        .filter((s): s is (typeof services)[number] => Boolean(s))
+        .map((s) => ({ name: s.service.name[lang], url: href(lang, `services/${s.family.slug}/${s.service.slug}`) })),
+    })),
 }));
 ---
 
@@ -40,13 +59,46 @@ const groups = groupOrder.map((id) => ({
       groups.map((g) => (
         <div class="tech-x-panel" role="tabpanel" id={`tech-panel-${g.id}`} aria-labelledby={`tech-tab-${g.id}`}>
           <h3>{g.name}</h3>
+          {g.tools.some((tool) => tool.what) && <p class="tech-x-hint">{t.openHint}</p>}
           <ul>
             {g.tools.map((tool, k) => (
               <li style={`--k:${Math.min(k, 24)}`}>
-                <Logo id={tool} size={20} label />
+                {tool.what ? (
+                  <button class="tech-chip" type="button" aria-expanded="false" aria-controls={`tech-d-${tool.id}`} data-tech-open>
+                    <Logo id={tool.id} size={20} label />
+                  </button>
+                ) : (
+                  <Logo id={tool.id} size={20} label />
+                )}
               </li>
             ))}
           </ul>
+          <div class="tech-x-details">
+            {g.tools
+              .filter((tool) => tool.what)
+              .map((tool) => (
+                <article class="tech-d" id={`tech-d-${tool.id}`}>
+                  <h4>{tool.name}</h4>
+                  <p>{tool.what}</p>
+                  {tool.here && <p class="tech-d-here">{tool.here}</p>}
+                  {tool.uses.length > 0 && (
+                    <div class="tech-d-uses">
+                      <p>{t.usedIn}</p>
+                      <ul>
+                        {tool.uses.map((u) => (
+                          <li>
+                            <a href={u.url}>{u.name}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <button class="tech-d-close" type="button" data-tech-close hidden>
+                    {t.close}
+                  </button>
+                </article>
+              ))}
+          </div>
         </div>
       ))
     }
@@ -58,7 +110,62 @@ const groups = groupOrder.map((id) => ({
   for (const box of document.querySelectorAll<HTMLElement>('[data-tech]')) {
     const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const panels = [...box.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+    // One tool is open at a time. Its description moves into a full-width row placed
+    // right under the row of chips the tool is in, and back when it closes.
+    let open: { chip: HTMLButtonElement; card: HTMLElement; home: HTMLElement; slot: HTMLLIElement } | null = null;
+    const place = () => {
+      if (!open) return;
+      const { chip, slot } = open;
+      slot.remove();
+      const item = chip.closest('li')!;
+      const row = [...item.parentElement!.children].filter((li) => (li as HTMLElement).offsetTop === item.offsetTop);
+      row[row.length - 1].after(slot);
+    };
+    const close = (focus = false) => {
+      if (!open) return;
+      const { chip, card, home, slot } = open;
+      open = null;
+      chip.setAttribute('aria-expanded', 'false');
+      card.classList.remove('is-open');
+      home.append(card);
+      slot.remove();
+      if (focus) chip.focus({ preventScroll: true });
+    };
+    const openTool = (chip: HTMLButtonElement) => {
+      const same = open?.chip === chip;
+      close();
+      if (same) return;
+      const card = document.getElementById(chip.getAttribute('aria-controls')!)!;
+      const slot = document.createElement('li');
+      slot.className = 'tech-x-slot';
+      open = { chip, card, home: card.parentElement!, slot };
+      slot.append(card);
+      card.classList.add('is-open');
+      chip.setAttribute('aria-expanded', 'true');
+      place();
+      // On a phone the row can be at the bottom of the screen: bring the description into view.
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      slot.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    };
+    for (const chip of box.querySelectorAll<HTMLButtonElement>('[data-tech-open]')) chip.addEventListener('click', () => openTool(chip));
+    for (const button of box.querySelectorAll<HTMLButtonElement>('[data-tech-close]')) {
+      button.hidden = false;
+      button.addEventListener('click', () => close(true));
+    }
+    box.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !open) return;
+      event.preventDefault();
+      close(true);
+    });
+    let frame = 0;
+    addEventListener('resize', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(place);
+    });
+
     const show = (i: number, focus = false) => {
+      close();
       tabs.forEach((tab, k) => {
         tab.setAttribute('aria-selected', String(k === i));
         tab.tabIndex = k === i ? 0 : -1;

@@ -3233,7 +3233,7 @@ input:checked + .slot {
   font-size: 1.25rem;
   margin-bottom: 1.1rem;
 }
-.tech-x-panel ul {
+.tech-x-panel > ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
   gap: 0.5rem;
@@ -3241,7 +3241,7 @@ input:checked + .slot {
   margin: 0;
   padding: 0;
 }
-.tech-x-panel li {
+.tech-x-panel > ul > li {
   display: flex;
   min-width: 0;
 }
@@ -3266,8 +3266,111 @@ input:checked + .slot {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* A tool opens under its own row: what it is for, where we used it, which services use it. */
+.tech-x-hint {
+  margin: -0.5rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.tech-chip {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tech-chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.tech-chip[aria-expanded='true'] .logo {
+  border-color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.tech-x-panel > ul > li.tech-x-slot {
+  grid-column: 1 / -1;
+  display: block;
+  margin: 0.25rem 0 0.5rem;
+}
+.tech-x-details {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.tech-x.is-live .tech-x-details {
+  display: none;
+}
+.tech-d {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-plate);
+  background: var(--surface);
+}
+.tech-d h4 {
+  padding-right: 4.5rem;
+  font-size: 1.0625rem;
+}
+.tech-d p {
+  max-width: 64ch;
+}
+.tech-d-here {
+  font-weight: 600;
+}
+.tech-d-uses {
+  margin-top: 0.2rem;
+}
+.tech-d-uses p {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.tech-d-uses ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tech-d-uses a {
+  display: block;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+.tech-d-uses a:hover {
+  border-color: var(--accent);
+}
+.tech-d-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.tech-d-close:hover {
+  color: var(--ink);
+}
 @media (prefers-reduced-motion: no-preference) {
-  .tech-x.is-live .tech-x-panel:not([hidden]) li {
+  .tech-x.is-live .tech-x-panel:not([hidden]) > ul > li {
     animation: tech-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: calc(var(--k, 0) * 14ms);
   }
@@ -3299,7 +3402,7 @@ input:checked + .slot {
   .tech-x-panels {
     padding: 1.1rem;
   }
-  .tech-x-panel ul {
+  .tech-x-panel > ul {
     grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr));
   }
 }
