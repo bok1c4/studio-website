@@ -156,6 +156,9 @@ const cases = {
     // Things the studio has not told the assistant, and things that are not its business: no made-up answer.
     // Working hours: the entry says they are not published yet.
     ['Koje je radno vreme?', 'entry:hours'],
+    ['Koliko brzo odgovarate?', 'entry:reply-time'],
+    ['Kad mogu da očekujem odgovor?', 'entry:reply-time'],
+    ['Za koliko vremena odgovarate na poruku?', 'entry:reply-time'],
     ['Da li radite i vikendom?', 'entry:hours'],
     ['Da li radite nedeljom?', 'entry:hours'],
     ['Radite li 3D?', 'unsure:none'],
@@ -277,6 +280,9 @@ const cases = {
     ['What is Scout?', 'project:source:Scout'],
     ['How does cross-shop work?', 'project:source:cross-shop'],
     ['What are your working hours?', 'entry:hours'],
+    ['How quickly do you reply?', 'entry:reply-time'],
+    ['When can I expect a reply?', 'entry:reply-time'],
+    ['How long until I get an answer?', 'entry:reply-time'],
     ['Do you work on weekends?', 'entry:hours'],
     ['Are you open on Sunday?', 'entry:hours'],
     ['We lost a client because our booking page was down all weekend', 'unsure'],

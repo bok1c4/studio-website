@@ -72,7 +72,7 @@ export function knowledgeFor(lang: Lang): KEntry[] {
       kind: 'demo' as const,
       q: w.title[lang],
       a: w.intro[lang],
-      words: `${w.title.en} ${w.title.sr} demo primer ${w.tagline.en} ${w.tagline.sr}`,
+      words: `${w.title.en} ${w.title.sr} demo primer ${w.words}`,
       url: href(lang, `work/${w.slug}`),
     })),
     ...families.map((f) => {

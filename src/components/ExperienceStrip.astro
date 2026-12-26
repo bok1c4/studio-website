@@ -3,8 +3,9 @@
  * "Who our team has worked with", on the home page: who the people in the team
  * have worked for, each with the area and the person. Names only, no project
  * descriptions: some of the work is under a non-disclosure agreement.
- * Each one is drawn as a visitor pass, the card an engineer wears when they
- * work at someone else's company; the last, empty pass says there are more.
+ * Each person has one visitor pass, the card an engineer wears when they work
+ * at someone else's company, with everyone they worked with on it; the last,
+ * empty pass says there are more.
  */
 import Logo from './Logo.astro';
 import { experience } from '../data/experience';
@@ -26,6 +27,16 @@ const markSize = (crop?: string) => {
 const items = experience
   .filter((e) => e.named && e.confirmed)
   .map((e) => ({ e, by: people.find((p) => p.name && p.work?.includes(e.id)) }));
+// One pass per person, with everyone they worked with on it (owner, 26 Dec 2026).
+// Work nobody in the team is named for keeps a pass of its own.
+const passes: { by: (typeof items)[number]['by']; work: (typeof experience)[number][] }[] = [];
+for (const { e, by } of items) {
+  const pass = by && passes.find((p) => p.by === by);
+  if (pass) pass.work.push(e);
+  else passes.push({ by, work: [e] });
+}
+const areasOf = (work: (typeof experience)[number][]) =>
+  [...new Set(work.flatMap((e) => e.areas))].map((a) => families.find((f) => f.slug === a)?.name[lang]).filter(Boolean).join(', ');
 ---
 
 {
@@ -34,12 +45,14 @@ const items = experience
       <div class="wrap">
         <h2 class="worked-h">{t.homeH}</h2>
         <ul class="worked-list">
-          {items.map(({ e, by }) => (
+          {passes.map(({ by, work }) => (
             <li class="worked-item">
               <h3 class="worked-name">
-                {e.logo ? <Logo icon={e.logo} name={e.client[lang]} size={markSize(e.logoCrop)} crop={e.logoCrop} /> : e.client[lang]}
+                {work.map((e) => (
+                  <span class="worked-mark">{e.logo ? <Logo icon={e.logo} name={e.client[lang]} size={markSize(e.logoCrop)} crop={e.logoCrop} /> : e.client[lang]}</span>
+                ))}
               </h3>
-              <p>{e.areas.map((a) => families.find((f) => f.slug === a)?.name[lang]).filter(Boolean).join(', ')}</p>
+              <p>{areasOf(work)}</p>
               {by && (
                 <a class="worked-by" href={href(lang, `team/${personSlug(by)}`)}>
                   {by.name}
