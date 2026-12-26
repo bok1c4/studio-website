@@ -24,6 +24,11 @@ export interface WorkItem {
   title: Loc;
   /** One line on the work grid. */
   tagline: Loc;
+  /**
+   * Words the site assistant matches a question against, in both languages. Kept apart from the
+   * tagline, so the card can be written for a reader without changing which questions lead here.
+   */
+  words: string;
   /** What the visitor gets from the demo. */
   intro: Loc;
   /** Starting ideas the visitor can click (shown when there is no guide). */
@@ -47,7 +52,11 @@ export const work: WorkItem[] = [
     service: 'ai-automation',
     demo: 'solution',
     title: { en: 'Describe any problem', sr: 'Opišite bilo koji problem' },
-    tagline: { en: 'Tell us what is not working, see ways to solve it', sr: 'Recite šta ne radi, vidite kako može da se reši' },
+    tagline: {
+      en: 'Write what costs you time, money or customers. You get two or three ways to fix it and the smallest first step.',
+      sr: 'Napišite šta vas košta vremena, novca ili klijenata. Dobijate dva ili tri načina da se to reši i najmanji prvi korak.',
+    },
+    words: 'Tell us what is not working, see ways to solve it Recite šta ne radi, vidite kako može da se reši',
     intro: {
       en: 'Not sure what you need? Describe what is costing you time, money or customers. The assistant suggests two or three ways to fix it, with or without AI. It shows which systems would be connected and the smallest first step.',
       sr: 'Niste sigurni šta vam treba? Opišite šta vas košta vremena, novca ili klijenata. Asistent predlaže dva ili tri načina da se to reši, sa AI-jem ili bez njega. Pokazuje i koji bi se sistemi povezali i koji je najmanji prvi korak.',
@@ -61,7 +70,11 @@ export const work: WorkItem[] = [
     service: 'business-applications',
     demo: 'business-app',
     title: { en: 'Business application', sr: 'Poslovna aplikacija' },
-    tagline: { en: 'Describe your process, see a first app concept', sr: 'Opišite proces, vidite prvi koncept aplikacije' },
+    tagline: {
+      en: 'Describe the process that goes badly today. You get who would use the application, its main screens and a first version worth building.',
+      sr: 'Opišite proces koji danas ide loše. Dobijate ko bi koristio aplikaciju, njene glavne ekrane i prvu verziju koju vredi napraviti.',
+    },
+    words: 'Describe your process, see a first app concept Opišite proces, vidite prvi koncept aplikacije',
     intro: {
       en: 'Describe the process that is not working well. The assistant asks a few questions, then sketches who uses the app, its main screens and a first version worth building.',
       sr: 'Opišite proces koji vam ne ide kako treba. Asistent postavlja nekoliko pitanja, a zatim skicira ko koristi aplikaciju, njene glavne ekrane i prvu verziju koju vredi napraviti.',
@@ -78,7 +91,11 @@ export const work: WorkItem[] = [
     service: 'online-payments',
     demo: 'payments',
     title: { en: 'Online payments', sr: 'Online plaćanje' },
-    tagline: { en: 'Cards, IPS, PayPal or crypto, connected to your shop, till and bookkeeping', sr: 'Kartice, IPS, PayPal ili kripto, povezano sa prodavnicom, kasom i knjigovodstvom' },
+    tagline: {
+      en: 'Answer a few questions about how you sell. The engineer proposes how cards, IPS, PayPal or crypto connect to your shop, till and bookkeeping.',
+      sr: 'Odgovorite na nekoliko pitanja o tome kako prodajete. Inženjer predlaže kako se kartice, IPS, PayPal ili kripto povezuju sa prodavnicom, kasom i knjigovodstvom.',
+    },
+    words: 'Cards, IPS, PayPal or crypto, connected to your shop, till and bookkeeping Kartice, IPS, PayPal ili kripto, povezano sa prodavnicom, kasom i knjigovodstvom',
     intro: {
       en: 'Your customers want to pay by card, IPS QR, PayPal or crypto, and the payments have to agree with the till, shop or accountant you already have. Answer a few questions about how you sell. The engineer uses them to propose how payments reach your account and connect to orders, fiscal receipts and your bookkeeping.',
       sr: 'Kupci žele da plate karticom, IPS QR kodom, PayPal-om ili kriptovalutama, a vi već imate kasu, prodavnicu ili knjigovođu sa kojima sve mora da se slaže. Odgovorite na nekoliko pitanja o tome kako prodajete. Inženjer na osnovu njih predlaže kako uplate stižu na vaš račun i kako se povezuju sa porudžbinama, fiskalnim računima i knjigovodstvom.',
@@ -92,7 +109,11 @@ export const work: WorkItem[] = [
     service: 'ai-automation',
     demo: 'workflow',
     title: { en: 'Workflow automation', sr: 'Automatizacija procesa' },
-    tagline: { en: 'Describe a repetitive task, see it automated', sr: 'Opišite posao koji se ponavlja, vidite kako se automatizuje' },
+    tagline: {
+      en: 'Describe a task your team repeats every day. You see which steps run on their own, where AI helps and where a person approves.',
+      sr: 'Opišite posao koji tim ponavlja svakog dana. Vidite koji koraci idu sami, gde pomaže AI i gde odobrava čovek.',
+    },
+    words: 'Describe a repetitive task, see it automated Opišite posao koji se ponavlja, vidite kako se automatizuje',
     intro: {
       en: 'Describe a task your team repeats every day. The assistant breaks it into steps. You see which steps run on their own, where AI helps and where a person approves.',
       sr: 'Opišite posao koji vaš tim ponavlja svakog dana. Asistent ga rastavlja na korake. Vidite koji koraci idu sami, gde pomaže AI, a gde čovek odobrava.',
@@ -109,7 +130,11 @@ export const work: WorkItem[] = [
     service: 'chatbots',
     demo: 'phone-assistant',
     title: { en: 'AI phone assistant', sr: 'AI telefonski asistent' },
-    tagline: { en: 'Describe your business, see how the assistant answers calls', sr: 'Opišite posao, vidite kako se asistent javlja na pozive' },
+    tagline: {
+      en: 'Describe your business and the calls you get. You read an example call and the summary your team would receive after it.',
+      sr: 'Opišite posao i pozive koje dobijate. Pročitate primer poziva i sažetak koji bi vaš tim dobio posle njega.',
+    },
+    words: 'Describe your business, see how the assistant answers calls Opišite posao, vidite kako se asistent javlja na pozive',
     intro: {
       en: 'Describe your business and the calls you get. The assistant drafts an example call with a customer and the summary your team would receive afterwards, and shows what it should hand over to a person.',
       sr: 'Opišite svoj posao i pozive koje dobijate. Asistent sastavlja primer razgovora sa klijentom i rezime koji bi vaš tim dobio posle poziva, i pokazuje šta treba da prepusti čoveku.',
@@ -128,7 +153,11 @@ export const work: WorkItem[] = [
     demo: 'phone-assistant',
     demoNote: 'Use channel "chat": a customer-facing chat assistant on the website or in messaging apps (WhatsApp, Viber, Instagram). Set durationSeconds to 0.',
     title: { en: 'Website and messaging chat assistant', sr: 'Čet asistent za sajt i poruke' },
-    tagline: { en: 'See how it would answer your customers in chat', sr: 'Vidite kako bi odgovarao vašim klijentima u četu' },
+    tagline: {
+      en: 'Describe what customers write to you about. You read an example chat and see what the assistant hands over to a person.',
+      sr: 'Opišite o čemu vam klijenti pišu. Pročitate primer četa i vidite šta asistent predaje čoveku.',
+    },
+    words: 'See how it would answer your customers in chat Vidite kako bi odgovarao vašim klijentima u četu',
     intro: {
       en: 'Describe your business and what customers write to you about. The assistant drafts an example chat and the summary your team would get, and shows what it should hand over to a person.',
       sr: 'Opišite posao i o čemu vam klijenti pišu. Asistent sastavlja primer četa i rezime koji bi tim dobio, i pokazuje šta treba da prepusti čoveku.',
@@ -143,7 +172,11 @@ export const work: WorkItem[] = [
     demo: 'phone-assistant',
     demoNote: 'Use channel "chat": an internal assistant that the business\'s own staff ask, answering only from company documents and naming the source document in each answer. The "caller" is an employee. Set durationSeconds to 0.',
     title: { en: 'Internal knowledge assistant', sr: 'Interni asistent za znanje firme' },
-    tagline: { en: 'Your team asks, the assistant answers from your documents', sr: 'Tim pita, asistent odgovara iz vaših dokumenata' },
+    tagline: {
+      en: 'Describe what your team keeps asking and where the answers are kept. You read an example answer, with its sources.',
+      sr: 'Opišite šta vaš tim stalno pita i gde se odgovori čuvaju. Pročitate primer odgovora, sa izvorima.',
+    },
+    words: 'Your team asks, the assistant answers from your documents Tim pita, asistent odgovara iz vaših dokumenata',
     intro: {
       en: 'Describe what your team keeps asking and where the answers are kept today. The assistant drafts an example conversation with a colleague, with sources, and shows what should stay with a person.',
       sr: 'Opišite šta vaš tim stalno pita i gde se odgovori danas nalaze. Asistent sastavlja primer razgovora sa kolegom, uz navedene izvore, i pokazuje šta treba da ostane čoveku.',
@@ -158,7 +191,11 @@ export const work: WorkItem[] = [
     demo: 'workflow',
     demoNote: 'Focus on documents: which fields AI extracts from which document type, how results are checked, and where they are written.',
     title: { en: 'Document processing', sr: 'Obrada dokumenata' },
-    tagline: { en: 'AI reads and files your invoices, orders and contracts', sr: 'AI čita i razvrstava fakture, porudžbenice i ugovore' },
+    tagline: {
+      en: 'Describe the documents you handle by hand. You see how AI would read them, what a person checks and where the data goes.',
+      sr: 'Opišite dokumente koje obrađujete ručno. Vidite kako bi ih AI čitao, šta proverava čovek i gde podaci idu.',
+    },
+    words: 'AI reads and files your invoices, orders and contracts AI čita i razvrstava fakture, porudžbenice i ugovore',
     intro: {
       en: 'Describe the documents you handle by hand. The assistant shows how AI would read them, what a person checks, and where the data goes.',
       sr: 'Opišite dokumenta koja obrađujete ručno. Asistent pokazuje kako bi ih AI čitao, šta proverava čovek i gde podaci završavaju.',
@@ -173,7 +210,11 @@ export const work: WorkItem[] = [
     demo: 'solution',
     demoNote: 'Focus on infrastructure: where the AI should run (cloud API, the business\'s own server, or GPUs the studio rents and manages), which existing systems it connects to through their APIs, and the privacy and cost trade-off of each option.',
     title: { en: 'Private AI and connected systems', sr: 'Privatni AI i povezani sistemi' },
-    tagline: { en: 'Your AI, on your servers or on GPUs we rent', sr: 'Vaš AI, na vašim serverima ili na GPU-ovima koje iznajmljujemo' },
+    tagline: {
+      en: 'Tell us what AI should do and which systems you use. You get a comparison of the cloud, your own server and rented GPUs.',
+      sr: 'Recite šta AI treba da radi i koje sisteme koristite. Dobijate poređenje clouda, sopstvenog servera i iznajmljenih GPU-ova.',
+    },
+    words: 'Your AI, on your servers or on GPUs we rent Vaš AI, na vašim serverima ili na GPU-ovima koje iznajmljujemo',
     intro: {
       en: 'Tell us what you want AI to do and what systems you already use. The assistant compares running it in the cloud, on your own server or on rented GPUs, and maps how it connects to your systems.',
       sr: 'Recite šta želite da AI radi i koje sisteme već koristite. Asistent poredi rad u cloudu, na vašem serveru ili na iznajmljenim GPU-ovima i pokazuje kako se povezuje sa vašim sistemima.',
@@ -187,7 +228,11 @@ export const work: WorkItem[] = [
     service: 'brand-identity',
     demo: 'brand-identity',
     title: { en: 'Brand identity', sr: 'Vizuelni identitet' },
-    tagline: { en: 'Build your brief, see a live moodboard', sr: 'Sastavite brief, vidite moodboard uživo' },
+    tagline: {
+      en: 'Name, character, colours and what you need made. A moodboard changes as you answer, and the designer reads it before your call.',
+      sr: 'Naziv, karakter, boje i šta vam treba. Moodboard se menja dok odgovarate, a dizajner ga čita pre razgovora.',
+    },
+    words: 'Build your brief, see a live moodboard Sastavite brief, vidite moodboard uživo',
     intro: {
       en: 'Name, character, colours and what you need made. A moodboard follows your answers, and the designer reads the brief before your call.',
       sr: 'Naziv, karakter, boje i šta vam treba. Moodboard prati vaše odgovore, a dizajner čita brief pre razgovora.',
@@ -204,7 +249,11 @@ export const work: WorkItem[] = [
     service: 'ui-ux-design',
     demo: 'website-design',
     title: { en: 'Website design', sr: 'Dizajn sajta' },
-    tagline: { en: 'Build your brief, see a live moodboard', sr: 'Sastavite brief, vidite moodboard uživo' },
+    tagline: {
+      en: 'Who the site is for, how it should feel and what you already have. A moodboard changes as you answer.',
+      sr: 'Za koga je sajt, kakav utisak treba da ostavi i šta već imate. Moodboard se menja dok odgovarate.',
+    },
+    words: 'Build your brief, see a live moodboard Sastavite brief, vidite moodboard uživo',
     intro: {
       en: 'Who the site is for, how it should feel, and what you already have. A moodboard follows your answers, and the designer reads the brief before your call.',
       sr: 'Za koga je sajt, kakav utisak treba da ostavi i šta već imate. Moodboard prati vaše odgovore, a dizajner čita brief pre razgovora.',
@@ -221,7 +270,11 @@ export const work: WorkItem[] = [
     service: 'short-form',
     demo: 'short-form-video',
     title: { en: 'Short-form video series', sr: 'Serija kratkih videa' },
-    tagline: { en: 'Describe a reel, get a shot-by-shot plan', sr: 'Opišite video, dobijte plan kadar po kadar' },
+    tagline: {
+      en: 'Describe the video, or a reel you liked and why. You get the opening, each shot with its length, and the captions.',
+      sr: 'Opišite video, ili reel koji vam se dopao i zašto. Dobijate početak, svaki kadar sa trajanjem i titlove.',
+    },
+    words: 'Describe a reel, get a shot-by-shot plan Opišite video, dobijte plan kadar po kadar',
     intro: {
       en: 'Describe the video you want, or a reel you liked and why. The assistant drafts the hook, a shot-by-shot plan with timings and the captions. Then a video editor does the real edit.',
       sr: 'Opišite video koji želite, ili reel koji vam se dopao i zašto. Asistent predlaže početak koji zadržava pažnju, plan kadrova sa trajanjem i titlove. Pravu montažu posle radi video montažer.',
@@ -238,7 +291,11 @@ export const work: WorkItem[] = [
     service: 'long-form',
     demo: 'short-form-video',
     title: { en: 'Long-form video and podcasts', sr: 'Duži video i podkasti' },
-    tagline: { en: 'Describe an episode, get its structure', sr: 'Opišite epizodu, dobijte njenu strukturu' },
+    tagline: {
+      en: 'Describe the YouTube video, podcast or interview you are planning. You get its structure with timings and the places for graphics.',
+      sr: 'Opišite YouTube video, podkast ili intervju koji planirate. Dobijate strukturu sa trajanjem i mesta za grafiku.',
+    },
+    words: 'Describe an episode, get its structure Opišite epizodu, dobijte njenu strukturu',
     intro: {
       en: 'Describe the YouTube video, podcast or interview you are planning. The assistant drafts the structure with timings: intro, segments and where graphics go. A long-form editor then does the edit.',
       sr: 'Opišite YouTube video, podkast ili intervju koji planirate. Asistent predlaže strukturu sa trajanjem: uvod, segmente i gde ide grafika. Montažu zatim radi montažer za duže formate.',
@@ -257,7 +314,11 @@ export const work: WorkItem[] = [
     service: 'ai-video',
     demo: 'short-form-video',
     title: { en: 'AI video generation', sr: 'AI generisanje videa' },
-    tagline: { en: 'Describe a video, see the AI storyboard', sr: 'Opišite video, vidite AI plan kadrova' },
+    tagline: {
+      en: 'No footage? Describe the video. You get what each generated scene shows, the voice-over and the captions.',
+      sr: 'Nemate snimljen materijal? Opišite video. Dobijate šta prikazuje svaka generisana scena, tekst naratora i titlove.',
+    },
+    words: 'Describe a video, see the AI storyboard Opišite video, vidite AI plan kadrova',
     intro: {
       en: 'No footage? Describe the video and the assistant drafts an AI storyboard: what each generated scene shows, the voice-over and captions. Our AI video creator then generates it and an editor finishes it.',
       sr: 'Nemate snimke? Opišite video, a asistent pravi AI plan kadrova: šta prikazuje svaka generisana scena, naracija i titlovi. Posle toga naš kreator AI videa generiše video, a montažer ga dovršava.',
@@ -276,7 +337,11 @@ export const work: WorkItem[] = [
     service: 'product',
     demo: 'photo-shoot',
     title: { en: 'Product photography', sr: 'Fotografija proizvoda' },
-    tagline: { en: 'Plan your shoot in a minute', sr: 'Isplanirajte snimanje za minut' },
+    tagline: {
+      en: 'How many products, which shots and where the photos will be used. The shoot plan builds as you answer.',
+      sr: 'Koliko proizvoda, kakvi kadrovi i gde će se fotografije koristiti. Plan snimanja nastaje dok odgovarate.',
+    },
+    words: 'Plan your shoot in a minute Isplanirajte snimanje za minut',
     intro: {
       en: 'Tell us how many products, which shots and where the photos will be used. You see the shoot plan as you answer, and the photographer reads it before your call.',
       sr: 'Recite nam koliko proizvoda, kakve kadrove i gde će se fotografije koristiti. Plan snimanja vidite dok odgovarate, a fotograf ga čita pre razgovora.',
@@ -294,7 +359,11 @@ export const work: WorkItem[] = [
     service: 'brand-business',
     demo: 'photo-shoot',
     title: { en: 'Brand photography', sr: 'Brend fotografija' },
-    tagline: { en: 'Plan a shoot of your team and space', sr: 'Isplanirajte snimanje tima i prostora' },
+    tagline: {
+      en: 'Tell us about your people, your space and the work itself. The shoot plan builds as you answer.',
+      sr: 'Recite nam ko su ljudi, kakav je prostor i šta se u njemu radi. Plan snimanja nastaje dok odgovarate.',
+    },
+    words: 'Plan a shoot of your team and space Isplanirajte snimanje tima i prostora',
     intro: {
       en: 'Tell us about your team and space: the people, where you work and the work itself. You see the shoot plan as you answer, and the photographer reads it before your call.',
       sr: 'Recite nam nešto o timu i prostoru: ko radi kod vas, gde radite i šta radite. Plan snimanja vidite dok odgovarate, a fotograf ga čita pre razgovora.',
@@ -310,7 +379,11 @@ export const work: WorkItem[] = [
     service: 'portraits',
     demo: 'photo-shoot',
     title: { en: 'Portrait session', sr: 'Portretno snimanje' },
-    tagline: { en: 'Plan your portrait session', sr: 'Isplanirajte portretno snimanje' },
+    tagline: {
+      en: 'Tell us what the portraits are for and where you would like them taken. The photographer goes through the plan with you on the call.',
+      sr: 'Recite čemu portreti služe i gde biste voleli da se snime. Fotograf sa vama prolazi plan na razgovoru.',
+    },
+    words: 'Plan your portrait session Isplanirajte portretno snimanje',
     intro: {
       en: 'Tell us what the portraits are for and where you would like them taken. You see the plan as you answer, and the photographer refines it with you on the call.',
       sr: 'Recite nam za šta su vam portreti i gde biste želeli da se snima. Plan vidite dok odgovarate, a fotograf ga doteruje sa vama na razgovoru.',

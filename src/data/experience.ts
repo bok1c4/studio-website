@@ -51,6 +51,16 @@ export const experience: Experience[] = [
     confirmed: true,
   },
   {
+    // Source: bok1c4.com/resume (contract work in software engineering, December 2026 to the present).
+    // Added at the owner's request on 26 Dec 2026. The name is written as the company writes it.
+    id: 'micro1',
+    named: true,
+    client: { en: 'micro1', sr: 'micro1' },
+    areas: ['software-engineering'],
+    status: 'ongoing',
+    confirmed: true,
+  },
+  {
     // Stated by the owner on 25 Dec 2026: graphic design.
     id: 'coca-cola',
     named: true,

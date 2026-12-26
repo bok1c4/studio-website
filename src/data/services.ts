@@ -53,8 +53,8 @@ export const families: Family[] = [
     plate: 'tech',
     name: { en: 'Software engineering', sr: 'Softversko inženjerstvo' },
     short: {
-      en: 'Websites and apps, AI and automation, infrastructure and security. AI and software engineers who work with your business until the solution works.',
-      sr: 'Sajtovi i aplikacije, AI i automatizacija, infrastruktura i bezbednost. AI i softverski inženjeri koji rade sa vašom firmom dok rešenje ne proradi.',
+      en: 'We start from your problem and choose the technology that fits it. Engineers build the website, application or AI automation and work with your people until it runs.',
+      sr: 'Polazimo od vašeg problema i biramo tehnologiju koja mu odgovara. Inženjeri naprave sajt, aplikaciju ili automatizaciju uz AI i rade sa vašim ljudima dok ne proradi.',
     },
     intro: {
       en: 'We start with the problem: missed calls, orders on paper, hours of copying between systems, servers nobody watches. Then our engineers build the fix. That can be a website or app, an automation or AI assistant, or the infrastructure underneath. We choose the technology by the problem and by the systems you already run. We work as forward deployed engineers: with your people, inside your systems and on your real data, and we stay with it after launch. For a larger project we can work longer, as part of your team. We agree the form of the contract on the call. AI is part of the job where it helps, built into the tools you already use.',
@@ -975,8 +975,8 @@ export const families: Family[] = [
     plate: 'design',
     name: { en: 'Design & Branding', sr: 'Dizajn i brending' },
     short: {
-      en: 'UI/UX design, graphic design and brand identity.',
-      sr: 'UI/UX dizajn, grafički dizajn i vizuelni identitet.',
+      en: 'Your logo, colours and type, materials for print and social media, and the screens of your website or app. We design them together, so the business looks the same everywhere.',
+      sr: 'Logo, boje i tipografija, materijali za štampu i mreže, i ekrani vašeg sajta ili aplikacije. Dizajniramo ih zajedno, pa firma svuda izgleda isto.',
     },
     intro: {
       en: 'A UI/UX designer for screens and a graphic designer for everything printed and posted. Each does their own part, and both work with our developers when a design has to be built.',
@@ -1183,8 +1183,8 @@ export const families: Family[] = [
     plate: 'video',
     name: { en: 'Video & AI Video', sr: 'Video i AI video' },
     short: {
-      en: 'Short-form, long-form and promotional edits, and video generated with AI.',
-      sr: 'Kratke forme, duži formati, promo video i video generisan uz AI.',
+      en: 'You send the footage, and an editor cuts it, cleans up the sound and colour and adds captions. With no footage, we make the video with AI.',
+      sr: 'Pošaljete snimljeni materijal, a montažer ga montira, sredi zvuk i boju i doda titlove. Kada materijala nema, video pravimo uz AI.',
     },
     intro: {
       en: 'Send us your footage and tell us where it will be shown. A video editor cuts it, cleans up the sound and colour, adds captions and sends it to you in the formats you need.',
@@ -1438,8 +1438,8 @@ export const families: Family[] = [
     plate: 'photo',
     name: { en: 'Photography', sr: 'Fotografija' },
     short: {
-      en: 'Product, brand, portrait and event photography.',
-      sr: 'Fotografija proizvoda, brenda, portreta i događaja.',
+      en: 'Photos of your products, people and space, and portraits, events and weddings. The photographer plans the shots with you before the shoot.',
+      sr: 'Fotografije vaših proizvoda, ljudi i prostora, i portreti, događaji i venčanja. Fotograf sa vama isplanira kadrove pre snimanja.',
     },
     intro: {
       en: 'A photographer who only does photography. For businesses that need pictures of their products, people and spaces, and for individuals marking something that matters. Our photographers work with their own professional cameras and lighting, and we rent higher-end gear when a shoot needs it. Shoots take place in Serbia; travel elsewhere is by arrangement.',

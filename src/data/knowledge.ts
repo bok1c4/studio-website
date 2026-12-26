@@ -373,15 +373,26 @@ export const knowledge: KnowledgeEntry[] = [
     link: 'contact',
   },
   {
-    // Not decided by the studio yet, so the answer says so. Replace it with the real hours once the owner gives them.
+    // Owner, 26 Dec 2026: working hours are flexible and the studio replies within 48 hours.
     id: 'hours',
     // The Serbian question avoids "vreme", which is also the weather.
     q: { en: 'What are your working hours?', sr: 'Kada radite?' },
     a: {
-      en: 'We have not published working hours yet. Write to us whenever it suits you through the contact page, or book a free call at a time that suits you.',
-      sr: 'Radno vreme još nismo objavili. Pišite nam kad vam odgovara preko stranice za kontakt, ili zakažite besplatan razgovor u terminu koji vam odgovara.',
+      en: 'Our working hours are flexible, so we have no fixed opening times. Write to us whenever it suits you through the contact page and we reply within 48 hours. You can also book a free call at a time that suits you.',
+      sr: 'Radno vreme nam je fleksibilno, pa nemamo fiksne sate. Pišite nam kad vam odgovara preko stranice za kontakt i odgovaramo u roku od 48 sati. Možete i da zakažete besplatan razgovor u terminu koji vam odgovara.',
     },
     words: 'hours working opening radno weekend weekends vikend vikendom holiday holidays praznik praznikom',
+    link: 'contact',
+  },
+  {
+    // Owner, 26 Dec 2026: the reply time is 48 hours.
+    id: 'reply-time',
+    q: { en: 'How quickly do you reply?', sr: 'Koliko brzo odgovarate?' },
+    a: {
+      en: 'We reply within 48 hours, by email. Write to us through the contact page, or book a free call and pick the time yourself.',
+      sr: 'Odgovaramo u roku od 48 sati, imejlom. Pišite nam preko stranice za kontakt, ili zakažite besplatan razgovor i sami izaberite termin.',
+    },
+    words: 'reply replies respond response answer quickly soon expect wait until odgovor odgovarate odgovorite odgovara javite javljate brzo očekujem čekam čeka rok poruku poruka',
     link: 'contact',
   },
 ];

@@ -97,7 +97,7 @@ export const people: Person[] = [
     focus: { en: 'Business software, private AI and system integration', sr: 'Poslovni softver, privatni AI i povezivanje sistema' },
     contract: 'hourly-or-project',
     billing: ['project', 'hour'],
-    work: ['fairphone'],
+    work: ['fairphone', 'micro1'],
   },
   {
     id: 'art-director',
