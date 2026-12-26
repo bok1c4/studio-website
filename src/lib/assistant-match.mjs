@@ -126,6 +126,9 @@ function rarity(kb, tok) {
 
 // From this match up, a word of the question counts as one of the entry's own words.
 const SIGN = 0.8;
+// Words that ask ("koliko", "how long") name no subject. They count beside another word of the entry
+// ("Koliko traje projekat?") and never decide alone ("Koliko je sati?", "How long is the Danube?").
+const ASKING = /^(koliko|kolko|dugo|much|many|long)$/;
 
 /** `raw` counts every word alike; `weighted` counts rare words for more; `key` is how telling the best matched word is, `hits` how many words matched the entry's name or search words. */
 function rate(entry, tokens, weights) {
@@ -143,7 +146,7 @@ function rate(entry, tokens, weights) {
     if (!s) return;
     // Only the same word, its stem or a typo is a sign. A shared start ("internships", "internal") adds a little and decides nothing.
     if (Math.max(w, q) >= SIGN) {
-      key = Math.max(key, weights[i]);
+      if (!ASKING.test(tok)) key = Math.max(key, weights[i]);
       hits++;
     }
     if (w === 1 || q === 1 || a === 1) s += 0.5;
@@ -202,7 +205,12 @@ const HUMAN =
 const PERSON = /(person|human|someone|osob|covek|coveku)/;
 // "Who is on the team?", "How many of you are there?"
 const TEAM =
-  /^(tim|team|vas tim|your team|the team|ljudi|people)$|\b(ko je u (vasem )?timu|ko cini tim|ko su clanovi|clanovi tima|koliko vas (ima|je)|koliko (ljudi|clanova)|ko (sve )?radi (kod vas|u studiju|u kibnetu)|who is (on|in) (the|your) team|who are the (people|team)|team members|how many (of you|people)|how big is (the|your) team|who works (there|here|at kibnet))\b/;
+  /^(tim|team|vas tim|your team|the team|ljudi|people)$|\b(ko je u (vasem )?timu|ko cini tim|ko su clanovi|clanovi tima|koliko vas (ima|je)|ko (sve )?radi (kod vas|u studiju|u kibnetu)|who is (on|in) (the|your) team|who are the (people|team)|team members|how many of you|how big is (the|your) team|who works (there|here|at kibnet))\b/;
+// "How many people?" asks about the team only when nothing else is asked with it: "How many people work at Kibnet?",
+// not "How many people live in Belgrade?". What is left of the question must be words about the studio.
+const HEADCOUNT = /\b(koliko (ljudi|clanova)|how many people)\b/g;
+const STUDIO = /^(tim|timu|tima|timom|team|studi\w*|kibnet\w*|firm\w*|company|agenc\w*|radi|rade|radite|zaposlen\w*|employees|staff|projekt\w*|projects?|ukupno|total)$/;
+const headcount = (text) => text.search(HEADCOUNT) >= 0 && tokenize(text.replace(HEADCOUNT, ' ')).every((tok) => STUDIO.test(tok));
 // "What do you not do?": the stop words would drop the "not".
 const NOT_OFFERED =
   /\b(sta ne (radite|nudite|pravite)|sta nije u ponudi|what (do you not|don t you|dont you) (do|offer|make)|what is not (offered|included)|what you (don t|dont|do not) do)\b/;
@@ -282,8 +290,8 @@ export function decide(kb, question) {
   }
   if (OFFER.test(text)) return { kind: 'offer' };
   if (HUMAN.test(text)) return { kind: 'human' };
-  for (const [re, id] of [[NOT_OFFERED, 'not-offered'], [TEAM, 'team'], [PAY_US, 'paying-us'], [CONTACT, 'contact']]) {
-    const entry = re.test(text) && find(id);
+  for (const [asks, id] of [[NOT_OFFERED.test(text), 'not-offered'], [TEAM.test(text) || headcount(text), 'team'], [PAY_US.test(text), 'paying-us'], [CONTACT.test(text), 'contact']]) {
+    const entry = asks && find(id);
     if (entry) return { kind: 'entry', entry, related: [] };
   }
   // In a long message "weekend" is a detail of something else ("our booking page was down all weekend").
