@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Issue, list or revoke private lab links.
 //
-//   npm run lab-link -- --label "Fitness app, call 22 Dec" [--days 14] [--quota 5] [--lang sr]
+//   npm run lab-link -- --label "ERP integration, call 22 Dec" [--days 14] [--quota 5] [--lang sr]
 //   npm run lab-link -- --list
 //   npm run lab-link -- --revoke <id>
 //   npm run lab-link -- --show <id>      what the visitor wrote and every concept, for the engineer
@@ -48,7 +48,7 @@ if (args.includes('--list')) {
 } else {
   const label = opt('label');
   if (!label) {
-    console.error('Give a --label, e.g. --label "Fitness app, call 22 Dec"');
+    console.error('Give a --label, e.g. --label "ERP integration, call 22 Dec"');
     process.exit(1);
   }
   const days = Number(opt('days', 14));

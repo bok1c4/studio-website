@@ -23,7 +23,7 @@ export const intake: Record<string, Intake> = {
     audienceChips: true,
     questions: [
       { en: 'What should we build or solve? In your own words is fine.', sr: 'Šta treba da napravimo ili rešimo? Slobodno svojim rečima.' },
-      { en: 'Who will use it, and how many people? For example: “my gym, 3 trainers” or “just for me”.', sr: 'Ko će to koristiti i koliko ljudi? Na primer: „moja teretana, 3 trenera“ ili „samo za mene“.' },
+      { en: 'Who will use it, and how many people? For example: “a wholesaler, 12 people in the office” or “just for me”.', sr: 'Ko će to koristiti i koliko ljudi? Na primer: „veleprodaja, 12 ljudi u kancelariji“ ili „samo za mene“.' },
       {
         en: 'Which tools and systems do you use today (Excel, Odoo, an online shop, email, paper), and where does it get stuck?',
         sr: 'Koje alate i sisteme koristite danas (Excel, Odoo, onlajn prodavnica, imejl, papir) i gde zapinje?',

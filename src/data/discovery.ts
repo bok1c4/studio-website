@@ -50,7 +50,7 @@ export const places: Place[] = [
     id: 'freelance',
     label: { en: 'I freelance or create content', sr: 'Frilenser sam ili kreator' },
     says: { en: 'I freelance or create content.', sr: 'Radim kao frilenser ili kreator.' },
-    detailHint: { en: 'e.g. personal trainer with 30 clients', sr: 'npr. lični trener sa 30 klijenata' },
+    detailHint: { en: 'e.g. accountant with 30 clients', sr: 'npr. knjigovođa sa 30 klijenata' },
   },
   {
     id: 'home',
@@ -108,7 +108,7 @@ export const tasks: Record<PlaceId, Task[]> = {
     T('family-calendar', 'coordinating the family calendar', 'usklađivanje porodičnog kalendara', 'business-application'),
     T('budget', 'tracking the household budget', 'praćenje kućnog budžeta', 'workflow-automation'),
     T('paperwork', 'paperwork, forms and applications', 'papirologija, formulari i prijave', 'document-processing'),
-    T('meals', 'planning meals, training or shopping', 'planiranje obroka, treninga ili kupovine', 'business-application'),
+    T('meals', 'planning meals, trips or shopping', 'planiranje obroka, putovanja ili kupovine', 'business-application'),
   ],
 };
 

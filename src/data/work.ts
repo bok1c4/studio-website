@@ -228,7 +228,7 @@ export const work: WorkItem[] = [
     },
     ideas: [
       { en: 'A 20-second reel for a new menu item at our restaurant.', sr: 'Reel od 20 sekundi za novo jelo u našem restoranu.' },
-      { en: 'Weekly tips from our gym trainer, filmed on a phone.', sr: 'Nedeljni saveti trenera iz naše teretane, snimljeni telefonom.' },
+      { en: 'Weekly tips from our service technician, filmed on a phone.', sr: 'Nedeljni saveti našeg servisera, snimljeni telefonom.' },
     ],
   },
   {
