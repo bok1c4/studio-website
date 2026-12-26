@@ -23,7 +23,7 @@ const firstPerArea = families.map((f) => work.find((w) => w.family === f.slug)).
 const featured = [...firstPerArea, ...work.filter((w) => !firstPerArea.includes(w))].slice(0, 6);
 ---
 
-<Base lang={lang} title={t.home.title}>
+<Base lang={lang} title={t.home.title} home>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">

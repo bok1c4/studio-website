@@ -237,6 +237,30 @@ await test('every page a search engine may list has its own title and descriptio
   assert.ok(listed > 100, `${listed} pages`);
 });
 
+await test('a search for the name finds the studio: the name leads the home title, the other names are given, and the icons exist', async () => {
+  for (const lang of ['en', 'sr']) {
+    const html = fs.readFileSync(`dist/client/${lang}/index.html`, 'utf8');
+    assert.match(html.match(/<title>(.*?)<\/title>/)[1], /^Kibnet: /, `${lang}: the home title starts with the name`);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    for (const type of ['Organization', 'WebSite']) {
+      const node = graph.find((n) => n['@type'] === type);
+      assert.deepEqual(node.alternateName, ['Kibnet Studio', 'kibnet.rs'], `${lang} ${type}`);
+    }
+    // Google shows a logo only from a raster file or an SVG of at least 112 px; the PNG leaves no doubt.
+    assert.match(graph.find((n) => n['@type'] === 'Organization').logo, /\/icon-512\.png$/, lang);
+    // Every icon the page names is a file the site serves.
+    const icons = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]* href="(\/[^"]+)"/g)].map((m) => m[1]);
+    for (const icon of ['/favicon.ico', '/favicon.svg', '/favicon-48.png', '/icon-192.png', '/apple-touch-icon.png']) assert.ok(icons.includes(icon), `${lang}: ${icon} is named`);
+    for (const icon of [...icons, '/icon-512.png']) assert.ok(fs.statSync(`dist/client${icon}`).size > 200, `${icon} exists`);
+  }
+  // IndexNow (Bing, and DuckDuckGo through it): the proof of ownership is one file whose content is its own name.
+  const proofs = fs.readdirSync('dist/client').filter((f) => /^[a-f0-9]{32}\.txt$/.test(f));
+  assert.equal(proofs.length, 1, 'one IndexNow proof file');
+  assert.equal(fs.readFileSync(`dist/client/${proofs[0]}`, 'utf8'), proofs[0].replace('.txt', ''));
+  // Another page keeps the name at the end.
+  assert.match(fs.readFileSync('dist/client/en/about/index.html', 'utf8').match(/<title>(.*?)<\/title>/)[1], / \| Kibnet$/);
+});
+
 await test('the home page names past work only with the person who did it, says there is more, and the link leads to their profile', async () => {
   for (const lang of ['en', 'sr']) {
     const html = fs.readFileSync(`dist/client/${lang}/index.html`, 'utf8');

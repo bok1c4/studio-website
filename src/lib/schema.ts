@@ -25,9 +25,11 @@ function organization(lang: Lang): Node {
     '@type': 'Organization',
     '@id': ORG,
     name: site.name,
+    alternateName: site.alternateNames,
     url: abs('/'),
     description: site.descriptor[lang],
-    logo: abs('/favicon.svg'),
+    // A PNG made from the favicon by scripts/make-icons.mjs.
+    logo: abs('/icon-512.png'),
     image: abs(`/og-${lang}.png`),
     ...(site.email && { email: site.email }),
     ...(site.phone && { telephone: site.phone.replace(/[^+\d]/g, '') }),
@@ -46,7 +48,7 @@ export function pageGraph(page: { lang: Lang; url: string; title: string; descri
     '@context': 'https://schema.org',
     '@graph': [
       organization(lang),
-      { '@type': 'WebSite', '@id': WEBSITE, url: abs('/'), name: site.name, inLanguage: langs.map((l) => htmlLang[l]), publisher: { '@id': ORG } },
+      { '@type': 'WebSite', '@id': WEBSITE, url: abs('/'), name: site.name, alternateName: site.alternateNames, inLanguage: langs.map((l) => htmlLang[l]), publisher: { '@id': ORG } },
       {
         '@type': 'WebPage',
         '@id': url,
