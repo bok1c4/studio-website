@@ -9,8 +9,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { freePort } from './free-port.mjs';
 
-const PORT = String(4900 + Math.floor(Math.random() * 500));
+const PORT = await freePort(4900, 500);
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'pay-test-'));
 const THREAD = '100000000000000011';
 const GUILD = '100000000000000099';

@@ -7,8 +7,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { freePort } from './free-port.mjs';
 
-const PORT = String(5900 + Math.floor(Math.random() * 300));
+const PORT = await freePort(5900, 300);
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'assistant-ai-test-'));
 const GOOD = 'token-good';
 
