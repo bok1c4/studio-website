@@ -1,6 +1,6 @@
 # AI model u asistentu
 
-Asistent prvo odgovara sam, iz baze znanja sajta. AI model se pita samo kada asistent nije siguran, i tada sme da odgovori samo iz odlomaka baze znanja koje mu server pošalje. Isključeno je dok se ne podesi (dole).
+Asistent prvo odgovara sam, iz baze znanja sajta. AI model se pita samo kada asistent nije siguran, i tada sme da odgovori samo iz odlomaka baze znanja koje mu server pošalje. Uključeno je na `kibnet.rs` od 26. 12. 2026. Kako se podešava i isključuje piše dole.
 
 ## Kada se model pita
 

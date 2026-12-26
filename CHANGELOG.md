@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Assistant: the AI step is on at kibnet.rs since 26 Dec 2026 (the owner's settings on Railway, no change in the code). STATUS.md has what a first review of its answers on the live site showed.
 - Contact (owner, 26 Dec 2026): the email address on the site is `info@kibnet.rs`, in place of the owner's own address. Cloudflare Email Routing forwards it to the owner's inbox; nothing else on the pages changes.
 - Home page (owner, 26 Dec 2026): the demo video is recorded again in both languages with the ERP example. In the software scene the visitor is a made-up wholesaler who wants orders and supplier invoices entered into the ERP without retyping, starts from the AI automation page and attaches a made-up list of orders; the gym and its trainers are gone. The other scenes and the script are the same. The dev server's toolbar no longer shows at the bottom of the frame. About 2:26 and 7 MB each, with new cover images.
 - Fixed: the steps in a demo result were drawn wrongly, on the public automation demo and in the lab's phases. The step cards added to the work and service pages used the same class name, `.flow`, as the demo's list of workflow rows, so the rows were laid out side by side with a stray "01". The cards now have their own class, `.step-cards`, and look as before.
