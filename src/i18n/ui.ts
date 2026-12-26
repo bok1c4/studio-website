@@ -389,6 +389,7 @@ const en = {
     howH: 'How we work',
     howList: [
       'You speak with the specialist who would do the work',
+      'We choose the technology by your problem and the systems you already run',
       'Scope and price are written down before anything starts',
       'What is included, and what is not, is stated in advance',
       'If we are not the right fit, we say so',
@@ -1211,6 +1212,7 @@ const sr: typeof en = {
     howH: 'Kako radimo',
     howList: [
       'Razgovarate sa specijalistom koji bi radio posao',
+      'Tehnologiju biramo prema vašem problemu i sistemima koje već koristite',
       'Obim posla i cenu zapisujemo pre početka rada',
       'Unapred navodimo šta je uključeno, a šta nije',
       'Ako nismo pravi izbor, to i kažemo',

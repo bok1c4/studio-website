@@ -39,11 +39,21 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'experience',
     q: { en: 'What have you worked on?', sr: 'Na čemu ste radili?' },
     a: {
-      en: 'We are software engineers first. Our work includes custom Odoo modules for processes companies wanted to automate, migrations from Excel sheets and older tools, and AI assistants that turn scattered data into files ready for import. We use AI in development, and most of the testing is automated. Our senior engineer has more than 20 years of programming experience, and a wider circle of developers joins when a project needs it. We share references on a call.',
-      sr: 'Pre svega smo softverski inženjeri. Radili smo Odoo module po meri za procese koje su firme htele da automatizuju, migracije iz Excel tabela i starijih alata, i AI asistente koji od razbacanih podataka prave fajlove spremne za uvoz. U razvoju koristimo AI, a testiranje je većim delom automatizovano. Naš senior inženjer ima preko 20 godina iskustva u programiranju, a kada projekat to traži, uključuje se i širi krug programera. Reference dajemo na razgovoru.',
+      en: 'We are software engineers first. We start from the business problem and choose the technology that fits it. Where companies needed it in Odoo, we wrote custom Odoo modules for the processes they wanted to automate. For another job the fit can be Java, Go or something else. We have also done migrations from Excel sheets and older tools, and AI assistants that turn scattered data into files ready for import. We use AI in development, and most of the testing is automated. Our senior engineer has more than 20 years of programming experience, and a wider circle of developers joins when a project needs it. We share references on a call.',
+      sr: 'Pre svega smo softverski inženjeri. Polazimo od poslovnog problema i biramo tehnologiju koja mu odgovara. Tamo gde je firmama trebao Odoo, pisali smo Odoo module po meri za procese koje su htele da automatizuju. Za drugi posao to može biti Java, Go ili nešto treće. Radili smo i migracije iz Excel tabela i starijih alata, i AI asistente koji od razbacanih podataka prave fajlove spremne za uvoz. U razvoju koristimo AI, a testiranje je većim delom automatizovano. Naš senior inženjer ima preko 20 godina iskustva u programiranju, a kada projekat to traži, uključuje se i širi krug programera. Reference dajemo na razgovoru.',
     },
     words: 'iskustvo experience reference references klijenti clients portfolio radili worked projekti projects odoo erp modul moduli module modules import uvoz excel tabele spreadsheets migracija migration automatizacija automation custom po meri proces procesi senior godina years tim team',
     link: 'about',
+  },
+  {
+    id: 'technology',
+    q: { en: 'Which technologies do you use?', sr: 'Koje tehnologije koristite?' },
+    a: {
+      en: 'We choose the technology by the problem. First we look at what your business needs and which systems you already run. Then we pick what fits: a ready-made product, an extension of the system you have, or custom software. We work in several programming languages and with several systems, so the choice follows your case. Each service page lists the tools we use most, and on the call the engineer explains why a tool fits your case.',
+      sr: 'Tehnologiju biramo prema problemu. Prvo gledamo šta vašem poslu treba i koje sisteme već koristite. Onda biramo ono što odgovara: gotov proizvod, proširenje sistema koji već imate ili softver po meri. Radimo u više programskih jezika i sa više sistema, pa izbor zavisi od vašeg slučaja. Na strani svake usluge su alati koje najčešće koristimo, a na razgovoru inženjer objašnjava zašto neki alat odgovara vašem slučaju.',
+    },
+    words: 'technology technologies tehnologija tehnologije tehnologiju tech stack framework frameworks frejmvork programirate programming python javascript php laravel django react odoo sap biramo choose izbor',
+    link: 'services/software-engineering',
   },
   {
     id: 'tools-creative',
