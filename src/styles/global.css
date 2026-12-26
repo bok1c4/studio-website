@@ -3422,6 +3422,18 @@ input:checked + .slot {
 .exp-generic {
   color: var(--accent);
 }
+/* Team cards: past work as one quiet line. It sits on the bottom of its row,
+   just above the links, so it is at the same height on every card. */
+.exp-line {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.exp-line-label {
+  color: var(--muted);
+}
 
 /* Home page: named past work of the people in the team, each as a visitor pass. */
 .worked {
@@ -3638,6 +3650,8 @@ input:checked + .slot {
   font-size: 0.9375rem;
 }
 .person-does {
+  display: flex;
+  flex-direction: column;
   padding: 1rem 1.25rem 1.25rem;
 }
 .person-services {

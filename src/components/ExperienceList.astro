@@ -2,6 +2,8 @@
 /**
  * Past work on a person's profile. Named work shows its logo, or its initials
  * when there is no logo; unnamed work shows nothing that identifies the client.
+ * `compact` is for the team cards: one small line of names, no logos, so the
+ * person stays in focus. Unnamed work is left out of that line.
  */
 import Logo from './Logo.astro';
 import { experience } from '../data/experience';
@@ -12,14 +14,23 @@ import type { Lang } from '../i18n';
 interface Props {
   lang: Lang;
   ids: string[];
+  compact?: boolean;
 }
-const { lang, ids } = Astro.props;
+const { lang, ids, compact = false } = Astro.props;
 const t = ui[lang].experience;
 const items = ids.map((id) => experience.find((e) => e.id === id)).filter((e) => e && (e.confirmed || site.draft)) as typeof experience;
+const names = items.filter((e) => e.named).map((e) => e.client[lang]);
 ---
 
 {
-  items.length > 0 && (
+  compact && names.length > 0 && (
+    <p class="exp-line">
+      <span class="exp-line-label">{t.workedWith}:</span>{' ' + names.join(', ')}
+    </p>
+  )
+}
+{
+  !compact && items.length > 0 && (
     <ul class="experience">
       {items.map((e) => (
         <li class="exp">
