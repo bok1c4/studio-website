@@ -64,7 +64,7 @@ const years = person.experienceYears !== null ? `${person.experienceYears}${pers
     <ul class="person-services" aria-label={t.worksOn}>
       {services.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
     </ul>
-    {person.work && person.work.length > 0 && <ExperienceList lang={lang} ids={person.work} />}
+    {person.work && person.work.length > 0 && <ExperienceList lang={lang} ids={person.work} compact />}
   </div>
   <ul class="person-links" aria-label={`${t.linksLabel}: ${person.name ?? person.role[lang]}`}>
     {profile && <li><a class="person-more" href={profile}>{t.profile}</a></li>}
