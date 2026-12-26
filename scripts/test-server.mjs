@@ -249,7 +249,7 @@ await test('the home page names past work only with the person who did it, says 
       assert.doesNotMatch(item, /€|\bEUR\b|\bRSD\b|\$\d/, lang);
     }
     assert.match(html, /class="worked-note"/, `${lang}: the note that logos belong to their owners`);
-    assert.match(html, /class="worked-more"/, `${lang}: the line that says there is more`);
+    assert.match(html, /<li class="worked-item worked-more"/, `${lang}: the last, empty pass that says there is more`);
   }
 });
 

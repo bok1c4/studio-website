@@ -3423,7 +3423,7 @@ input:checked + .slot {
   color: var(--accent);
 }
 
-/* Home page: named past work of the people in the team. */
+/* Home page: named past work of the people in the team, each as a visitor pass. */
 .worked {
   padding-block: 2.5rem;
 }
@@ -3438,36 +3438,83 @@ input:checked + .slot {
 }
 .worked-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem 2rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
 }
-@media (max-width: 60rem) {
+@media (max-width: 68rem) {
+  .worked-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 40rem) {
   .worked-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 34rem) {
-  .worked-list {
-    grid-template-columns: 1fr;
-  }
-}
 .worked-item {
+  position: relative;
   display: grid;
   align-content: start;
-  gap: 0.5rem;
-  padding-left: 1rem;
-  border-left: 1px solid var(--line);
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 2.25rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+/* The slot a lanyard goes through. */
+.worked-item::before {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  left: 50%;
+  width: 2.25rem;
+  height: 0.4rem;
+  translate: -50% 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
 }
 .worked-name {
   display: flex;
   align-items: center;
-  min-height: 1.75rem;
-  font-size: 1.25rem;
+  min-height: 2.6rem;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--line);
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+/* A wide wordmark shrinks with a narrow pass instead of running over its edge. */
+.worked-name .logo {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+/* A logo is quiet until its pass is pointed at or holds the keyboard focus. */
+.worked-name .logo svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(1);
+  opacity: 0.8;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+.worked-item:hover .logo svg,
+.worked-item:focus-within .logo svg {
+  filter: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .worked-name .logo svg {
+    transition: none;
+  }
 }
 .worked-item p {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 .worked-by {
@@ -3476,10 +3523,14 @@ input:checked + .slot {
   font-weight: 600;
 }
 .worked-more {
-  margin-top: 1.25rem;
-  padding-left: 1rem;
-  font-size: 1.125rem;
+  place-content: center;
+  border-style: dashed;
+  background: none;
+}
+.worked-more p {
+  font-size: 0.95rem;
   font-weight: 600;
+  text-align: center;
 }
 .worked-note {
   margin-top: 1.5rem;
