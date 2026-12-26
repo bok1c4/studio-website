@@ -306,8 +306,13 @@ await test('the contact page and the past work say what the owner decided on 26 
   for (const lang of ['en', 'sr']) {
     const html = fs.readFileSync(`dist/client/${lang}/index.html`, 'utf8');
     assert.doesNotMatch(html, /one working day|jednog radnog dana/, lang);
-    const names = [...html.matchAll(/<h3 class="worked-name"[^>]*>(.*?)<\/h3>/gs)].map((m) => m[1]);
-    assert.ok(names.some((n) => n.trim() === 'micro1'), `${lang}: micro1 is among the past work`);
+    // One pass per person: everyone they worked with is on the same pass (owner, 26 Dec 2026).
+    const passes = [...html.matchAll(/<li class="worked-item"[^>]*>(.*?)<\/li>/gs)].map((m) => m[1]);
+    const people = passes.map((item) => item.match(/<a class="worked-by"[^>]* href="([^"]+)"/)[1]);
+    assert.equal(new Set(people).size, people.length, `${lang}: nobody has two passes`);
+    const owner = passes.find((item) => item.includes('aria-label="Fairphone"'));
+    assert.ok(owner, `${lang}: the pass with Fairphone`);
+    assert.match(owner, /<span class="worked-mark"[^>]*>micro1<\/span>/, `${lang}: micro1 is on the same pass as Fairphone`);
   }
 });
 
