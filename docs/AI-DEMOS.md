@@ -120,7 +120,7 @@ Javni demoi su kratki. Ozbiljnim klijentima — obično posle zakazanog razgovor
 - Link se pravi komandom (vrednost `LAB_SECRET` mora biti ista na serveru i tamo gde pokrećete komandu; lokalno je u `.env`):
 
   ```bash
-  npm run lab-link -- --label "Fitnes aplikacija, razgovor 22. 12." --days 14 --quota 5 --lang sr
+  npm run lab-link -- --label "Povezivanje ERP-a, razgovor 22. 12." --days 14 --quota 5 --lang sr
   ```
 
 - `--quota` je broj celih koncepata na linku, `--days` koliko dana važi. Pregled korišćenja: `npm run lab-link -- --list`; gašenje linka: `npm run lab-link -- --revoke <id>`.
@@ -128,7 +128,7 @@ Javni demoi su kratki. Ozbiljnim klijentima — obično posle zakazanog razgovor
 - Ograničenja: najviše jedan zahtev na 10 sekundi po linku, opis do 3.000 znakova, i samo onoliko koncepata koliko ste dali.
 - Stranica nije u mapi sajta i ima `noindex`, pa je pretraživači ne prikazuju.
 - Na produkciji postavite `LAB_SECRET` (najmanje 32 znaka, npr. `openssl rand -hex 32`) i `SITE_URL`; korišćenje se beleži u `data/lab-usage.json` (ili `LAB_USAGE_FILE`).
-- Bez povezanog AI modela laboratorija prikazuje pripremljen primer (aplikacija za ličnog trenera).
+- Bez povezanog AI modela laboratorija prikazuje pripremljen primer (porudžbine i fakture jedne veleprodaje, upisane u ERP).
 - Laboratorija je za igru i isprobavanje, ne za dogovor: tako i piše posetiocu. Svaki koncept se čuva sa onim što je posetilac napisao i odgovorima, da ga inženjer pregleda pre razgovora:
 
   ```bash

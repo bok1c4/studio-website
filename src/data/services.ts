@@ -230,7 +230,7 @@ export const families: Family[] = [
           tiers: [
             { name: { en: "Internal tool", sr: "Interni alat" }, includes: { en: "Sign-in, a database and 3–5 screens for one workflow", sr: "Prijava, baza podataka i 3–5 ekrana za jedan proces" } },
             { name: { en: "Client portal", sr: "Portal za klijente" }, includes: { en: "Accounts for your customers, status tracking, files and messages", sr: "Nalozi za vaše klijente, praćenje statusa, fajlovi i poruke" } },
-            { name: { en: "Larger system", sr: "Veći sistem" }, includes: { en: "Several user roles, connections to your existing systems, reports", sr: "Više vrsta korisnika, povezivanje sa postojećim sistemima, izveštaji" } },
+            { name: { en: "Larger system", sr: "Veći sistem" }, includes: { en: "Several user roles, connections to your ERP and other existing systems, reports", sr: "Više vrsta korisnika, povezivanje sa ERP-om i drugim postojećim sistemima, izveštaji" } },
           ],
         },
         audience: ['business'],
@@ -242,12 +242,12 @@ export const families: Family[] = [
         forWho: {
           en: [
             "Businesses that need an app for customers or for their team in the field",
-            "Personal trainers, coaches and consultants who want their own app for clients, with plans, progress, bookings and payments in one place",
+            "Wholesalers, distributors and service firms that want an app on top of the system they already run: orders, stock, deliveries and invoices on the phone",
             "Individuals with an idea for an app, from a first version to the stores",
           ],
           sr: [
             "Firme kojima treba aplikacija za kupce ili za tim na terenu",
-            "Lični treneri, koučevi i konsultanti koji žele svoju aplikaciju za klijente, sa planovima, napretkom, terminima i naplatom na jednom mestu",
+            "Veleprodaje, distributeri i servisne firme koje žele aplikaciju nad sistemom koji već koriste: porudžbine, zalihe, isporuke i fakture na telefonu",
             "Pojedinci sa idejom za aplikaciju, od prve verzije do prodavnica aplikacija",
           ],
         },
@@ -256,7 +256,7 @@ export const families: Family[] = [
             "A recommendation: web app (PWA) or native app. A PWA is faster and cheaper to launch. Native makes sense when you need the stores or deeper phone features",
             "Design of the main screens with our UI/UX designer, tested on real phones",
             "The first working version, with sign-in, the data it needs and an admin view",
-            "AI features where useful: e.g. a training plan drafted from a client’s goals, or answers from your own content",
+            "AI features where useful: e.g. an order read from an email or a photo and entered as a draft a person confirms, or answers from your own documents",
             "Publishing on the App Store and Google Play under your own developer account",
             "Booking, memberships, packages and payments inside the app, with the money going straight to your own account",
           ],
@@ -264,7 +264,7 @@ export const families: Family[] = [
             "Preporuka: web aplikacija (PWA) ili prava aplikacija. PWA se brže i jeftinije pokreće. Prava aplikacija ima smisla kada vam trebaju prodavnice ili napredne funkcije telefona",
             "Dizajn glavnih ekrana sa našim UI/UX dizajnerom, proveren na pravim telefonima",
             "Prva radna verzija, sa prijavom, podacima koji su joj potrebni i pregledom za administratora",
-            "AI funkcije gde imaju smisla: npr. plan treninga sastavljen prema ciljevima klijenta ili odgovori iz vašeg sadržaja",
+            "AI funkcije gde imaju smisla: npr. porudžbina pročitana iz mejla ili sa fotografije i upisana kao nacrt koji čovek potvrđuje, ili odgovori iz vaših dokumenata",
             "Objavljivanje na App Store-u i Google Play-u pod vašim nalogom programera",
             "Zakazivanje, članarine, paketi i naplata u aplikaciji, a novac ide direktno na vaš račun",
           ],
@@ -284,7 +284,7 @@ export const families: Family[] = [
         price: {
           basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
-            { name: { en: "Web app that installs on the phone", sr: "Web aplikacija koja se instalira na telefon" }, includes: { en: "Accounts, a calendar and bookings for your clients, e.g. training sessions. Opens from the home screen, no app stores needed", sr: "Nalozi, kalendar i zakazivanje za vaše klijente, npr. za treninge. Otvara se sa početnog ekrana, bez prodavnica aplikacija" } },
+            { name: { en: "Web app that installs on the phone", sr: "Web aplikacija koja se instalira na telefon" }, includes: { en: "Accounts, a calendar and bookings for your clients, e.g. service visits or deliveries. Opens from the home screen, no app stores needed", sr: "Nalozi, kalendar i zakazivanje za vaše klijente, npr. za servisne posete ili isporuke. Otvara se sa početnog ekrana, bez prodavnica aplikacija" } },
             { name: { en: "The same app on the App Store and Google Play", sr: "Ista aplikacija na App Store-u i Google Play-u" }, includes: { en: "A first version for iPhone and Android with accounts, a calendar, bookings and notifications", sr: "Prva verzija za iPhone i Android sa nalozima, kalendarom, zakazivanjem i obaveštenjima" } },
             { name: { en: "App with payments and administration", sr: "Aplikacija sa naplatom i administracijom" }, includes: { en: "Payments, memberships or packages, and an admin view for your team", sr: "Naplata, članarine ili paketi, i administratorski pregled za vaš tim" } },
           ],
@@ -386,8 +386,8 @@ export const families: Family[] = [
           basis: { en: "Depends on what you need. See the packages. We confirm the final price in writing after we see your requirements.", sr: "Zavisi od toga šta vam treba. Pogledajte pakete. Konačnu cenu potvrđujemo u pisanom obliku kada vidimo vaše zahteve." },
           tiers: [
             { name: { en: "Simple automation", sr: "Jednostavna automatizacija" }, includes: { en: "Two tools connected, e.g. a form that fills a sheet and sends an email", sr: "Dva povezana alata, npr. forma koja upisuje u tabelu i šalje mejl" } },
-            { name: { en: "Workflow with an AI step", sr: "Proces sa AI korakom" }, includes: { en: "AI reads, sorts or drafts; a person approves", sr: "AI čita, razvrstava ili piše nacrt; čovek odobrava" } },
-            { name: { en: "Connected workflows", sr: "Povezani procesi" }, includes: { en: "A process across several systems, with monitoring", sr: "Proces kroz više sistema, sa praćenjem rada" } },
+            { name: { en: "Workflow with an AI step", sr: "Proces sa AI korakom" }, includes: { en: "AI reads, sorts or drafts, and a person approves, e.g. a supplier invoice checked against the purchase order", sr: "AI čita, razvrstava ili piše nacrt, a čovek odobrava, npr. faktura dobavljača proverena prema narudžbenici" } },
+            { name: { en: "Connected workflows", sr: "Povezani procesi" }, includes: { en: "A process across several systems, e.g. the ERP, the bank and distributors, with monitoring", sr: "Proces kroz više sistema, npr. ERP, banka i distributeri, sa praćenjem rada" } },
           ],
         },
         audience: ['business'],
@@ -551,12 +551,12 @@ export const families: Family[] = [
         },
         forWho: {
           en: [
-            'Businesses whose tools do not talk to each other: CRM, accounting, web shop, calendar, email, phone',
+            'Businesses whose systems do not talk to each other: ERP, accounting, the bank, distributors, carriers, HR, web shop',
             'Companies that cannot send customer data to outside AI services',
             'Teams that want AI inside their own system instead of yet another app',
           ],
           sr: [
-            'Firme čiji alati ne komuniciraju međusobno: CRM, knjigovodstvo, onlajn prodavnica, kalendar, imejl, telefon',
+            'Firme čiji sistemi ne komuniciraju međusobno: ERP, knjigovodstvo, banka, distributeri, prevoznici, HR, onlajn prodavnica',
             'Kompanije koje ne smeju da šalju podatke klijenata spoljnim AI servisima',
             'Timovi koji žele AI unutar svog sistema, a ne još jednu aplikaciju',
           ],
@@ -564,7 +564,7 @@ export const families: Family[] = [
         deliverables: {
           en: [
             'A map of your systems and how data should move between them',
-            'Integrations through the APIs your tools already offer',
+            'Integrations through the APIs and file formats your systems already offer, e.g. bank statements, orders from distributors and e-invoices',
             'A recommendation on where AI should run (cloud API, your own hardware or rented GPUs), with the cost and privacy trade-offs explained',
             'Setup of an open AI model on your server or on rented GPUs, if you choose that',
             'Rented GPUs: you pay for what you use, with a monthly spending limit you set. Details on the call',
@@ -572,7 +572,7 @@ export const families: Family[] = [
           ],
           sr: [
             'Mapa vaših sistema i toga kako podaci treba da teku između njih',
-            'Povezivanje preko API-ja koje vaši alati već nude',
+            'Povezivanje preko API-ja i formata koje vaši sistemi već nude, npr. izvodi banke, porudžbine distributera i e-fakture',
             'Preporuka gde AI treba da radi (cloud API, vaš hardver ili iznajmljeni GPU), uz objašnjenje razlike u ceni i privatnosti',
             'Postavljanje otvorenog AI modela na vašem serveru ili na iznajmljenim GPU-ovima, ako se za to odlučite',
             'Iznajmljeni GPU-ovi: plaćate koliko koristite, uz mesečni limit potrošnje koji vi postavite. Detalje dogovaramo na razgovoru',

@@ -158,10 +158,10 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'integrations',
     q: { en: 'Can you connect our existing systems?', sr: 'Možete li da povežete naše postojeće sisteme?' },
     a: {
-      en: 'Yes. We connect tools through their APIs: CRM, accounting, web shop, calendar, email, phone, spreadsheets. Data then moves on its own and nobody copies it by hand. On the call we list the systems you have and what should connect to what.',
-      sr: 'Da. Alate povezujemo preko njihovih API-ja: CRM, knjigovodstvo, onlajn prodavnica, kalendar, imejl, telefon, tabele. Tako podaci idu sami i niko ih ne prepisuje ručno. Na razgovoru popišemo koje sisteme imate i šta sa čim treba da se poveže.',
+      en: 'Yes. We connect systems through their APIs and file formats: ERP (Odoo, SAP or another), accounting, the bank, distributors, carriers, HR, web shop, CRM, email. Data then moves on its own and nobody copies it by hand. Where AI reads a document, a person approves before anything is written into your system. Our ERP work so far is with Odoo. With SAP and other systems we work through the APIs the vendor documents, and on the first call we say plainly what is possible. There we also list the systems you have and what should connect to what.',
+      sr: 'Da. Sisteme povezujemo preko njihovih API-ja i formata: ERP (Odoo, SAP ili drugi), knjigovodstvo, banka, distributeri, prevoznici, HR, onlajn prodavnica, CRM, imejl. Tako podaci idu sami i niko ih ne prepisuje ručno. Tamo gde AI čita dokument, čovek odobrava pre nego što se išta upiše u vaš sistem. Sa ERP-om smo do sada radili na Odoo-u. Sa SAP-om i drugim sistemima radimo preko API-ja koje proizvođač dokumentuje, i na prvom razgovoru jasno kažemo šta je moguće. Tada i popišemo koje sisteme imate i šta sa čim treba da se poveže.',
     },
-    words: 'connect povezati povezivanje integration integracija integrate api apis crm erp accounting knjigovodstvo shop prodavnica calendar kalendar email sistem systems copy copying prepisivanje prepisujemo prepisujuci rucno manually',
+    words: 'connect povezati povezivanje integration integracija integrate api apis crm erp sap odoo accounting knjigovodstvo banka bank izvod izvodi statement distributer distributeri distributor distributors prevoznik prevoznici carrier carriers logistika logistics hr zarade payroll edi sef shop prodavnica calendar kalendar email sistem systems copy copying prepisivanje prepisujemo prepisujuci rucno manually',
     link: 'services/software-engineering/ai-infrastructure',
   },
   {
