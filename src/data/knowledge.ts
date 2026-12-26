@@ -50,7 +50,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Which technologies do you use?', sr: 'Koje tehnologije koristite?' },
     a: {
       en: 'We choose the technology by the problem. First we look at what your business needs and which systems you already run. Then we pick what fits: a ready-made product, an extension of the system you have, or custom software. We work in several programming languages and with several systems, so the choice follows your case. Each service page lists the tools we use most, and on the call the engineer explains why a tool fits your case.',
-      sr: 'Tehnologiju biramo prema problemu. Prvo gledamo šta vašem poslu treba i koje sisteme već koristite. Onda biramo ono što odgovara: gotov proizvod, proširenje sistema koji već imate ili softver po meri. Radimo u više programskih jezika i sa više sistema, pa izbor zavisi od vašeg slučaja. Na strani svake usluge su alati koje najčešće koristimo, a na razgovoru inženjer objašnjava zašto neki alat odgovara vašem slučaju.',
+      sr: 'Tehnologiju biramo prema problemu. Prvo gledamo šta vašem poslu treba i koje sisteme već koristite. Onda biramo ono što odgovara: gotov proizvod, proširenje sistema koji već imate ili softver po meri. Radimo u više programskih jezika i sa više sistema, pa izbor zavisi od vašeg slučaja. Na stranici svake usluge su alati koje najčešće koristimo, a na razgovoru inženjer objašnjava zašto neki alat odgovara vašem slučaju.',
     },
     words: 'technology technologies tehnologija tehnologije tehnologiju tech stack framework frameworks frejmvork programirate programming python javascript php laravel django react odoo sap biramo choose izbor',
     link: 'services/software-engineering',
@@ -60,7 +60,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'What tools and gear do you use for design, video and photos?', sr: 'Koje alate i opremu koristite za dizajn, video i fotografiju?' },
     a: {
       en: 'Design and branding in Adobe Photoshop, Illustrator and Figma. Video in Adobe Premiere Pro, After Effects and DaVinci Resolve. Our photographers shoot with their own professional cameras and lighting, and we rent higher-end gear when a shoot needs it.',
-      sr: 'Dizajn i brending u Adobe Photoshop-u, Illustrator-u i Figmi. Video u Adobe Premiere Pro, After Effects i DaVinci Resolve. Naši fotografi snimaju sopstvenim profesionalnim aparatima i rasvetom, a bolju opremu iznajmljujemo kada snimanje to traži.',
+      sr: 'Dizajn i brending u Adobe Photoshop-u, Illustrator-u i Figmi. Video u programima Adobe Premiere Pro, After Effects i DaVinci Resolve. Naši fotografi snimaju sopstvenim profesionalnim aparatima i rasvetom, a bolju opremu iznajmljujemo kada snimanje to traži.',
     },
     words: 'alati tools oprema gear equipment adobe photoshop illustrator premiere after effects davinci resolve figma aparat aparati kamera kamere camera cameras rasveta lighting iznajmljivanje rent rental objektiv lens softver program',
     link: 'services',
@@ -100,7 +100,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'How does pricing work?', sr: 'Kako se formiraju cene?' },
     a: {
       en: 'Every price is on request, so the site names no amounts. Tell us what you need on a free first call and you get a written quote with the scope and the price. Work is priced by the hour or per project. We are not registered for VAT, so no VAT is added.',
-      sr: 'Sve cene su na upit, pa na sajtu nema iznosa. Na besplatnom prvom razgovoru nam kažete šta vam treba i dobijate pisanu ponudu sa obimom posla i cenom. Posao naplaćujemo po satu ili po projektu. Nismo u sistemu PDV-a, pa se PDV ne dodaje.',
+      sr: 'Sve cene su na upit, pa na sajtu nema iznosa. Na besplatnom prvom razgovoru nam kažete šta vam treba i dobijate pisanu ponudu sa obimom posla i cenom. Posao naplaćujemo po satu ili po projektu. Kibnet nije obveznik PDV-a, pa se PDV ne obračunava.',
     },
     words: 'price cena cene pricing cost kosta koliko how much quote ponuda budget budzet eur evro vat pdv included ukljucen uracunat charge charged upit request cenovnik',
     link: 'prices',
@@ -110,7 +110,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Do you charge by the hour or per project?', sr: 'Naplaćujete po satu ili po projektu?' },
     a: {
       en: 'Both, depending on the work. Each specialist works with us as a consultant under contract, billed hourly or per project; photography can also be billed per product or per session. For a larger software project we can work longer, as part of your team, and we agree the form of the contract on the call. The quote says which applies.',
-      sr: 'Oboje, zavisno od posla. Svaki specijalista sa nama radi kao konsultant po ugovoru, a posao naplaćujemo po satu ili po projektu; fotografiju možemo i po proizvodu ili po snimanju. Za veći softverski projekat možemo da radimo i duže, kao deo vašeg tima, a oblik ugovora dogovaramo na razgovoru. U ponudi piše šta važi.',
+      sr: 'I jedno i drugo, zavisno od posla. Svaki specijalista sa nama radi kao konsultant po ugovoru, a posao naplaćujemo po satu ili po projektu; fotografiju možemo i po proizvodu ili po snimanju. Za veći softverski projekat možemo da radimo i duže, kao deo vašeg tima, a oblik ugovora dogovaramo na razgovoru. U ponudi piše šta važi.',
     },
     words: 'hour sat satnica hourly project projekat per po billing naplata contract ugovor consultant konsultant employ employment hire zaposlite zaposlimo zaposlenje',
     link: 'team',
@@ -126,7 +126,7 @@ export const knowledge: KnowledgeEntry[] = [
   },
   {
     id: 'website-or-ai',
-    q: { en: 'Can I get just a website, without AI?', sr: 'Mogu li samo sajt, bez AI-ja?' },
+    q: { en: 'Can I get just a website, without AI?', sr: 'Mogu li da dobijem samo sajt, bez AI-ja?' },
     a: {
       en: 'Yes. AI is an option, not a requirement. Many clients only need a website or an app; others add an AI assistant, automation or a connection to their existing systems. On the call we recommend what fits.',
       sr: 'Da. AI je opcija, ne obaveza. Mnogim klijentima treba samo sajt ili aplikacija; drugi dodaju AI asistenta, automatizaciju ili povezivanje sa postojećim sistemima. Na razgovoru predlažemo šta odgovara.',
@@ -139,7 +139,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Where does the AI run?', sr: 'Gde radi AI?' },
     a: {
       en: 'We pick one of three options per project. A cloud AI provider’s API is the fastest to start, and you pay per use. An open model on your own server or computer keeps the data inside your company. Or we run it on GPUs we rent and manage for you, when you need more power but do not want to buy hardware.',
-      sr: 'Za svaki projekat biramo jednu od tri opcije. API cloud AI provajdera je najbrži za početak, a plaća se po korišćenju. Otvoreni model na vašem serveru ili računaru znači da podaci ne izlaze iz firme. Ili ga pokrećemo na GPU kapacitetima koje iznajmljujemo i održavamo za vas, kad vam treba više snage, a ne želite da kupujete hardver.',
+      sr: 'Za svaki projekat biramo jednu od tri opcije. API nekog AI provajdera u cloudu je najbrži za početak, a plaća se po korišćenju. Otvoreni model na vašem serveru ili računaru znači da podaci ne izlaze iz firme. Ili ga pokrećemo na GPU kapacitetima koje iznajmljujemo i održavamo za vas, kad vam treba više snage, a ne želite da kupujete hardver.',
     },
     words: 'ai where gde run radi cloud api local lokalno lokalni server gpu grafick graficke karte hosting model llm open otvoreni',
     link: 'services/software-engineering/ai-infrastructure',
@@ -259,7 +259,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Do you build iPhone and Android apps?', sr: 'Da li pravite aplikacije za iPhone i Android?' },
     a: {
       en: 'Yes, both kinds. Web apps (PWA) install on the home screen like a normal app and are quicker to launch. Native apps go on the App Store and Google Play. We suggest one on the first call.',
-      sr: 'Pravimo obe vrste. Web aplikacije (PWA) se instaliraju na početni ekran kao obična aplikacija i brže se puštaju u rad. Nativne aplikacije objavljujemo na App Store-u i Google Play-u. Na prvom razgovoru predložimo šta vam više odgovara.',
+      sr: 'Pravimo obe vrste. Web aplikacije (PWA) se instaliraju na početni ekran kao i svaka druga aplikacija i brže se puštaju u rad. Aplikacije za iPhone i Android objavljujemo na App Store-u i Google Play-u. Na prvom razgovoru predložimo šta vam više odgovara.',
     },
     words: 'iphone ios android mobile mobilna mobilne app aplikacija store play pwa pocetni ekran home screen',
     link: 'services/software-engineering/apps',
@@ -279,7 +279,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'I do not know what I need', sr: 'Ne znam šta mi treba' },
     a: {
       en: 'That is normal. Describe what is costing you time, money or customers in the “Describe any problem” demo, and you will see two or three ways to solve it. Or book a call and we will work it out together.',
-      sr: 'To je normalno. U demou „Opišite bilo koji problem“ opišite šta vas košta vremena, novca ili klijenata i videćete dva ili tri načina da se to reši. Ili zakažite razgovor, pa ćemo zajedno.',
+      sr: 'To je normalno. U demou „Opišite bilo koji problem“ opišite šta vas košta vremena, novca ili klijenata i videćete dva ili tri načina da se to reši. Ili zakažite razgovor, pa ćemo zajedno videti šta vam treba.',
     },
     words: 'not sure nisam siguran ne znam dont know idea ideja help pomoc need treba where start odakle',
     link: 'work/any-problem',
@@ -327,7 +327,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'What do you not do?', sr: 'Šta ne radite?' },
     a: {
       en: 'At launch we do not offer marketing or ad management, and for video we edit footage you supply rather than filming it. If you need something outside our services, we say so on the call.',
-      sr: 'Na početku ne nudimo marketing ni vođenje oglasa, a kod videa montiramo materijal koji pošaljete, ne snimamo. Ako vam treba nešto van naših usluga, reći ćemo vam to na razgovoru.',
+      sr: 'Za sada ne nudimo marketing ni vođenje oglasa, a kod videa montiramo materijal koji pošaljete, ne snimamo. Ako vam treba nešto van naših usluga, reći ćemo vam to na razgovoru.',
     },
     words: 'marketing ads oglasi seo social drustvene mreze filming snimanje film shoot video camera kamera',
   },
@@ -336,7 +336,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'What are the demos on this site?', sr: 'Šta su demoi na ovom sajtu?' },
     a: {
       en: 'Under “Our work” you describe an idea, and the specialist for that area drafts a concept with the help of AI and presents it on the first call. It can be an app, an automation, a phone assistant, a brand direction, a homepage, a video plan or a photo shoot plan. Each one also says what AI can do there and what the specialist does.',
-      sr: 'U „Radovima“ opišete ideju, a specijalista za tu oblast uz pomoć AI-ja pravi nacrt i predstavlja ga na prvom razgovoru. To može biti aplikacija, automatizacija, telefonski asistent, pravac brenda, početna strana, plan videa ili fotografisanja. Uz svaki piše šta tu može AI, a šta radi specijalista.',
+      sr: 'U „Radovima“ opišete ideju, a specijalista za tu oblast uz pomoć AI-ja pravi nacrt i predstavlja ga na prvom razgovoru. To može biti aplikacija, automatizacija, telefonski asistent, pravac brenda, početna stranica, plan videa ili fotografisanja. Uz svaki piše šta tu može AI, a šta radi specijalista.',
     },
     words: 'demo demoi example primer try probati portfolio radovi work projects projekti',
     link: 'work',
@@ -357,7 +357,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'How do I pay you?', sr: 'Kako se plaća?' },
     a: {
       en: 'We send an invoice with a payment link. You pay by bank transfer to the company account, in dinars or from abroad, or in crypto. We are not registered for VAT, so no VAT is added.',
-      sr: 'Šaljemo fakturu sa linkom za plaćanje. Plaća se uplatom na račun firme, u dinarima ili iz inostranstva, ili kriptovalutama. Nismo u sistemu PDV-a, pa se PDV ne dodaje.',
+      sr: 'Šaljemo fakturu sa linkom za plaćanje. Plaća se uplatom na račun firme, u dinarima ili iz inostranstva, ili kriptovalutama. Kibnet nije obveznik PDV-a, pa se PDV ne obračunava.',
     },
     words: 'pay paying placam platim platiti uplata uplatiti racun transfer wire bank banka faktura invoice nacin placanja payment method methods',
     link: 'prices',

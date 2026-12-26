@@ -1,7 +1,7 @@
 /** Extra words visitors use for each service (both languages, no diacritics). Used by the site assistant's search. */
 export const searchWords: Record<string, string> = {
-  'online-payments': 'primanje prijem kripto crypto placanje plaćanje payments btcpay lightning monero bitcoin stablecoin usdt naplata shop prodavnica woocommerce shopify kartica kartice card cards paypal ips qr evidencija izvestaj izveštaj troskovi troškovi knjigovodja knjigovođa',
-  websites: 'placanje plaćanje payments kartica kartice card naplata stripe paypal ips website site sajt wordpress webflow wix shopify no-code nocode landing booking web shop e-commerce ecommerce prodavnica online onlajn',
+  'online-payments': 'primanje prijem kripto crypto placanje plaćanje payments btcpay lightning monero bitcoin stablecoin usdt naplata shop woocommerce shopify kartica kartice card cards paypal ips qr evidencija izvestaj izveštaj troskovi troškovi knjigovodja knjigovođa',
+  websites: 'placanje plaćanje payments kartica kartice card naplata stripe paypal ips website site sajt wordpress webflow wix shopify no-code nocode landing booking web veb shop e-commerce ecommerce prodavnica prodavnice online onlajn',
   'business-applications': 'app application aplikacija software softver dashboard portal mvp crm erp sap odoo tool alat saas',
   'ai-automation': 'automation automatizacija automate ai workflow invoice faktura fakture dobavljac dobavljaca supplier narudzbenica purchase order porudzbina porudzbine orders izvod izvodi bank statement knjizenje integration integracija api erp sap odoo zapier make n8n',
   chatbots: 'chatbot bot cetbot assistant asistent support podrska rag gpt phone telefon poziv pozivi call calls voice glas transkript transcript transcribe recepcija receptionist',

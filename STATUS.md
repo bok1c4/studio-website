@@ -60,7 +60,7 @@ Dates are a proposal and skip 1, 2 and 7 January.
 | Week | What |
 | --- | --- |
 | 21 to 27 Dec | GitHub organization, name, domain and server, company details, Discord `#upiti`, `FILES_SECRET`, `draft: false` and indexing on (both done on 24 Dec) |
-| 28 Dec to 3 Jan | consultants with consent, channel addresses, photos, LinkedIn, Serbian copy review |
+| 28 Dec to 3 Jan | consultants with consent, channel addresses, photos, LinkedIn, Serbian copy review (first pass done on 26 Dec) |
 | 4 to 10 Jan | real domain in the code, server set up (below), staging on `staging.` with indexing blocked, full check on phone and desktop |
 | 11 to 17 Jan | privacy and terms links in the Discord Developer Portal, Discord community opened, announcement on LinkedIn (the tag `v1.0.0` was made earlier, on 27 Dec) |
 
@@ -221,3 +221,4 @@ HTTPS with `certbot --nginx`, for both names. Files older than 30 days are delet
 - Large files in R2 are not read by the server (only the first bytes, to refuse programs): no macro check and no EXIF removal. Tried against the real bucket on 23 Dec 2026, from localhost: the signed upload address refuses a file of another size and the CORS rule lets the browser upload. Not tried there: deletion after 14 days, an upload through the form's own steps, and the limits that tighten as the bucket fills.
 - Discord's upload limit is set to 10 MB; Discord's documentation says 20 MiB per file, not yet tried with the real bot.
 - Both languages were rewritten to `docs/VOICE.md` on 2026-12-25 (wording and grammar, no change of claims). The owner reads Serbian natively and approved the tone on the home page; no outside editor has read the whole site.
+- The Serbian copy had one proofreading pass on 2026-12-26, after that rewrite: of 113 fixes chosen from 130 suggestions, 54 were still needed and are applied; the rest the rewrite had already fixed or removed. Still open: a number is always followed by the same word form ("Još 3 znakova", "oko 2 sati"), and some short buttons still address the visitor informally ("Kopiraj", "Zatvori", "Otvori asistenta").

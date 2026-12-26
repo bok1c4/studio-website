@@ -48,7 +48,7 @@ export const howFor: Record<string, How> = {
     ],
   },
   'online-payments': {
-    title: { en: 'How online payments work', sr: 'Kako funkcioniše online plaćanje' },
+    title: { en: 'How online payments work', sr: 'Kako funkcioniše onlajn plaćanje' },
     steps: [
       {
         t: { en: 'Choosing how customers pay', sr: 'Biramo kako kupci plaćaju' },
@@ -120,7 +120,7 @@ export const howFor: Record<string, How> = {
         t: { en: 'What it is allowed to say', sr: 'Šta sme da kaže' },
         d: {
           en: 'You approve the information it answers from, such as services, prices and working hours. It does not answer outside of that.',
-          sr: 'Vi odobravate informacije iz kojih odgovara, na primer usluge, cene i radno vreme. Van toga ne odgovara.',
+          sr: 'Vi odobravate informacije na osnovu kojih odgovara, na primer usluge, cene i radno vreme. Van toga ne odgovara.',
         },
       },
       {
@@ -153,7 +153,7 @@ export const howFor: Record<string, How> = {
         t: { en: 'Your approved information', sr: 'Vaše odobrene informacije' },
         d: {
           en: 'It answers from what you approve, the same knowledge a phone assistant would use.',
-          sr: 'Odgovara iz onoga što odobrite, iz istog znanja koje bi koristio i telefonski asistent.',
+          sr: 'Odgovara na osnovu onoga što odobrite, istog znanja koje bi koristio i telefonski asistent.',
         },
       },
       {
@@ -223,7 +223,7 @@ export const howFor: Record<string, How> = {
         },
       },
       {
-        t: { en: 'AI reads, your data checks', sr: 'AI čita, vaši podaci proveravaju' },
+        t: { en: 'AI reads, your data checks', sr: 'AI čita, vaši podaci služe za proveru' },
         d: {
           en: 'AI reads the document and pulls out those fields. They are then checked against the data you already have.',
           sr: 'AI čita dokument i izvlači ta polja. Zatim se proveravaju prema podacima koje već imate.',
@@ -285,7 +285,7 @@ export const howFor: Record<string, How> = {
         t: { en: 'The brief', sr: 'Brief' },
         d: {
           en: 'You put together a brief with the planner on this page and go through it with the designer on a call.',
-          sr: 'Brief sastavljate u planeru na ovoj strani, a sa dizajnerom ga prolazite na razgovoru.',
+          sr: 'Brief sastavljate u planeru na ovoj stranici, a sa dizajnerom ga prolazite na razgovoru.',
         },
       },
       {
@@ -318,7 +318,7 @@ export const howFor: Record<string, How> = {
         t: { en: 'The brief', sr: 'Brief' },
         d: {
           en: 'You put together a brief with the planner on this page and go through it with the designer on a call.',
-          sr: 'Brief sastavljate u planeru na ovoj strani, a sa dizajnerom ga prolazite na razgovoru.',
+          sr: 'Brief sastavljate u planeru na ovoj stranici, a sa dizajnerom ga prolazite na razgovoru.',
         },
       },
       {
