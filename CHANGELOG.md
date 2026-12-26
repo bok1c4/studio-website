@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Copy (owner, 26 Dec 2026): the studio chooses the technology by the client's problem and is not presented through one framework. The assistant's answer to "What have you worked on?" now opens with that and names the Odoo modules as one example of it; a new answer, "Which technologies do you use?", says how the choice is made; the software area's introduction and "How we work" on the About page each gain one sentence. No new claim about past work.
 - Fixed (assistant): a question about anything that held "how many people" or "koliko ljudi" got the answer about the team ("How many people live in Belgrade?"). Those words now mean the team only when the rest of the question is about the studio. A word that asks ("koliko", "how long", "how many") also no longer decides a short question alone, so "Koliko je sati?" and "How long is the Danube?" no longer get the answer about how long a project takes. 16 more test questions.
 - Assistant: the AI step is on at kibnet.rs since 26 Dec 2026 (the owner's settings on Railway, no change in the code). STATUS.md has what a first review of its answers on the live site showed.
 - Contact (owner, 26 Dec 2026): the email address on the site is `info@kibnet.rs`, in place of the owner's own address. Cloudflare Email Routing forwards it to the owner's inbox; nothing else on the pages changes.
