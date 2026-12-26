@@ -3,6 +3,8 @@
  * "Who our team has worked with", on the home page: who the people in the team
  * have worked for, each with the area and the person. Names only, no project
  * descriptions: some of the work is under a non-disclosure agreement.
+ * Each one is drawn as a visitor pass, the card an engineer wears when they
+ * work at someone else's company; the last, empty pass says there are more.
  */
 import Logo from './Logo.astro';
 import { experience } from '../data/experience';
@@ -15,11 +17,11 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = ui[lang].experience;
-/** A wide wordmark is drawn as tall as fits: at most 28 px high and 128 px wide. */
+/** A wide wordmark is drawn as tall as fits: at most 22 px high and 112 px wide. */
 const markSize = (crop?: string) => {
-  if (!crop) return 28;
+  if (!crop) return 22;
   const [, , w, h] = crop.split(' ').map(Number);
-  return Math.min(28, (128 * h) / w);
+  return Math.min(22, (112 * h) / w);
 };
 const items = experience
   .filter((e) => e.named && e.confirmed)
@@ -45,8 +47,10 @@ const items = experience
               )}
             </li>
           ))}
+          <li class="worked-item worked-more">
+            <p>{t.andMore}</p>
+          </li>
         </ul>
-        <p class="worked-more">{t.andMore}</p>
         <p class="worked-note">{t.note}</p>
       </div>
     </section>
