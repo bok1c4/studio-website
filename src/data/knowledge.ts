@@ -50,7 +50,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Which technologies do you use?', sr: 'Koje tehnologije koristite?' },
     a: {
       en: 'We choose the technology by the problem. First we look at what your business needs and which systems you already run. Then we pick what fits: a ready-made product, an extension of the system you have, or custom software. We work in several programming languages and with several systems, so the choice follows your case. Each service page lists the tools we use most, and on the call the engineer explains why a tool fits your case.',
-      sr: 'Tehnologiju biramo prema problemu. Prvo gledamo šta vašem poslu treba i koje sisteme već koristite. Onda biramo ono što odgovara: gotov proizvod, proširenje sistema koji već imate ili softver po meri. Radimo u više programskih jezika i sa više sistema, pa izbor zavisi od vašeg slučaja. Na strani svake usluge su alati koje najčešće koristimo, a na razgovoru inženjer objašnjava zašto neki alat odgovara vašem slučaju.',
+      sr: 'Tehnologiju biramo prema problemu. Prvo gledamo šta vašem poslu treba i koje sisteme već koristite. Onda biramo ono što odgovara: gotov proizvod, proširenje sistema koji već imate ili softver po meri. Radimo u više programskih jezika i sa više sistema, pa izbor zavisi od vašeg slučaja. Na stranici svake usluge su alati koje najčešće koristimo, a na razgovoru inženjer objašnjava zašto neki alat odgovara vašem slučaju.',
     },
     words: 'technology technologies tehnologija tehnologije tehnologiju tech stack framework frameworks frejmvork programirate programming python javascript php laravel django react odoo sap biramo choose izbor',
     link: 'services/software-engineering',
@@ -60,7 +60,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'What tools and gear do you use for design, video and photos?', sr: 'Koje alate i opremu koristite za dizajn, video i fotografiju?' },
     a: {
       en: 'Design and branding in Adobe Photoshop, Illustrator and Figma. Video in Adobe Premiere Pro, After Effects and DaVinci Resolve. Our photographers shoot with their own professional cameras and lighting, and we rent higher-end gear when a shoot needs it.',
-      sr: 'Dizajn i brending u Adobe Photoshop-u, Illustrator-u i Figmi. Video u Adobe Premiere Pro, After Effects i DaVinci Resolve. Naši fotografi snimaju sopstvenim profesionalnim aparatima i rasvetom, a bolju opremu iznajmljujemo kada snimanje to traži.',
+      sr: 'Dizajn i brending u Adobe Photoshop-u, Illustrator-u i Figmi. Video u programima Adobe Premiere Pro, After Effects i DaVinci Resolve. Naši fotografi snimaju sopstvenim profesionalnim aparatima i rasvetom, a bolju opremu iznajmljujemo kada snimanje to traži.',
     },
     words: 'alati tools oprema gear equipment adobe photoshop illustrator premiere after effects davinci resolve figma aparat aparati kamera kamere camera cameras rasveta lighting iznajmljivanje rent rental objektiv lens softver program',
     link: 'services',
@@ -110,7 +110,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Do you charge by the hour or per project?', sr: 'Naplaćujete po satu ili po projektu?' },
     a: {
       en: 'Both, depending on the work. Each specialist works with us as a consultant under contract, billed hourly or per project; photography can also be billed per product or per session. For a larger software project we can work longer, as part of your team, and we agree the form of the contract on the call. The quote says which applies.',
-      sr: 'Oboje, zavisno od posla. Svaki specijalista sa nama radi kao konsultant po ugovoru, a posao naplaćujemo po satu ili po projektu; fotografiju možemo i po proizvodu ili po snimanju. Za veći softverski projekat možemo da radimo i duže, kao deo vašeg tima, a oblik ugovora dogovaramo na razgovoru. U ponudi piše šta važi.',
+      sr: 'I jedno i drugo, zavisno od posla. Svaki specijalista sa nama radi kao konsultant po ugovoru, a posao naplaćujemo po satu ili po projektu; fotografiju možemo i po proizvodu ili po snimanju. Za veći softverski projekat možemo da radimo i duže, kao deo vašeg tima, a oblik ugovora dogovaramo na razgovoru. U ponudi piše šta važi.',
     },
     words: 'hour sat satnica hourly project projekat per po billing naplata contract ugovor consultant konsultant employ employment hire zaposlite zaposlimo zaposlenje',
     link: 'team',
@@ -139,7 +139,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'Where does the AI run?', sr: 'Gde radi AI?' },
     a: {
       en: 'We pick one of three options per project. A cloud AI provider’s API is the fastest to start, and you pay per use. An open model on your own server or computer keeps the data inside your company. Or we run it on GPUs we rent and manage for you, when you need more power but do not want to buy hardware.',
-      sr: 'Za svaki projekat biramo jednu od tri opcije. API cloud AI provajdera je najbrži za početak, a plaća se po korišćenju. Otvoreni model na vašem serveru ili računaru znači da podaci ne izlaze iz firme. Ili ga pokrećemo na GPU kapacitetima koje iznajmljujemo i održavamo za vas, kad vam treba više snage, a ne želite da kupujete hardver.',
+      sr: 'Za svaki projekat biramo jednu od tri opcije. API nekog AI provajdera u cloudu je najbrži za početak, a plaća se po korišćenju. Otvoreni model na vašem serveru ili računaru znači da podaci ne izlaze iz firme. Ili ga pokrećemo na GPU kapacitetima koje iznajmljujemo i održavamo za vas, kad vam treba više snage, a ne želite da kupujete hardver.',
     },
     words: 'ai where gde run radi cloud api local lokalno lokalni server gpu grafick graficke karte hosting model llm open otvoreni',
     link: 'services/software-engineering/ai-infrastructure',
@@ -336,7 +336,7 @@ export const knowledge: KnowledgeEntry[] = [
     q: { en: 'What are the demos on this site?', sr: 'Šta su demoi na ovom sajtu?' },
     a: {
       en: 'Under “Our work” you describe an idea, and the specialist for that area drafts a concept with the help of AI and presents it on the first call. It can be an app, an automation, a phone assistant, a brand direction, a homepage, a video plan or a photo shoot plan. Each one also says what AI can do there and what the specialist does.',
-      sr: 'U „Radovima“ opišete ideju, a specijalista za tu oblast uz pomoć AI-ja pravi nacrt i predstavlja ga na prvom razgovoru. To može biti aplikacija, automatizacija, telefonski asistent, pravac brenda, početna strana, plan videa ili fotografisanja. Uz svaki piše šta tu može AI, a šta radi specijalista.',
+      sr: 'U „Radovima“ opišete ideju, a specijalista za tu oblast uz pomoć AI-ja pravi nacrt i predstavlja ga na prvom razgovoru. To može biti aplikacija, automatizacija, telefonski asistent, pravac brenda, početna stranica, plan videa ili fotografisanja. Uz svaki piše šta tu može AI, a šta radi specijalista.',
     },
     words: 'demo demoi example primer try probati portfolio radovi work projects projekti',
     link: 'work',

@@ -38,6 +38,7 @@ A specialist talking to a client across a table: direct, calm, respectful. We sa
 - Prefer the verb to the noun: "automatizujemo rutinske poslove", not "vršimo automatizaciju".
 - Write it as a Serbian sentence, not as a translation. If it reads like English word for word ("imate nešto na umu"), rewrite it.
 - Latin script. Foreign terms stay as the trade uses them (softver, AI, backend), with Serbian endings and a hyphen after an abbreviation: "AI-ja".
+- One spelling for the words that had two: "imejl" (not "mejl"), "onlajn" (not "online"), "web" as its own word without a hyphen ("web sajt", "web aplikacija"), "stranica" for a web page (not "strana"), "formular" for a web form (not "forma").
 
 ## English
 

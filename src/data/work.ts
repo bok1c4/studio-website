@@ -90,7 +90,7 @@ export const work: WorkItem[] = [
     family: 'software-engineering',
     service: 'online-payments',
     demo: 'payments',
-    title: { en: 'Online payments', sr: 'Online plaćanje' },
+    title: { en: 'Online payments', sr: 'Onlajn plaćanje' },
     tagline: {
       en: 'Answer a few questions about how you sell. The engineer proposes how cards, IPS, PayPal or crypto connect to your shop, till and bookkeeping.',
       sr: 'Odgovorite na nekoliko pitanja o tome kako prodajete. Inženjer predlaže kako se kartice, IPS, PayPal ili kripto povezuju sa prodavnicom, kasom i knjigovodstvom.',

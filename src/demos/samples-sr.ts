@@ -117,7 +117,7 @@ export const sr: SampleSet = {
       },
       handles: ['Pitanja o proizvodima, stanju i dostavi', 'Zahtevi za porudžbinu', 'Radno vreme i adresa salona'],
       handsOver: ['Reklamacije i povraćaj robe', 'Porudžbine po meri', 'Svako ko traži da razgovara sa čovekom'],
-      connectsTo: ['Katalog proizvoda', 'Sajt i aplikacije za poruke', 'Mejl prodajnom timu'],
+      connectsTo: ['Katalog proizvoda', 'Sajt i aplikacije za poruke', 'Imejl prodajnom timu'],
     },
     'knowledge-assistant': {
       title: 'Primer: interni asistent za knjigovodstvenu agenciju',
@@ -131,7 +131,7 @@ export const sr: SampleSet = {
       call: [
         { speaker: 'assistant', text: 'Pitajte me za naše procedure, šablone ili pravila za klijente.' },
         { speaker: 'caller', text: 'Klijent je kasno poslao fakture za prošli mesec. Šta radimo?' },
-        { speaker: 'assistant', text: 'Prema proceduri „Zakasnela dokumenta“: proknjižite ih u tekućem mesecu, upišite belešku u dosije klijenta i pošaljite klijentu mejl po šablonu 4. Izvor: Procedure › Knjigovodstvo › Zakasnela dokumenta.' },
+        { speaker: 'assistant', text: 'Prema proceduri „Zakasnela dokumenta“: proknjižite ih u tekućem mesecu, upišite belešku u dosije klijenta i pošaljite klijentu imejl po šablonu 4. Izvor: Procedure › Knjigovodstvo › Zakasnela dokumenta.' },
         { speaker: 'caller', text: 'Ko to odobrava?' },
         { speaker: 'assistant', text: 'Glavni knjigovođa tog klijenta. Za ovog klijenta je naveden u kartici klijenta u CRM-u.' },
       ],
@@ -188,12 +188,12 @@ export const sr: SampleSet = {
     },
     'document-processing': {
       title: 'Primer: fakture dobavljača koje čita AI',
-      summary: 'Fakture iz mejla se čitaju, upoređuju sa porudžbinama i pripremaju za knjigovodstvo. Sve što nije jasno potvrđuje čovek.',
+      summary: 'Fakture iz imejla se čitaju, upoređuju sa porudžbinama i pripremaju za knjigovodstvo. Sve što nije jasno potvrđuje čovek.',
       delivery: aiLedChat(),
       handoff,
       trigger: 'Faktura stigne u zajedničko sanduče',
       steps: [
-        { name: 'Preuzimanje priloga', kind: 'automatic', tool: 'Mejl', detail: 'PDF fajlovi i skenovi se čuvaju' },
+        { name: 'Preuzimanje priloga', kind: 'automatic', tool: 'Imejl', detail: 'PDF fajlovi i skenovi se čuvaju' },
         { name: 'Čitanje fakture', kind: 'ai', tool: 'AI za dokumenta', detail: 'Dobavljač, broj, datum, stavke, PDV i ukupan iznos' },
         { name: 'Uparivanje sa porudžbinom', kind: 'automatic', tool: 'ERP', detail: 'Upoređuje se sa narudžbenicom' },
         { name: 'Potvrda razlika', kind: 'human', tool: 'Lista za odobravanje', detail: 'Samo fakture koje se ne slažu' },
@@ -225,7 +225,7 @@ export const sr: SampleSet = {
         { role: 'Rukovodilac', needs: ['Vidi šta čeka i koliko dugo', 'Vidi ko je šta odobrio'] },
       ],
       mvp: [
-        { feature: 'Prijem porudžbina', what: 'Porudžbine stižu kao EDI poruke, kroz portal za distributere ili mejlom, i postaju nacrti porudžbina u ERP-u.' },
+        { feature: 'Prijem porudžbina', what: 'Porudžbine stižu kao EDI poruke, kroz portal za distributere ili imejlom, i postaju nacrti porudžbina u ERP-u.' },
         { feature: 'Fakture dobavljača', what: 'Fakture stižu kroz SEF ili kao PDF. AI čita polja, a pravila porede fakturu sa narudžbenicom i prijemom robe.' },
         { feature: 'Odobrenje', what: 'Ono što se slaže ide dalje samo. Svaku razliku vidi čovek i odlučuje.' },
         { feature: 'Izvodi banke', what: 'Dnevni izvod zatvara plaćene fakture. Stavke koje se ni sa čim ne slažu čekaju knjigovođu.' },
@@ -264,7 +264,7 @@ export const sr: SampleSet = {
         { layer: 'Hosting i nadzor', tech: ['docker', 'hetzner', 'grafana', 'sentry'], why: 'Hosting u EU, sa upozorenjem kada poruka zastane' },
         { layer: 'Testiranje', tech: ['pytest', 'playwright', 'githubactions'], why: 'Svaka izmena se automatski testira na primerima dokumenata pre nego što dođe do vaših podataka' },
       ],
-      integrations: ['ERP, preko njegovog dokumentovanog API-ja', 'Izvodi banke i nalozi za plaćanje, u formatu banke', 'Porudžbine distributera: EDI, portal ili mejl', 'E-fakture kroz SEF'],
+      integrations: ['ERP, preko njegovog dokumentovanog API-ja', 'Izvodi banke i nalozi za plaćanje, u formatu banke', 'Porudžbine distributera: EDI, portal ili imejl', 'E-fakture kroz SEF'],
       services: [
         { slug: 'ai-automation', package: 'Povezani procesi', why: 'Tok od dokumenta do ERP-a, sa praćenjem rada' },
         { slug: 'document-ai', package: '', why: 'Čitanje faktura i porudžbina, a nesigurna polja idu čoveku' },
@@ -404,12 +404,12 @@ export const sr: SampleSet = {
     },
     workflow: {
       title: 'Primer: fakture dobavljača u knjigovodstvo',
-      summary: 'Fakture koje stižu mejlom se čitaju, proveravaju i pripremaju za knjigovodstveni program, a svaku odobrava čovek.',
+      summary: 'Fakture koje stižu imejlom se čitaju, proveravaju i pripremaju za knjigovodstveni program, a svaku odobrava čovek.',
       delivery: aiLed,
       handoff,
       trigger: 'Faktura dobavljača stigne u zajedničko sanduče',
       steps: [
-        { name: 'Preuzimanje PDF-a', kind: 'automatic', tool: 'Mejl', detail: 'Prilozi se čuvaju u folderu' },
+        { name: 'Preuzimanje PDF-a', kind: 'automatic', tool: 'Imejl', detail: 'Prilozi se čuvaju u folderu' },
         { name: 'Čitanje fakture', kind: 'ai', tool: 'Izdvajanje podataka iz dokumenata', detail: 'Izdvajaju se dobavljač, datum, iznosi i PDV' },
         { name: 'Provera polja', kind: 'automatic', tool: 'Pravila provere', detail: 'Zbirovi i podaci o dobavljaču se upoređuju sa ranijim fakturama' },
         { name: 'Odobravanje', kind: 'human', tool: 'Lista za odobravanje', detail: 'Neko potvrđuje ili ispravlja unos' },
@@ -426,7 +426,7 @@ export const sr: SampleSet = {
         summary: 'Platforma za glasovne agente radi veći deo posla. Programer podešava znanje, vezu sa kalendarom i pravila predaje, i testira asistenta na stvarnim pitanjima.',
         aiCanDo: ['Javljanje i vođenje razgovora', 'Transkripti i rezimei svakog poziva', 'Zakazivanje u slobodne termine u kalendaru'],
         specialistNeeded: ['Podešavanje telefonskog broja i pristupa kalendaru', 'Pisanje onoga što sme i ne sme da kaže', 'Testiranje pre nego što počne da se javlja pravim pacijentima'],
-        tools: ['Platforma za glasovne agente sa telefonskim brojem', 'Pretvaranje govora u tekst', 'Integracija sa kalendarom', 'Mejl ili CRM za rezimee'],
+        tools: ['Platforma za glasovne agente sa telefonskim brojem', 'Pretvaranje govora u tekst', 'Integracija sa kalendarom', 'Imejl ili CRM za rezimee'],
       },
       handoff,
       channel: 'phone',
@@ -438,7 +438,7 @@ export const sr: SampleSet = {
         { speaker: 'caller', text: 'Dobar dan, želela bih da zakažem kontrolni pregled. I jedan zub me malo boli.' },
         { speaker: 'assistant', text: 'Mogu to da zakažem. Da li je bol jak i da li ima otoka?' },
         { speaker: 'caller', text: 'Nema otoka, boli samo kada popijem nešto hladno.' },
-        { speaker: 'assistant', text: 'Hvala. Prvi slobodan termin za pregled je četvrtak u 10:00 ili petak u 14:30. Koji vam odgovara?' },
+        { speaker: 'assistant', text: 'Hvala. Slobodni termini za pregled su u četvrtak u 10:00 ili u petak u 14:30. Koji vam odgovara?' },
         { speaker: 'caller', text: 'Četvrtak u deset odgovara.' },
         { speaker: 'assistant', text: 'Zakazano za četvrtak u 10:00. Mogu li da dobijem vaše ime i broj mobilnog za podsetnik?' },
         { speaker: 'caller', text: 'Ana Primer, 06x xxx xxxx.' },
@@ -454,7 +454,7 @@ export const sr: SampleSet = {
       },
       handles: ['Zakazivanje, pomeranje i otkazivanje termina', 'Radno vreme, adresa i parking', 'Koje usluge ordinacija pruža'],
       handsOver: ['Jak bol, otok ili krvarenje, označeno kao hitno za povratni poziv', 'Pitanja o računima ili o konkretnom planu terapije', 'Svako ko traži da razgovara sa čovekom'],
-      connectsTo: ['Kalendar ordinacije', 'Mejl recepciji', 'Spisak pacijenata (samo čitanje)'],
+      connectsTo: ['Kalendar ordinacije', 'Imejl recepciji', 'Spisak pacijenata (samo čitanje)'],
     },
     'brand-identity': {
       title: 'Primer: identitet za pržionicu kafe iz komšiluka',
