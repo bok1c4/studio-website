@@ -292,6 +292,9 @@ await test('every tool on the home page opens to say what it is for, its service
       // Every price is on request, and a note on our own use never names a client.
       assert.doesNotMatch(card[1], /€|\bEUR\b|\bRSD\b|\$\d|Fairphone|micro1|Coca-Cola/, `${lang}: ${id}`);
     }
+    // Removed on 27 Dec 2026 (owner): tools nobody in the team has delivered work in, among them model training.
+    for (const gone of ['mistral', 'huggingface', 'whisper', 'pytorch', 'nestjs', 'express', 'prisma', 'firebase', 'websocket', 'angular', 'vite', 'reactnative', 'opentelemetry', 'azure', 'digitalocean', 'keycloak', 'auth0', 'vitest', 'cypress', 'selenium', 'hubspot', 'notion', 'jira', 'ethereum', 'tether']) assert.ok(!chips.includes(`tech-d-${gone}`), `${lang}: ${gone} is not in the tool list`);
+    for (const gone of ['PyTorch', 'Hugging Face', 'Mistral', 'Keycloak', 'Auth0', 'HubSpot']) assert.ok(!html.includes(gone), `${lang}: ${gone} is not on the home page`);
     // Removed on 26 Dec 2026: tools nobody in the team could vouch for.
     for (const gone of ['Qdrant', 'NVIDIA', 'Neo4j', 'Zabbix', 'Lemon Squeezy']) assert.ok(!html.includes(gone), `${lang}: ${gone} is not on the home page`);
   }

@@ -56,13 +56,6 @@ export const tech: Record<string, Tech> = {
       sr: 'Google-ovi AI modeli, za tekst, slike i duge dokumente. Odgovaraju firmi koja već radi u Google Workspace-u.',
     },
   },
-  mistral: {
-    name: 'Mistral AI', icon: 'mistralai', group: 'ai',
-    what: {
-      en: 'AI models from a European company, as a service or run on your own server. We suggest it when the data has to stay in the EU.',
-      sr: 'AI modeli evropske firme, kao servis ili na sopstvenom serveru. Predlažemo ih kada podaci moraju da ostanu u EU.',
-    },
-  },
   ollama: {
     name: 'Ollama', icon: 'ollama', group: 'ai',
     what: {
@@ -70,25 +63,11 @@ export const tech: Record<string, Tech> = {
       sr: 'Alat koji pokreće otvorene AI modele na vašem računaru ili serveru, pa podaci ne izlaze iz njega.',
     },
   },
-  huggingface: {
-    name: 'Hugging Face', icon: 'huggingface', group: 'ai',
-    what: {
-      en: 'The public library of open AI models. We take a model from it when a job is better done by a small model of your own than by a large paid one.',
-      sr: 'Javna biblioteka otvorenih AI modela. Odatle uzimamo model kada posao bolje radi mali sopstveni model nego veliki plaćeni.',
-    },
-  },
   mcp: {
     name: 'Model Context Protocol', icon: 'modelcontextprotocol', group: 'ai',
     what: {
       en: 'An open standard that lets an AI assistant use your tools and data in a controlled way: it reads an order, checks stock or opens a ticket only where you allow it.',
       sr: 'Otvoreni standard preko kog AI asistent kontrolisano koristi vaše alate i podatke: čita porudžbinu, proverava zalihe ili otvara tiket samo tamo gde mu dozvolite.',
-    },
-  },
-  whisper: {
-    name: 'Whisper (speech to text)', group: 'ai',
-    what: {
-      en: 'A model that turns speech into text, for call summaries, captions and transcripts.',
-      sr: 'Model koji govor pretvara u tekst, za sažetke poziva, titlove i transkripte.',
     },
   },
   elevenlabs: {
@@ -184,20 +163,6 @@ export const tech: Record<string, Tech> = {
       sr: 'PHP framework za web aplikacije, sa gotovim korisnicima, redovima poslova i admin slojem.',
     },
   },
-  nestjs: {
-    name: 'NestJS', icon: 'nestjs', group: 'backend',
-    what: {
-      en: 'A structured Node.js framework for larger back-end systems, where several developers work on the same code.',
-      sr: 'Strukturisan Node.js framework za veće backend sisteme, gde na istom kodu radi više programera.',
-    },
-  },
-  express: {
-    name: 'Express', icon: 'express', group: 'backend',
-    what: {
-      en: 'A small Node.js framework for simple APIs and services.',
-      sr: 'Mali Node.js framework za jednostavne API-je i servise.',
-    },
-  },
   graphql: {
     name: 'GraphQL', icon: 'graphql', group: 'backend',
     what: {
@@ -210,13 +175,6 @@ export const tech: Record<string, Tech> = {
     what: {
       en: 'A standard description of an API. Other teams and systems connect to it from the document, without guessing.',
       sr: 'Standardni opis API-ja. Drugi timovi i sistemi se povezuju na osnovu dokumenta, bez nagađanja.',
-    },
-  },
-  websocket: {
-    name: 'WebRTC / WebSockets', icon: 'webrtc', group: 'backend',
-    what: {
-      en: 'A live connection between the browser and the server, for chat, notifications and screens that update on their own.',
-      sr: 'Živa veza između pregledača i servera, za čet, obaveštenja i ekrane koji se sami osvežavaju.',
     },
   },
   postgres: {
@@ -265,20 +223,6 @@ export const tech: Record<string, Tech> = {
       sr: 'Red poruka. Sistemi preko njega predaju posao jedan drugom, pa se ništa ne gubi kada je neki zauzet ili ne radi.',
     },
   },
-  prisma: {
-    name: 'Prisma', icon: 'prisma', group: 'backend',
-    what: {
-      en: 'A tool between the code and the database that keeps the two in step and makes changes to the database safer.',
-      sr: 'Alat između koda i baze koji ih drži usklađenim i čini izmene baze bezbednijim.',
-    },
-  },
-  firebase: {
-    name: 'Firebase', icon: 'firebase', group: 'backend',
-    what: {
-      en: 'Google’s ready-made back end for apps: sign-in, a database and push notifications without servers of your own.',
-      sr: 'Google-ov gotov backend za aplikacije: prijava, baza i push obaveštenja bez sopstvenih servera.',
-    },
-  },
 
   react: {
     name: 'React', icon: 'react', group: 'web',
@@ -305,25 +249,11 @@ export const tech: Record<string, Tech> = {
       sr: 'Ovaj sajt je napravljen u Astru.',
     },
   },
-  angular: {
-    name: 'Angular', icon: 'angular', group: 'web',
-    what: {
-      en: 'A framework for large web applications, common in companies with big internal systems.',
-      sr: 'Framework za velike web aplikacije, čest u firmama sa velikim internim sistemima.',
-    },
-  },
   tailwind: {
     name: 'Tailwind CSS', icon: 'tailwindcss', group: 'web',
     what: {
       en: 'A way to write styles next to the markup, which keeps a design consistent across many screens.',
       sr: 'Način da se stilovi pišu uz sam HTML, što drži dizajn doslednim na mnogo ekrana.',
-    },
-  },
-  vite: {
-    name: 'Vite', icon: 'vite', group: 'web',
-    what: {
-      en: 'A build tool that makes development fast and the finished code small.',
-      sr: 'Alat za izgradnju koji ubrzava razvoj i smanjuje gotov kod.',
     },
   },
   wordpress: {
@@ -359,13 +289,6 @@ export const tech: Record<string, Tech> = {
     what: {
       en: 'One codebase for an Android and an iPhone app.',
       sr: 'Jedan kod za Android i iPhone aplikaciju.',
-    },
-  },
-  reactnative: {
-    name: 'React Native', group: 'web',
-    what: {
-      en: 'Mobile apps for Android and iPhone written with React, sharing code with the web application.',
-      sr: 'Mobilne aplikacije za Android i iPhone pisane u React-u, koje dele kod sa web aplikacijom.',
     },
   },
   android: {
@@ -464,13 +387,6 @@ export const tech: Record<string, Tech> = {
       sr: 'Prikuplja merenja sa servera i aplikacija kroz vreme. Grafana ih prikazuje.',
     },
   },
-  opentelemetry: {
-    name: 'OpenTelemetry', icon: 'opentelemetry', group: 'devops',
-    what: {
-      en: 'A standard for following one request through several services, to find where it slows down or fails.',
-      sr: 'Standard za praćenje jednog zahteva kroz više servisa, da se nađe gde usporava ili puca.',
-    },
-  },
   sentry: {
     name: 'Sentry', icon: 'sentry', group: 'devops',
     what: {
@@ -517,13 +433,6 @@ export const tech: Record<string, Tech> = {
       sr: 'Amazonov cloud. Koristimo ga kada sistemu trebaju servisi koje ima samo veliki cloud, ili kada je vaša firma već tamo.',
     },
   },
-  azure: {
-    name: 'Microsoft Azure', group: 'devops',
-    what: {
-      en: 'Microsoft’s cloud. The natural choice for a company that works in Microsoft 365.',
-      sr: 'Microsoftov cloud. Prirodan izbor za firmu koja radi u Microsoft 365.',
-    },
-  },
   googlecloud: {
     name: 'Google Cloud', icon: 'googlecloud', group: 'devops',
     what: {
@@ -536,13 +445,6 @@ export const tech: Record<string, Tech> = {
     what: {
       en: 'A European hosting company with servers in Germany and Finland. Good value when the data should stay in the EU.',
       sr: 'Evropska hosting firma sa serverima u Nemačkoj i Finskoj. Povoljna kada podaci treba da ostanu u EU.',
-    },
-  },
-  digitalocean: {
-    name: 'DigitalOcean', icon: 'digitalocean', group: 'devops',
-    what: {
-      en: 'A simple cloud for small and medium applications.',
-      sr: 'Jednostavan cloud za male i srednje aplikacije.',
     },
   },
   vercel: {
@@ -572,20 +474,6 @@ export const tech: Record<string, Tech> = {
     what: {
       en: 'The public lists of the most common security mistakes in web applications. We check our work and yours against them.',
       sr: 'Javne liste najčešćih bezbednosnih grešaka u web aplikacijama. Po njima proveravamo svoj i vaš rad.',
-    },
-  },
-  keycloak: {
-    name: 'Keycloak', icon: 'keycloak', group: 'security',
-    what: {
-      en: 'An open-source sign-in server: one login for several applications, with roles and two-step sign-in.',
-      sr: 'Server za prijavu otvorenog koda: jedna prijava za više aplikacija, sa ulogama i prijavom u dva koraka.',
-    },
-  },
-  auth0: {
-    name: 'Auth0', icon: 'auth0', group: 'security',
-    what: {
-      en: 'Sign-in as a service, for when a team does not want to run its own.',
-      sr: 'Prijava kao servis, kada tim ne želi da vodi sopstvenu.',
     },
   },
   wireguard: {
@@ -663,32 +551,11 @@ export const tech: Record<string, Tech> = {
       sr: 'Demo video na našoj početnoj strani snimljen je Playwright-om.',
     },
   },
-  vitest: {
-    name: 'Vitest', icon: 'vitest', group: 'testing',
-    what: {
-      en: 'Fast automated tests for JavaScript and TypeScript code.',
-      sr: 'Brzi automatski testovi za JavaScript i TypeScript kod.',
-    },
-  },
   jest: {
     name: 'Jest', icon: 'jest', group: 'testing',
     what: {
       en: 'Automated tests for JavaScript, common in React projects.',
       sr: 'Automatski testovi za JavaScript, česti u React projektima.',
-    },
-  },
-  cypress: {
-    name: 'Cypress', icon: 'cypress', group: 'testing',
-    what: {
-      en: 'Browser tests for web applications, with a recording of every step.',
-      sr: 'Testovi u pregledaču za web aplikacije, sa snimkom svakog koraka.',
-    },
-  },
-  selenium: {
-    name: 'Selenium', icon: 'selenium', group: 'testing',
-    what: {
-      en: 'Browser automation for tests, common in older and larger systems.',
-      sr: 'Automatizacija pregledača za testove, česta u starijim i većim sistemima.',
     },
   },
   postman: {
@@ -738,13 +605,6 @@ export const tech: Record<string, Tech> = {
       sr: 'Klasično mašinsko učenje u Pythonu: prognoze, klasifikacija i grupisanje na vašim podacima.',
     },
   },
-  pytorch: {
-    name: 'PyTorch', icon: 'pytorch', group: 'data',
-    what: {
-      en: 'A library for training and running neural networks.',
-      sr: 'Biblioteka za treniranje i pokretanje neuronskih mreža.',
-    },
-  },
   jupyter: {
     name: 'Jupyter', icon: 'jupyter', group: 'data',
     what: {
@@ -790,27 +650,6 @@ export const tech: Record<string, Tech> = {
     what: {
       en: 'Spreadsheets many businesses already run on. We read from them, write to them, or move the data out when they are outgrown.',
       sr: 'Tabele na kojima mnoge firme već rade. Čitamo iz njih, upisujemo u njih ili selimo podatke kada ih firma preraste.',
-    },
-  },
-  hubspot: {
-    name: 'HubSpot', icon: 'hubspot', group: 'systems',
-    what: {
-      en: 'A CRM for sales and marketing. We connect it to your site, forms and other systems.',
-      sr: 'CRM za prodaju i marketing. Povezujemo ga sa vašim sajtom, formularima i drugim sistemima.',
-    },
-  },
-  notion: {
-    name: 'Notion', icon: 'notion', group: 'systems',
-    what: {
-      en: 'Notes, documents and simple databases for a team. Often the source an internal assistant answers from.',
-      sr: 'Beleške, dokumenti i jednostavne baze za tim. Često izvor iz kog interni asistent odgovara.',
-    },
-  },
-  jira: {
-    name: 'Jira', icon: 'jira', group: 'systems',
-    what: {
-      en: 'Task tracking for teams. We connect it to code, support and reports.',
-      sr: 'Praćenje zadataka za timove. Povezujemo ga sa kodom, podrškom i izveštajima.',
     },
   },
   slack: {
@@ -872,20 +711,6 @@ export const tech: Record<string, Tech> = {
     what: {
       en: 'A private cryptocurrency, received straight into your own wallet.',
       sr: 'Privatna kriptovaluta, koja stiže pravo u vaš novčanik.',
-    },
-  },
-  ethereum: {
-    name: 'Ethereum', icon: 'ethereum', group: 'crypto',
-    what: {
-      en: 'A network for payments and stablecoins, received in your own wallet.',
-      sr: 'Mreža za plaćanja i stablecoine, koji stižu u vaš novčanik.',
-    },
-  },
-  tether: {
-    name: 'USDT', icon: 'tether', group: 'crypto',
-    what: {
-      en: 'A dollar-pegged stablecoin, for customers who want to pay in crypto without the price moving.',
-      sr: 'Stablecoin vezan za dolar, za klijente koji žele da plate kriptom bez promene cene.',
     },
   },
   stripe: {
@@ -980,10 +805,10 @@ export const toolsByService: Record<string, string[]> = {
   'online-payments': ['paypal', 'bitcoin', 'lightning', 'monero', 'woocommerce', 'shopify'],
   'ai-automation': ['anthropic', 'openai', 'n8n', 'mcp', 'make', 'zapier', 'sheets', 'odoo'],
   chatbots: ['anthropic', 'openai', 'whatsapp', 'telegram', 'gemini', 'mcp', 'twilio'],
-  'document-ai': ['anthropic', 'openai', 'mistral', 'sheets', 'odoo'],
+  'document-ai': ['anthropic', 'openai', 'sheets', 'odoo'],
   'knowledge-assistant': ['anthropic', 'ollama', 'mcp', 'openai', 'postgres'],
-  'personal-ai': ['ollama', 'huggingface', 'mistral', 'linux'],
-  'ai-infrastructure': ['ollama', 'huggingface', 'docker', 'linux', 'mcp'],
+  'personal-ai': ['ollama', 'linux'],
+  'ai-infrastructure': ['ollama', 'docker', 'linux', 'mcp'],
   'ui-ux-design': ['figma'],
   'graphic-design': ['figma', 'photoshop', 'illustrator'],
   'brand-identity': ['figma', 'illustrator', 'photoshop'],
