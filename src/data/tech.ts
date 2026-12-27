@@ -291,6 +291,13 @@ export const tech: Record<string, Tech> = {
       sr: 'Jedan kod za Android i iPhone aplikaciju.',
     },
   },
+  reactnative: {
+    name: 'React Native', group: 'web',
+    what: {
+      en: 'Mobile apps for Android and iPhone written with React, sharing code with the web application.',
+      sr: 'Mobilne aplikacije za Android i iPhone pisane u React-u, koje dele kod sa web aplikacijom.',
+    },
+  },
   android: {
     name: 'Android', icon: 'android', group: 'web',
     what: {
@@ -800,7 +807,7 @@ export const toolsByService: Record<string, string[]> = {
   security: ['owasp', 'wireguard', 'protonmail', 'letsencrypt', 'kali', 'wireshark'],
   websites: ['wordpress', 'webflow', 'nextjs', 'shopify', 'astro', 'woocommerce', 'stripe', 'paypal'],
   'business-applications': ['python', 'fastapi', 'react', 'postgres', 'laravel', 'django', 'go', 'nextjs', 'redis', 'odoo', 'docker'],
-  apps: ['flutter', 'react', 'android', 'ios', 'kotlin', 'swift', 'supabase', 'stripe'],
+  apps: ['reactnative', 'flutter', 'react', 'android', 'ios', 'kotlin', 'swift', 'supabase', 'stripe'],
   'digital-safety': ['protonmail', 'protonvpn', 'mullvad', 'nextcloud'],
   'online-payments': ['paypal', 'bitcoin', 'lightning', 'monero', 'woocommerce', 'shopify'],
   'ai-automation': ['anthropic', 'openai', 'n8n', 'mcp', 'make', 'zapier', 'sheets', 'odoo'],
