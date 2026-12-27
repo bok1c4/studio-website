@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Docs, 28 Dec 2026: `README.md` and `README.sr.md` describe the site as it is now, live at kibnet.rs: the AI step in the assistant, booking from the calendar, large files through R2, the human check, payment links, the limits of every endpoint, the current commands and all seven documents in `docs/`. The two files now have the same sections. Both were last updated on 24 Dec, before launch, and still said "draft, not deployed".
+
 ## v1.0.1 (2026-12-28): a shorter tool list and Serbian spelling fixes
 
 - Serbian copy (owner, 27 Dec 2026): the spelling and grammar fixes from the proofreading pass in pull request 115. One spelling where there were two: imejl, onlajn, web without a hyphen, stranica for a web page, formular for a web form; the rule is now in `docs/VOICE.md`. Grammar fixes in about fifteen sentences. The buttons of the demos and of the assistant's guided description address the visitor formally, like the rest of the site, and two example texts no longer assume a male writer. The service names are now "Web sajtovi" and "Onlajn plaćanja". The assistant's search words keep "veb" for websites, and "prodavnica" now points to websites and not to online payments, so "Da li pravite onlajn prodavnice?" still gets websites. Where the pass rephrased a sentence that was not wrong, the studio's wording stays. English is unchanged.
