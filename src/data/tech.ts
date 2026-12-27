@@ -267,21 +267,21 @@ export const tech: Record<string, Tech> = {
     name: 'Webflow', icon: 'webflow', group: 'web',
     what: {
       en: 'A visual builder for marketing sites. The design team can change pages without a developer.',
-      sr: 'Vizuelni alat za marketinške sajtove. Dizajn tim može da menja strane bez programera.',
+      sr: 'Vizuelni alat za marketinške sajtove. Dizajn tim može da menja stranice bez programera.',
     },
   },
   shopify: {
     name: 'Shopify', icon: 'shopify', group: 'web',
     what: {
       en: 'A hosted online shop with payments and stock built in. It suits a shop that wants to sell without servers of its own.',
-      sr: 'Gotova online prodavnica sa ugrađenim plaćanjem i zalihama. Odgovara prodavnici koja želi da prodaje bez sopstvenih servera.',
+      sr: 'Gotova onlajn prodavnica sa ugrađenim plaćanjem i zalihama. Odgovara prodavnici koja želi da prodaje bez sopstvenih servera.',
     },
   },
   woocommerce: {
     name: 'WooCommerce', icon: 'woocommerce', group: 'web',
     what: {
       en: 'An online shop inside WordPress. It suits a shop that already has a WordPress site.',
-      sr: 'Online prodavnica unutar WordPress-a. Odgovara prodavnici koja već ima WordPress sajt.',
+      sr: 'Onlajn prodavnica unutar WordPress-a. Odgovara prodavnici koja već ima WordPress sajt.',
     },
   },
   flutter: {
@@ -555,7 +555,7 @@ export const tech: Record<string, Tech> = {
     },
     here: {
       en: 'The demo video on our home page is recorded with Playwright.',
-      sr: 'Demo video na našoj početnoj strani snimljen je Playwright-om.',
+      sr: 'Demo video na našoj početnoj stranici snimljen je Playwright-om.',
     },
   },
   jest: {
@@ -695,7 +695,7 @@ export const tech: Record<string, Tech> = {
     },
     here: {
       en: 'The free times for a software call on our booking page come from Google Calendar.',
-      sr: 'Slobodni termini za razgovor o softveru na našoj strani za zakazivanje dolaze iz Google kalendara.',
+      sr: 'Slobodni termini za razgovor o softveru na našoj stranici za zakazivanje dolaze iz Google kalendara.',
     },
   },
 

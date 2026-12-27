@@ -72,7 +72,7 @@ export const guides: Record<string, GuideCategory[]> = {
         },
         {
           label: { en: 'I cannot see how the business is doing', sr: 'Ne vidim kako posao ide' },
-          fill: { en: 'To know how we are doing I have to ask people and open several files. I want to see ', sr: 'Da bih znao kako posao ide, moram da pitam ljude i otvaram više fajlova. Želim da vidim ' },
+          fill: { en: 'To know how we are doing I have to ask people and open several files. I want to see ', sr: 'Da bismo znali kako posao ide, moramo da pitamo ljude i da otvaramo više fajlova. Želimo da vidimo ' },
         },
       ],
     },
@@ -141,7 +141,7 @@ export const guides: Record<string, GuideCategory[]> = {
           fill: { en: 'When someone new joins, they ask the same questions for weeks about ', sr: 'Kad neko novi dođe, nedeljama postavlja ista pitanja o ' },
         },
         {
-          label: { en: 'Answers are spread across folders, email and chats', sr: 'Odgovori su rasuti po folderima, mejlu i porukama' },
+          label: { en: 'Answers are spread across folders, email and chats', sr: 'Odgovori su rasuti po folderima, imejlu i porukama' },
           fill: { en: 'Our procedures and price lists are in … and nobody can find the latest version. ', sr: 'Procedure i cenovnici su nam u … i niko ne može da nađe najnoviju verziju. ' },
         },
       ],
@@ -158,7 +158,7 @@ export const guides: Record<string, GuideCategory[]> = {
         },
         {
           label: { en: 'Orders or forms from customers', sr: 'Porudžbenice ili obrasci od klijenata' },
-          fill: { en: 'Customers send orders and forms by email in different formats, and we retype them into ', sr: 'Klijenti šalju porudžbenice i obrasce mejlom u različitim formatima, a mi ih prekucavamo u ' },
+          fill: { en: 'Customers send orders and forms by email in different formats, and we retype them into ', sr: 'Klijenti šalju porudžbenice i obrasce imejlom u različitim formatima, a mi ih prekucavamo u ' },
         },
         {
           label: { en: 'Contracts or CVs to sort and summarise', sr: 'Ugovori ili CV-jevi koje treba razvrstati i sažeti' },
@@ -186,7 +186,7 @@ export const guides: Record<string, GuideCategory[]> = {
       label: { en: 'Connecting systems', sr: 'Povezivanje sistema' },
       situations: [
         {
-          label: { en: 'Connect our CRM, accounting, shop and email', sr: 'Povezati CRM, knjigovodstvo, prodavnicu i mejl' },
+          label: { en: 'Connect our CRM, accounting, shop and email', sr: 'Povezati CRM, knjigovodstvo, prodavnicu i imejl' },
           fill: { en: 'We use … for customers, … for accounting and … for sales. We want them connected so that ', sr: 'Koristimo … za klijente, … za knjigovodstvo i … za prodaju. Želimo da budu povezani tako da ' },
         },
       ],
@@ -247,7 +247,7 @@ export const guides: Record<string, GuideCategory[]> = {
           label: { en: 'I cannot see how the business is doing without asking everyone', sr: 'Ne vidim kako posao ide dok ne pitam sve redom' },
           fill: {
             en: 'Our numbers are spread across several tools and spreadsheets. I would like one screen that shows ',
-            sr: 'Naše brojke su razbacane po više alata i tabela. Želeo bih jedan ekran koji pokazuje ',
+            sr: 'Naše brojke su razbacane po više alata i tabela. Želimo jedan ekran koji pokazuje ',
           },
         },
         {
@@ -270,7 +270,7 @@ export const guides: Record<string, GuideCategory[]> = {
           label: { en: 'Invoices or documents are typed in by hand', sr: 'Fakture ili dokumenta se ručno ukucavaju' },
           fill: {
             en: 'Invoices and documents arrive by email and someone types them into ',
-            sr: 'Fakture i dokumenta stižu mejlom i neko ih ručno ukucava u ',
+            sr: 'Fakture i dokumenta stižu imejlom i neko ih ručno ukucava u ',
           },
         },
         {
@@ -289,7 +289,7 @@ export const guides: Record<string, GuideCategory[]> = {
           label: { en: 'Enquiries wait too long for an answer', sr: 'Upiti predugo čekaju odgovor' },
           fill: {
             en: 'Enquiries come in through the website, email and messages, and some wait a day or more. We would like each one to reach the right person with a summary, and ',
-            sr: 'Upiti stižu preko sajta, mejla i poruka, i neki čekaju dan ili više. Želeli bismo da svaki stigne pravoj osobi uz kratak rezime, i da ',
+            sr: 'Upiti stižu preko sajta, imejla i poruka, i neki čekaju dan ili više. Želeli bismo da svaki stigne pravoj osobi uz kratak rezime, i da ',
           },
         },
         {

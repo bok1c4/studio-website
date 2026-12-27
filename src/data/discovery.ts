@@ -67,7 +67,7 @@ export const tasks: Record<PlaceId, Task[]> = {
   business: [
     T('answer-same', 'answering the same customer questions', 'odgovaranje na ista pitanja kupaca', 'chat-assistant'),
     T('missed-calls', 'missed calls while we are busy', 'propušteni pozivi dok smo zauzeti', 'phone-assistant'),
-    T('copy-data', 'copying data from emails and messages into spreadsheets', 'prepisivanje podataka iz mejlova i poruka u tabele', 'workflow-automation'),
+    T('copy-data', 'copying data from emails and messages into spreadsheets', 'prepisivanje podataka iz imejlova i poruka u tabele', 'workflow-automation'),
     T('invoices', 'typing invoices, quotes and orders', 'kucanje faktura, ponuda i porudžbina', 'document-processing'),
     T('booking', 'booking and moving appointments by phone', 'zakazivanje i pomeranje termina telefonom', 'business-application'),
     T('reminders', 'chasing customers for payments and sending reminders', 'jurenje kupaca za uplate i slanje podsetnika', 'workflow-automation'),
@@ -77,11 +77,11 @@ export const tasks: Record<PlaceId, Task[]> = {
   ],
   employee: [
     T('copy-systems', 'copying the same data between two systems', 'prepisivanje istih podataka iz jednog sistema u drugi', 'workflow-automation'),
-    T('find-docs', 'searching for documents, procedures and old emails', 'traženje dokumenata, procedura i starih mejlova', 'knowledge-assistant'),
+    T('find-docs', 'searching for documents, procedures and old emails', 'traženje dokumenata, procedura i starih imejlova', 'knowledge-assistant'),
     T('same-questions', 'answering the same questions from colleagues', 'odgovaranje kolegama na ista pitanja', 'knowledge-assistant'),
     T('reports', 'building reports from several spreadsheets', 'pravljenje izveštaja iz više tabela', 'workflow-automation'),
     T('read-docs', 'reading invoices, contracts or CVs and typing the important parts', 'čitanje faktura, ugovora ili CV-jeva i prekucavanje bitnog', 'document-processing'),
-    T('approvals', 'chasing approvals and signatures by email', 'jurenje odobrenja i potpisa mejlom', 'business-application'),
+    T('approvals', 'chasing approvals and signatures by email', 'jurenje odobrenja i potpisa imejlom', 'business-application'),
     T('imports', 'preparing import files for our ERP or CRM', 'pripremanje fajlova za uvoz u ERP ili CRM', 'workflow-automation'),
     T('meetings', 'writing meeting notes and tasks', 'pisanje zapisnika i zadataka sa sastanaka', 'workflow-automation'),
   ],
@@ -91,7 +91,7 @@ export const tasks: Record<PlaceId, Task[]> = {
     T('search', 'searching through course materials', 'pretraživanje materijala za predmete', 'knowledge-assistant'),
     T('group', 'coordinating group projects', 'dogovaranje oko grupnih projekata', 'business-application'),
     T('grading', 'checking assignments and giving feedback', 'pregledanje radova i davanje komentara', 'document-processing'),
-    T('emails', 'writing the same emails again and again', 'pisanje istih mejlova iznova', 'workflow-automation'),
+    T('emails', 'writing the same emails again and again', 'pisanje istih imejlova iznova', 'workflow-automation'),
   ],
   freelance: [
     T('clients-msgs', 'answering client messages and enquiries', 'odgovaranje na poruke i upite klijenata', 'chat-assistant'),
@@ -134,7 +134,7 @@ export const durations: { id: string; label: Loc; minutes: number }[] = [
 export const sources: { id: string; label: Loc }[] = [
   { id: 'paper', label: { en: 'paper and notebooks', sr: 'papir i sveske' } },
   { id: 'sheets', label: { en: 'Excel or Google Sheets', sr: 'Excel ili Google Sheets' } },
-  { id: 'email', label: { en: 'email', sr: 'mejl' } },
+  { id: 'email', label: { en: 'email', sr: 'imejl' } },
   { id: 'chat', label: { en: 'Viber, WhatsApp or other chats', sr: 'Viber, WhatsApp ili druge poruke' } },
   { id: 'phone', label: { en: 'phone calls', sr: 'telefonski pozivi' } },
   { id: 'software', label: { en: 'a program we already use (ERP, CRM, accounting)', sr: 'program koji već koristimo (ERP, CRM, knjigovodstvo)' } },
