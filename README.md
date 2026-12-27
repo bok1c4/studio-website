@@ -2,6 +2,11 @@
 
 Website of Kibnet, an IT consulting and solutions studio: software engineering, design, video and photography, in English and Serbian.
 
+[![ci](https://github.com/bok1c4/studio-website/actions/workflows/ci.yml/badge.svg)](https://github.com/bok1c4/studio-website/actions/workflows/ci.yml)
+[![licence: MIT](https://img.shields.io/github/license/bok1c4/studio-website?label=licence)](./LICENSE)
+[![version](https://img.shields.io/github/v/tag/bok1c4/studio-website?sort=semver&label=version)](./CHANGELOG.md)
+[![kibnet.rs](https://img.shields.io/website?url=https%3A%2F%2Fkibnet.rs&label=kibnet.rs&up_message=live&down_message=down)](https://kibnet.rs)
+
 `web` · `Astro` `TypeScript` `Node` `Discord API` · status: live at <https://kibnet.rs>
 
 > **Language** · [English](./README.md) · [Srpski](./README.sr.md)

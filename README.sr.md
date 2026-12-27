@@ -2,6 +2,11 @@
 
 Sajt studija Kibnet za IT konsalting i rešenja: softversko inženjerstvo, dizajn, video i fotografija, na srpskom i engleskom.
 
+[![ci](https://github.com/bok1c4/studio-website/actions/workflows/ci.yml/badge.svg)](https://github.com/bok1c4/studio-website/actions/workflows/ci.yml)
+[![licenca: MIT](https://img.shields.io/github/license/bok1c4/studio-website?label=licenca)](./LICENSE)
+[![verzija](https://img.shields.io/github/v/tag/bok1c4/studio-website?sort=semver&label=verzija)](./CHANGELOG.md)
+[![kibnet.rs](https://img.shields.io/website?url=https%3A%2F%2Fkibnet.rs&label=kibnet.rs&up_message=radi&down_message=ne%20radi)](https://kibnet.rs)
+
 `web` · `Astro` `TypeScript` `Node` `Discord API` · status: sajt je živ na <https://kibnet.rs>
 
 > **Jezik** · [English](./README.md) · [Srpski](./README.sr.md)

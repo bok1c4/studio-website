@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Docs, 28 Dec 2026: four badges at the top of both READMEs (`ci`, the licence, the latest version tag, whether kibnet.rs answers), and repository topics on GitHub: ai-assistant, astro, cloudflare-r2, discord, google-calendar, i18n, it-consulting, nodejs, rag, typescript, web.
 - Licence (owner, 28 Dec 2026): the code is under the MIT licence (`LICENSE`, `"license": "MIT"` in `package.json`). The README says what the licence does not cover: the name Kibnet with its logo, icons and preview images, the texts of the site, the photos of people and the videos stay with Kibnet, all rights reserved. Names and logos of other companies remain trademarks of their owners.
 - Docs, 28 Dec 2026: `README.md` and `README.sr.md` describe the site as it is now, live at kibnet.rs: the AI step in the assistant, booking from the calendar, large files through R2, the human check, payment links, the limits of every endpoint, the current commands and all seven documents in `docs/`. The two files now have the same sections. Both were last updated on 24 Dec, before launch, and still said "draft, not deployed".
 
