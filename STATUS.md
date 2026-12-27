@@ -2,7 +2,7 @@
 
 Where the site stands, what is waiting on whom, and the steps to production. Update this file in the same pull request as the change it describes.
 
-Last updated: 2026-12-25. Version: v0.2.0 (Kibnet, payments, guided requests; running on Railway at `https://kibnet.rs`, open to search engines, draft marks off).
+Last updated: 2026-12-27. Version: v1.0.0 (launch, tagged on 2026-12-27 at the owner's request: running on Railway at `https://kibnet.rs`, open to search engines, prices on request, an AI model in the assistant). Not in this version: payment links are off, and the times offered for design, video and photography are examples until the creative calendar is connected.
 
 ## At a glance
 
@@ -62,7 +62,7 @@ Dates are a proposal and skip 1, 2 and 7 January.
 | 21 to 27 Dec | GitHub organization, name, domain and server, company details, Discord `#upiti`, `FILES_SECRET`, `draft: false` and indexing on (both done on 24 Dec) |
 | 28 Dec to 3 Jan | consultants with consent, channel addresses, photos, LinkedIn, Serbian copy review |
 | 4 to 10 Jan | real domain in the code, server set up (below), staging on `staging.` with indexing blocked, full check on phone and desktop |
-| 11 to 17 Jan | privacy and terms links in the Discord Developer Portal, Discord community opened, tag `v1.0.0`, announcement on LinkedIn |
+| 11 to 17 Jan | privacy and terms links in the Discord Developer Portal, Discord community opened, announcement on LinkedIn (the tag `v1.0.0` was made earlier, on 27 Dec) |
 
 After launch: client outreach and consultations, automatic booking with an invite and a Meet link (today the calendar is only read, `src/lib/calendar.ts`), a community bot on Discord, real work with clients' written permission.
 
