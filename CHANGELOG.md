@@ -4,6 +4,7 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Technologies (owner, 27 Dec 2026): React Native is back in "What we build with" and is the first tool on the mobile apps service, because one code base for Android and iPhone is how the team builds mobile apps. The list has 100 tools.
 - Technologies (owner, 27 Dec 2026): the list under "What we build with" goes from 124 tools to 99. A tool stays when someone in the team has delivered work in it or the studio runs it itself. Gone: Mistral AI, Hugging Face, Whisper, PyTorch, NestJS, Express, Prisma, Firebase, WebRTC / WebSockets, Angular, Vite, React Native, OpenTelemetry, Microsoft Azure, DigitalOcean, Keycloak, Auth0, Vitest, Cypress, Selenium, HubSpot, Notion, Jira, Ethereum and USDT, also from the lists on three AI service pages. The studio builds existing AI models into a business and does not train models, so the group "Machine learning and data" is now "Data analysis".
 
 ## v1.0.0 (2026-12-27): launch on kibnet.rs, prices on request, an AI model in the assistant
