@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Technologies (owner, 27 Dec 2026): the list under "What we build with" goes from 124 tools to 99. A tool stays when someone in the team has delivered work in it or the studio runs it itself. Gone: Mistral AI, Hugging Face, Whisper, PyTorch, NestJS, Express, Prisma, Firebase, WebRTC / WebSockets, Angular, Vite, React Native, OpenTelemetry, Microsoft Azure, DigitalOcean, Keycloak, Auth0, Vitest, Cypress, Selenium, HubSpot, Notion, Jira, Ethereum and USDT, also from the lists on three AI service pages. The studio builds existing AI models into a business and does not train models, so the group "Machine learning and data" is now "Data analysis".
+
 ## v1.0.0 (2026-12-27): launch on kibnet.rs, prices on request, an AI model in the assistant
 
 - Technologies (owner, 26 Dec 2026): the list under "What we build with" is cut from 211 tools to 124, to what is widely known, is on the owner's public CV, runs this site or is named on a service page; tools nobody in the team could vouch for are gone (Qdrant, NVIDIA GPU and 85 more), also from the lists on service pages. On the home page a tool now opens under its own row and says in one or two sentences what it is for, where we used it ourselves when that is true of this site or of our work ("This site is built with Astro"), and which of our services use it, with links. The build stops when a service lists a tool that is not in `src/data/tech.ts`.
