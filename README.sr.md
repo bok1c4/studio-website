@@ -127,3 +127,15 @@ npm run indexnow                                          # javlja pretraživač
 - `ci` radi na svakom pull requestu i na svakom slanju na main: tipovi, build, devet test skripti i provera ključeva u istoriji.
 - `scan` jednom nedeljno proverava ključeve u svim granama i oznakama.
 - Sajt radi na Railway-u i objavljuje se iz main-a. Verzije su oznake `vX.Y.Z` na main-u, sa unosom u [CHANGELOG.md](./CHANGELOG.md). Workflow `deploy`, koji oznaku verzije šalje na sopstveni server, isključen je; podešavanje je u [STATUS.md](./STATUS.md#deploy).
+
+## Licenca
+
+Kod u ovom repozitorijumu je pod [MIT licencom](./LICENSE): smete da ga koristite, menjate i gradite na njemu.
+
+Licenca pokriva kod, a ne ono što sajt kaže i prikazuje. Ovo ostaje Kibnetovo, sva prava zadržana:
+
+- ime Kibnet, njegov znak i ikone, i slike za pregled linka (`public/favicon.svg`, fajlovi ikona i `public/og-*.png`);
+- tekstovi sajta, a to su tekstovi u `src/data/`, `src/i18n/` i `src/demos/`;
+- fotografije ljudi u `public/images/team/` i video snimci u `public/video/`.
+
+Imena i logoi drugih firmi koji se vide na sajtu dolaze iz Simple Icons i ostaju žigovi svojih vlasnika. Fontovi dolaze iz Fontsource paketa, pod njihovim licencama.
