@@ -127,3 +127,15 @@ npm run indexnow                                   # tell search engines the pag
 - `ci` runs on every pull request and every push to main: types, build, the nine test scripts and a key scan of the history.
 - `scan` scans every branch and tag for keys once a week.
 - The site runs on Railway and is deployed from main. Versions are tags `vX.Y.Z` on main with an entry in [CHANGELOG.md](./CHANGELOG.md). The `deploy` workflow, which sends a version tag to a server of our own, is off; setup is in [STATUS.md](./STATUS.md#deploy).
+
+## Licence
+
+The code in this repository is under the [MIT licence](./LICENSE): you may use it, change it and build on it.
+
+The licence covers the code, not what the site says and shows. These stay with Kibnet, all rights reserved:
+
+- the name Kibnet, its logo and icons, and the preview images (`public/favicon.svg`, the icon files and `public/og-*.png`);
+- the texts of the site, which are the strings in `src/data/`, `src/i18n/` and `src/demos/`;
+- the photos of people in `public/images/team/` and the videos in `public/video/`.
+
+Names and logos of other companies shown on the site come from Simple Icons and remain trademarks of their owners. The fonts come from Fontsource packages under their own licences.
