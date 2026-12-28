@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Team, 28 Dec 2026 (owner): the site says that the team is wider than the public profiles. The text above the team on the home page and the opening of About say that a wider circle of specialists joins when a job needs more people or different knowledge, and that the client works with a studio, not with one person. The assistant has a new answer to "How many of you are there?", "Are you just four people?", "Is it one person?" and "What if your engineer is away?", says "not the whole team" after the list of names, and no longer calls the studio small. No number of people is given.
+
 ## v1.1.1 (2026-12-28): the name "Kibnet studio" and Bing
 
 - Search, 28 Dec 2026: the home title, the description, the line above the home headline and the footer now say "Kibnet studio" in full, in both languages. Google reads a search for "kibnet studio" as a misspelling of another name, and the site said the full name only in its data for search engines. A test checks the four places.

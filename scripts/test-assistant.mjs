@@ -112,13 +112,20 @@ const cases = {
     // Team, contact, paying.
     ['tim', 'entry:team'],
     ['Ko je u timu?', 'entry:team'],
-    ['Koliko vas ima?', 'entry:team'],
+    // How many, how big, "only four?", "one person?": the answer that the team is wider than the public profiles (owner, 28 Dec 2026).
+    ['Koliko vas ima?', 'entry:team-size'],
+    ['Koliko vas ima u timu?', 'entry:team-size'],
+    ['Koliki vam je tim?', 'entry:team-size'],
+    ['Da li ste samo vas četvoro?', 'entry:team-size'],
+    ['Da li sve radi jedan čovek?', 'entry:team-size'],
+    ['Šta ako inženjer nije dostupan?', 'entry:team-size'],
+    ['Šta ako se vaš programer razboli?', 'entry:team-size'],
     ['Koje tehnologije koristite?', 'entry:technology'],
     ['Kako birate tehnologiju?', 'entry:technology'],
     ['Na čemu ste radili?', 'entry:experience'],
-    ['Koliko ljudi radi kod vas?', 'entry:team'],
-    ['Koliko ljudi imate u timu?', 'entry:team'],
-    ['Koliko članova ima tim?', 'entry:team'],
+    ['Koliko ljudi radi kod vas?', 'entry:team-size'],
+    ['Koliko ljudi imate u timu?', 'entry:team-size'],
+    ['Koliko članova ima tim?', 'entry:team-size'],
     // "Koliko ljudi" about something else is not a question about the team.
     ['Koliko ljudi živi u Australiji?', 'unsure'],
     ['Koji je glavni grad Australije i koliko ljudi tamo živi?', 'unsure'],
@@ -266,12 +273,17 @@ const cases = {
     ['phone', 'unsure:phone-ai'],
     ['team', 'entry:team'],
     ['Who is on the team?', 'entry:team'],
-    ['How many of you are there?', 'entry:team'],
+    ['How many of you are there?', 'entry:team-size'],
+    ['How big is your team?', 'entry:team-size'],
+    ['Are you just four people?', 'entry:team-size'],
+    ['Is it a one-man shop?', 'entry:team-size'],
+    ['What happens if your engineer is unavailable?', 'entry:team-size'],
+    ['What if the developer gets sick?', 'entry:team-size'],
     ['Which technologies do you use?', 'entry:technology'],
     ['What is your tech stack?', 'entry:technology'],
     ['What have you worked on?', 'entry:experience'],
-    ['How many people are on your team?', 'entry:team'],
-    ['How many people work at Kibnet?', 'entry:team'],
+    ['How many people are on your team?', 'entry:team-size'],
+    ['How many people work at Kibnet?', 'entry:team-size'],
     // "How many people" about something else is not a question about the team.
     ['What is the capital of Australia and how many people live there?', 'unsure'],
     ['How many people live in Belgrade?', 'unsure'],
@@ -429,6 +441,30 @@ for (const lang of ['sr', 'en']) {
     assert.equal(d.kind === 'entry' && Boolean(d.entry.urgent), want, `${lang}: "${question}" urgent should be ${want}, got ${show(d)}`);
     count++;
   }
+}
+
+// The client's own engineer who is away is a request for help, not a question about our team.
+for (const [lang, question] of [
+  ['sr', 'Naš programer je na odmoru, treba nam pomoć oko sajta'],
+  ['sr', 'Moj programer se razboli svaki put kad treba da isporuči'],
+  ['en', 'Our developer is on holiday and the site is down'],
+  ['en', 'My engineer is unavailable, can you take over the app?'],
+]) {
+  const d = decide(kb[lang], question);
+  assert.notEqual(show(d), 'entry:team-size', `${lang}: "${question}" is not about the size of our team`);
+  count++;
+}
+
+// The team is wider than the public profiles (owner, 28 Dec 2026): the answers about the team say so, and none calls the studio small.
+for (const [lang, wider, notAll, small] of [
+  ['sr', /Tim je širi od toga/, /ne ceo tim/, /\bmali\b/i],
+  ['en', /The team is wider than that/, /not the whole team/, /\bsmall\b/i],
+]) {
+  const answer = (id) => kb[lang].find((e) => e.id === id)?.a ?? '';
+  assert.match(answer('team-size'), wider, `${lang}: the answer about the team's size`);
+  assert.doesNotMatch(answer('team-size'), /\d/, `${lang}: the answer about the team's size gives no number of people`);
+  assert.match(answer('team'), notAll, `${lang}: the list of names says it is not the whole team`);
+  assert.doesNotMatch(answer('about'), small, `${lang}: "Who are you?" does not call the studio small`);
 }
 
 console.log(`all assistant tests passed (${count} questions)`);
