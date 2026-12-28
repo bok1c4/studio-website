@@ -107,7 +107,7 @@ export function knowledgeFor(lang: Lang): KEntry[] {
           id: 'team',
           kind: 'team' as const,
           q: t.assistant.teamQ,
-          a: `${named.map((p) => `${p.name} (${line(p)})`).join('; ')}. ${t.assistant.teamModel}`,
+          a: `${named.map((p) => `${p.name} (${line(p)})`).join('; ')}. ${t.assistant.teamPublic} ${t.assistant.teamModel}`,
           words: 'team tim members clanovi people ljudi staff zaposleni',
           url: href(lang, 'team'),
         },

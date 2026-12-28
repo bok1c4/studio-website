@@ -207,6 +207,12 @@ const PERSON = /(person|human|someone|osob|covek|coveku)/;
 // "Who is on the team?", "How many of you are there?"
 const TEAM =
   /^(tim|team|vas tim|your team|the team|ljudi|people)$|\b(ko je u (vasem )?timu|ko cini tim|ko su clanovi|clanovi tima|koliko vas (ima|je)|ko (sve )?radi (kod vas|u studiju|u kibnetu)|who is (on|in) (the|your) team|who are the (people|team)|team members|how many of you|how big is (the|your) team|who works (there|here|at kibnet))\b/;
+// "How many of you are there?", "Are you just four people?", "Is it one person?", "What if your engineer is away?":
+// how big the team is and whether the job hangs on one person. The entry "team-size" says the team is wider than the
+// public profiles; without it these fall back to the list of names. "Our developer is on holiday" is about the client's
+// own engineer, so "naš", "our" and "my" in front keep it out.
+const TEAM_SIZE =
+  /\b(koliko vas (ima|je)|kolik[io] (vam )?je (vas )?tim|velicin\w* (vaseg )?tima|samo (vas )?(dvoje|dvojica|troje|trojica|cetvoro|cetiri|\d+)( ljudi| coveka)?|(sve|to|posao|projekat) radi (samo )?jedan covek|jeste li (vi )?jedan covek|da li ste (vi )?jedan covek|how many of you|how big is (the|your) (team|studio|company)|(team|studio|company) size|size of (the|your) (team|studio|company)|(just|only) (one|two|three|four|five|a few|\d+) (people|persons|of you|guys)|one (man|person|woman) (shop|band|show|team|company|studio|operation)|(is it|is this|are you) (just |only )?(one|a single) (person|man|guy|developer|engineer))\b|(?<!\b(nas|nasi|nasa|moj|moji|our|my) )\b(inzenjer\w*|programer\w*|specijalist\w*|engineers?|developers?|specialists?)\b.{0,40}\b(nije dostup\w*|ne bude dostup\w*|nisu dostupni|razboli|bolestan|bolesna|na odmoru|na bolovanju|unavailable|not available|sick|ill|on holiday|on vacation|away)\b/;
 // "How many people?" asks about the team only when nothing else is asked with it: "How many people work at Kibnet?",
 // not "How many people live in Belgrade?". What is left of the question must be words about the studio.
 const HEADCOUNT = /\b(koliko (ljudi|clanova)|how many people)\b/g;
@@ -295,7 +301,7 @@ export function decide(kb, question) {
   }
   if (OFFER.test(text)) return { kind: 'offer' };
   if (HUMAN.test(text)) return { kind: 'human' };
-  for (const [asks, id] of [[NOT_OFFERED.test(text), 'not-offered'], [TEAM.test(text) || headcount(text), 'team'], [PAY_US.test(text), 'paying-us'], [CONTACT.test(text), 'contact'], [WHY_US.test(text), 'why-us']]) {
+  for (const [asks, id] of [[NOT_OFFERED.test(text), 'not-offered'], [TEAM_SIZE.test(text) || headcount(text), 'team-size'], [TEAM.test(text) || headcount(text), 'team'], [PAY_US.test(text), 'paying-us'], [CONTACT.test(text), 'contact'], [WHY_US.test(text), 'why-us']]) {
     const entry = asks && find(id);
     if (entry) return { kind: 'entry', entry, related: [] };
   }

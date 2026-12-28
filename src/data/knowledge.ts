@@ -29,11 +29,25 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'about',
     q: { en: 'Who are you?', sr: 'Ko ste vi?' },
     a: {
-      en: 'A small digital and creative studio in Serbia. We do software and AI, design, video editing and photography. Each area has its own specialist.',
-      sr: 'Mali digitalni i kreativni studio iz Srbije. Radimo softver i AI, dizajn, montažu videa i fotografiju. Svaka oblast ima svog specijalistu.',
+      en: 'An IT consulting and solutions studio in Serbia. We do software and AI, design, video editing and photography. Each area is led by a specialist, with a wider circle of people behind them.',
+      sr: 'Studio za IT konsalting i rešenja iz Srbije. Radimo softver i AI, dizajn, montažu videa i fotografiju. Svaku oblast vodi specijalista, a iza njih stoji širi krug ljudi.',
     },
     words: 'who about studio company firma ko ste o vama agencija agency',
     link: 'about',
+  },
+  {
+    // Owner, 28 Dec 2026: the profiles on the site are the people shown in public, not the whole team; a wider circle joins when
+    // the studio needs more people or other knowledge; the client deals with a studio, not with one person. No number of people:
+    // none is confirmed. Chosen by src/lib/assistant-match.mjs (TEAM_SIZE) before the list of names.
+    id: 'team-size',
+    // The English question avoids "how many people": with it, "how many people live in Australia?" got this answer.
+    q: { en: 'How big is the team?', sr: 'Koliko vas ima u timu?' },
+    a: {
+      en: 'The site shows the people who lead projects and have agreed to be named. The team is wider than that: other specialists work with us and join when a job needs more people or different knowledge. So your project does not depend on one person. On the first call you find out who would work on your job.',
+      sr: 'Na sajtu su profili ljudi koji vode projekte i koji su odobrili da ih javno navedemo. Tim je širi od toga: sa nama rade i drugi specijalisti, koji se uključuju kada posao traži više ljudi ili drugo znanje. Vaš projekat zato ne zavisi od jednog čoveka. Na prvom razgovoru saznajete ko bi radio na vašem poslu.',
+    },
+    words: 'headcount size big wider circle network unavailable sick replacement backup velicina koliki siri krug mreza dostupan bolestan razboli zamena',
+    link: 'team',
   },
   {
     id: 'experience',
