@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+## v1.1.1 (2026-12-28): the name "Kibnet studio" and Bing
+
 - Search, 28 Dec 2026: the home title, the description, the line above the home headline and the footer now say "Kibnet studio" in full, in both languages. Google reads a search for "kibnet studio" as a misspelling of another name, and the site said the full name only in its data for search engines. A test checks the four places.
 - Search, 28 Dec 2026: Bing's proof of ownership, `public/BingSiteAuth.xml`, so the owner can verify the site in Bing Webmaster Tools. The file is the one Bing gave the owner and is public by design. A test checks that it is served.
 
