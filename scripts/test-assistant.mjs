@@ -159,6 +159,28 @@ const cases = {
     ['Koliko brzo odgovarate?', 'entry:reply-time'],
     ['Kad mogu da očekujem odgovor?', 'entry:reply-time'],
     ['Za koliko vremena odgovarate na poruku?', 'entry:reply-time'],
+    // Owner, 28 Dec 2026: confidentiality agreement, stopping after a phase, progress updates, why the studio.
+    ['Da li potpisujete ugovor o poverljivosti?', 'entry:nda'],
+    ['Potpisujete li NDA?', 'entry:nda'],
+    ['Možemo li da potpišemo NDA pre razgovora?', 'entry:nda'],
+    ['Hoćete li potpisati naš ugovor o čuvanju poslovne tajne?', 'entry:nda'],
+    ['Šta se dešava sa našim podacima?', 'entry:data'],
+    ['Da li su naši podaci bezbedni?', 'entry:data'],
+    ['Šta ako nismo zadovoljni posle prve faze?', 'entry:not-satisfied'],
+    ['Šta ako nam se ne svidi urađeno, možemo li da prekinemo?', 'entry:not-satisfied'],
+    ['Možemo li da odustanemo posle prve faze?', 'entry:not-satisfied'],
+    ['Kako nas izveštavate o napretku?', 'entry:progress'],
+    ['Kako ćemo pratiti napredak projekta?', 'entry:progress'],
+    ['Da li šaljete nedeljne izveštaje?', 'entry:progress'],
+    ['Zašto vi, a ne veća agencija?', 'entry:why-us'],
+    ['Zašto da izaberemo vas umesto velike agencije?', 'entry:why-us'],
+    ['Po čemu se razlikujete od drugih agencija?', 'entry:why-us'],
+    ['Zašto baš vi?', 'entry:why-us'],
+    ['Zašto bih radio sa vama?', 'entry:why-us'],
+    // Found while adding the four answers: questions that share a word with them and are about something else.
+    ['Da li radite za agencije?', 'unsure'],
+    ['Zašto je AI skup?', 'unsure'],
+    ['Zašto vi ne radite marketing?', 'entry:not-offered'],
     ['Da li radite i vikendom?', 'entry:hours'],
     ['Da li radite nedeljom?', 'entry:hours'],
     ['Radite li 3D?', 'unsure:none'],
@@ -283,6 +305,29 @@ const cases = {
     ['How quickly do you reply?', 'entry:reply-time'],
     ['When can I expect a reply?', 'entry:reply-time'],
     ['How long until I get an answer?', 'entry:reply-time'],
+    // Owner, 28 Dec 2026: confidentiality agreement, stopping after a phase, progress updates, why the studio.
+    ['Do you sign a confidentiality agreement?', 'entry:nda'],
+    ['Will you sign an NDA?', 'entry:nda'],
+    ['Can we sign an NDA before the call?', 'entry:nda'],
+    ['Would you sign our non-disclosure agreement?', 'entry:nda'],
+    ['What happens to our data?', 'entry:data'],
+    ['Is our data safe with you?', 'entry:data'],
+    ['What if we are not happy after the first phase?', 'entry:not-satisfied'],
+    ['Can we stop after the first phase if we are not satisfied?', 'entry:not-satisfied'],
+    ['What if we want to cancel the project halfway?', 'entry:not-satisfied'],
+    ['How do you report on progress?', 'entry:progress'],
+    ['How will we track the progress of the project?', 'entry:progress'],
+    ['Do you send weekly updates?', 'entry:progress'],
+    ['Why you and not a bigger agency?', 'entry:why-us'],
+    ['Why should we choose you instead of a large agency?', 'entry:why-us'],
+    ['What makes you different from other agencies?', 'entry:why-us'],
+    ['Why you?', 'entry:why-us'],
+    ['Why should I work with you?', 'entry:why-us'],
+    // Found while adding the four answers: questions that share a word with them and are about something else.
+    ['Do you work for agencies?', 'unsure'],
+    ['We need a weekly sales report', 'unsure'],
+    ['Can you build sales reports in Excel?', 'entry:experience'],
+    ['Why is AI expensive?', 'unsure'],
     ['Do you work on weekends?', 'entry:hours'],
     ['Are you open on Sunday?', 'entry:hours'],
     ['We lost a client because our booking page was down all weekend', 'unsure'],
@@ -297,7 +342,7 @@ const cases = {
     // assistant says it is not sure and offers the closest entries.
     ['Our old app falls over under load, what do you suggest?', 'unsure'], // was service:photo-restoration
     ['What happens if the project is late?', 'unsure'], // was data
-    ['What happens if we are not happy with the result?', 'unsure'], // was data
+    ['What happens if we are not happy with the result?', 'entry:not-satisfied'], // was data, then unsure until the owner's answer of 28 Dec 2026
     ['Can you fix a bug in our old system?', 'unsure'], // was service:photo-restoration
     ['My new phone was stolen, what should I do?', 'unsure'], // was faq:software-engineering:9
     ['Do you work with startups?', 'unsure'], // was process

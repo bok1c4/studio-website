@@ -198,7 +198,9 @@ await test('a model is asked only when the matcher is unsure, never about a pric
     return eligible(d, q) && notesFor(kb[lang], d, q).length > 0;
   };
   assert.equal(ask('sr', 'Sta se desava ako projekat kasni?'), true);
-  assert.equal(ask('en', 'Do you sign a non-disclosure agreement?'), true);
+  assert.equal(ask('en', 'Do you issue invoices to foreign companies?'), true);
+  // The knowledge base answers this one itself since 28 Dec 2026, so no model is asked.
+  assert.equal(ask('en', 'Do you sign a non-disclosure agreement?'), false);
   for (const [lang, q] of [
     ['sr', 'Zdravo'],
     ['sr', 'Koliko košta sajt?'],
