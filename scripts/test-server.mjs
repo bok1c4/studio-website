@@ -257,6 +257,8 @@ await test('a search for the name finds the studio: the name leads the home titl
   const proofs = fs.readdirSync('dist/client').filter((f) => /^[a-f0-9]{32}\.txt$/.test(f));
   assert.equal(proofs.length, 1, 'one IndexNow proof file');
   assert.equal(fs.readFileSync(`dist/client/${proofs[0]}`, 'utf8'), proofs[0].replace('.txt', ''));
+  // Bing Webmaster Tools: the proof of ownership is the file Bing gave the owner, served from the root under its own name.
+  assert.match(fs.readFileSync('dist/client/BingSiteAuth.xml', 'utf8'), /^<\?xml version="1\.0"\?>\s*<users>\s*<user>[A-F0-9]{32}<\/user>\s*<\/users>\s*$/, 'the Bing proof file');
   // Another page keeps the name at the end.
   assert.match(fs.readFileSync('dist/client/en/about/index.html', 'utf8').match(/<title>(.*?)<\/title>/)[1], / \| Kibnet$/);
 });
