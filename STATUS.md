@@ -2,7 +2,7 @@
 
 Where the site stands, what is waiting on whom, and the steps to production. Update this file in the same pull request as the change it describes.
 
-Last updated: 2026-12-28. Version: v1.0.1 (copy only, tagged on 2026-12-28 at the owner's request: the tool list cut to 100 with React Native back, and the spelling and grammar fixes in the Serbian copy). The launch was v1.0.0, tagged on 2026-12-27: running on Railway at `https://kibnet.rs`, open to search engines, prices on request, an AI model in the assistant. Not in this version: payment links are off, and the times offered for design, video and photography are examples until the creative calendar is connected.
+Last updated: 2026-12-28. Version: v1.0.2 (tagged on 2026-12-28 at the owner's request: four answers in the assistant that the owner gave, on a confidentiality agreement, stopping after a phase, progress updates and why the studio; the MIT licence for the code; the README in both languages). Before it, v1.0.1 on 2026-12-28 was copy only: the tool list cut to 100 with React Native back, and the spelling and grammar fixes in the Serbian copy. The launch was v1.0.0, tagged on 2026-12-27: running on Railway at `https://kibnet.rs`, open to search engines, prices on request, an AI model in the assistant. Not in this version: payment links are off, and the times offered for design, video and photography are examples until the creative calendar is connected.
 
 ## At a glance
 
