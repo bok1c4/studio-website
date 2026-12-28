@@ -291,7 +291,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'Your data is used only for your project, and how it is handled is written into the agreement. If an AI service processes it, we tell you which one and where; if data must not leave your company, we can run the AI locally.',
       sr: 'Vaši podaci se koriste samo za vaš projekat, a u ugovoru piše kako se njima rukuje. Ako ih obrađuje AI servis, kažemo vam koji i gde; ako podaci ne smeju da izađu iz firme, AI možemo da pokrenemo lokalno.',
     },
-    words: 'data podaci privacy privatnost gdpr security bezbednost sigurnost confidential poverljivo nda safe bezbedna bezbedno idea ideja',
+    words: 'data podaci privacy privatnost gdpr security bezbednost sigurnost confidential poverljivo safe bezbedna bezbedno idea ideja',
     link: 'privacy',
   },
   {
@@ -394,5 +394,52 @@ export const knowledge: KnowledgeEntry[] = [
     },
     words: 'reply replies respond response answer quickly soon expect wait until odgovor odgovarate odgovorite odgovara javite javljate brzo očekujem čekam čeka rok poruku poruka',
     link: 'contact',
+  },
+  {
+    // Owner, 28 Dec 2026: the studio signs a confidentiality agreement on request, also before the first call, and accepts the client's own form.
+    id: 'nda',
+    q: { en: 'Do you sign a confidentiality agreement (NDA)?', sr: 'Da li potpisujete ugovor o poverljivosti (NDA)?' },
+    a: {
+      en: 'Yes. We sign a confidentiality agreement (NDA) when you ask for one, also before the first call if you need to show us confidential data. Your own form is fine. Say so when you book the call or through the contact page.',
+      sr: 'Da. Ugovor o poverljivosti (NDA) potpisujemo kada ga zatražite, i pre prvog razgovora ako treba da nam pokažete poverljive podatke. Može i vaš obrazac. Napišite to kada zakazujete razgovor ili preko stranice za kontakt.',
+    },
+    words: 'nda non-disclosure nondisclosure disclosure confidentiality secrecy secret sign signing potpisati potpisujete potpisete potpis poverljivosti tajnost tajna tajni cuvanju',
+    link: 'contact',
+  },
+  {
+    // Owner, 28 Dec 2026: work goes in phases with a written scope; after a phase the client can stop, pays for that phase and keeps what was done in it.
+    id: 'not-satisfied',
+    // The questions avoid "not", "after" and "posle": as words of the title they pulled in unrelated questions ("will you not disappear after the project?").
+    q: { en: 'What if we are unhappy with the first phase?', sr: 'Šta ako nismo zadovoljni prvom fazom?' },
+    a: {
+      en: 'We work in phases, each with its own written scope. If you are not happy after a phase, you can stop there: you pay for that phase and keep everything done in it, including the code and the documentation.',
+      sr: 'Radimo po fazama, a svaka ima svoj pisani obim posla. Ako posle neke faze niste zadovoljni, možete tu da stanete: plaćate tu fazu i zadržavate sve što je u njoj urađeno, uključujući kod i dokumentaciju.',
+    },
+    words: 'happy unhappy satisfied dissatisfied unsatisfied stop quit cancel leave walk away phase phases stage zadovoljni nezadovoljni zadovoljan nezadovoljan zadovoljstvo stati stanemo prekinuti prekinemo prekid odustati odustanemo otkazati raskid raskinuti faza faze fazama',
+    link: 'book',
+  },
+  {
+    // Owner, 28 Dec 2026: a short written update once a week, and a live showing of the result at the end of each phase.
+    id: 'progress',
+    // "Report" is left out of the English question and the search words, and "weekly" out of the search words in both languages: with them, a request for a weekly sales report got this answer.
+    q: { en: 'How do you keep us updated on progress?', sr: 'Kako nas izveštavate o napretku?' },
+    a: {
+      en: 'Once a week you get a short written update: what was done, what comes next and what we are waiting for from you. At the end of each phase we show you the result live.',
+      sr: 'Jednom nedeljno dobijate kratak pisani pregled: šta je urađeno, šta sledi i šta čekamo od vas. Na kraju svake faze uživo vam pokazujemo šta je urađeno.',
+    },
+    words: 'progress update updates updated status informed track tracking follow napredak napretku napredovanje izvestaj izvestaji izvestavate izvestavanje obavestavate obavestenje status pratimo pracenje pratiti',
+    link: 'book',
+  },
+  {
+    // Owner, 28 Dec 2026: put together only from what the site already says (the first call, how technology is chosen, working with the client's business, the handover, the wider circle).
+    id: 'why-us',
+    // "Agency" is only in the question, not in the search words: with both, "Do you work for agencies?" got this answer.
+    q: { en: 'Why you instead of a bigger agency?', sr: 'Zašto vi, a ne veća agencija?' },
+    a: {
+      en: 'With us you talk to the specialist who does the work, with no one in between. We start from your business problem and choose the technology that fits it. Our engineers work with your business, and on a larger project as part of your team. Software is handed over with its source code and documentation, so your team or another provider can continue the work. When a project needs more people, a wider circle of developers joins.',
+      sr: 'Kod nas razgovarate sa specijalistom koji radi posao, bez posrednika. Polazimo od vašeg poslovnog problema i biramo tehnologiju koja mu odgovara. Naši inženjeri rade sa vašom firmom, a na većem projektu i kao deo vašeg tima. Softver predajemo sa izvornim kodom i dokumentacijom, pa posao može da preuzme vaš tim ili drugi izvođač. Kada projekat traži više ljudi, uključuje se i širi krug programera.',
+    },
+    words: 'why choose pick hire bigger larger big instead rather different difference advantage better zasto izabrati izaberemo odabrati angazovati veca vece veliku velika umesto razlika razlikujete prednost prednosti bolji',
+    link: 'about',
   },
 ];

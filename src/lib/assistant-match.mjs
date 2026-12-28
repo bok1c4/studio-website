@@ -126,9 +126,10 @@ function rarity(kb, tok) {
 
 // From this match up, a word of the question counts as one of the entry's own words.
 const SIGN = 0.8;
-// Words that ask ("koliko", "how long") name no subject. They count beside another word of the entry
-// ("Koliko traje projekat?") and never decide alone ("Koliko je sati?", "How long is the Danube?").
-const ASKING = /^(koliko|kolko|dugo|much|many|long)$/;
+// Words that ask ("koliko", "how long", "why") name no subject. They count beside another word of the entry
+// ("Koliko traje projekat?", "Zašto vi, a ne veća agencija?") and never decide alone ("Koliko je sati?",
+// "How long is the Danube?", "Why is AI expensive?").
+const ASKING = /^(koliko|kolko|dugo|much|many|long|why|zasto)$/;
 
 /** `raw` counts every word alike; `weighted` counts rare words for more; `key` is how telling the best matched word is, `hits` how many words matched the entry's name or search words. */
 function rate(entry, tokens, weights) {
@@ -220,6 +221,10 @@ const PAY_US =
 // Working hours and weekends: one entry (id "hours"), which says what the studio has decided and nothing more.
 const HOURS =
   /\b(radno vreme|radnog vremena|radnim danima|vikend\w*|praznik\w*|working hours|opening hours|business hours|office hours|weekends?|holidays?|what time (are|do) you|do kad radite|od kad radite|kada radite|kad radite|when are you (open|available)|are you open|saturdays?|sundays?|subotom|nedeljom)\b/;
+// "Zašto baš vi?", "Why should we choose you?": why the studio, asked as the whole question. "Why" alone decides
+// nothing (see ASKING), so "Zašto vi ne radite marketing?" and "Why is AI expensive?" do not land here.
+const WHY_US =
+  /^(a |i |pa |and |so |but )?(zasto (bas )?(vi|vas|kibnet)( a ne .*| umesto .*)?|zasto (bih|bi|bismo|da) .*(vas|vama)|why (you|kibnet)( and not .*| instead of .*| over .*)?|why (should|would) (i|we) .*you)$/;
 // "What is your email?"
 const CONTACT =
   /^(kontakt|contact|kontakt podaci|contact details|e ?mail|imejl|mejl|broj telefona|phone number)$|\b(vas|vasa|vase|vasu|your|koji je|koja je|what is|what s|imate li|do you have|dajte mi|daj mi|give me|posaljite mi|send me)\b.{0,24}\b(e ?mail\w*|imejl\w*|mejl\w*|telefon\w*|phone|broj\w*|number|kontakt\w*|contact\w*|adres\w*|address|whatsapp|viber)\b/;
@@ -290,7 +295,7 @@ export function decide(kb, question) {
   }
   if (OFFER.test(text)) return { kind: 'offer' };
   if (HUMAN.test(text)) return { kind: 'human' };
-  for (const [asks, id] of [[NOT_OFFERED.test(text), 'not-offered'], [TEAM.test(text) || headcount(text), 'team'], [PAY_US.test(text), 'paying-us'], [CONTACT.test(text), 'contact']]) {
+  for (const [asks, id] of [[NOT_OFFERED.test(text), 'not-offered'], [TEAM.test(text) || headcount(text), 'team'], [PAY_US.test(text), 'paying-us'], [CONTACT.test(text), 'contact'], [WHY_US.test(text), 'why-us']]) {
     const entry = asks && find(id);
     if (entry) return { kind: 'entry', entry, related: [] };
   }
