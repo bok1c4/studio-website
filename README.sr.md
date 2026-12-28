@@ -120,6 +120,7 @@ npm run indexnow                                          # javlja pretraživač
 - [CLAUDE.md](./CLAUDE.md): pravila za rad na ovom repozitorijumu
 - [docs/VOICE.md](./docs/VOICE.md): kako sajt zvuči i ista reč za istu stvar na oba jezika (engleski)
 - [docs/DISCORD.md](./docs/DISCORD.md): bot, kanali, uloge i podešavanja
+- [docs/ONCALL.md](./docs/ONCALL.md): hitni zahtevi, uloga dežurnih i obaveštenje na telefon
 - [docs/AI-DEMOS.md](./docs/AI-DEMOS.md): AI demoi, privatna laboratorija i izbor modela
 - [docs/ASSISTANT-AI.md](./docs/ASSISTANT-AI.md): AI model u asistentu
 - [docs/CALENDAR.md](./docs/CALENDAR.md): slobodni termini iz Google kalendara

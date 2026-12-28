@@ -50,6 +50,7 @@ const nav = [
               </button>
             ))
           }
+          <button class="c-topic c-topic-urgent" type="button" data-urgent-chip aria-expanded="false" aria-controls="c-form-wrap">{t.contact.urgentChip}</button>
         </div>
 
         <div class="c-form-wrap" id="c-form-wrap" data-form-wrap>
@@ -68,6 +69,13 @@ const nav = [
                   {topics.map((x) => <option value={x.value}>{x.label}</option>)}
                 </select>
               </div>
+              <label class="check-line">
+                <input type="checkbox" name="urgent" id="c-urgent" data-urgent />
+                <span>
+                  <strong>{t.contact.urgent}</strong>
+                  <span class="hint">{t.contact.urgentHint}</span>
+                </span>
+              </label>
               <div class="c-form-row">
                 <div class="field">
                   <label for="c-name">{t.book.name}</label>
@@ -78,15 +86,37 @@ const nav = [
                   <input id="c-email" name="email" type="email" autocomplete="email" required />
                 </div>
               </div>
+              <div class="c-form-row" data-urgent-fields hidden>
+                <div class="field">
+                  <label for="c-phone">{t.contact.urgentPhone}</label>
+                  <input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" disabled />
+                </div>
+                <div class="field">
+                  <label for="c-since">{t.contact.urgentSince}</label>
+                  <input id="c-since" name="since" type="text" maxlength="200" disabled />
+                </div>
+              </div>
               <div class="field">
                 <label for="c-message">{t.contact.message}</label>
                 <textarea id="c-message" name="message" rows="5" required></textarea>
               </div>
+              <p class="notice" data-urgent-note hidden>{t.contact.urgentNote}</p>
               <p class="muted small" data-send-note>{t.contact.sendNote} <a href={`${href(lang, 'privacy')}#briefs`}>{t.book.privacyLink}</a></p>
-              <p class="notice" data-sent hidden role="status" tabindex="-1">{t.contact.sent}</p>
-              <p class="notice" data-error hidden role="alert" data-required={t.book.required} data-failed={t.contact.sendFailed} data-rate-limited={t.book.rateLimited} data-challenge={t.book.challenge}></p>
+              <p class="notice" data-sent hidden role="status" tabindex="-1" data-usual={t.contact.sent} data-urgent={t.contact.urgentSent}>{t.contact.sent}</p>
+              <p
+                class="notice"
+                data-error
+                hidden
+                role="alert"
+                data-required={t.book.required}
+                data-failed={t.contact.sendFailed}
+                data-failed-urgent={site.phone ? `${t.contact.urgentFailed} ${site.phone}` : t.contact.sendFailed}
+                data-rate-limited={t.book.rateLimited}
+                data-challenge={t.book.challenge}
+              >
+              </p>
               <div class="form-actions">
-                <button class="btn btn-primary" type="submit" data-submit data-sending={t.book.sending}>{t.contact.send}</button>
+                <button class="btn btn-primary" type="submit" data-submit data-sending={t.book.sending} data-usual={t.contact.send} data-urgent={t.contact.urgentSend}>{t.contact.send}</button>
                 <button class="btn btn-ghost" type="button" data-form-close>{t.contact.close}</button>
               </div>
             </form>
@@ -161,7 +191,48 @@ const nav = [
     wrap.classList.remove('open');
     inner.inert = true;
     mark(null);
+    setUrgent(false);
   });
+
+  // The urgent mark shows the phone and "since when" fields and what not to touch meanwhile.
+  const urgentBox = document.querySelector<HTMLInputElement>('[data-urgent]')!;
+  const urgentChip = document.querySelector<HTMLButtonElement>('[data-urgent-chip]')!;
+  const urgentFields = document.querySelector<HTMLElement>('[data-urgent-fields]')!;
+  const urgentNote = document.querySelector<HTMLElement>('[data-urgent-note]')!;
+  const sendButton = document.querySelector<HTMLButtonElement>('[data-submit]')!;
+  function setUrgent(on: boolean) {
+    urgentBox.checked = on;
+    urgentFields.hidden = !on;
+    urgentNote.hidden = !on;
+    urgentFields.querySelectorAll('input').forEach((i) => (i.disabled = !on));
+    urgentChip.setAttribute('aria-expanded', String(on));
+    urgentChip.classList.toggle('on', on);
+    sendButton.textContent = on ? sendButton.dataset.urgent! : sendButton.dataset.usual!;
+  }
+  function openUrgent() {
+    wrap.classList.add('open');
+    inner.inert = false;
+    setUrgent(true);
+  }
+  urgentBox.addEventListener('change', () => setUrgent(urgentBox.checked));
+  urgentChip.addEventListener('click', () => {
+    if (urgentBox.checked && wrap.classList.contains('open')) return setUrgent(false);
+    openUrgent();
+    setTimeout(() => document.querySelector<HTMLInputElement>('#c-name')?.focus({ preventScroll: true }), 250);
+  });
+  // From the assistant: /contact/?urgent=1 opens the form with the mark on and what the visitor typed there.
+  if (new URLSearchParams(location.search).get('urgent') === '1') {
+    openUrgent();
+    // The form has just grown, so the browser's own jump to #c-write may have landed short.
+    requestAnimationFrame(() => document.getElementById('c-write')?.scrollIntoView());
+    try {
+      const typed = sessionStorage.getItem('urgent-message');
+      sessionStorage.removeItem('urgent-message');
+      if (typed) document.querySelector<HTMLTextAreaElement>('#c-message')!.value = typed;
+    } catch {
+      /* the form opens empty */
+    }
+  }
 
   // The message goes to /api/brief/ as a question, and from there to the studio's Discord.
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
@@ -185,8 +256,9 @@ const nav = [
       submit.disabled = true;
       submit.textContent = submit.dataset.sending ?? label;
       let status = 0;
+      let body: FormData | undefined;
       try {
-        const body = new FormData(form);
+        body = new FormData(form);
         const token = await humanToken('brief');
         if (token) body.set('cf-turnstile-response', token);
         status = (await fetch('/api/brief/', { method: 'POST', body })).status;
@@ -196,13 +268,15 @@ const nav = [
       sending = false;
       submit.disabled = false;
       submit.textContent = label;
+      const wasUrgent = body?.get('urgent') === 'on';
       if (status === 200) {
         form.querySelector<HTMLTextAreaElement>('#c-message')!.value = '';
+        sent.textContent = wasUrgent ? sent.dataset.urgent! : sent.dataset.usual!;
         sent.hidden = false;
         sent.focus();
         return;
       }
-      error.textContent = status === 429 ? error.dataset.rateLimited! : status === 403 ? error.dataset.challenge! : error.dataset.failed!;
+      error.textContent = status === 429 ? error.dataset.rateLimited! : status === 403 ? error.dataset.challenge! : wasUrgent ? error.dataset.failedUrgent! : error.dataset.failed!;
       error.hidden = false;
     });
     form.addEventListener('input', () => (sent.hidden = true));

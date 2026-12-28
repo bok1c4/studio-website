@@ -58,6 +58,8 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
 const assistantData = {
   t: t.assistant,
   book: { url: href(lang, 'book'), label: t.nav.book },
+  // The contact form, opened with the urgent mark on.
+  urgent: `${href(lang, 'contact')}?urgent=1#c-write`,
   knowledge: `/${lang}/knowledge.json`,
   families: families.map((f) => ({ name: f.name[lang], url: href(lang, `services/${f.slug}`) })),
 };

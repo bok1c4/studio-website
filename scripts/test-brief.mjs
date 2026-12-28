@@ -18,7 +18,11 @@ const FORUM = '100000000000000001';
 const TEXT = '100000000000000002';
 const BROKEN = '100000000000000003';
 const LAB = '100000000000000004';
-const TAG = { all: '200000000000000001', booking: '200000000000000002', assistant: '200000000000000003', question: '200000000000000004', lab: '200000000000000005' };
+const TAG = { all: '200000000000000001', booking: '200000000000000002', assistant: '200000000000000003', question: '200000000000000004', lab: '200000000000000005', urgent: '200000000000000006' };
+const GUILD = '900000000000000001';
+const ONCALL = '300000000000000009';
+// Not a real topic: the phone notification goes to a fake ntfy server below.
+const NTFY_TOPIC = 'kibnet-test-topic-not-real';
 const PORT = await freePort(4400, 500);
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-test-'));
 const FILES_SECRET = crypto.randomBytes(32).toString('hex');
@@ -37,6 +41,10 @@ Object.assign(process.env, {
   DISCORD_TAGS_ASSISTANT: TAG.assistant,
   DISCORD_TAGS_QUESTION: TAG.question,
   DISCORD_TAGS_LAB: TAG.lab,
+  DISCORD_TAGS_URGENT: TAG.urgent,
+  DISCORD_ONCALL_ROLE_ID: ONCALL,
+  NTFY_SERVER: 'https://ntfy.test',
+  NTFY_TOPIC,
   DISCORD_BRIEFS_NOTIFY_ROLE_ID: '300000000000000001',
   DISCORD_AREA_ROLE_IDS: 'design-branding=300000000000000002',
   DISCORD_UPLOAD_LIMIT_MB: '10',
@@ -56,6 +64,9 @@ delete process.env.DEMO_AI;
 const realFetch = globalThis.fetch;
 /** @type {{ method: string, path: string, auth: string | null, json: any, files: { field: string, name: string, size: number, type: string, text?: string, bytes: Uint8Array }[] }[]} */
 const calls = [];
+/** What the fake ntfy server received, and the status it answers with. */
+const pushes = [];
+let ntfyStatus = 200;
 let nextId = 500000000000000000n;
 
 /** A value that fits a JSON schema, for the fake AI model. */
@@ -90,6 +101,10 @@ globalThis.fetch = async (input, init = {}) => {
     const content = JSON.stringify(example(body.response_format.json_schema.schema));
     return reply(200, { choices: [{ message: { content } }] });
   }
+  if (url.origin === 'https://ntfy.test') {
+    pushes.push({ method: init.method, path: url.pathname, type: new Headers(init.headers).get('content-type'), json: JSON.parse(String(init.body)) });
+    return reply(ntfyStatus, ntfyStatus === 200 ? { id: 'x' } : { error: 'boom' });
+  }
   assert.equal(url.origin, 'https://discord.com', `unexpected outside request to ${url.origin}`);
   const p = url.pathname.replace('/api/v10', '');
   const headers = new Headers(init.headers);
@@ -107,10 +122,10 @@ globalThis.fetch = async (input, init = {}) => {
   calls.push(call);
 
   if (p.includes(BROKEN)) return reply(500, { code: 0, message: 'boom' });
-  if (call.method === 'GET' && (p === `/channels/${FORUM}` || p === `/channels/${LAB}`)) return reply(200, { type: 15 });
-  if (call.method === 'GET' && p === `/channels/${TEXT}`) return reply(200, { type: 0 });
+  if (call.method === 'GET' && (p === `/channels/${FORUM}` || p === `/channels/${LAB}`)) return reply(200, { type: 15, guild_id: GUILD });
+  if (call.method === 'GET' && p === `/channels/${TEXT}`) return reply(200, { type: 0, guild_id: GUILD });
   const id = String(nextId++);
-  if (/\/threads$/.test(p)) return reply(201, { id, type: 11 });
+  if (/\/threads$/.test(p)) return reply(201, { id, type: 11, guild_id: GUILD });
   if (/\/messages$/.test(p)) return reply(200, { id });
   return reply(404, { code: 10003, message: 'Unknown Channel' });
 };
@@ -395,6 +410,105 @@ try {
   assert.match(lab.json.message.content, /Preostalo koncepata na linku:\*\* 2 od 3/);
   assert.ok(c.flatMap((x) => x.files).some((f) => f.name === 'koncept.json'));
   passed('lab concept notice in the lab channel');
+
+  // 8. An urgent request from the contact form: the on-call role is pinged and the phone gets a push.
+  const urgent = (extra = {}) =>
+    form({ kind: 'question', topic: 'software-engineering', urgent: 'on', phone: '+381 60 000 0000', since: 'od jutros oko 8', message: 'Sajt prikazuje tuđu stranicu. **odmah** @here', service: null, description: null, ...extra });
+  mark = calls.length;
+  pushes.length = 0;
+  r = await post(urgent());
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  c = since(mark);
+  const u = firstPost(c);
+  assert.equal(u.json.name, 'HITNO · Test Visitor');
+  assert.deepEqual(u.json.applied_tags, [TAG.all, TAG.urgent]);
+  assert.match(u.json.message.content, new RegExp(`^<@&${ONCALL}>\n\\*\\*HITAN ZAHTEV sa kontakt stranice\\*\\*`));
+  assert.deepEqual(u.json.message.allowed_mentions, { parse: [], roles: [ONCALL] }, 'only the on-call role is pinged');
+  assert.match(u.json.message.content, /\*\*Telefon:\*\* \+381 60 000 0000/);
+  assert.match(u.json.message.content, /\*\*Od kada:\*\* od jutros oko 8/);
+  assert.ok(textOf(c).includes('\\*\\*odmah\\*\\* @\u200bhere'), 'the visitor text is still escaped');
+  assert.equal(pushes.length, 1, 'one push to the phone');
+  const push = pushes[0];
+  assert.equal(push.method, 'POST');
+  assert.equal(push.path, '/');
+  assert.equal(push.type, 'application/json');
+  assert.equal(push.json.topic, NTFY_TOPIC);
+  assert.equal(push.json.priority, 5, 'highest priority');
+  const urgentThread = c[c.indexOf(u) + 1].path.split('/')[2];
+  assert.equal(push.json.click, `https://discord.com/channels/${GUILD}/${urgentThread}`, 'the push opens the Discord post');
+  assert.ok(!/Test Visitor|visitor@example|381 60|tuđu|jutros/.test(JSON.stringify(push.json)), 'nothing the visitor wrote leaves for ntfy');
+  assert.match(textOf(c), /Obaveštenje na telefon \(ntfy\): poslato/);
+  passed('urgent request: on-call role pinged, its own tag, push with a link to the post and no visitor data');
+
+  // A question that is not urgent pings and pushes as before, and extra fields are ignored.
+  mark = calls.length;
+  pushes.length = 0;
+  r = await post(urgent({ urgent: null }));
+  assert.equal(r.status, 200);
+  c = since(mark);
+  assert.equal(firstPost(c).json.name, 'Pitanje · Test Visitor');
+  assert.ok(!firstPost(c).json.message.content.includes(ONCALL));
+  assert.ok(!textOf(c).includes('ntfy'));
+  assert.equal(pushes.length, 0);
+  r = await post(urgent({ phone: 'x'.repeat(60) }));
+  assert.equal(r.status, 400);
+  assert.deepEqual(r.data.fields, ['phone']);
+  passed('a normal question sends no push; a phone number that is too long is refused');
+
+  // No topic, a topic that is too short, and a push the server refuses: the request still arrives.
+  const errors = [];
+  const keepError = console.error;
+  console.error = (...args) => errors.push(args.join(' '));
+  delete process.env.NTFY_TOPIC;
+  mark = calls.length;
+  r = await post(urgent());
+  assert.equal(r.status, 200);
+  assert.equal(pushes.length, 0);
+  assert.match(textOf(since(mark)), /Obaveštenje na telefon \(ntfy\): nije podešeno/);
+  process.env.NTFY_TOPIC = 'short';
+  r = await post(urgent());
+  assert.equal(r.status, 200);
+  assert.equal(pushes.length, 0, 'a topic that is easy to guess is not used');
+  process.env.NTFY_TOPIC = NTFY_TOPIC;
+  ntfyStatus = 500;
+  mark = calls.length;
+  r = await post(urgent());
+  assert.equal(r.status, 200, 'a failed push does not fail the request');
+  assert.equal(pushes.length, 1);
+  assert.match(textOf(since(mark)), /Obaveštenje na telefon \(ntfy\): NIJE poslato/);
+  ntfyStatus = 200;
+  // Discord down: the visitor sees the error, and the phone is told the request did not arrive.
+  process.env.DISCORD_BRIEFS_CHANNEL_ID = BROKEN;
+  pushes.length = 0;
+  r = await post(urgent());
+  assert.equal(r.status, 502);
+  assert.equal(pushes.length, 1);
+  assert.match(pushes[0].json.message, /nije stigao na Discord/);
+  assert.equal(pushes[0].json.click, undefined);
+  process.env.DISCORD_BRIEFS_CHANNEL_ID = FORUM;
+  console.error = keepError;
+  assert.ok(errors.length && !errors.join('\n').includes(NTFY_TOPIC), 'the topic is never logged');
+  passed('urgent request without a topic, with a failed push and with Discord down');
+
+  // At most 6 pushes an hour; the request itself still goes to Discord.
+  pushes.length = 0;
+  for (let i = 0; i < 3; i++) assert.equal((await post(urgent())).status, 200);
+  assert.equal(pushes.length, 3);
+  mark = calls.length;
+  r = await post(urgent());
+  assert.equal(r.status, 200);
+  assert.equal(pushes.length, 3, 'the seventh push in an hour is not sent');
+  assert.match(textOf(since(mark)), /Obaveštenje na telefon \(ntfy\): NIJE poslato, previše hitnih zahteva/);
+  passed('pushes are capped per hour');
+
+  // The contact form offers the urgent mark in both languages.
+  for (const l of ['en', 'sr']) {
+    const html = await (await realFetch(`${base}/${l}/contact/`)).text();
+    assert.match(html, /<input[^>]+name="urgent"/, `${l}: urgent mark`);
+    assert.match(html, /<input[^>]+name="phone"/, `${l}: phone field`);
+    assert.match(html, /<input[^>]+name="since"/, `${l}: since field`);
+  }
+  passed('contact form has the urgent mark, phone and since fields');
 
   // 9. Honeypot, invalid fields, Discord failure, missing token.
   mark = calls.length;

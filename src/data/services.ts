@@ -31,6 +31,8 @@ export interface Service {
   notIncluded: LocList;
   price: Price;
   audience: Audience[];
+  /** An emergency: the assistant offers the urgent request next to the answer. */
+  urgent?: true;
 }
 
 export interface Family {
@@ -44,7 +46,7 @@ export interface Family {
   /** Tabs on the area page: each a set of the area's services. */
   groups?: { id: string; name: Loc; short: Loc; services: string[] }[];
   services: Service[];
-  faqs: { q: Loc; a: Loc }[];
+  faqs: { q: Loc; a: Loc; urgent?: true }[];
 }
 
 export const families: Family[] = [
@@ -729,6 +731,7 @@ export const families: Family[] = [
       },
       {
         slug: 'incident-help',
+        urgent: true,
         name: { en: 'Urgent help: hacked site or server down', sr: 'Hitna pomoć: hakovan sajt ili pao server' },
         summary: {
           en: 'When a site is hacked or a server stops working: we stop the damage, keep the evidence, get you back online and find out how it happened.',
@@ -962,10 +965,11 @@ export const families: Family[] = [
         },
       },
       {
+        urgent: true,
         q: { en: 'Our site was hacked. What do we do first?', sr: 'Sajt nam je hakovan. Šta prvo da uradimo?' },
         a: {
-          en: 'Do not delete anything and do not restore over it yet: the logs show how it happened. Write to us and mark the request as urgent. We stop the damage and save the evidence first, then look for the cause.',
-          sr: 'Ništa ne brišite i još ne vraćajte kopiju preko toga: logovi pokazuju kako se desilo. Pišite nam i označite zahtev kao hitan. Prvo zaustavljamo štetu i čuvamo dokaze, pa tek onda tražimo uzrok.',
+          en: 'Do not delete anything and do not restore over it yet: the logs show how it happened. Send us an urgent request from the contact page. We stop the damage and save the evidence first, then look for the cause.',
+          sr: 'Ništa ne brišite i još ne vraćajte kopiju preko toga: logovi pokazuju kako se desilo. Pošaljite nam hitan zahtev sa stranice za kontakt. Prvo zaustavljamo štetu i čuvamo dokaze, pa tek onda tražimo uzrok.',
         },
       },
     ],
