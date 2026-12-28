@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Search, 28 Dec 2026: Bing's proof of ownership, `public/BingSiteAuth.xml`, so the owner can verify the site in Bing Webmaster Tools. The file is the one Bing gave the owner and is public by design. A test checks that it is served.
+
 ## v1.1.0 (2026-12-28): urgent requests and on-call
 
 - On-call (owner, 28 Dec 2026): an urgent request. The contact form has an "Urgent request" button and a "This is urgent" mark that add a phone number and "since when", and the assistant shows "Send an urgent request" next to its answers about a hacked site or a server that is down. The request is posted to Discord as "HITNO" with the on-call role pinged (`DISCORD_ONCALL_ROLE_ID`, `DISCORD_TAGS_URGENT`), and the team's phones get a push at the highest priority through ntfy (`NTFY_TOPIC`, `src/lib/ntfy.ts`): it links to the Discord post and carries nothing the visitor wrote. At most 6 pushes an hour; a push that fails never fails the request, and the post says whether it went. The site says the team is notified right away and promises no response time. Guide: `docs/ONCALL.md`. The privacy page names the two new fields.
