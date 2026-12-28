@@ -4,6 +4,8 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+## v1.0.2 (2026-12-28): four assistant answers and the MIT licence
+
 - Assistant (owner, 28 Dec 2026): four new answers in both languages. The studio signs a confidentiality agreement (NDA) on request, also before the first call. Work goes in phases, and after a phase the client can stop, pays for that phase and keeps what was done. A short written update once a week, and the result shown live at the end of each phase. Why the studio and not a bigger agency, put together from what the site already says. "Why" and "zašto" are now question words that never decide an answer alone, and "Zašto baš vi?" or "Why should we choose you?" is recognised as a whole question. 41 more test questions, among them ones that share a word with the new answers and are about something else ("Do you work for agencies?", "We need a weekly sales report", "Why is AI expensive?").
 - Docs, 28 Dec 2026: four badges at the top of both READMEs (`ci`, the licence, the latest version tag, whether kibnet.rs answers), and repository topics on GitHub: ai-assistant, astro, cloudflare-r2, discord, google-calendar, i18n, it-consulting, nodejs, rag, typescript, web.
 - Licence (owner, 28 Dec 2026): the code is under the MIT licence (`LICENSE`, `"license": "MIT"` in `package.json`). The README says what the licence does not cover: the name Kibnet with its logo, icons and preview images, the texts of the site, the photos of people and the videos stay with Kibnet, all rights reserved. Names and logos of other companies remain trademarks of their owners.
