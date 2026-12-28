@@ -404,4 +404,31 @@ for (const lang of ['sr', 'en']) {
   }
 }
 
+// An emergency gets the answer and the way to send an urgent request; nothing else does.
+const urgentCases = {
+  sr: [
+    ['Sajt nam je hakovan', true],
+    ['Hakovan nam je sajt, šta da radimo?', true],
+    ['pao nam je server', true],
+    ['Pao nam je server, hitno je', true],
+    ['Treba nam sajt za restoran', false],
+    ['Da li potpisujete NDA?', false],
+    ['Koliko košta održavanje servera?', false],
+  ],
+  en: [
+    ['Our site was hacked', true],
+    ['our server is down', true],
+    ['We need a website for a restaurant', false],
+    ['Do you sign an NDA?', false],
+  ],
+};
+for (const lang of ['sr', 'en']) {
+  assert.deepEqual(kb[lang].filter((e) => e.urgent).map((e) => e.id).sort(), ['faq:software-engineering:9', 'service:incident-help'], `${lang}: the entries marked urgent`);
+  for (const [question, want] of urgentCases[lang]) {
+    const d = decide(kb[lang], question);
+    assert.equal(d.kind === 'entry' && Boolean(d.entry.urgent), want, `${lang}: "${question}" urgent should be ${want}, got ${show(d)}`);
+    count++;
+  }
+}
+
 console.log(`all assistant tests passed (${count} questions)`);

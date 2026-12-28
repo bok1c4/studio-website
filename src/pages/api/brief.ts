@@ -6,7 +6,8 @@ import { checkHuman, humanRefusal } from '../../lib/turnstile';
 import { z } from 'zod';
 import { LIMITS, readFile, type ReadResult } from '../../lib/read-files';
 import { createLimiter } from '../../lib/limits';
-import { discordConfig, sendPost, plain, oneLine, chunks, DiscordError, type Upload, type Post } from '../../lib/discord';
+import { discordConfig, sendPost, call, textMessage, plain, oneLine, chunks, DiscordError, type Upload, type Post } from '../../lib/discord';
+import { pushUrgent, type PushResult } from '../../lib/ntfy';
 import { prepareFile, kb, type Prepared } from '../../lib/compress';
 import { storeFile, startCleaning, KEEP_DAYS } from '../../lib/stored-files.mjs';
 import { env } from '../../lib/env';
@@ -19,7 +20,9 @@ import { slotCheck } from '../../lib/calendar';
 // private Discord channel:
 //   kind=booking   the booking form (descriptions from the assistant, the
 //                  design/photo planner and the demos arrive through it)
-//   kind=question  the contact form
+//   kind=question  the contact form; with urgent=on it is an urgent request:
+//                  the on-call role is pinged and the team's phones get a
+//                  push through ntfy (src/lib/ntfy.ts, docs/ONCALL.md)
 // Files are checked again here; only those that pass the checks in
 // src/lib/read-files.ts are passed on, after compression (src/lib/compress.ts).
 // A file still too large for Discord is kept on this server for 30 days and
@@ -70,6 +73,10 @@ const Question = z.object({
   kind: z.literal('question'),
   topic: z.enum(['general', ...families.map((f) => f.slug)] as [string, ...string[]]).default('general'),
   message: text(5_000).min(1),
+  // An urgent request: a site or server down, a break-in, lost data.
+  urgent: z.literal('on').optional(),
+  phone: text(40).default(''),
+  since: text(200).default(''),
   ...Common,
 });
 const Incoming = z.discriminatedUnion('kind', [Booking, Question]);
@@ -224,15 +231,29 @@ function bookingPost(b: Booking, files: Sent[], large: Large[] = [], slot: keyof
   };
 }
 
+/** What the team reads in the post about the push to their phones. */
+const PUSH_NOTE: Record<PushResult, string> = {
+  sent: 'Obaveštenje na telefon (ntfy): poslato.',
+  off: 'Obaveštenje na telefon (ntfy): nije podešeno (NTFY_TOPIC), stiglo je samo ovo na Discordu.',
+  failed: 'Obaveštenje na telefon (ntfy): NIJE poslato, ntfy nije odgovorio. Javite se ostalima ručno.',
+  capped: 'Obaveštenje na telefon (ntfy): NIJE poslato, previše hitnih zahteva u poslednjih sat vremena.',
+};
+const PUSH_TITLE = 'Kibnet: hitan zahtev';
+
 function questionPost(q: Question): Post {
   const topic = q.topic === 'general' ? 'opšte pitanje' : (serviceName(q.topic) ?? q.topic);
+  const urgent = q.urgent === 'on';
   return {
-    kind: 'question',
-    title: `Pitanje · ${oneLine(q.name, 60)}`,
+    kind: urgent ? 'urgent' : 'question',
+    urgent,
+    area: urgent && q.topic !== 'general' ? q.topic : undefined,
+    title: `${urgent ? 'HITNO' : 'Pitanje'} · ${oneLine(q.name, 60)}`,
     summary: [
-      '**Pitanje sa kontakt stranice**',
+      urgent ? '**HITAN ZAHTEV sa kontakt stranice**' : '**Pitanje sa kontakt stranice**',
       row('Ime', plain(oneLine(q.name))),
       row('Imejl', email(q.email)),
+      urgent ? row('Telefon', plain(oneLine(q.phone, 40)) || 'nije ostavljen') : '',
+      urgent ? row('Od kada', plain(oneLine(q.since)) || 'nije napisano') : '',
       row('Tema', plain(topic)),
       row('Jezik sajta', q.page === 'sr' ? 'srpski' : 'engleski'),
     ]
@@ -365,9 +386,15 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   try {
-    await sendPost(cfg, post);
+    const where = await sendPost(cfg, post);
+    if (post.urgent) {
+      // The push says only that a request arrived; what the visitor wrote stays in Discord.
+      const pushed = await pushUrgent({ title: PUSH_TITLE, message: 'Stigao je hitan zahtev sa sajta. Detalji su na Discordu.', click: where.url });
+      await call(cfg, 'post note', 'POST', `/channels/${where.threadId}/messages`, textMessage(PUSH_NOTE[pushed])).catch(() => undefined);
+    }
   } catch (err) {
     if (!(err instanceof DiscordError)) console.error('brief: could not reach Discord');
+    if (post.urgent) await pushUrgent({ title: PUSH_TITLE, message: 'Hitan zahtev sa sajta nije stigao na Discord. Posetilac je video grešku i broj telefona.' });
     return json(502, { error: 'not_delivered' });
   }
   return json(200, { ok: true, files: sent.map((f) => ({ name: f.result.name, ok: f.result.ok, error: f.result.error })) });

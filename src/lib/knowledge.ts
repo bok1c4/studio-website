@@ -23,6 +23,8 @@ export interface KEntry {
   price?: string;
   /** A public repository the server can quote from (/api/sources/). */
   repository?: string;
+  /** An emergency: the assistant offers the urgent request next to the answer. */
+  urgent?: true;
 }
 
 const built = new Map<Lang, KEntry[]>();
@@ -55,6 +57,7 @@ export function knowledgeFor(lang: Lang): KEntry[] {
         words: `${s.name.en} ${s.name.sr} ${f.name.en} ${f.name.sr} ${searchWords[s.slug] ?? ''}`,
         url: href(lang, `services/${f.slug}/${s.slug}`),
         price: price(s.price),
+        ...(s.urgent ? { urgent: true as const } : {}),
       })),
     ),
     ...families.flatMap((f) =>
@@ -65,6 +68,7 @@ export function knowledgeFor(lang: Lang): KEntry[] {
         a: faq.a[lang],
         words: `${faq.q.en} ${faq.q.sr}`,
         url: href(lang, `services/${f.slug}`),
+        ...(faq.urgent ? { urgent: true as const } : {}),
       })),
     ),
     ...work.map((w) => ({

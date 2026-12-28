@@ -9,6 +9,8 @@ export interface KEntry {
   price?: string;
   /** A public repository the server can quote from (/api/sources/). */
   repository?: string;
+  /** An emergency: the assistant offers the urgent request next to the answer. */
+  urgent?: true;
 }
 export type SmallTalk = 'hello' | 'thanks' | 'bye' | 'howareyou' | 'ok';
 export type Decision =

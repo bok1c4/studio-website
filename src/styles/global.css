@@ -1261,6 +1261,7 @@ legend {
 }
 .field input[type='text'],
 .field input[type='email'],
+.field input[type='tel'],
 .field select,
 .field textarea {
   width: 100%;
@@ -1606,6 +1607,14 @@ fieldset {
 .msg a {
   font-weight: 600;
   color: var(--accent);
+}
+/* A link that is a button keeps the button's own text colour. */
+.msg a.btn-primary {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.msg a.btn-primary:hover {
+  color: var(--bg);
 }
 .msg ul {
   margin-top: 0.4rem;
@@ -4382,6 +4391,9 @@ html {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+}
+.c-topic-urgent {
+  font-weight: 600;
 }
 .c-form-wrap {
   display: grid;

@@ -114,6 +114,8 @@ void other;
 interface AData {
   t: Record<string, string>;
   book: { url: string; label: string };
+  /** The contact form with the urgent mark on. */
+  urgent: string;
   knowledge: string;
   families: { name: string; url: string }[];
 }
@@ -205,9 +207,29 @@ async function loadKnowledge() {
   return entries;
 }
 
-function reply(entry: KEntry, related: KEntry[]) {
+/** True when the last answer was to an emergency; such a message is not offered a project description. */
+let emergency = false;
+function reply(entry: KEntry, related: KEntry[], question = '') {
   const t = data!.t;
   const extra = document.createElement('div');
+  emergency = Boolean(entry.urgent);
+  // An emergency: the way to send an urgent request comes first, and what the
+  // visitor typed goes along, so they do not write it twice.
+  if (entry.urgent) {
+    const row = document.createElement('div');
+    row.className = 'brief-actions';
+    const a = link(data!.urgent, t.urgent);
+    a.className = 'btn btn-primary btn-small';
+    a.addEventListener('click', () => {
+      try {
+        if (question) sessionStorage.setItem('urgent-message', question.slice(0, 2000));
+      } catch {
+        /* the form opens empty */
+      }
+    });
+    row.append(a);
+    extra.append(row);
+  }
   if (entry.price) {
     const p = document.createElement('p');
     p.className = 'msg-price';
@@ -308,7 +330,7 @@ async function answer(kind: string, question = '') {
   }
   if (d.kind === 'offer' || d.kind === 'human') return answer(d.kind);
   if (d.kind === 'project') return void (await quote(question, d.entry));
-  if (d.kind === 'entry') return reply(d.entry, d.related);
+  if (d.kind === 'entry') return reply(d.entry, d.related, question);
   // Not sure: a passage from the public documentation if one fits, then an answer an AI model words
   // from our own entries (when the server has that switched on), then the closest entries, then a person.
   if (d.docs && (await quote(question))) return;
@@ -465,8 +487,10 @@ form?.addEventListener('submit', async (event) => {
   // and then the description picks up where it stopped.
   if (brief?.listening && !/\?\s*$/.test(question)) return brief.answer(question);
   say(question, undefined, true);
+  emergency = false;
   await answer('free', question);
   if (brief?.listening) return brief.resume();
+  if (emergency) return;
   // A question about one of our own projects is not a request for a new one.
   if (entries?.some((e) => names(e, question))) return;
   if (!brief?.active && question.split(/\s+/).length >= 5 && PROJECT.test(norm(question))) offerBrief(question);

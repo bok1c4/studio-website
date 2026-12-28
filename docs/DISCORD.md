@@ -7,6 +7,7 @@ Sve što posetilac pošalje sa sajta stiže u privatni Discord kanal koji vidi s
 | Zakazivanje razgovora (`/sr/book/`) | „Novi zahtev za razgovor“, sa opisom, linkovima i fajlovima |
 | Opis iz asistenta na sajtu, planera za dizajn/fotografiju ili AI demoa | isto, preko formulara za zakazivanje; u postu piše gde je opis nastao, a opis iz asistenta ima i svoju oznaku |
 | Kontakt formular (`/sr/contact/`) | „Pitanje · ime“, sa temom i porukom |
+| Hitan zahtev sa kontakt stranice | „HITNO · ime“, sa telefonom i od kada traje; poziva dežurne i šalje obaveštenje na telefon (`docs/ONCALL.md`) |
 | Novi koncept u privatnoj laboratoriji | „Laboratorija · naziv linka“, kratko obaveštenje i `koncept.json`, bez pinga |
 
 Formulari šalju na `/api/brief/` (polje `kind`: `booking` ili `question`). Server proveri polja i fajlove, pa bot objavi post. Laboratorija javlja iz `/api/demo/` posle svakog novog koncepta; ako Discord ne radi, laboratorija radi dalje.

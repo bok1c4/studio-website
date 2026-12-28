@@ -120,6 +120,7 @@ npm run indexnow                                   # tell search engines the pag
 - [CLAUDE.md](./CLAUDE.md): rules for working on this repository
 - [docs/VOICE.md](./docs/VOICE.md): how the site sounds, and the same word for the same thing in both languages
 - [docs/DISCORD.md](./docs/DISCORD.md): the bot, channels, roles and settings (Serbian)
+- [docs/ONCALL.md](./docs/ONCALL.md): urgent requests, the on-call role and the push to the phone (Serbian)
 - [docs/AI-DEMOS.md](./docs/AI-DEMOS.md): AI demos, the private lab and model choice (Serbian)
 - [docs/ASSISTANT-AI.md](./docs/ASSISTANT-AI.md): the AI model in the assistant (Serbian)
 - [docs/CALENDAR.md](./docs/CALENDAR.md): free times from Google Calendar (Serbian)
