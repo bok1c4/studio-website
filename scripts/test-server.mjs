@@ -240,7 +240,15 @@ await test('every page a search engine may list has its own title and descriptio
 await test('a search for the name finds the studio: the name leads the home title, the other names are given, and the icons exist', async () => {
   for (const lang of ['en', 'sr']) {
     const html = fs.readFileSync(`dist/client/${lang}/index.html`, 'utf8');
-    assert.match(html.match(/<title>(.*?)<\/title>/)[1], /^Kibnet: /, `${lang}: the home title starts with the name`);
+    assert.match(html.match(/<title>(.*?)<\/title>/)[1], /^Kibnet studio: /, `${lang}: the home title starts with the name people search for`);
+    // "kibnet studio" is what people type, and Google reads it as a misspelling of another name. The visible text says it too, not only the data for search engines.
+    assert.match(html.match(/<meta name="description" content="([^"]*)"/)[1], /^Kibnet studio, /, `${lang}: the description starts with the name`);
+    const aboveHeadline = html.slice(html.indexOf('<main'), html.indexOf('<h1')).replace(/<[^>]+>/g, ' ');
+    assert.match(aboveHeadline, /Kibnet studio: /, `${lang}: the line above the headline names the studio`);
+    for (const page of [`${lang}/about`, `${lang}/services`]) {
+      const footer = fs.readFileSync(`dist/client/${page}/index.html`, 'utf8').match(/<footer.*?<\/footer>/s)[0].replace(/<[^>]+>/g, ' ');
+      assert.match(footer, /Kibnet studio/, `${page}: the footer names the studio`);
+    }
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
     for (const type of ['Organization', 'WebSite']) {
       const node = graph.find((n) => n['@type'] === type);
