@@ -8,7 +8,7 @@ import type { Lang } from './index';
 const en = {
   meta: {
     description:
-      'IT consulting and solutions from Serbia: software, AI and automation, and also design, video editing and photography. Each area has its own specialist.',
+      'Kibnet studio, IT consulting and solutions from Serbia: software, AI and automation, and also design, video and photography. Each area has its own specialist.',
   },
   nav: {
     services: 'Services',
@@ -78,7 +78,7 @@ const en = {
   },
   home: {
     title: 'Specialists for every side of your business',
-    kicker: 'Software, AI, design, video and photography in one studio',
+    kicker: 'Kibnet studio: software, AI, design, video and photography in one place',
     h1: 'Specialists for every side of your business.',
     lede: 'Bring us the problem your business has, and you talk to the person who will solve it. We do software, AI and automation, and also design, video and photography. Each area has its own specialist.',
     ctaServices: 'Explore services',
@@ -616,7 +616,7 @@ const en = {
     urgentFailed: 'Your request could not be sent. Call us:',
   },
   footer: {
-    tagline: 'Based in Serbia. Open to projects worldwide.',
+    tagline: 'Kibnet studio, based in Serbia. Open to projects worldwide.',
     explore: 'Explore',
     legal: 'Legal',
     privacy: 'Privacy',
@@ -844,7 +844,7 @@ const en = {
 const sr: typeof en = {
   meta: {
     description:
-      'IT konsalting i rešenja iz Srbije: softver, AI i automatizacija, a uz to dizajn, video montaža i fotografija. Svaka oblast ima svog specijalistu.',
+      'Kibnet studio, IT konsalting i rešenja iz Srbije: softver, AI i automatizacija, a uz to dizajn, video montaža i fotografija. Svaka oblast ima svog specijalistu.',
   },
   nav: {
     services: 'Usluge',
@@ -914,7 +914,7 @@ const sr: typeof en = {
   },
   home: {
     title: 'Specijalisti za svaki deo vašeg posla',
-    kicker: 'Softver, AI, dizajn, video i fotografija na jednom mestu',
+    kicker: 'Kibnet studio: softver, AI, dizajn, video i fotografija na jednom mestu',
     h1: 'Specijalisti za svaki deo vašeg posla.',
     lede: 'Donesite nam problem koji vaš posao ima i razgovaraćete sa osobom koja će ga rešavati. Radimo softver, AI i automatizaciju, a uz to dizajn, video i fotografiju. Svaka oblast ima svog specijalistu.',
     ctaServices: 'Pogledajte usluge',
@@ -1452,7 +1452,7 @@ const sr: typeof en = {
     urgentFailed: 'Zahtev nije mogao da se pošalje. Pozovite nas:',
   },
   footer: {
-    tagline: 'Iz Srbije. Otvoreni za projekte iz celog sveta.',
+    tagline: 'Kibnet studio iz Srbije. Otvoreni za projekte iz celog sveta.',
     explore: 'Sajt',
     legal: 'Pravno',
     privacy: 'Privatnost',

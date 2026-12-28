@@ -8,6 +8,9 @@ export const site = {
   // Brand name of the studio and its assistant, chosen 2026-12-19 (replaces Krugbit). The registered company name may differ (legalEntity).
   name: 'Kibnet',
   descriptor: { en: 'IT consulting & solutions', sr: 'IT konsalting i rešenja' } as Loc,
+  // What people type into a search engine. Google reads "kibnet studio" as a misspelling of another name, so the home title, the description,
+  // the line above the home headline and the footer say it in full (owner, 28 Dec 2026). The logo and the header keep the name alone.
+  searchName: 'Kibnet studio',
   // Other names people search for: the name of the Discord server and the domain. Given to search engines only (src/lib/schema.ts).
   alternateNames: ['Kibnet Studio', 'kibnet.rs'],
   // Set in astro.config.mjs (SITE).

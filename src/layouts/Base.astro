@@ -31,7 +31,7 @@ const analyticsToken: string = import.meta.env.ANALYTICS_TOKEN || '';
 const t = ui[lang];
 const other: Lang = lang === 'en' ? 'sr' : 'en';
 const pathname = Astro.url.pathname;
-const fullTitle = home ? `${site.name}: ${title}` : `${title} | ${site.name}`;
+const fullTitle = home ? `${site.searchName}: ${title}` : `${title} | ${site.name}`;
 // Search results show about 160 characters: end at a sentence if one fits, else at a word.
 function shortDescription(text: string) {
   if (text.length <= 160) return text;
