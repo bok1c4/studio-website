@@ -179,7 +179,7 @@ await test('an answer with an amount, a link, a phone number, the wrong language
     'It is $40 an hour for that kind of work.',
     'Pišite nam na info@example.com za više detalja.',
     'Pogledajte https://example.com za više detalja.',
-    'Pozovite nas na 062 199 6517 da se dogovorimo.',
+    'Pozovite nas na 062 000 0000 da se dogovorimo.',
     'Хитну помоћ радимо када систем падне.',
     'We do urgent help when a system is down and we can start the same day.',
     '',

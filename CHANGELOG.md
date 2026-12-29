@@ -4,6 +4,10 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+## v1.1.2 (2026-12-29): company and phone numbers off the site, and a wider team
+
+- Contact (owner, 29 Dec 2026): the phone number is no longer on the site: not on the contact page, in the footer or in the data for search engines. The assistant's answer about getting in touch says so. An urgent request that cannot be sent now asks the visitor to try again instead of showing a number.
+- Company details, 29 Dec 2026 (owner): the registration number and the tax number (PIB) are no longer on the site, neither in the footer nor in the data for search engines (`src/data/site.ts`). The footer still says that the studio is based in Serbia.
 - Team, 28 Dec 2026 (owner): the site says that the team is wider than the public profiles. The text above the team on the home page and the opening of About say that a wider circle of specialists joins when a job needs more people or different knowledge, and that the client works with a studio, not with one person. The assistant has a new answer to "How many of you are there?", "Are you just four people?", "Is it one person?" and "What if your engineer is away?", says "not the whole team" after the list of names, and no longer calls the studio small. No number of people is given.
 
 ## v1.1.1 (2026-12-28): the name "Kibnet studio" and Bing
