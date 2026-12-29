@@ -331,6 +331,13 @@ await test('the contact page and the past work say what the owner decided on 26 
   }
 });
 
+await test('the registration number is on the terms page and not on the home or contact page (owner, 29 Dec 2026)', async () => {
+  for (const [lang, label] of [['en', 'Registration number'], ['sr', 'Matični broj']]) {
+    assert.match((await request('GET', `/${lang}/terms/`)).body.toString(), new RegExp(`${label}: \\d{8}\\.`), `${lang}: terms`);
+    for (const page of ['', 'contact/']) assert.ok(!(await request('GET', `/${lang}/${page}`)).body.toString().includes(label), `${lang}/${page}`);
+  }
+});
+
 await test('a test server never takes a port that fetch refuses or that is already in use', async () => {
   // Why the list exists: fetch does not even try these ports.
   for (const port of [5060, 5061, 6000]) {
