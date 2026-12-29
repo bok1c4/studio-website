@@ -18,9 +18,9 @@ export const site = {
   // Confirmed: the company is physically based in Serbia. City / address not confirmed.
   country: { en: 'Serbia', sr: 'Srbija' } as Loc,
   // Email: the studio address since 26 Dec 2026. Cloudflare Email Routing forwards it to the owner's inbox (STATUS.md).
-  // Phone: the owner's own mobile number (owner, 25 Dec 2026). null = the contact page and the footer leave it out.
+  // Phone: owner decision 2026-12-29: no phone number on the site. null = the contact page, the footer and the data for search engines leave it out.
   email: 'info@kibnet.rs' as string | null,
-  phone: '+381 62 199 6517' as string | null,
+  phone: null as string | null,
   // Owner decision 2026-12-24: no street address on the site, only the country. null = the footer shows `country`.
   address: null as string | null,
   // Owner decision 2026-12-24: the site shows the name Kibnet only. null = the footer shows `name`.
