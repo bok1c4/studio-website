@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { langPaths, href, type Lang } from '../../i18n';
 import { ui } from '../../i18n/ui';
+import { site } from '../../data/site';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -21,6 +22,7 @@ const t = ui[lang];
           {s.body.map((p) => (
             <p>{p}</p>
           ))}
+          {s.id === 'who' && site.registrationNumber && <p>{t.legal.termsRegNo} {site.registrationNumber}.</p>}
         </section>
       ))
     }

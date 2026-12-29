@@ -225,12 +225,11 @@ const assistantData = {
           </div>
         </div>
         {
-          /* Company details, shown once the owner fills them in (src/data/site.ts). */
-          (site.address || site.registrationNumber || site.taxId) && (
+          /* Company details, shown once the owner fills them in (src/data/site.ts). The registration number is on the terms page. */
+          (site.address || site.taxId) && (
             <ul class="footer-company">
               <li>{site.legalEntity ?? site.name}</li>
               <li>{site.address ?? site.country[lang]}</li>
-              {site.registrationNumber && <li>{t.footer.regNo}: {site.registrationNumber}</li>}
               {site.taxId && <li>{t.footer.taxId}: {site.taxId}</li>}
             </ul>
           )

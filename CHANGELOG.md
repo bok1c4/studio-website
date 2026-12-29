@@ -4,6 +4,10 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+## v1.1.3 (2026-12-29): the registration number on the terms page
+
+- Terms, 29 Dec 2026 (owner): the terms page names the register the company is entered in and its registration number, in both languages. It no longer says that the company details are in the footer, which stopped being true in v1.1.2. A test checks that the number is on the terms page and not on the home or contact page.
+
 ## v1.1.2 (2026-12-29): company and phone numbers off the site, and a wider team
 
 - Contact (owner, 29 Dec 2026): the phone number is no longer on the site: not on the contact page, in the footer or in the data for search engines. The assistant's answer about getting in touch says so. An urgent request that cannot be sent now asks the visitor to try again instead of showing a number.

@@ -623,17 +623,17 @@ const en = {
     terms: 'Terms',
     cookies: 'Cookies',
     rights: 'All rights reserved.',
-    regNo: 'Registration number',
     taxId: 'Tax number (PIB)',
   },
   legal: {
     termsAsk: 'A question about these terms? Write to us:',
+    termsRegNo: 'The company is entered in the register of the Serbian Business Registers Agency (APR). Registration number:',
     privacyDesc: 'What this site receives and why: your requests and files, the check against bots, hosting, visit statistics without cookies, and calls.',
     termsDesc: 'The terms for using the Kibnet website. Work for clients is agreed separately, in an offer or a contract.',
     cookiesDesc: 'This site sets no cookies. What it keeps in your browser to remember your choices, and how visits are counted.',
     terms: [
       { id: 'who', h: 'Who runs this site', body: [
-        'This site is run by Kibnet, an IT consulting and solutions studio based in Serbia. Our company details are in the footer of every page.',
+        'This site is run by Kibnet, an IT consulting and solutions studio based in Serbia.',
         'These terms cover the use of this website. Work we do for you is agreed separately, in an offer or a contract. Where that document differs from this page, that document applies.',
       ] },
       { id: 'info', h: 'What the site shows', body: [
@@ -1460,17 +1460,17 @@ const sr: typeof en = {
     terms: 'Uslovi',
     cookies: 'Kolačići',
     rights: 'Sva prava zadržana.',
-    regNo: 'Matični broj',
     taxId: 'PIB',
   },
   legal: {
     termsAsk: 'Imate pitanje o ovim uslovima? Pišite nam:',
+    termsRegNo: 'Firma je upisana u registar Agencije za privredne registre (APR). Matični broj:',
     privacyDesc: 'Šta ovaj sajt prima i zašto: vaši zahtevi i fajlovi, zaštita od botova, hosting, statistika poseta bez kolačića i razgovori.',
     termsDesc: 'Uslovi korišćenja sajta Kibnet. Posao za klijente dogovara se posebno, ponudom ili ugovorom.',
     cookiesDesc: 'Ovaj sajt ne postavlja kolačiće. Šta čuva u vašem pregledaču da bi zapamtio vaše izbore i kako brojimo posete.',
     terms: [
       { id: 'who', h: 'Ko vodi ovaj sajt', body: [
-        'Ovaj sajt vodi Kibnet, studio za IT konsalting i rešenja iz Srbije. Podaci o firmi su u dnu svake stranice.',
+        'Ovaj sajt vodi Kibnet, studio za IT konsalting i rešenja iz Srbije.',
         'Ovi uslovi važe za korišćenje sajta. Posao koji radimo za vas dogovara se posebno, ponudom ili ugovorom. Ako se taj dokument razlikuje od ove stranice, važi taj dokument.',
       ] },
       { id: 'info', h: 'Šta sajt prikazuje', body: [
