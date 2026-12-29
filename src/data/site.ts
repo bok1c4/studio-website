@@ -25,9 +25,10 @@ export const site = {
   address: null as string | null,
   // Owner decision 2026-12-24: the site shows the name Kibnet only. null = the footer shows `name`.
   legalEntity: null as string | null,
-  // Company registration number (matični broj) and tax number (PIB). Shown in the footer once set.
-  registrationNumber: '68248175' as string | null,
-  taxId: '115289215' as string | null,
+  // Company registration number (matični broj) and tax number (PIB). Owner decision 2026-12-29: not on the site, so both stay null
+  // and the numbers are kept outside this repository. Once set, they show in the footer, and the tax number in the data for search engines.
+  registrationNumber: null as string | null,
+  taxId: null as string | null,
 
   /** Shows what is still unconfirmed, with a "to be confirmed" tag. Off since 24 Dec 2026 (owner): a channel without an address and a description nobody checked are left out. */
   draft: false,
