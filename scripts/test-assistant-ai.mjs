@@ -68,7 +68,7 @@ async function test(name, fn) {
 // ---------- the parts on their own ----------
 const { createGateway, providersFromEnv, GatewayError } = await import('../src/lib/ai-gateway.mjs');
 const { createVisitorLimits } = await import('../src/lib/visitor-limits.mjs');
-const { guard, eligible, notesFor, buildPrompt, languageOf } = await import('../src/lib/assistant-ai.mjs');
+const { guard, eligible, notesFor, buildPrompt, languageOf, contextFor, listsFor, splitLink, asksAdvice } = await import('../src/lib/assistant-ai.mjs');
 const { decide } = await import('../src/lib/assistant-match.mjs');
 const load = (lang) => JSON.parse(fs.readFileSync(new URL(`../dist/client/${lang}/knowledge.json`, import.meta.url), 'utf8'));
 const kb = { sr: load('sr'), en: load('en') };
@@ -221,6 +221,58 @@ await test('a model is asked only when the matcher is unsure, never about a pric
   assert.ok(prompt.user.includes(notes[0].a) && prompt.user.endsWith('Question: Sta se desava ako projekat kasni?'));
 });
 
+await test('the model also gets the pages and services of the site, and what the visitor asked before, without questions about a price', () => {
+  const q = 'Sta se desava ako projekat kasni?';
+  const d = decide(kb.sr, q);
+  const notes = notesFor(kb.sr, d, q);
+  assert.ok(notes.every((n) => n.kind !== 'page'), 'a page is never a note');
+  const lists = listsFor(kb.sr);
+  assert.ok(lists.pages.length >= 14 && lists.pages.every((e) => e.kind === 'page'));
+  assert.ok(lists.services.length >= 20 && lists.services.every((e) => e.kind === 'service'));
+  // What the visitor was shown for an earlier question comes from our own entries, picked on the server.
+  const context = contextFor(kb.sr, ['Koliko košta sajt?', 'Da li potpisujete NDA?', 'Zdravo']);
+  assert.deepEqual(context.earlier, ['Da li potpisujete NDA?', 'Zdravo'], 'a question about a price is left out');
+  assert.deepEqual(context.entries.map((e) => e.id), ['nda']);
+  assert.deepEqual(contextFor(kb.sr, undefined), { earlier: [], entries: [] });
+  const prompt = buildPrompt('sr', q, notes, { earlier: context.earlier, ...lists });
+  assert.ok(prompt.user.includes('page:contact | Kontakt'), 'the pages, by id and name');
+  assert.ok(prompt.user.includes('service:websites | '), 'the services, by id and name');
+  assert.ok(prompt.user.includes('Da li potpisujete NDA?') && !prompt.user.includes('Koliko košta sajt?'));
+  assert.ok(prompt.user.endsWith(`Question: ${q}`), 'the question stays last');
+  assert.ok(!/https?:|\/sr\//.test(prompt.user), 'no address is given to the model');
+  assert.match(prompt.system, /LINK: /);
+  assert.match(prompt.system, /Never write an address/);
+  // Without lists and history the prompt is the one it was.
+  assert.ok(!buildPrompt('sr', q, notes).user.includes('Pages'));
+});
+
+await test('a page or service the model points to is taken by its id from our lists, never as an address', () => {
+  const ids = new Set(['page:contact', 'service:websites']);
+  assert.deepEqual(splitLink('Možete nam pisati preko formulara.\nLINK: page:contact', ids), { text: 'Možete nam pisati preko formulara.', id: 'page:contact' });
+  assert.deepEqual(splitLink('Tekst.\n\nLINK: service:websites\n', ids), { text: 'Tekst.', id: 'service:websites' });
+  assert.deepEqual(splitLink('Tekst.\nLINK: page:secret', ids), { text: 'Tekst.', id: null }, 'an id that is not in the lists');
+  assert.deepEqual(splitLink('Tekst. LINK: https://evil.test', ids), { text: 'Tekst.', id: null }, 'an address is not an id');
+  assert.deepEqual(splitLink('Tekst bez linka.', ids), { text: 'Tekst bez linka.', id: null });
+  assert.deepEqual(splitLink('LINK: page:contact', ids), { text: '', id: 'page:contact' });
+  assert.equal(guard(splitLink('Pogledajte https://evil.test\nLINK: page:contact', ids).text, 'sr'), null, 'an address in the text still drops the answer');
+});
+
+await test('a visitor who asks what would suit them is a question for the model even with no note; an unrelated one is not', () => {
+  for (const q of ['I run a small restaurant, what would you suggest for me?', 'Which of your services fits a law office?', 'I own a bakery, what do you recommend?', 'Where should we start?'])
+    assert.equal(asksAdvice(q), true, q);
+  for (const q of ['Imam mali restoran, šta biste mi predložili?', 'Imam pekaru, šta mi preporučujete?', 'Koja usluga odgovara advokatskoj kancelariji?', 'Odakle da počnemo?'])
+    assert.equal(asksAdvice(q), true, q);
+  for (const q of ['What is the capital of Australia?', 'Sta se desava ako projekat kasni?', 'Do you sign a non-disclosure agreement?']) assert.equal(asksAdvice(q), false, q);
+});
+
+await test('the privacy page says what goes to the model: earlier questions of the chat and the names of pages and services', () => {
+  const page = (lang) => fs.readFileSync(new URL(`../dist/client/${lang}/privacy/index.html`, import.meta.url), 'utf8');
+  assert.match(page('en'), /up to three questions you asked before it in the same chat/);
+  assert.match(page('en'), /the names of our pages and services/);
+  assert.match(page('sr'), /najviše tri pitanja koja ste pre toga postavili u istom razgovoru/);
+  assert.match(page('sr'), /nazivi naših stranica i usluga/);
+});
+
 // ---------- the API on the built server ----------
 await import('../dist/server/entry.mjs');
 const base = `http://127.0.0.1:${PORT}`;
@@ -232,11 +284,11 @@ for (let i = 0; i < 50; i++) {
     await new Promise((r) => setTimeout(r, 100));
   }
 }
-const ask = async (question, { lang = 'sr', token } = {}) => {
+const ask = async (question, { lang = 'sr', token, history } = {}) => {
   const res = await realFetch(`${base}/api/assistant/`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', origin: base },
-    body: JSON.stringify({ lang, question, ...(token ? { turnstile: `${GOOD}:${token}` } : {}) }),
+    body: JSON.stringify({ lang, question, ...(history ? { history } : {}), ...(token ? { turnstile: `${GOOD}:${token}` } : {}) }),
   });
   return { status: res.status, body: await res.json(), retry: res.headers.get('retry-after') };
 };
@@ -252,6 +304,11 @@ await test('the API says it is on, and answers a question the matcher knows with
   assert.equal(sent.length, 0);
   assert.equal((await ask('x'.repeat(501))).status, 400);
   assert.equal((await ask(LATE, { lang: 'de' })).status, 400);
+  assert.equal((await ask(LATE, { history: ['a', 'b', 'c', 'd'] })).status, 400, 'more than three earlier questions');
+  assert.equal((await ask(LATE, { history: ['x'.repeat(501)] })).status, 400, 'an earlier question that is too long');
+  // A request to open a page is answered by the matcher too.
+  assert.deepEqual((await ask('odvedi me na stranicu sa cenama')).body, { answer: null, reason: 'internal' });
+  assert.equal(sent.length, 0);
 });
 
 await test('a visitor\'s first AI answer needs proof of a person; then the model gets the notes and the question, nothing else', async () => {
@@ -268,6 +325,8 @@ await test('a visitor\'s first AI answer needs proof of a person; then the model
   assert.equal(call.body.model, 'mock-model');
   assert.deepEqual(call.body.messages.map((m) => m.role), ['system', 'user']);
   assert.ok(call.body.messages[1].content.includes(`Question: ${LATE}`));
+  assert.ok(call.body.messages[1].content.includes('page:contact | Kontakt') && call.body.messages[1].content.includes('service:websites | '), 'the pages and services of the site go along');
+  assert.ok(!call.body.messages[1].content.includes('Earlier'), 'no earlier questions were sent, so none are given');
   assert.ok(call.body.max_tokens <= 300);
   assert.ok(!JSON.stringify(call.body).includes('127.0.0.1'), 'the visitor\'s address is not sent to the model');
 });
@@ -288,11 +347,21 @@ await test('when no provider can answer, the visitor gets no AI answer and their
 
 await test('when the first provider is over its limit, the reserve answers', async () => {
   model.first = 429;
-  model.reserve = ANSWER;
-  const r = await ask('Nasa stara aplikacija pada kad ima puno korisnika');
-  // 8 left, not 7: the answer nobody could give was not counted.
-  assert.deepEqual([r.status, r.body], [200, { answer: ANSWER, left: 8 }]);
+  model.reserve = `${ANSWER}\nLINK: page:contact`;
+  // The visitor asked two things before; the one about a price is not passed on.
+  const history = ['Koliko košta sajt?', 'Da li potpisujete NDA?'];
+  const r = await ask('Nasa stara aplikacija pada kad ima puno korisnika', { history });
+  // 8 left, not 7: the answer nobody could give was not counted. The page the model named comes back as our own address.
+  assert.deepEqual([r.status, r.body], [200, { answer: ANSWER, link: { url: '/sr/contact/', label: 'Kontakt' }, left: 8 }]);
   assert.deepEqual([sent.at(-1).which, sent.at(-1).auth, sent.at(-1).body.model], ['reserve', 'Bearer test-not-real-two', 'mock-reserve']);
+  const user = sent.at(-1).body.messages[1].content;
+  assert.ok(user.includes('Da li potpisujete NDA?') && !user.includes('Koliko košta sajt?'), 'earlier questions, without the one about a price');
+  assert.ok(user.includes(kb.sr.find((e) => e.id === 'nda').a), 'what the visitor was shown for the earlier question is among the notes');
+  // The same question after the same earlier ones is remembered, link included.
+  const calls = sent.length;
+  const again = await ask('Nasa stara aplikacija pada kad ima puno korisnika', { history });
+  assert.deepEqual([again.status, again.body], [200, { answer: ANSWER, link: { url: '/sr/contact/', label: 'Kontakt' } }]);
+  assert.equal(sent.length, calls);
 });
 
 await test('an answer that names an amount is dropped and not remembered', async () => {
@@ -308,6 +377,14 @@ await test('more than 3 AI answers in a minute are refused with the time to wait
   assert.deepEqual([r.status, r.body], [429, { error: 'limit', reason: 'minute' }]);
   assert.ok(Number(r.retry) >= 1 && Number(r.retry) <= 60);
   assert.equal(sent.length, 6, 'the model is not asked');
+  // "What would suit me?" reaches the same limit although no note fits it: the lists of pages and services are enough to ask.
+  const advice = 'Imam pekaru, šta mi preporučujete?';
+  assert.equal(notesFor(kb.sr, decide(kb.sr, advice), advice).length, 0, 'no note fits the question');
+  assert.equal((await ask(advice)).status, 429);
+  // A question with no note that asks for no advice is not sent at all.
+  const r2 = await ask('Koji je glavni grad Australije?');
+  assert.deepEqual([r2.status, r2.body], [200, { answer: null, reason: 'no_notes' }]);
+  assert.equal(sent.length, 6);
 });
 
 await test('the file holds hashes only, and only its owner can read it', () => {

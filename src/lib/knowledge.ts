@@ -11,11 +11,13 @@ import { work } from '../data/work';
 import { knowledge } from '../data/knowledge';
 import { portfolioUrl } from '../data/founder';
 import { searchWords } from '../data/searchWords';
+import { areaWords, sitePages } from '../data/pages';
 import { approvedSources } from './approved-sources.mjs';
 
 export interface KEntry {
   id: string;
-  kind: 'answer' | 'service' | 'faq' | 'demo' | 'team' | 'source';
+  /** A "page" is a page of the site a visitor can ask to open; it is never the answer to a question. */
+  kind: 'answer' | 'service' | 'faq' | 'demo' | 'team' | 'source' | 'page';
   q: string;
   a: string;
   words: string;
@@ -118,6 +120,40 @@ export function knowledgeFor(lang: Lang): KEntry[] {
           a: `${badge(p) ? `${badge(p)}. ` : ''}${p.role[lang]}. ${p.focus[lang]}${/[.!?]$/.test(p.focus[lang]) ? '' : '.'}`,
           words: `${p.name} who ko ${p.role.en} ${p.role.sr} ${p.title ? `${p.title.en} ${p.title.sr}` : ''} ${p.founder ? 'founder osnivac owner vlasnik' : ''}`,
           url: href(lang, profilePath(p) ?? 'team'),
+        })),
+      ];
+    })(),
+    // The pages a visitor can ask for by name, each with the title and description the page itself has.
+    ...(() => {
+      const text: Record<string, [string, string]> = {
+        home: [t.assistant.homePage, t.meta.description],
+        services: [t.nav.services, t.services.lede],
+        work: [t.nav.work, t.work.lede],
+        prices: [t.nav.prices, t.prices.lede],
+        team: [t.nav.team, t.team.lede],
+        about: [t.nav.about, t.about.lede],
+        contact: [t.nav.contact, t.contact.lede2],
+        book: [t.nav.book, t.book.lede],
+        privacy: [t.footer.privacy, t.legal.privacyDesc],
+        terms: [t.footer.terms, t.legal.termsDesc],
+        cookies: [t.footer.cookies, t.legal.cookiesDesc],
+      };
+      return [
+        ...sitePages.map((p) => ({
+          id: `page:${p.id}`,
+          kind: 'page' as const,
+          q: text[p.id][0],
+          a: text[p.id][1],
+          words: p.words,
+          url: href(lang, p.path),
+        })),
+        ...families.map((f) => ({
+          id: `page:services/${f.slug}`,
+          kind: 'page' as const,
+          q: f.name[lang],
+          a: f.short[lang],
+          words: `${f.name.en} ${f.name.sr} ${areaWords[f.slug] ?? ''}`,
+          url: href(lang, `services/${f.slug}`),
         })),
       ];
     })(),

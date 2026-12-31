@@ -2,7 +2,7 @@
 // (src/scripts/site.ts) draws what `decide` returns, and
 // scripts/test-assistant.mjs runs typical questions through it.
 // No AI model: the answer is always an entry of the knowledge base
-// (/<lang>/knowledge.json), a short fixed reply, or "I do not know".
+// (/<lang>/knowledge.json), a page of the site, a short fixed reply, or "I do not know".
 
 const CYRILLIC = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ђ: 'dj', е: 'e', ж: 'z', з: 'z', и: 'i', ј: 'j', к: 'k', л: 'l', љ: 'lj', м: 'm',
@@ -246,6 +246,39 @@ const HOW_LONG = /\b(traje|traju|trajanje|dugo|long|duration)\b/;
 const HOW_MANY =
   /\b(koliko|kolko) (puta|cesto|izmen\w*|revizij\w*|ljudi|clanova|vas|dana|nedelja|meseci|sati|vremena|kadrova|fotografij\w*|slika|klipova|snimaka|strana|stranica|korisnika|jezika)\b|\bhow (many|often)\b|\bhow much (time|longer)\b/;
 
+// "Take me to the contact page", "otvori stranicu sa cenama": a request to open a page. These decide early: the
+// words say plainly that a page is wanted, and `pageFor` still refuses anything that does not name one.
+const GO_TO =
+  /\b(take me (back )?to|bring me (back )?to|go (back )?to|get me to|navigate to|redirect me to|open|link (to|for)|odvedi me (na|do|u)|vodi me (na|do|u)|vrati me na|prebaci me na|idi na|otvori|link (za|do|ka))\b/g;
+const PAGE_WORD = /\b(pages?|stranic[aeiu]|stranicom|stran[aeiu]|section|sekcij[aeiu]|odeljak)\b/g;
+// "Where is…", "show me…", "gde je…": often about something else ("Where is my invoice?"), so these open a page
+// only when nothing in the knowledge base answers the message.
+const WHERE_IS =
+  /\b(where (is|are)|where (can|do) (i|we) (find|see|read|get)|show me|let me see|pokazi(te)? mi|prikazi(te)? mi|gde (je|su)|gde se nalaz[ei]|gde (mogu|mozemo|da) (da )?(vidim|vidimo|nadjem|nadjemo|procitam|pogledam))\b/g;
+// Small words around the name of a page: "the", "your", "sa", "o".
+const AROUND = new Set('the an your yours our my me to of for on at in with and please this that na za sa do ka iz vasu vasa vase vas vasoj vasim vasem nasu nasa nase tu taj to mi me te molim ovu ovaj'.split(' '));
+
+const pageWordsOf = new WeakMap();
+function pageWords(page) {
+  let words = pageWordsOf.get(page);
+  if (!words) {
+    words = [...new Set(norm(`${page.words} ${page.q}`).split(/[^a-z0-9]+/).filter((w) => w.length >= 2))];
+    pageWordsOf.set(page, words);
+  }
+  return words;
+}
+
+/**
+ * The page a message asks for, or null. `rest` is the message without the words that ask ("take me to", "page").
+ * Every word left must be one of the page's own names, so "open the team page" opens the team page and
+ * "open a company for me" opens nothing.
+ */
+function pageFor(pages, rest) {
+  const words = rest.split(' ').filter((w) => w.length >= 2 && !AROUND.has(w));
+  if (!words.length || words.length > 4) return null;
+  return pages.find((page) => words.every((w) => pageWords(page).some((own) => match(w, own) >= 0.8))) ?? null;
+}
+
 const ANSWER = 3;
 // A service fits a request when one of its words does, a stem included ("logoa", "logo").
 const FIT = 2.7;
@@ -280,10 +313,14 @@ function titled(kb, text) {
  *   { kind: 'offer' } | { kind: 'human' }
  *   { kind: 'entry', entry, related }
  *   { kind: 'project', entry }       a public project: quote its documentation
+ *   { kind: 'page', entry }          a page of the site the message asks to open
  *   { kind: 'unsure', entries, docs } not sure: offer the closest entries; `docs` says
  *                                     whether the public documentation is worth a search first
  */
-export function decide(kb, question) {
+export function decide(all, question) {
+  // The pages of the site are asked for by name and never weighed as answers.
+  const pages = all.filter((e) => e.kind === 'page');
+  const kb = pages.length ? all.filter((e) => e.kind !== 'page') : all;
   const small = smallTalk(question);
   if (small.id) return { kind: 'small', id: small.id };
   const asked = small.rest;
@@ -294,6 +331,15 @@ export function decide(kb, question) {
 
   const named = kb.find((e) => names(e, question));
   if (named) return { kind: 'project', entry: named };
+
+  const bare = (re) => text.replace(re, ' ').replace(PAGE_WORD, ' ').replace(/\s+/g, ' ').trim();
+  if (text.search(GO_TO) >= 0 || text.search(PAGE_WORD) >= 0) {
+    const page = pageFor(pages, bare(GO_TO));
+    if (page) return { kind: 'page', entry: page };
+  }
+  // "Where is the team page?", "pokaži mi usluge": the page, when no entry answers.
+  const shown = text.search(WHERE_IS) >= 0 ? pageFor(pages, bare(WHERE_IS)) : null;
+  const unsure = (entries, docs) => (shown ? { kind: 'page', entry: shown } : { kind: 'unsure', entries, docs });
 
   if (SELF.test(text)) {
     const self = find('this-assistant');
@@ -308,7 +354,7 @@ export function decide(kb, question) {
   // In a long message "weekend" is a detail of something else ("our booking page was down all weekend").
   if (HOURS.test(text) && tokens.length <= 4) {
     const hours = find('hours');
-    return hours ? { kind: 'entry', entry: hours, related: [] } : { kind: 'unsure', entries: [], docs: false };
+    return hours ? { kind: 'entry', entry: hours, related: [] } : unsure([], false);
   }
   // The question is, word for word, one the knowledge base already has.
   const exact = titled(kb, text);
@@ -374,7 +420,7 @@ export function decide(kb, question) {
   // One bare word that fits several entries about equally ("telefon", "sajt"): ask which is meant.
   if (words.length === 1 && sure.length > 1 && !sure[0].entry.repository) {
     const close = sure.filter((r) => r.weighted >= sure[0].weighted * 0.85);
-    if (close.length > 1) return { kind: 'unsure', entries: offer(close), docs: false };
+    if (close.length > 1) return unsure(offer(close), false);
   }
   if (convinced) {
     const [top, ...rest] = sure;
@@ -386,5 +432,5 @@ export function decide(kb, question) {
   // Worth offering: it matched a telling word, or most of the question.
   const entries = offer(ranked.filter((r) => r.weighted >= SUGGEST && (r.key >= 0.5 || r.hits * 2 > words.length)));
   // One word that fits nothing ("test") is not a question about a project's documentation.
-  return { kind: 'unsure', entries, docs: tokens.length >= 2 };
+  return unsure(entries, tokens.length >= 2);
 }

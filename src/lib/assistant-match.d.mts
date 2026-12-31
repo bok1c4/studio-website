@@ -1,7 +1,7 @@
 /** One entry of /<lang>/knowledge.json. */
 export interface KEntry {
   id: string;
-  kind: 'answer' | 'service' | 'faq' | 'demo' | 'team' | 'source';
+  kind: 'answer' | 'service' | 'faq' | 'demo' | 'team' | 'source' | 'page';
   q: string;
   a: string;
   words: string;
@@ -19,6 +19,7 @@ export type Decision =
   | { kind: 'human' }
   | { kind: 'entry'; entry: KEntry; related: KEntry[] }
   | { kind: 'project'; entry: KEntry }
+  | { kind: 'page'; entry: KEntry }
   | { kind: 'unsure'; entries: KEntry[]; docs: boolean };
 
 export function norm(text: string): string;

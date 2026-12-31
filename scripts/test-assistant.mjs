@@ -11,7 +11,7 @@ const load = (lang) => JSON.parse(fs.readFileSync(new URL(`../dist/client/${lang
 const kb = { sr: load('sr'), en: load('en') };
 
 const show = (d) =>
-  d.kind === 'small' ? `small:${d.id}` : d.kind === 'entry' || d.kind === 'project' ? `${d.kind}:${d.entry.id}` : d.kind === 'unsure' ? `unsure[${d.entries.map((e) => e.id).join(', ')}]` : d.kind;
+  d.kind === 'small' ? `small:${d.id}` : d.kind === 'page' ? d.entry.id : d.kind === 'entry' || d.kind === 'project' ? `${d.kind}:${d.entry.id}` : d.kind === 'unsure' ? `unsure[${d.entries.map((e) => e.id).join(', ')}]` : d.kind;
 
 /**
  * What a message must get:
@@ -19,6 +19,7 @@ const show = (d) =>
  *   'offer', 'human'   the list of areas, the way to a person
  *   'entry:<id>'       that entry of the knowledge base
  *   'project:<id>'     that public project, quoted from its documentation
+ *   'page:<id>'        that page of the site, with a button that opens it
  *   'unsure'           no direct answer (closest entries are offered, or "I do not know")
  *   'unsure:none'      "I do not know" with nothing offered
  *   'unsure:<id>'      no direct answer, and that entry is among those offered
@@ -395,7 +396,8 @@ assert.equal(norm('Čačak, Šabac, Žabalj, Đerdap, DŽEM'), 'cacak, sabac, za
 const twins = new Set(['demo:online-payments']);
 for (const lang of ['sr', 'en'])
   for (const entry of kb[lang]) {
-    if (twins.has(entry.id)) continue;
+    // A page is not an answer to a question; asking for it by name is checked below.
+    if (twins.has(entry.id) || entry.kind === 'page') continue;
     const d = decide(kb[lang], entry.q);
     const own = (d.kind === 'entry' || d.kind === 'project') && (d.entry.id === entry.id || d.entry.q === entry.q);
     assert.ok(own, `${lang}: the entry "${entry.id}" is not the answer to its own question "${entry.q}", got ${show(d)}`);
@@ -440,6 +442,92 @@ for (const lang of ['sr', 'en']) {
     const d = decide(kb[lang], question);
     assert.equal(d.kind === 'entry' && Boolean(d.entry.urgent), want, `${lang}: "${question}" urgent should be ${want}, got ${show(d)}`);
     count++;
+  }
+}
+
+// "Take me to the contact page": a request to open a page gets that page with a button, without a model.
+// Before 31 Dec 2026 these got whatever entry shared a word ("open the team page" got the working hours).
+const pageCases = {
+  en: [
+    ['take me to the contact page', 'page:contact'],
+    ['Take me to your prices', 'page:prices'],
+    ['show me your services', 'page:services'],
+    ['open the team page', 'page:team'],
+    ['go to the about page', 'page:about'],
+    ['where is the privacy policy?', 'page:privacy'],
+    ['link to the terms', 'page:terms'],
+    ['take me to the booking page', 'page:book'],
+    ['go to the home page', 'page:home'],
+    ['show me your work', 'page:work'],
+    ['cookies page', 'page:cookies'],
+    ['contact page', 'page:contact'],
+    ['Where is the team page?', 'page:team'],
+    ['show me your team', 'page:team'],
+    ['take me to software engineering', 'page:services/software-engineering'],
+    ['show me photography', 'page:services/photography'],
+  ],
+  sr: [
+    ['odvedi me na stranicu sa cenama', 'page:prices'],
+    ['Odvedi me na kontakt', 'page:contact'],
+    ['pokaži mi usluge', 'page:services'],
+    ['otvori stranicu tima', 'page:team'],
+    ['gde je politika privatnosti?', 'page:privacy'],
+    ['link do uslova korišćenja', 'page:terms'],
+    ['vodi me na početnu', 'page:home'],
+    ['idi na zakazivanje razgovora', 'page:book'],
+    ['pokaži mi radove', 'page:work'],
+    ['Одведи ме на страницу са ценама', 'page:prices'],
+    ['stranica o nama', 'page:about'],
+    ['otvori fotografiju', 'page:services/photography'],
+  ],
+};
+// Words like "open", "show me" and "page" in a message about something else do not open a page.
+const notPages = {
+  en: [
+    'Show me how you would automate invoices',
+    'Where is my invoice?',
+    'take me to the moon',
+    'Can you open a company for me?',
+    'Do you have open source projects?',
+    'where is your office?',
+    'open a ticket for me',
+    'page speed is bad on our site',
+    'Where can I see who is on your team?',
+    'Our contact page stopped working',
+  ],
+  sr: [
+    'Gde je Novi Sad?',
+    'Radite li sa stranim firmama?',
+    'otvorite mi firmu',
+    'pokaži mi kako biste automatizovali fakture',
+    'gde je moja faktura?',
+    'stranica nam se sporo učitava',
+    'Kontakt stranica nam ne radi',
+  ],
+};
+for (const lang of ['sr', 'en']) {
+  const pages = kb[lang].filter((e) => e.kind === 'page');
+  assert.ok(pages.length >= 14, `${lang}: the knowledge base lists the pages of the site`);
+  for (const page of pages) {
+    assert.ok(page.url?.startsWith(`/${lang}/`) && page.q && page.a, `${lang}: the page "${page.id}" has a name, a description and an address in its own language`);
+    // Asked for by its own name, a page is found.
+    const ask = `${lang === 'sr' ? 'odvedi me na stranicu' : 'take me to the page'} ${page.q}`;
+    assert.equal(show(decide(kb[lang], ask)), page.id, `${lang}: "${ask}"`);
+    count++;
+  }
+  for (const [question, want] of pageCases[lang]) {
+    assert.equal(show(decide(kb[lang], question)), want, `${lang}: "${question}"`);
+    count++;
+  }
+  for (const question of notPages[lang]) {
+    assert.notEqual(decide(kb[lang], question).kind, 'page', `${lang}: "${question}" is not a request to open a page, got ${show(decide(kb[lang], question))}`);
+    count++;
+  }
+  // A page never stands in for an answer: it is not offered as "did you mean" and not counted when the words of a question are weighed.
+  for (const [question] of cases[lang]) {
+    const d = decide(kb[lang], question);
+    const used = d.kind === 'entry' ? [d.entry, ...d.related] : d.kind === 'unsure' ? d.entries : [];
+    assert.ok(used.every((e) => e.kind !== 'page'), `${lang}: "${question}" was answered with a page`);
   }
 }
 

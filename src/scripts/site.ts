@@ -3,7 +3,7 @@ import { createBrief, type AreaText } from './assistant-brief';
 import { setupAssistantSize } from './assistant-size';
 import { humanToken } from './turnstile';
 import { intake } from '../data/intake';
-import { decide, names, norm, score, tokenize, type KEntry } from '../lib/assistant-match.mjs';
+import { asksPrice, decide, names, norm, score, tokenize, type KEntry } from '../lib/assistant-match.mjs';
 
 const root = document.documentElement;
 const store = {
@@ -109,8 +109,10 @@ void other;
    from src/data/) and, for our public projects, from their documentation
    (/api/sources/). The entries are searched in the browser and the documents
    on our server — no AI model, no cost — and it never invents prices, people
-   or bookings. Which answer a message gets is decided in
-   src/lib/assistant-match.mjs, which scripts/test-assistant.mjs tests. */
+   or bookings. A request for a page ("take me to the contact page") gets a
+   button that opens it. Which answer a message gets is decided in
+   src/lib/assistant-match.mjs, which scripts/test-assistant.mjs tests. When
+   that is not sure and the server has the AI step on, `askModel` asks it. */
 interface AData {
   t: Record<string, string>;
   book: { url: string; label: string };
@@ -207,10 +209,29 @@ async function loadKnowledge() {
   return entries;
 }
 
+/** A button that opens a page of the site. */
+function pageButton(url: string, label: string) {
+  const row = document.createElement('div');
+  row.className = 'brief-actions';
+  const a = link(url, label);
+  a.className = 'btn btn-primary btn-small';
+  row.append(a);
+  return row;
+}
+
 /** True when the last answer was to an emergency; such a message is not offered a project description. */
 let emergency = false;
+/** True when the last message asked for a page; that is not a project to describe either. */
+let navigated = false;
+/** What the visitor typed before in this chat, oldest first. The AI step gets the last three, to tell what "that" refers to. */
+const asked: string[] = [];
 function reply(entry: KEntry, related: KEntry[], question = '') {
   const t = data!.t;
+  // "Take me to the contact page": what the page holds, and a button that opens it.
+  if (entry.kind === 'page' && entry.url) {
+    navigated = true;
+    return void say(entry.a, pageButton(entry.url, entry.q));
+  }
   const extra = document.createElement('div');
   emergency = Boolean(entry.urgent);
   // An emergency: the way to send an urgent request comes first, and what the
@@ -331,6 +352,7 @@ async function answer(kind: string, question = '') {
   if (d.kind === 'offer' || d.kind === 'human') return answer(d.kind);
   if (d.kind === 'project') return void (await quote(question, d.entry));
   if (d.kind === 'entry') return reply(d.entry, d.related, question);
+  if (d.kind === 'page') return reply(d.entry, []);
   // Not sure: a passage from the public documentation if one fits, then an answer an AI model words
   // from our own entries (when the server has that switched on), then the closest entries, then a person.
   if (d.docs && (await quote(question))) return;
@@ -357,11 +379,16 @@ async function askModel(question: string) {
   if (!data || !(await aiEnabled())) return false;
   const t = data.t;
   const lang = root.lang.startsWith('sr') ? 'sr' : 'en';
+  // Earlier questions go along so a follow-up makes sense. One about a price never does.
+  const history = asked
+    .filter((q) => !asksPrice(q))
+    .slice(-3)
+    .map((q) => q.slice(0, 500));
   const send = (turnstile?: string) =>
     fetch('/api/assistant/', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ lang, question: question.slice(0, 500), turnstile }),
+      body: JSON.stringify({ lang, question: question.slice(0, 500), history, turnstile }),
       signal: AbortSignal.timeout(15_000),
     });
   const waiting = say(t.thinking);
@@ -375,13 +402,17 @@ async function askModel(question: string) {
       res = await send(token);
     }
     if (!res.ok) return false;
-    const body: { answer?: string | null } = await res.json();
+    const body: { answer?: string | null; link?: { url: string; label: string } } = await res.json();
     if (!body.answer) return false;
     waiting?.remove();
+    const extra = document.createElement('div');
+    // A page or service the model named: the address is ours, from the server's own list.
+    if (body.link?.url.startsWith('/')) extra.append(pageButton(body.link.url, body.link.label));
     const note = document.createElement('p');
     note.className = 'msg-related';
     note.append(t.aiNote, bookLink());
-    say(body.answer, note);
+    extra.append(note);
+    say(body.answer, extra);
     return true;
   } catch {
     return false;
@@ -488,9 +519,12 @@ form?.addEventListener('submit', async (event) => {
   if (brief?.listening && !/\?\s*$/.test(question)) return brief.answer(question);
   say(question, undefined, true);
   emergency = false;
+  navigated = false;
   await answer('free', question);
+  asked.push(question);
+  if (asked.length > 3) asked.shift();
   if (brief?.listening) return brief.resume();
-  if (emergency) return;
+  if (emergency || navigated) return;
   // A question about one of our own projects is not a request for a new one.
   if (entries?.some((e) => names(e, question))) return;
   if (!brief?.active && question.split(/\s+/).length >= 5 && PROJECT.test(norm(question))) offerBrief(question);
