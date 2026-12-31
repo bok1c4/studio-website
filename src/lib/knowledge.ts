@@ -8,6 +8,7 @@ import { ui } from '../i18n/ui';
 import { families } from '../data/services';
 import { badgeOf, people, profilePath, teamFor } from '../data/people';
 import { work } from '../data/work';
+import { experience } from '../data/experience';
 import { knowledge } from '../data/knowledge';
 import { portfolioUrl } from '../data/founder';
 import { searchWords } from '../data/searchWords';
@@ -50,6 +51,22 @@ export function knowledgeFor(lang: Lang): KEntry[] {
       words: k.words,
       url: k.blog ? portfolioUrl(lang, k.blog).href : k.link ? href(lang, k.link) : undefined,
     })),
+    // "Did you work with Fairphone?": what the home page shows under "Who our team has worked with", the names and
+    // the note under them. Names only: some of that work is under a non-disclosure agreement (data/experience.ts).
+    ...(() => {
+      const names = experience.filter((e) => e.named && e.confirmed).map((e) => e.client[lang]);
+      if (!names.length) return [];
+      return [
+        {
+          id: 'worked-with',
+          kind: 'answer' as const,
+          q: t.experience.homeH,
+          a: `${names.join(', ')}. ${t.experience.note}`,
+          words: `${experience.filter((e) => e.named && e.confirmed).map((e) => `${e.client.en} ${e.id}`).join(' ')} worked with radili sa kim saradjivali saradnja`,
+          url: href(lang, 'team'),
+        },
+      ];
+    })(),
     ...families.flatMap((f) =>
       f.services.map((s) => ({
         id: `service:${s.slug}`,

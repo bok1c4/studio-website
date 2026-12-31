@@ -136,7 +136,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'It depends on the scope, so we do not promise dates in advance. The timeline is agreed in the written scope after the first call.',
       sr: 'Zavisi od obima, pa rokove ne obećavamo unapred. Rok se dogovara u pisanom obimu posla posle prvog razgovora.',
     },
-    words: 'how long koliko traje trajanje rok rokovi deadline timeline brzo weeks nedelja nedelje meseci months',
+    words: 'how long koliko traje trajanje rok rokovi deadline timeline brzo week weeks nedelja nedelje nedelju month months mesec meseci',
   },
   {
     id: 'website-or-ai',
@@ -186,6 +186,18 @@ export const knowledge: KnowledgeEntry[] = [
       sr: 'Da. Sisteme povezujemo preko njihovih API-ja i formata: ERP (Odoo, SAP ili drugi), knjigovodstvo, banka, distributeri, prevoznici, HR, onlajn prodavnica, CRM, imejl. Tako podaci idu sami i niko ih ne prepisuje ručno. Tamo gde AI čita dokument, čovek odobrava pre nego što se išta upiše u vaš sistem. Sa ERP-om smo do sada radili na Odoo-u. Sa SAP-om i drugim sistemima radimo preko API-ja koje proizvođač dokumentuje, i na prvom razgovoru jasno kažemo šta je moguće. Tada i popišemo koje sisteme imate i šta sa čim treba da se poveže.',
     },
     words: 'connect povezati povezivanje integration integracija integrate api apis crm erp sap odoo accounting knjigovodstvo banka bank izvod izvodi statement distributer distributeri distributor distributors prevoznik prevoznici carrier carriers logistika logistics hr zarade payroll edi sef shop prodavnica calendar kalendar email sistem systems copy copying prepisivanje prepisujemo prepisujuci rucno manually',
+    link: 'services/software-engineering/ai-infrastructure',
+  },
+  {
+    // The same two sentences as in "integrations" above. Asked on its own ("Do you work with SAP?"), SAP is a word
+    // four entries share, so without this entry the assistant could only ask which of them was meant.
+    id: 'sap',
+    q: { en: 'Do you work with SAP?', sr: 'Da li radite sa SAP-om?' },
+    a: {
+      en: 'Our ERP work so far is with Odoo. With SAP and other systems we work through the APIs the vendor documents, and on the first call we say plainly what is possible.',
+      sr: 'Sa ERP-om smo do sada radili na Odoo-u. Sa SAP-om i drugim sistemima radimo preko API-ja koje proizvođač dokumentuje, i na prvom razgovoru jasno kažemo šta je moguće.',
+    },
+    words: 'sap s4hana hana abap',
     link: 'services/software-engineering/ai-infrastructure',
   },
   {
@@ -285,7 +297,7 @@ export const knowledge: KnowledgeEntry[] = [
       en: 'Yes. We can add Bitcoin, Monero, stablecoins and other coins at checkout, through a crypto payment processor or a payment server on your own infrastructure. You choose whether to keep the crypto or convert it to money in your account through a licensed provider. Tax, accounting and licensing are confirmed with your accountant or lawyer before going live.',
       sr: 'Mogu. U naplatu možemo da dodamo Bitcoin, Monero, stablecoine i druge kriptovalute, preko procesora za kripto plaćanje ili servera za naplatu na vašoj infrastrukturi. Vi birate da li kriptovalute zadržavate ili ih preko licenciranog provajdera pretvarate u novac na računu. Porezi, knjigovodstvo i dozvole proveravaju se sa vašim knjigovođom ili pravnikom pre puštanja u rad.',
     },
-    words: 'crypto kripto kriptovalute cryptocurrency bitcoin btc monero xmr usdt usdc stablecoin ethereum eth wallet novcanik btcpay',
+    words: 'crypto kripto kriptovalute cryptocurrency bitcoin bitkoin btc monero xmr usdt usdc stablecoin ethereum eth wallet novcanik btcpay',
     link: 'services/software-engineering/online-payments',
   },
   {

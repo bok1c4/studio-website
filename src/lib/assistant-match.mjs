@@ -196,7 +196,7 @@ function smallTalk(question) {
 
 // "Ko si ti?", "Are you a bot?": about the assistant. "Ko ste vi?" and "Who are you?" are about the studio.
 const SELF =
-  /\b(ko si( ti)?|sta si( ti)?|jesi li (ti )?(bot|robot|covek|osoba|ai|stvaran|ziv)|da li si (ti )?(bot|robot|covek|osoba|ai|stvaran|ziv)|s kim (pricam|razgovaram|se dopisujem)|pricam li sa|da li pricam sa|what are you|are you (a |an )?(bot|robot|human|person|real|ai|machine)|is this (a |an )?(bot|ai|robot|human|person)|am i (talking|speaking|chatting) (to|with)|(da li )?koristi(s|te) (li )?(ai|vestack\w* inteligencij\w*|chatgpt|gpt|claude)|do you use (ai|artificial intelligence|chatgpt|gpt|claude)|(are you|is this|jesi li|da li si) (ti )?(chatgpt|gpt|claude|gemini))\b/;
+  /\b(ko si( ti)?|sta si( ti)?|jesi li (ti )?(bot|robot|covek|osoba|ai|stvaran|ziv)|da li si (ti )?(bot|robot|covek|osoba|ai|stvaran|ziv)|s kim (pricam|razgovaram|se dopisujem)|pricam li sa|da li pricam sa|what are you|are you (a |an )?(bot|robot|human|person|real|ai|machine)|is this (chat |assistant |thing )?(a |an )?(real )?(bot|ai|artificial intelligence|robot|human|person|machine)|(da li je|je li|je l|jel) ovo (neki |neka )?(bot|robot|ai|vestack\w* inteligencij\w*|covek|osoba|masina|program)|am i (talking|speaking|chatting) (to|with)|(da li )?koristi(s|te) (li )?(ai|vestack\w* inteligencij\w*|chatgpt|gpt|claude)|do you use (ai|artificial intelligence|chatgpt|gpt|claude)|(are you|is this|jesi li|da li si) (ti )?(chatgpt|gpt|claude|gemini))\b/;
 // "What do you do?": the list of areas.
 const OFFER =
   /^(a |i |pa |and |so )?(sta (sve )?(radite|nudite|pravite|mozete|znate|umete)|cime se bavite|koje usluge (nudite|imate|radite)|sta (su|je) (vase|vasa) (usluge|ponuda)|usluge|ponuda|what (do|can) you (do|offer|make|build)|what (services|kind of services) do you (offer|have|provide)|what are your services|services|your services)( sve)?$/;
@@ -224,6 +224,19 @@ const NOT_OFFERED =
 // "How do I pay you?": about paying the studio, not about payments in the client's own shop.
 const PAY_US =
   /\b(kako (se |vam |da |mogu da )*(placa|placam|platim|placamo|platimo)|nacin(i)? placanja|kako (ide|izgleda) (placanje|naplata)|(da li )?primate (li )?(kripto\w*|bitcoin|kartic\w*|paypal|gotovin\w*)|how (do|can|would|should) (i|we) pay( you)?|how to pay|payment (methods?|options?|terms)|do you (accept|take) (crypto\w*|bitcoin|cards?|paypal|cash|card payments?|bank transfers?))\b/;
+// "Može li ugovor o radu?", "Can you work under an employment contract?": the form of the contract, which the
+// answer about billing covers. "Ugovor" alone is also the NDA, and "rad" is in half the questions, so the pair decides.
+const EMPLOYMENT =
+  /\b(ugovor\w* o radu|radn\w* odnos\w*|stalni radni|da (vas|te) zaposlimo|employment (contract|agreement)|contract of employment|(hire|employ) you (as|full time|part time)|as (an )?employees?)\b/;
+// "What is your hourly rate?": "rate" is no word of ours to search by (in Serbian "na rate" is paying in instalments),
+// so the pair is read here.
+const HOURLY = /\b(hourly rates?|rates? per hour|per hour|by the hour|day rates?|daily rates?)\b/;
+// "What is the price of bitcoin?": what a coin is worth on the market. Not our price and not a service, so nothing
+// answers it. "How much does it cost to add bitcoin payments?" names a job and goes on as a price question.
+const COIN = '(bitcoin\\w*|bitkoin\\w*|btc|monero|xmr|ethereum|eth|usdt|usdc|kripto\\w*|crypto\\w*|stablecoin\\w*)';
+const COIN_PRICE = new RegExp(
+  `\\b(price|value|rate|worth|cena|cenu|vrednost|kurs) (of |za )?(a |one |1 |jednog |jedan )?${COIN}\\b|\\b${COIN} (price|value|rate|cena|kurs|vrednost)\\b|\\b(how much is|koliko (vredi|kosta|je)) (a |one |1 |jedan )?${COIN}( (today|now|danas|sada))?$`,
+);
 // Working hours and weekends: one entry (id "hours"), which says what the studio has decided and nothing more.
 const HOURS =
   /\b(radno vreme|radnog vremena|radnim danima|vikend\w*|praznik\w*|working hours|opening hours|business hours|office hours|weekends?|holidays?|what time (are|do) you|do kad radite|od kad radite|kada radite|kad radite|when are you (open|available)|are you open|saturdays?|sundays?|subotom|nedeljom)\b/;
@@ -236,7 +249,7 @@ const CONTACT =
   /^(kontakt|contact|kontakt podaci|contact details|e ?mail|imejl|mejl|broj telefona|phone number)$|\b(vas|vasa|vase|vasu|your|koji je|koja je|what is|what s|imate li|do you have|dajte mi|daj mi|give me|posaljite mi|send me)\b.{0,24}\b(e ?mail\w*|imejl\w*|mejl\w*|telefon\w*|phone|broj\w*|number|kontakt\w*|contact\w*|adres\w*|address|whatsapp|viber)\b/;
 // "I need X", "Do you make X?": the person is asking for a service.
 const NEED =
-  /\b(treba(ju)? (mi|nam)|potreb(an|na|no|ni|ne) (mi|nam|je|su)|hoc(u|emo)|zelim|zelimo|zeleo bih|zelela bih|trazim|trazimo|zanima (me|nas)|interesuje (me|nas)|napravite|izrad[aiue]|i need|we need|i want|we want|looking for|i would like|we would like|i d like|can you (build|make|create|do|design|set up)|could you (build|make|create|do|design|set up)|do you (build|make|do|offer|design|shoot|edit)|da li (pravite|radite|nudite|snimate|montirate|dizajnirate)|radite li|pravite li|nudite li|mozete li (da )?(mi |nam )?(napravit|uradit|izradit|podesit|dizajnirat|snimit))/;
+  /\b(treba(ju)? (mi|nam)|potreb(an|na|no|ni|ne) (mi|nam|je|su)|hoc(u|emo)|zelim|zelimo|zeleo bih|zelela bih|trazim|trazimo|zanima (me|nas)|interesuje (me|nas)|napravite|izrad[aiue]|i need|we need|i want|we want|looking for|i would like|we would like|i d like|can you (build|make|create|do|design|set up)|could you (build|make|create|do|design|set up)|do you (build|make|do|offer|design|shoot|edit)|da li (pravite|radite|nudite|snimate|montirate|dizajnirate)|da li se bavite|bavite li se|radite li|pravite li|nudite li|mozete li (da )?(mi |nam )?(napravit|uradit|izradit|podesit|dizajnirat|snimit))/;
 const PRICE = /^(price|prices|pricing|cost|costs|much|cen[aeiu]?|cenu|cenama|kosta|kostaju|koliko|kolko|kosti|cenovnik)$/;
 const AMOUNT = /^(much|koliko|kolko)$/;
 /** True when the message asks what something costs. */
@@ -347,10 +360,11 @@ export function decide(all, question) {
   }
   if (OFFER.test(text)) return { kind: 'offer' };
   if (HUMAN.test(text)) return { kind: 'human' };
-  for (const [asks, id] of [[NOT_OFFERED.test(text), 'not-offered'], [TEAM_SIZE.test(text) || headcount(text), 'team-size'], [TEAM.test(text) || headcount(text), 'team'], [PAY_US.test(text), 'paying-us'], [CONTACT.test(text), 'contact'], [WHY_US.test(text), 'why-us']]) {
+  for (const [asks, id] of [[NOT_OFFERED.test(text), 'not-offered'], [TEAM_SIZE.test(text) || headcount(text), 'team-size'], [TEAM.test(text) || headcount(text), 'team'], [PAY_US.test(text), 'paying-us'], [EMPLOYMENT.test(text) || HOURLY.test(text), 'billing'], [CONTACT.test(text), 'contact'], [WHY_US.test(text), 'why-us']]) {
     const entry = asks && find(id);
     if (entry) return { kind: 'entry', entry, related: [] };
   }
+  if (COIN_PRICE.test(text)) return unsure([], false);
   // In a long message "weekend" is a detail of something else ("our booking page was down all weekend").
   if (HOURS.test(text) && tokens.length <= 4) {
     const hours = find('hours');

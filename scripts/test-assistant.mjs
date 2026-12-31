@@ -555,4 +555,36 @@ for (const [lang, wider, notAll, small] of [
   assert.doesNotMatch(answer('about'), small, `${lang}: "Who are you?" does not call the studio small`);
 }
 
+// The same question gets the same answer in both languages. Each of these was answered in one language and
+// missed in the other on the live site (31 Dec 2026), mostly because one of them matched by a chance word.
+const bothLanguages = [
+  // SAP: one plain answer, said the same way the answer about connecting systems says it.
+  ['entry:sap', ['Do you work with SAP?', 'Do you do SAP?', 'SAP'], ['Radite li sa SAP-om?', 'Da li radite SAP?', 'SAP']],
+  // Who the people in the team have worked with: the names the home page shows, with its note.
+  ['entry:worked-with', ['Did you work with Fairphone?', 'Have you worked with Coca-Cola?', 'Who have you worked with?'], ['Da li ste radili sa Fairphone-om?', 'Jeste li radili za Coca-Colu?', 'Sa kim ste radili?']],
+  ['entry:billing', ['What is your hourly rate?', 'Do you give an employment contract option?', 'Can you work under an employment contract?'], ['Koja vam je satnica?', 'Može li ugovor o radu?', 'Da li može radni odnos?']],
+  ['entry:timeline', ['Can you start next week?'], ['Možete li da počnete sledeće nedelje?']],
+  ['entry:service:product', ['Do you do photography?'], ['Da li se bavite fotografijom?', 'Bavite li se fotografijom?']],
+  ['entry:service:server-care', ['Can you host our server?'], ['Možete li da hostujete naš server?']],
+  ['entry:this-assistant', ['Is this chat an AI?', 'Is this artificial intelligence?', 'Is this assistant a bot?'], ['Da li je ovo veštačka inteligencija?', 'Je l ovo bot?', 'Da li je ovo AI?']],
+  // What a coin is worth on the market is not a question about our services or our prices.
+  ['unsure', ['What is the price of bitcoin?', 'bitcoin price today'], ['Kolika je cena bitkoina?', 'Koliko vredi bitcoin danas?']],
+  // ...while the price of a job that has to do with crypto still is.
+  ['entry:service:online-payments', ['How much does it cost to add bitcoin payments to our shop?'], ['Koliko košta da dodamo plaćanje bitkoinom u prodavnicu?']],
+];
+for (const [want, en, sr] of bothLanguages) {
+  for (const [lang, questions] of [['en', en], ['sr', sr]])
+    for (const question of questions) {
+      check(lang, question, want);
+      count++;
+    }
+}
+// The answer about who the team has worked with holds only what the home page shows: the names and the note under them.
+for (const lang of ['sr', 'en']) {
+  const entry = kb[lang].find((e) => e.id === 'worked-with');
+  assert.ok(entry, `${lang}: the knowledge base says who the team has worked with`);
+  for (const name of ['Fairphone', 'micro1', 'Coca-Cola']) assert.ok(entry.a.includes(name), `${lang}: "${name}" is in the answer`);
+  assert.match(entry.a, lang === 'sr' ? /ne partnerstvo ni preporuku/ : /not a partnership or a recommendation/, `${lang}: the answer carries the note about names and logos`);
+}
+
 console.log(`all assistant tests passed (${count} questions)`);
