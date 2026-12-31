@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { decide, norm } from '../../lib/assistant-match.mjs';
-import { buildPrompt, eligible, guard, MAX_QUESTION, notesFor } from '../../lib/assistant-ai.mjs';
+import { asksAdvice, buildPrompt, contextFor, eligible, guard, listsFor, MAX_EARLIER, MAX_QUESTION, notesFor, splitLink } from '../../lib/assistant-ai.mjs';
 import { createGateway, providersFromEnv } from '../../lib/ai-gateway.mjs';
 import { createVisitorLimits } from '../../lib/visitor-limits.mjs';
 import { knowledgeFor } from '../../lib/knowledge';
@@ -15,9 +15,11 @@ import { checkHuman, humanRefusal, turnstileSiteKey } from '../../lib/turnstile'
  * ASSISTANT_AI=on, a provider and ASSISTANT_SECRET are set (see
  * src/lib/ai-gateway.mjs and docs/ASSISTANT-AI.md).
  *
- * The browser sends only the visitor's message. The server runs the same
- * matcher again, so a visitor cannot choose what the model is given, and it
- * keeps neither the message nor the visitor's address.
+ * The browser sends the visitor's message and up to three questions they
+ * asked before it in the same chat. The server runs the same matcher again
+ * on each, so a visitor cannot choose what the model is given, and it keeps
+ * neither the messages nor the visitor's address. The model may name a page
+ * or a service by its id; the address shown comes from our own list.
  */
 export const prerender = false;
 
@@ -38,10 +40,12 @@ const enabled = () => gateway.configured() && visitorLimits() !== null;
 
 // Before any other work: a flood from one address, or on the whole site, stops here.
 const flood = createLimiter({ perVisitor: 40, perHour: 800 });
-const MAX_BODY = 4 * 1024;
+const MAX_BODY = 8 * 1024;
 const bodySchema = z.object({
   lang: z.enum(['en', 'sr']),
   question: z.string().trim().min(1).max(MAX_QUESTION),
+  /** What the visitor asked before in this chat, oldest first. */
+  history: z.array(z.string().trim().min(1).max(MAX_QUESTION)).max(MAX_EARLIER).optional(),
   turnstile: z.string().max(2048).optional(),
 });
 
@@ -68,14 +72,29 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const kb = knowledgeFor(body.lang);
   const decision = decide(kb, body.question);
   if (!eligible(decision, body.question)) return json(200, { answer: null, reason: 'internal' });
-  const entries = notesFor(kb, decision, body.question);
-  if (!entries.length) return json(200, { answer: null, reason: 'no_notes' });
+  const notes = notesFor(kb, decision, body.question);
+  const context = contextFor(kb, body.history);
+  const entries = [...notes, ...context.entries.filter((e) => !notes.includes(e))];
+  // Nothing of ours to answer from. "What would suit my business?" is still asked: the list of services is enough.
+  if (!entries.length && !asksAdvice(body.question)) return json(200, { answer: null, reason: 'no_notes' });
+  const lists = listsFor(kb);
+  const linkable = new Map([...lists.pages, ...lists.services].map((e) => [e.id, e]));
+  /** What the visitor gets: the text, and our own address for the page or service the model named. */
+  const shaped = (stored: string) => {
+    const { text, id } = splitLink(stored, new Set(linkable.keys()));
+    const target = id ? linkable.get(id) : undefined;
+    return { answer: text, ...(target?.url ? { link: { url: target.url, label: target.q } } : {}) };
+  };
 
-  // The same question about the same entries was answered in the last 24 hours.
-  const version = createHash('sha256').update(entries.map((e) => `${e.id}|${e.a}`).join('\n')).digest('hex').slice(0, 16);
-  const key = store.questionKey(body.lang, norm(body.question).replace(/[^a-z0-9]+/g, ' ').trim(), version);
+  // The same question, after the same earlier ones and about the same entries, was answered in the last 24 hours.
+  const plain = (q: string) => norm(q).replace(/[^a-z0-9]+/g, ' ').trim();
+  const version = createHash('sha256')
+    .update([...entries.map((e) => `${e.id}|${e.a}`), ...context.earlier.map(plain), [...linkable.keys()].join(',')].join('\n'))
+    .digest('hex')
+    .slice(0, 16);
+  const key = store.questionKey(body.lang, plain(body.question), version);
   const known = store.cached(key);
-  if (known) return json(200, { answer: known });
+  if (known) return json(200, shaped(known));
 
   if (gateway.left() <= 0) return json(200, { answer: null, reason: 'budget' });
 
@@ -90,14 +109,17 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   let text: string;
   try {
-    ({ text } = await gateway.complete(buildPrompt(body.lang, body.question, entries)));
+    ({ text } = await gateway.complete(buildPrompt(body.lang, body.question, entries, { earlier: context.earlier, ...lists })));
   } catch {
     // No provider could answer: the visitor's allowance is given back.
     store.refund(clientAddress);
     return json(200, { answer: null, reason: 'unavailable' });
   }
-  const answer = guard(text, body.lang);
+  // The page or service the model named is taken out first; what is left is checked like any answer.
+  const said = splitLink(text, new Set(linkable.keys()));
+  const answer = guard(said.text, body.lang);
   if (!answer) return json(200, { answer: null, reason: 'no_answer', left: turn.left });
-  store.remember(key, answer);
-  return json(200, { answer, left: turn.left });
+  const stored = said.id ? `${answer}\nLINK: ${said.id}` : answer;
+  store.remember(key, stored);
+  return json(200, { ...shaped(stored), left: turn.left });
 };

@@ -359,8 +359,8 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'this-assistant',
     q: { en: 'How does this assistant work?', sr: 'Kako radi ovaj asistent?' },
     a: {
-      en: 'I search the studio’s own knowledge base (services, prices, team and the answers on this site) and reply only from it. When I am not sure, an AI model may word the answer from those same texts; it adds nothing of its own. We can build the same kind of assistant for your business, using your own information.',
-      sr: 'Pretražujem bazu znanja studija (usluge, cene, tim i odgovore sa ovog sajta) i odgovaram samo iz nje. Kada nisam siguran, AI model može da sastavi odgovor iz tih istih tekstova i ne dodaje ništa svoje. Isti takav asistent možemo da napravimo i za vaš posao, od vaših informacija.',
+      en: 'I search the studio’s own knowledge base (services, prices, team and the answers on this site) and reply only from it. I can also point you to a page of the site. When I am not sure, an AI model may word the answer from those same texts and name a page or a service of ours; it adds no facts of its own. We can build the same kind of assistant for your business, using your own information.',
+      sr: 'Pretražujem bazu znanja studija (usluge, cene, tim i odgovore sa ovog sajta) i odgovaram samo iz nje. Mogu i da vas uputim na stranicu sajta. Kada nisam siguran, AI model može da sastavi odgovor iz tih istih tekstova i da navede neku našu stranicu ili uslugu, a ne dodaje svoje podatke. Isti takav asistent možemo da napravimo i za vaš posao, od vaših informacija.',
     },
     words: 'assistant asistent bot how kako works radi you ti ai model knowledge znanje',
     link: 'services/software-engineering/chatbots',

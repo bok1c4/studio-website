@@ -4,6 +4,9 @@ Newest first. Each version is a tag `vX.Y.Z` on main (STATUS.md, "Releases and t
 
 ## Unreleased
 
+- Assistant, 31 Dec 2026 (owner): a request to open a page gets that page. "Take me to the contact page", "odvedi me na stranicu sa cenama" or "show me your services" now get what the page holds and a button that opens it, with no AI model involved. Before, such a message got whatever entry shared a word with it ("open the team page" got the working hours). The eleven pages and the four service areas are listed in `src/data/pages.ts` and use each page's own title and description. A page is opened only when every word left in the message names it, so "open a company for me" opens nothing.
+- Assistant, 31 Dec 2026 (owner): the AI step knows more. With the question the model now gets up to three questions the visitor asked before it in the same chat, what they were shown for those, and the names of the site's pages and services. So a follow-up question makes sense, "I run a bakery, what do you recommend?" can be answered with services that exist, and the model can name a page or a service by its id; the server turns the id into our own address and the chat shows it as a button. The model still writes no address and no price, an earlier question about a price is not passed on, and the checks on every answer are the same. The privacy text, the assistant's greeting and its own description say this in both languages. Not tried with the real model yet: the tests use a fake one.
+
 ## v1.1.3 (2026-12-29): the registration number on the terms page
 
 - Terms, 29 Dec 2026 (owner): the terms page names the register the company is entered in and its registration number, in both languages. It no longer says that the company details are in the footer, which stopped being true in v1.1.2. A test checks that the number is on the terms page and not on the home or contact page.
