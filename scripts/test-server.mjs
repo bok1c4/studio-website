@@ -288,6 +288,40 @@ await test('the home page names past work only with the person who did it, says 
   }
 });
 
+await test('the home and team pages show the two who lead first and keep the consultants in a closed row that names them', async () => {
+  for (const lang of ['en', 'sr']) {
+    const badge = lang === 'en' ? 'Consultant' : 'Konsultant';
+    for (const page of ['index.html', 'team/index.html']) {
+      const file = `${lang}/${page}`;
+      const html = fs.readFileSync(`dist/client/${file}`, 'utf8');
+      const folds = [...html.matchAll(/<details([^>]*\bdata-people-fold\b[^>]*)>(.*?)<\/details>/gs)];
+      assert.equal(folds.length, 1, `${file}: one row for the consultants`);
+      const [whole, attrs, inside] = folds[0];
+      // Closed until the visitor opens it: the first look is the two who lead.
+      assert.doesNotMatch(attrs, /\bopen\b/, `${file}: the row starts closed`);
+      const cards = (part) => [...part.matchAll(/<article class="person-card"[^>]*>(.*?)<\/article>/gs)].map((m) => m[1]);
+      const nameOf = (card) => card.match(/<h3[^>]*>(?:<a [^>]*>)?([^<]+)/)[1].trim();
+      const outside = cards(html.replace(whole, ''));
+      const within = cards(inside);
+      assert.equal(outside.length, 2, `${file}: two cards before the row`);
+      assert.equal(within.length, 2, `${file}: two cards in the row`);
+      for (const card of outside) assert.doesNotMatch(card, new RegExp(`class="person-badge"[^>]*>${badge}<`), `${file}: ${nameOf(card)} is not a consultant`);
+      for (const card of within) assert.match(card, new RegExp(`class="person-badge"[^>]*>${badge}<`), `${file}: ${nameOf(card)} carries the consultant badge`);
+      // The closed row still says who is in it, so nobody has to open it to see there are more people.
+      const summary = inside.match(/<summary[^>]*>(.*?)<\/summary>/s)[1].replace(/<[^>]+>/g, ' ');
+      for (const card of within) assert.ok(summary.includes(nameOf(card)), `${file}: the closed row names ${nameOf(card)}`);
+      assert.match(summary, lang === 'en' ? /Consultants/ : /Konsultanti/, `${file}: the row says what it holds`);
+      // A link to a card in the row has a card to land on, and the page's script opens the row for it.
+      const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+      for (const [, hash] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(hash), `${file}: #${hash} leads somewhere`);
+    }
+    // The side menu of the team page names the two who lead and has one entry for the row.
+    const team = fs.readFileSync(`dist/client/${lang}/team/index.html`, 'utf8');
+    const foldId = team.match(/<details[^>]*\bdata-people-fold\b[^>]*>/)[0].match(/\sid="([^"]+)"/)[1];
+    assert.match(team, new RegExp(`data-nav-link="${foldId}"`), `${lang}: the side menu leads to the row`);
+  }
+});
+
 await test('every tool on the home page opens to say what it is for, its service links exist, and the tools we removed are gone', async () => {
   for (const lang of ['en', 'sr']) {
     const html = fs.readFileSync(`dist/client/${lang}/index.html`, 'utf8');

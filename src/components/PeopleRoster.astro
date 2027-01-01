@@ -1,7 +1,11 @@
 ---
-/** The team on the home page: the same card for everyone (PersonCard). */
+/**
+ * The team on the home page: the same card for everyone (PersonCard). The two who
+ * lead come first; the consultants are in a row under them that starts closed.
+ */
 import PersonCard from './PersonCard.astro';
-import { people } from '../data/people';
+import ConsultantsFold from './ConsultantsFold.astro';
+import { consultants, leads, people } from '../data/people';
 import type { Lang } from '../i18n';
 import { ui } from '../i18n/ui';
 import { site } from '../data/site';
@@ -15,8 +19,13 @@ const pending = site.draft && people.some((p) => !p.name || !p.photo);
 ---
 
 <ul class="crew" aria-label={t.team.title}>
-  {people.map((p) => <li><PersonCard person={p} lang={lang} /></li>)}
+  {leads.map((p) => <li><PersonCard person={p} lang={lang} /></li>)}
 </ul>
+<ConsultantsFold lang={lang}>
+  <ul class="crew" aria-label={t.team.consultants}>
+    {consultants.map((p) => <li><PersonCard person={p} lang={lang} /></li>)}
+  </ul>
+</ConsultantsFold>
 {
   pending && (
     <p class="people-note">

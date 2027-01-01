@@ -29,6 +29,8 @@ export interface Person {
   founder?: boolean;
   /** A position in the studio, shown as a badge like the founder's. */
   title?: Loc;
+  /** Works with the studio as a consultant: shown in the consultants' row, which starts closed, on the home and team pages (owner, 1 Jan 2027). */
+  consultant?: boolean;
   /** What they do: service slugs from data/services.ts, most important first. */
   services: string[];
   family: string; // family slug
@@ -147,6 +149,7 @@ export const people: Person[] = [
       linkedin: 'https://www.linkedin.com/in/nikolakostic-dev',
     },
     title: { en: 'Consultant', sr: 'Konsultant' },
+    consultant: true,
     role: { en: 'AI and software engineer, consultant', sr: 'AI i softverski inženjer, konsultant' },
     discipline: 'tech',
     family: 'software-engineering',
@@ -171,6 +174,7 @@ export const people: Person[] = [
       linkedin: 'https://www.linkedin.com/in/pavlejosic',
     },
     title: { en: 'Consultant', sr: 'Konsultant' },
+    consultant: true,
     role: { en: 'AI and software engineer, consultant', sr: 'AI i softverski inženjer, konsultant' },
     discipline: 'ai',
     family: 'software-engineering',
@@ -180,6 +184,11 @@ export const people: Person[] = [
     billing: ['project', 'hour'],
   },
 ];
+
+/** The people a visitor sees first on the home and team pages. */
+export const leads = people.filter((p) => !p.consultant);
+/** The consultants, in their own row under them. */
+export const consultants = people.filter((p) => p.consultant);
 
 /** Everyone who works in an area: their main area, or one they also cover. */
 export const teamFor = (family: string) => people.filter((p) => p.family === family || p.also?.includes(family));

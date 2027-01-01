@@ -1,0 +1,66 @@
+---
+/**
+ * The consultants' row on the home and team pages. It starts closed, so the first
+ * look is the two who lead (owner, 1 Jan 2027); the closed row names who is in it.
+ * The cards go in the slot, in the page's own grid, and stay in the page when the
+ * row is closed. A link to a card in the row, or to the row itself, opens it.
+ */
+import { consultants } from '../data/people';
+import type { Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  id?: string;
+}
+const { lang, id } = Astro.props;
+const t = ui[lang].team;
+const names = consultants.map((p) => p.name ?? p.role[lang]).join(', ');
+---
+
+{
+  consultants.length > 0 && (
+    <details class="people-fold" data-people-fold id={id}>
+      <summary>
+        <span class="people-fold-title">{t.consultants}</span>
+        <span class="people-fold-names">{names}</span>
+        {/* The browser already tells a screen reader whether the row is open. */}
+        <span class="people-fold-toggle" aria-hidden="true">
+          <span class="when-closed">{t.show}</span>
+          <span class="when-open">{t.hide}</span>
+        </span>
+      </summary>
+      <slot />
+    </details>
+  )
+}
+
+<script>
+  // A card in a closed row cannot be scrolled to, so the row opens first.
+  const rowOf = (id: string) => (id ? (document.getElementById(id)?.closest<HTMLDetailsElement>('details[data-people-fold]') ?? null) : null);
+  const open = (id: string) => {
+    const row = rowOf(id);
+    if (!row || row.open) return false;
+    row.open = true;
+    return true;
+  };
+  const idIn = (hash: string) => {
+    try {
+      return decodeURIComponent(hash.replace(/^#/, ''));
+    } catch {
+      return '';
+    }
+  };
+  // Arriving with the address of a card, or going back to one: open the row, then go to the card.
+  const arrive = () => {
+    const id = idIn(location.hash);
+    if (open(id)) document.getElementById(id)?.scrollIntoView();
+  };
+  arrive();
+  window.addEventListener('hashchange', arrive);
+  // A link on the page: open the row before the browser looks for the card.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="#"]');
+    if (link) open(idIn(link.getAttribute('href') ?? ''));
+  });
+</script>
