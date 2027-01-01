@@ -3816,7 +3816,8 @@ input:checked + .slot {
   grid-template-rows: subgrid;
   grid-row: span 4;
 }
-.crew + .people-note {
+.crew + .people-note,
+.people-fold + .people-note {
   margin: 0.25rem 0 0;
 }
 @media (max-width: 64rem) {
@@ -6011,19 +6012,69 @@ html[data-wave] .header {
   flex-wrap: wrap;
   gap: 0.3rem 1rem;
 }
-/* Home page with four people: two by two, never three and one. Four across only on a very wide screen,
-   where the row is let out past the page column (up to 104rem) so a card is not narrow and tall.
-   Both rules stop above the phone width, where .crew is one row to swipe through. */
-@media (min-width: 100.01rem) {
-  .crew:has(> li:nth-child(4):last-child) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-inline: calc((100% - min(100vw - 2 * var(--gutter) - 1rem, 104rem)) / 2);
-  }
-}
-@media (min-width: 40.01rem) and (max-width: 100rem) {
-  .crew:has(> li:nth-child(4):last-child) {
+/* A list of two on the home page (the two who lead, then the two consultants in their row): two across in the
+   page column. The rule stops above the phone width, where .crew is one row to swipe through. */
+@media (min-width: 40.01rem) {
+  .crew:has(> li:nth-child(2):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* The consultants' row under the two who lead (ConsultantsFold), on the home and team pages. It starts closed
+   and the closed row names who is in it. */
+.people-fold {
+  border-block: 1px solid var(--line);
+}
+.people-fold > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.people-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.people-fold-title {
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+.people-fold-names {
+  color: var(--muted);
+}
+.people-fold-toggle {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.people-fold > summary:hover .people-fold-toggle {
+  text-decoration: underline;
+}
+.people-fold[open] .when-closed,
+.people-fold:not([open]) .when-open {
+  display: none;
+}
+.people-fold[open] > summary {
+  margin-bottom: 0.5rem;
+}
+/* On a phone the names go under the title, so the word that opens the row stays on its first line. */
+@media (max-width: 40rem) {
+  .people-fold > summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .people-fold-names {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+/* The visitor asked for these cards, so they show at once, without the arrival effect of a section (.rv). */
+.people-fold .rv {
+  opacity: 1;
+  translate: none;
+  transition: none;
 }
 
 /* ------------------------------------------------------------ one service page */
